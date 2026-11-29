@@ -101,19 +101,25 @@
   "rn14p": {
    "offers": [
     {
-     "store": "Paris",
-     "price": 249990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 14 Pro 5G 256GB&prds=catalogid:13851862280199698046,productid:15024561953423028652,headlineOfferDocid:9261040869802098249,imageDocid:3353870147743931156,rds:PC_7249837748568795661|PROD_PC_7249837748568795661,gpcid:7249837748568795661,mid:576462895415164688,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-22"
+     "store": "MercadoLibre",
+     "price": 254990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 14 Pro 5G 256GB&prds=catalogid:2318374157171184932,productid:18021426914201247938,headlineOfferDocid:10334439510024343453,imageDocid:17451964099812717371,gpcid:1957840568096256687,mid:576462576362211928,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
     },
     {
-     "store": "MercadoLibre",
-     "price": 297326,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 14 Pro 5G 256GB&prds=productid:3007468613927294797,headlineOfferDocid:3007468613927294797,imageDocid:713435344583867130,rds:PC_15841855818940754269|PROD_PC_15841855818940754269,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-22"
+     "store": "Paris",
+     "price": 339990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 14 Pro 5G 256GB&prds=catalogid:2231696670924855348,productid:9060808021317674021,headlineOfferDocid:8885487805159914181,imageDocid:282893414995448137,rds:PC_8433249153788079714|PROD_PC_8433249153788079714,gpcid:8433249153788079714,mid:576462567114535412,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
+    },
+    {
+     "store": "Lider",
+     "price": 399990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 14 Pro 5G 256GB&prds=catalogid:2231696670924855348,productid:9060808021317674021,headlineOfferDocid:114271367857267802,imageDocid:282893414995448137,rds:PC_8433249153788079714|PROD_PC_8433249153788079714,gpcid:8433249153788079714,mid:576462567114535412,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
     }
    ],
-   "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTV1vXFy9EWKM4Eyj36JJAFBIzE5MEgpKcsv4PWFY_FU_jJQ-JfuEGwaWX48-mWYM8NLuk-14CBjdGp5gZ163BTA4qr24xzR1EN6iswa0BZ"
+   "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQUoZKn7dZJ9YV6e0VxzamBBj8wkf548arBIH8YB-CBxH2fX3hyq7eF5hnE-79jTfY8AC3Zw2pQ653n2W-FAgBQkCIctYXqwuJ1AdyvbkIULzgkTJ53yST7Bw"
   },
   "rn17p": {
    "offers": [
@@ -121,64 +127,70 @@
      "store": "Claro",
      "price": 299760,
      "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=productid:18049452515518962194,headlineOfferDocid:18049452515518962194,imageDocid:2612341846148869077,rds:PC_17432375822797134387|PROD_PC_17432375822797134387,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
+     "date": "2026-11-29"
+    },
+    {
+     "store": "ABC",
+     "price": 314991,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=catalogid:8669216570814843209,productid:1367306132476543377,headlineOfferDocid:9769882068523430340,imageDocid:9212339664274111825,rds:PC_17432375822797134387|PROD_PC_17432375822797134387,gpcid:4490456327112454411,mid:576462917587122854,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
     },
     {
      "store": "WOM",
      "price": 316800,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=catalogid:952065569576356695,productid:13980801979228399465,headlineOfferDocid:14939552530822516828,imageDocid:3577053052896985493,rds:PC_17432375822797134387|PROD_PC_17432375822797134387,gpcid:6555266441567511654,mid:576462568132222208,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=catalogid:8141684598036476393,productid:13901220834416920075,headlineOfferDocid:16002386076587469127,imageDocid:16262812225841363839,rds:PC_17432375822797134387|PROD_PC_17432375822797134387,gpcid:17432375822797134387,mid:576462568132222208,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
+    },
+    {
+     "store": "PC Factory",
+     "price": 324990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=catalogid:6341366798762231850,productid:13302876439419053777,headlineOfferDocid:4912816814090978635,imageDocid:10418389763706421429,rds:PC_7551088977941426764|PROD_PC_7551088977941426764,gpcid:7551088977941426764,mid:576462914120605264,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
     },
     {
      "store": "Movistar",
      "price": 329990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=productid:10016574184889072209,headlineOfferDocid:10016574184889072209,imageDocid:8465575724576891451,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=productid:5516806792693717172,headlineOfferDocid:5516806792693717172,imageDocid:8465575724576891451,rds:PC_17432375822797134387|PROD_PC_17432375822797134387,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
     },
     {
      "store": "Entel",
      "price": 329990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=productid:1536050072676682118,headlineOfferDocid:1536050072676682118,imageDocid:660467530457004276,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 329990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=productid:15894280439756184846,headlineOfferDocid:15894280439756184846,imageDocid:15312806292324427995,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
-    },
-    {
-     "store": "ABC",
-     "price": 349990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=productid:9769882068523430340,headlineOfferDocid:9769882068523430340,imageDocid:9212339664274111825,rds:PC_16862595840481928841|PROD_PC_16862595840481928841,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
-    },
-    {
-     "store": "Paris",
-     "price": 359990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=catalogid:7263213739838789533,productid:14755955518742511503,headlineOfferDocid:9624358341379231833,imageDocid:107998151773773166,rds:PC_17432375822797134387|PROD_PC_17432375822797134387,gpcid:17432375822797134387,mid:576462568132222208,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=catalogid:15455505494420410874,productid:7010996824243999996,headlineOfferDocid:3706687369130296438,imageDocid:516427787807216951,gpcid:15690009996476921057,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
     },
     {
      "store": "Lider",
+     "price": 349990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=catalogid:10226342764925883241,productid:17077259857744170548,headlineOfferDocid:9440776134079536598,imageDocid:13989095180469011381,gpcid:11866553031765198758,mid:576462918866745479,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
+    },
+    {
+     "store": "Paris",
      "price": 424990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=catalogid:10957339452583163777,productid:3158040518461220901,headlineOfferDocid:16943443562025340387,imageDocid:6032466635777919959,rds:PC_9331661942423927513|PROD_PC_9331661942423927513,gpcid:9331661942423927513,mid:576462575977433959,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=catalogid:9464798403702851123,productid:6262745508184675169,headlineOfferDocid:12499345423980684378,imageDocid:13260759075092342033,rds:PC_832997857169497895|PROD_PC_832997857169497895,gpcid:9331661942423927513,mid:576462575977433959,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
     },
     {
      "store": "Hites",
      "price": 424990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=catalogid:10957339452583163777,productid:3158040518461220901,headlineOfferDocid:12309342000467655353,imageDocid:6032466635777919959,rds:PC_9331661942423927513|PROD_PC_9331661942423927513,gpcid:9331661942423927513,mid:576462575977433959,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=catalogid:2105669450217160714,productid:6103266564619417020,headlineOfferDocid:12309342000467655353,imageDocid:12529146874600894854,rds:PC_8072061450617894288|PROD_PC_8072061450617894288,gpcid:406067433456533014,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
     },
     {
      "store": "Ripley",
      "price": 449990,
      "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=productid:9987296670340551112,headlineOfferDocid:9987296670340551112,imageDocid:13013336057407625178,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
+     "date": "2026-11-29"
+    },
+    {
+     "store": "Falabella",
+     "price": 459990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 17 Pro 5G 256GB&prds=productid:4980414091670395443,headlineOfferDocid:4980414091670395443,imageDocid:4645771748796542171,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-11-29"
     }
    ],
-   "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTRWS-OLrKoprfa2xFQB439LdfC45FXnqhMVDb0K49bjXMsWb_3K9PnaxJYDy5rxMhhKx5ApDUTShzF82z5Qa3ulfhLy1Rf8hxPE4jZVpBHFRRE3ClfFhBW"
+   "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTwtAQrfVOYuVqtlqZOkFvA5T7EKj9I6dSdoi0kaZfhrc0cSvQulyvbwnJWR7TrdZZ7Q-CpNvuwxpBgLbSSKCsZHLCbkvyYwxouvIMp_63nP6Hom2j5P6Hn"
   },
   "s25u": {
    "offers": [
@@ -325,7 +337,7 @@
    "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSq-At7YduGk9Aiw9VEGUrwefBml6XeN4chtZwYFt99CqA11aIxS_seN1s4z-GbDFYeq4QcxmAT5qKOh6TwiHfgVUmFP5PJIxxQqlLn0eVP-IEupTz7mnn4"
   }
  },
- "actualizado": "2026-11-28",
+ "actualizado": "2026-11-29",
  "img_intentos": {
   "a26": 1,
   "x7p": 1,
