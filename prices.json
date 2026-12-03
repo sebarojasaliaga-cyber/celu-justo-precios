@@ -3,42 +3,30 @@
   "x8p": {
    "offers": [
     {
-     "store": "Paris",
-     "price": 369990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=POCO X8 Pro 256GB&prds=catalogid:11207159446551631649,productid:11038633938573540136,headlineOfferDocid:9149527018011033998,imageDocid:7280732786652180752,rds:PC_3060021848644428111|PROD_PC_3060021848644428111,gpcid:3060021848644428111,mid:576462898570983759,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-28"
-    },
-    {
      "store": "MercadoLibre",
-     "price": 549783,
-     "url": "https://www.google.cl/search?ibp=oshop&q=POCO X8 Pro 256GB&prds=catalogid:12304932155460167512,productid:14684974797217333620,headlineOfferDocid:2678003775049289268,imageDocid:11675566038652935490,rds:PC_15640230181440261860|PROD_PC_15640230181440261860,gpcid:15640230181440261860,mid:576462917385447773,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-28"
+     "price": 544091,
+     "url": "https://www.google.cl/search?ibp=oshop&q=POCO X8 Pro 256GB&prds=catalogid:1163159993727981368,productid:3714499187164482612,headlineOfferDocid:2678003775049289268,imageDocid:11675566038652935490,rds:PC_3060021848644428111|PROD_PC_3060021848644428111,gpcid:3060021848644428111,mid:576462898570983759,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-03"
     }
    ],
-   "img": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSt7WvsNJ4oFUGbGOC-EY25BvytHbojucWg59W860wk-zJMCjRdOtKW57B1Wm5krBcspItHOAMgjQNC7ufyoQLm8PPyPsZqSd-RBkmtWxu9QsWP0OZHnywY"
+   "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTb9mETC8LuW4kh7NJj0gGJkViGDaCm894NVgQ10zVIzeZuzvaBTXO6U4ue0YmDEubxSM0BicUlJrylLyHPKp3oYLMmJfWtIpBtEuLcCmdn-yWQhJsnZwPGMA"
   },
   "a26": {
    "offers": [
     {
-     "store": "Paris",
-     "price": 169990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:1469725689961519857,productid:7793634314900860678,headlineOfferDocid:2777914063698499180,imageDocid:16118533700264231123,rds:PC_17525312830161686849|PROD_PC_17525312830161686849,gpcid:15891306241600663041,mid:576462918752075869,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-24"
+     "store": "MercadoLibre",
+     "price": 160000,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=productid:10531003795036211875,headlineOfferDocid:10531003795036211875,imageDocid:7301879527694230224,rds:PC_10587285819247772447|PROD_PC_10587285819247772447,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-03"
     },
     {
      "store": "Entel",
-     "price": 189990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:14007007151001591174,productid:12190447901301899806,headlineOfferDocid:11567197193642625429,imageDocid:6883196387639221756,rds:PC_5158316069612002674|PROD_PC_5158316069612002674,gpcid:17525312830161686849,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-24"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 190000,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=productid:10531003795036211875,headlineOfferDocid:10531003795036211875,imageDocid:7301879527694230224,rds:PC_874018886934972727|PROD_PC_874018886934972727,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-24"
+     "price": 219990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:12869953122596303868,productid:2499403446313675194,headlineOfferDocid:11567197193642625429,imageDocid:5693796312742243602,rds:PC_17525312830161686849|PROD_PC_17525312830161686849,gpcid:1791176388425635848,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-03"
     }
    ],
-   "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSyxqyHbFeGh7MA4nwGoV0CIY0oBaRkja7hUAtMj-DQiA2-nPW-2HN-o8R5NOvqVGsps00U_V7vxv8SUAYidP2ctOgeyoNZSKB32qHsL1AYmBzqHXMkBpKo"
+   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRQ4YrADgKznn1kfKSpZ9PNCrkJvIMQsHpne06bCfqm7ASOtXbr5R7cPmqSvwSyajXyC1HzBmSQpAzEfHh7FY129vJdR8UIaV2R9_fYzTpYajZvNi7vCoi1gA"
   },
   "a57": {
    "offers": [
@@ -251,19 +239,13 @@
    "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ8SQm521l3skOOdEmPrZP1v9ALv31hMklaQmLNOyPcqN5r-jcQU5rTsL0ivnhj19A1FgI7bK45S5YAjfnluYE-3rT1p4iV6xdbygyq3mmLyGGSW8L-UIjIBw"
   },
   "x7p": {
-   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQYajWIK_XZJIX71J6r39dlVeLLWaise8XTTA-5pqag4IUf9GaVq2bxudt3taooiks8XLJFkD3Mu1CiJAg6ryzb-pBzXksj",
+   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSIHjws2GbVN963AJQ0BZl0vrZ4xaxdxo0_GF1Im1NhRiqRyynyXBIvEDTTLpOoQbu7gYSF0NmYmnA7euM_6Wjce_u9V1oleXcvpGgCl18cr09zwn6nU7qhBQ",
    "offers": [
     {
      "store": "Paris",
      "price": 359990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=POCO X7 Pro 256GB&prds=catalogid:1372495393047553701,productid:7956829829624081480,headlineOfferDocid:1660003118356822223,imageDocid:9166450320918599202,rds:PC_6186852630867991887|PROD_PC_6186852630867991887,gpcid:16935869891604636075,mid:576462918897799050,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-30"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 569134,
-     "url": "https://www.google.cl/search?ibp=oshop&q=POCO X7 Pro 256GB&prds=catalogid:8284562540162715136,productid:15770493792782431610,headlineOfferDocid:12562196175585823460,imageDocid:5115877963902294871,rds:PC_6186852630867991887|PROD_PC_6186852630867991887,gpcid:694586963575698345,mid:576462917583628357,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-30"
+     "url": "https://www.google.cl/search?ibp=oshop&q=POCO X7 Pro 256GB&prds=catalogid:8905590478451669374,productid:9876510897274585430,headlineOfferDocid:4416258254888129939,imageDocid:11950559615523457731,rds:PC_415775077933142838|PROD_PC_415775077933142838,gpcid:6186852630867991887,mid:576462913282667828,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-03"
     }
    ]
   },
@@ -367,7 +349,7 @@
    "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSq-At7YduGk9Aiw9VEGUrwefBml6XeN4chtZwYFt99CqA11aIxS_seN1s4z-GbDFYeq4QcxmAT5qKOh6TwiHfgVUmFP5PJIxxQqlLn0eVP-IEupTz7mnn4"
   }
  },
- "actualizado": "2026-12-02",
+ "actualizado": "2026-12-03",
  "img_intentos": {
   "a26": 1,
   "x7p": 1,
