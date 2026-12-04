@@ -177,66 +177,30 @@
   "s25u": {
    "offers": [
     {
+     "store": "MercadoLibre",
+     "price": 620000,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 Ultra 256GB&prds=catalogid:15963820324208064357,productid:17928344246937424711,headlineOfferDocid:5988742323511368437,imageDocid:13746834971800041630,rds:PC_17817985598720773820|PROD_PC_17817985598720773820,gpcid:17817985598720773820,mid:576462810925288181,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-04"
+    },
+    {
      "store": "Entel",
      "price": 699990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 Ultra 256GB&prds=catalogid:3013971520808259056,productid:12313053304472514506,headlineOfferDocid:18009579634539733949,imageDocid:16414221485562604494,rds:PC_17817985598720773820|PROD_PC_17817985598720773820,gpcid:17817985598720773820,mid:576462810925288181,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
-    },
-    {
-     "store": "Falabella",
-     "price": 819990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 Ultra 256GB&prds=catalogid:3013971520808259056,productid:12313053304472514506,headlineOfferDocid:2418608199137744411,imageDocid:16414221485562604494,rds:PC_17817985598720773820|PROD_PC_17817985598720773820,gpcid:17817985598720773820,mid:576462810925288181,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
-    },
-    {
-     "store": "Paris",
-     "price": 819990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 Ultra 256GB&prds=catalogid:3013971520808259056,productid:12313053304472514506,headlineOfferDocid:14439758717733111250,imageDocid:16414221485562604494,rds:PC_17817985598720773820|PROD_PC_17817985598720773820,gpcid:17817985598720773820,mid:576462810925288181,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 909497,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 Ultra 256GB&prds=catalogid:2927310187201176186,productid:10902986753368490910,headlineOfferDocid:11083819733591850472,imageDocid:10934116188941942632,rds:PC_17817985598720773820|PROD_PC_17817985598720773820,gpcid:14964145565206928711,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
-    },
-    {
-     "store": "Lider",
-     "price": 909990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 Ultra 256GB&prds=catalogid:10504025299279061333,productid:1501458061125926361,headlineOfferDocid:11503742654400870865,imageDocid:16514208205530333243,rds:PC_17817985598720773820|PROD_PC_17817985598720773820,gpcid:2491704082440900778,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 Ultra 256GB&prds=catalogid:15963820324208064357,productid:17928344246937424711,headlineOfferDocid:18009579634539733949,imageDocid:13746834971800041630,rds:PC_17817985598720773820|PROD_PC_17817985598720773820,gpcid:17817985598720773820,mid:576462810925288181,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-04"
     }
    ],
-   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcS65t5P5okzEFlDFmj9tXa23FXwBS6RjfrAOXhvPruAbyZ0qaIguqJ-R5iwq-Ty7k4vZ7dQq36u0YG3yKDW4Mfgj_00pXw6Tr0eXD3cwRJ32KmCrnalV1eV"
+   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQabRYnDM2NF1LFT0L7gPRrRp6sAJB3ULfyMnXtAGPYO2c0aDnXRC2ouvMe0K4xTboGIlZqcc5BAfxTrnHtDhQ6dzB48uzWFFWmOlsjMcjCP7ogYDi2rJwc"
   },
   "s25fe": {
    "offers": [
     {
-     "store": "ABC",
-     "price": 519990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 FE 5G 256GB&prds=catalogid:3111527098797801518,productid:12290155078895717265,headlineOfferDocid:9829413601601940569,imageDocid:18331410059053440632,rds:PC_6936909708433979121|PROD_PC_6936909708433979121,gpcid:17513337861642465819,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
-    },
-    {
-     "store": "Falabella",
-     "price": 529990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 FE 5G 256GB&prds=catalogid:18023799657854112856,productid:2949387011281594833,headlineOfferDocid:18199606498324283367,imageDocid:12793454058555175994,rds:PC_1660985253930641647|PROD_PC_1660985253930641647,gpcid:150266475201912911,mid:576462915811835051,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 595672,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 FE 5G 256GB&prds=catalogid:3111527098797801518,productid:12290155078895717265,headlineOfferDocid:16582169742651285467,imageDocid:18331410059053440632,rds:PC_6936909708433979121|PROD_PC_6936909708433979121,gpcid:17513337861642465819,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
-    },
-    {
-     "store": "Paris",
-     "price": 619990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 FE 5G 256GB&prds=catalogid:1253631557380110982,productid:1209684733860355018,headlineOfferDocid:15328080813112467744,imageDocid:17257580077417470703,rds:PC_12892579749760189975|PROD_PC_12892579749760189975,gpcid:12892579749760189975,mid:576462576486532760,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-27"
+     "store": "Entel",
+     "price": 539990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 FE 5G 256GB&prds=catalogid:18023799657854112856,productid:2949387011281594833,headlineOfferDocid:18342020209611096379,imageDocid:9537273607325127836,rds:PC_1660985253930641647|PROD_PC_1660985253930641647,gpcid:1660985253930641647,mid:576462915811835051,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-04"
     }
    ],
-   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ8SQm521l3skOOdEmPrZP1v9ALv31hMklaQmLNOyPcqN5r-jcQU5rTsL0ivnhj19A1FgI7bK45S5YAjfnluYE-3rT1p4iV6xdbygyq3mmLyGGSW8L-UIjIBw"
+   "img": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRg2pzQ-UoAWQcHBdg1Pz6i-WVM9IsE3LEf58TSGYCIKOREZVl8PyJoscHEWe0vcKcCKXzO66az6gEQ11SLu-R_OFHT2r94_X9zzOeSWYZ74d_tksCVCMnk"
   },
   "x7p": {
    "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSIHjws2GbVN963AJQ0BZl0vrZ4xaxdxo0_GF1Im1NhRiqRyynyXBIvEDTTLpOoQbu7gYSF0NmYmnA7euM_6Wjce_u9V1oleXcvpGgCl18cr09zwn6nU7qhBQ",
@@ -349,7 +313,7 @@
    "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSq-At7YduGk9Aiw9VEGUrwefBml6XeN4chtZwYFt99CqA11aIxS_seN1s4z-GbDFYeq4QcxmAT5qKOh6TwiHfgVUmFP5PJIxxQqlLn0eVP-IEupTz7mnn4"
   }
  },
- "actualizado": "2026-12-03",
+ "actualizado": "2026-12-04",
  "img_intentos": {
   "a26": 1,
   "x7p": 1,
