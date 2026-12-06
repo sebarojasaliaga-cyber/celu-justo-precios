@@ -15,99 +15,87 @@
    "offers": [
     {
      "store": "MercadoLibre",
-     "price": 160000,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=productid:10531003795036211875,headlineOfferDocid:10531003795036211875,imageDocid:7301879527694230224,rds:PC_10587285819247772447|PROD_PC_10587285819247772447,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-03"
+     "price": 200000,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:9509006337866753995,productid:6034546499648864220,headlineOfferDocid:4286881508159430774,imageDocid:4662370717987502882,gpcid:17525312830161686849,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-06"
     },
     {
      "store": "Entel",
      "price": 219990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:12869953122596303868,productid:2499403446313675194,headlineOfferDocid:11567197193642625429,imageDocid:5693796312742243602,rds:PC_17525312830161686849|PROD_PC_17525312830161686849,gpcid:1791176388425635848,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-03"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:9509006337866753995,productid:6034546499648864220,headlineOfferDocid:11567197193642625429,imageDocid:4662370717987502882,gpcid:17525312830161686849,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-06"
     }
    ],
-   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRQ4YrADgKznn1kfKSpZ9PNCrkJvIMQsHpne06bCfqm7ASOtXbr5R7cPmqSvwSyajXyC1HzBmSQpAzEfHh7FY129vJdR8UIaV2R9_fYzTpYajZvNi7vCoi1gA"
+   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTXHbxQ5RD16_WzCGMwPCGKaHV71jZL72rL5SdOZp9IuDrYzmAXaJ9dASlEDKPU9-OjBbN9YMgNZS4MXrCEp5rkr1awp5qUcQzGuC6aCs7kQhIhMKz2e0aSDw"
   },
   "a57": {
    "offers": [
     {
+     "store": "Entel",
+     "price": 389990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:15444067002553118635,productid:1341027515583822517,headlineOfferDocid:15901056680085343889,imageDocid:868881818324049919,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-06"
+    },
+    {
      "store": "MercadoLibre",
-     "price": 444791,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=productid:8448897443601872901,headlineOfferDocid:8448897443601872901,imageDocid:11120416189945139187,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-26"
+     "price": 427780,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:15444067002553118635,productid:1341027515583822517,headlineOfferDocid:46748137744630404,imageDocid:868881818324049919,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-06"
     },
     {
      "store": "WOM",
      "price": 460800,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:4242757073017966204,productid:12004223207832695009,headlineOfferDocid:4965042709629590912,imageDocid:10408879270631666520,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-26"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:15444067002553118635,productid:1341027515583822517,headlineOfferDocid:4965042709629590912,imageDocid:868881818324049919,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-06"
     },
     {
      "store": "Claro",
      "price": 469900,
      "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=productid:17497835962909156164,headlineOfferDocid:17497835962909156164,imageDocid:2697461839649208663,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-26"
-    },
-    {
-     "store": "Movistar",
-     "price": 469990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:4242757073017966204,productid:12004223207832695009,headlineOfferDocid:2713754825910832538,imageDocid:10408879270631666520,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-26"
-    },
-    {
-     "store": "Hites",
-     "price": 499990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:4242757073017966204,productid:12004223207832695009,headlineOfferDocid:3867261711582028045,imageDocid:10408879270631666520,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-26"
+     "date": "2026-12-06"
     },
     {
      "store": "Falabella",
-     "price": 554990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=productid:1378370901119818239,headlineOfferDocid:1378370901119818239,imageDocid:6588435750034881846,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-26"
+     "price": 509990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:15444067002553118635,productid:1341027515583822517,headlineOfferDocid:14789217752638661289,imageDocid:868881818324049919,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-06"
+    },
+    {
+     "store": "Ripley",
+     "price": 539990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:15444067002553118635,productid:1341027515583822517,headlineOfferDocid:5467073529026857963,imageDocid:868881818324049919,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-06"
     }
    ],
-   "img": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQRK2PqJ9PZGK-NmYlMKheWIRKYMTiOn7uVZ-vwBStcn6tnzeO63aZW4g8ejTyku_MpY9vov12vajmgyBXwvyYMnt2O_QxFmg"
+   "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTrgCRw4qwxqGUoE2XRYQiW2hLBQZxH062qtIcsppGFc1iETngi0c_14a7nM62f9G8Vh6mCljduVed2I6X6PFLKzUKjewGto915aS0k3qccbls28T2vm2U_"
   },
   "ef60": {
    "offers": [
     {
-     "store": "Paris",
-     "price": 259990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Motorola Edge 60 Fusion 256GB&prds=productid:3171951494614469457,headlineOfferDocid:3171951494614469457,imageDocid:2852427151507055174,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-24"
-    },
-    {
      "store": "MercadoLibre",
-     "price": 274442,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Motorola Edge 60 Fusion 256GB&prds=catalogid:1004705339538716170,productid:8257321638653570892,headlineOfferDocid:3225901222018785867,imageDocid:17566101017594521035,gpcid:230247345247987352,mid:576462895406543130,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-24"
+     "price": 277602,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Motorola Edge 60 Fusion 256GB&prds=catalogid:7791853519812751775,productid:12721577943059277037,headlineOfferDocid:3225901222018785867,imageDocid:13886123312237960356,rds:PC_16952473499363259880|PROD_PC_16952473499363259880,gpcid:14292815585682868430,mid:576462576251488308,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-06"
     }
    ],
-   "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcST_fb8ex3y_7NkXeeNiLvqcsoKq-D4UtSZ-rrpGIdlP9i8gwigzxS-h2B7yUPHGkfThcgUJKF5xxaFnz0dJ3xLfr-s5c3fk62spjZnciT_aBtqsJaxcD_Yvg"
+   "img": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTfTgia_m6PSxFn4u1ZW1EffVXXBchvX0fzkXV1WNW3J53rFlNo1LgXY1BD4Mrj0Ezz5h2DJn3GrRbLWuT_rOtc6zk4liQ4D7gZgES1xM8nu8zhTXOwe1naJQ"
   },
   "rn14p": {
    "offers": [
     {
-     "store": "MercadoLibre",
-     "price": 254990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 14 Pro 5G 256GB&prds=catalogid:2318374157171184932,productid:18021426914201247938,headlineOfferDocid:10334439510024343453,imageDocid:17451964099812717371,gpcid:1957840568096256687,mid:576462576362211928,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-29"
-    },
-    {
      "store": "Paris",
-     "price": 339990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 14 Pro 5G 256GB&prds=catalogid:2231696670924855348,productid:9060808021317674021,headlineOfferDocid:8885487805159914181,imageDocid:282893414995448137,rds:PC_8433249153788079714|PROD_PC_8433249153788079714,gpcid:8433249153788079714,mid:576462567114535412,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-29"
+     "price": 304990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 14 Pro 5G 256GB&prds=catalogid:10726171224553667359,productid:13204026740373536454,headlineOfferDocid:13152409486163053603,imageDocid:13540354730325603049,rds:PC_4376731098435911038|PROD_PC_4376731098435911038,gpcid:2878249588880306482,mid:576462918732935822,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-06"
     },
     {
-     "store": "Lider",
-     "price": 399990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 14 Pro 5G 256GB&prds=catalogid:2231696670924855348,productid:9060808021317674021,headlineOfferDocid:114271367857267802,imageDocid:282893414995448137,rds:PC_8433249153788079714|PROD_PC_8433249153788079714,gpcid:8433249153788079714,mid:576462567114535412,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-29"
+     "store": "MercadoLibre",
+     "price": 343633,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi Redmi Note 14 Pro 5G 256GB&prds=catalogid:10726171224553667359,productid:13204026740373536454,headlineOfferDocid:12121549991710363111,imageDocid:13540354730325603049,rds:PC_4376731098435911038|PROD_PC_4376731098435911038,gpcid:2878249588880306482,mid:576462918732935822,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-06"
     }
    ],
-   "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQUoZKn7dZJ9YV6e0VxzamBBj8wkf548arBIH8YB-CBxH2fX3hyq7eF5hnE-79jTfY8AC3Zw2pQ653n2W-FAgBQkCIctYXqwuJ1AdyvbkIULzgkTJ53yST7Bw"
+   "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTuFMY5EWJYpfEMtKkrO9zfs3-qnALNtVxszgDF9uenEonChXnoePbLhTxz6UTBzPeRJcNrTK49fzRArYbMX0GF_OrJMmUjxXKsHVECX8vH"
   },
   "rn17p": {
    "offers": [
@@ -313,7 +301,7 @@
    "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSq-At7YduGk9Aiw9VEGUrwefBml6XeN4chtZwYFt99CqA11aIxS_seN1s4z-GbDFYeq4QcxmAT5qKOh6TwiHfgVUmFP5PJIxxQqlLn0eVP-IEupTz7mnn4"
   }
  },
- "actualizado": "2026-12-05",
+ "actualizado": "2026-12-06",
  "img_intentos": {
   "a26": 1,
   "x7p": 1,
