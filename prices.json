@@ -182,13 +182,31 @@
   "s25fe": {
    "offers": [
     {
-     "store": "Entel",
-     "price": 539990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 FE 5G 256GB&prds=catalogid:18023799657854112856,productid:2949387011281594833,headlineOfferDocid:18342020209611096379,imageDocid:9537273607325127836,rds:PC_1660985253930641647|PROD_PC_1660985253930641647,gpcid:1660985253930641647,mid:576462915811835051,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-04"
+     "store": "ABC",
+     "price": 519990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 FE 5G 256GB&prds=catalogid:18023799657854112856,productid:2949387011281594833,headlineOfferDocid:9829413601601940569,imageDocid:12793454058555175994,rds:PC_1660985253930641647|PROD_PC_1660985253930641647,gpcid:1660985253930641647,mid:576462915811835051,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-07"
+    },
+    {
+     "store": "Falabella",
+     "price": 569990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 FE 5G 256GB&prds=catalogid:18023799657854112856,productid:2949387011281594833,headlineOfferDocid:18199606498324283367,imageDocid:12793454058555175994,rds:PC_1660985253930641647|PROD_PC_1660985253930641647,gpcid:1660985253930641647,mid:576462915811835051,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-07"
+    },
+    {
+     "store": "Hites",
+     "price": 599990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 FE 5G 256GB&prds=catalogid:6251780038919836299,productid:5065813554535653577,headlineOfferDocid:11732291177128511228,imageDocid:9831966160977767914,rds:PC_12327296326201147846|PROD_PC_12327296326201147846,gpcid:12327296326201147846,mid:576462913723041815,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-07"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 601390,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 FE 5G 256GB&prds=productid:10714868710252666652,headlineOfferDocid:10714868710252666652,imageDocid:156279160595986870,rds:PC_1660985253930641647|PROD_PC_1660985253930641647,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-07"
     }
    ],
-   "img": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRg2pzQ-UoAWQcHBdg1Pz6i-WVM9IsE3LEf58TSGYCIKOREZVl8PyJoscHEWe0vcKcCKXzO66az6gEQ11SLu-R_OFHT2r94_X9zzOeSWYZ74d_tksCVCMnk"
+   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT7inTxD_qQ6VsROnnhRtN9jU4NCSDTUXpCSrtx7S8jVmOHB13pAzKzIZuk8DIDIW0CE4i6w_5_6VQKgCLKXNTBLuSB1DP3UL7k2A96nfo-JRVFyO0Ae9AG"
   },
   "x7p": {
    "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSIHjws2GbVN963AJQ0BZl0vrZ4xaxdxo0_GF1Im1NhRiqRyynyXBIvEDTTLpOoQbu7gYSF0NmYmnA7euM_6Wjce_u9V1oleXcvpGgCl18cr09zwn6nU7qhBQ",
@@ -202,31 +220,25 @@
    ]
   },
   "s26u": {
-   "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRJTjamS64lZiLznGxPDF8TwQ_fkdDbQDgBvB_UzYjJXJK70cT3KRa_sNEU7OZDdjzSnEfTOhO1ZRdFTT2VPCccXh-wvWWOKvT0e0fo6MJyjRHtiEunpUCt",
+   "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSpr0jJzJaFMqLEjxhh6kby8QrsS5luPFSI4p66KKmOC-j0N58rFuNfjCrWehoB8y3GMwoyEQXEcUN2oxwem6IaAvXX-XbXBQ-kBIq-i2O7F-wrG7UTuo3XYg",
    "offers": [
     {
-     "store": "Paris",
-     "price": 1399990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=catalogid:12743907380496615165,productid:12344592312667657884,headlineOfferDocid:9898970664206777479,imageDocid:5569833237481857433,rds:PC_16418233158843180078|PROD_PC_16418233158843180078,gpcid:16418233158843180078,mid:576462881578705767,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
-    },
-    {
      "store": "MercadoLibre",
-     "price": 1463316,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=productid:11082066466912453033,headlineOfferDocid:11082066466912453033,imageDocid:16454615220306031468,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
-    },
-    {
-     "store": "Lider",
-     "price": 1470990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=catalogid:12743907380496615165,productid:12344592312667657884,headlineOfferDocid:7562386001072687767,imageDocid:5569833237481857433,rds:PC_16418233158843180078|PROD_PC_16418233158843180078,gpcid:16418233158843180078,mid:576462881578705767,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
+     "price": 1149990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=catalogid:12743907380496615165,productid:12344592312667657884,headlineOfferDocid:11491471069035845389,imageDocid:11478490749187503161,rds:PC_16418233158843180078|PROD_PC_16418233158843180078,gpcid:16418233158843180078,mid:576462881578705767,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-07"
     },
     {
      "store": "Falabella",
+     "price": 1641990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=productid:7939393266114158684,headlineOfferDocid:7939393266114158684,imageDocid:4117897472013850512,rds:PC_16418233158843180078|PROD_PC_16418233158843180078,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-07"
+    },
+    {
+     "store": "Hites",
      "price": 1759990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=catalogid:12743907380496615165,productid:12344592312667657884,headlineOfferDocid:12898804779736317524,imageDocid:5569833237481857433,rds:PC_16418233158843180078|PROD_PC_16418233158843180078,gpcid:16418233158843180078,mid:576462881578705767,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=catalogid:12743907380496615165,productid:12344592312667657884,headlineOfferDocid:8284853030079515734,imageDocid:11478490749187503161,rds:PC_16418233158843180078|PROD_PC_16418233158843180078,gpcid:16418233158843180078,mid:576462881578705767,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-07"
     }
    ]
   },
@@ -301,7 +313,7 @@
    "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSq-At7YduGk9Aiw9VEGUrwefBml6XeN4chtZwYFt99CqA11aIxS_seN1s4z-GbDFYeq4QcxmAT5qKOh6TwiHfgVUmFP5PJIxxQqlLn0eVP-IEupTz7mnn4"
   }
  },
- "actualizado": "2026-12-06",
+ "actualizado": "2026-12-07",
  "img_intentos": {
   "a26": 1,
   "x7p": 1,
