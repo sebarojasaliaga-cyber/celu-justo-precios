@@ -16,14 +16,14 @@
     {
      "store": "MercadoLibre",
      "price": 200000,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:9509006337866753995,productid:6034546499648864220,headlineOfferDocid:4286881508159430774,imageDocid:4662370717987502882,gpcid:17525312830161686849,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-06"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:9509006337866753995,productid:6034546499648864220,headlineOfferDocid:4286881508159430774,imageDocid:4662370717987502882,rds:PC_17525312830161686849|PROD_PC_17525312830161686849,gpcid:17525312830161686849,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-08"
     },
     {
      "store": "Entel",
      "price": 219990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:9509006337866753995,productid:6034546499648864220,headlineOfferDocid:11567197193642625429,imageDocid:4662370717987502882,gpcid:17525312830161686849,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-06"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:9509006337866753995,productid:6034546499648864220,headlineOfferDocid:11567197193642625429,imageDocid:4662370717987502882,rds:PC_17525312830161686849|PROD_PC_17525312830161686849,gpcid:17525312830161686849,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-08"
     }
    ],
    "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTXHbxQ5RD16_WzCGMwPCGKaHV71jZL72rL5SdOZp9IuDrYzmAXaJ9dASlEDKPU9-OjBbN9YMgNZS4MXrCEp5rkr1awp5qUcQzGuC6aCs7kQhIhMKz2e0aSDw"
@@ -34,37 +34,37 @@
      "store": "Entel",
      "price": 389990,
      "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:15444067002553118635,productid:1341027515583822517,headlineOfferDocid:15901056680085343889,imageDocid:868881818324049919,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-06"
+     "date": "2026-12-08"
     },
     {
      "store": "MercadoLibre",
-     "price": 427780,
+     "price": 425995,
      "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:15444067002553118635,productid:1341027515583822517,headlineOfferDocid:46748137744630404,imageDocid:868881818324049919,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-06"
+     "date": "2026-12-08"
     },
     {
      "store": "WOM",
      "price": 460800,
      "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:15444067002553118635,productid:1341027515583822517,headlineOfferDocid:4965042709629590912,imageDocid:868881818324049919,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-06"
+     "date": "2026-12-08"
     },
     {
      "store": "Claro",
      "price": 469900,
      "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=productid:17497835962909156164,headlineOfferDocid:17497835962909156164,imageDocid:2697461839649208663,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-06"
+     "date": "2026-12-08"
+    },
+    {
+     "store": "Hites",
+     "price": 469990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:15444067002553118635,productid:1341027515583822517,headlineOfferDocid:13988202845804167482,imageDocid:868881818324049919,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-08"
     },
     {
      "store": "Falabella",
      "price": 509990,
      "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:15444067002553118635,productid:1341027515583822517,headlineOfferDocid:14789217752638661289,imageDocid:868881818324049919,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-06"
-    },
-    {
-     "store": "Ripley",
-     "price": 539990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A57 5G 256GB&prds=catalogid:15444067002553118635,productid:1341027515583822517,headlineOfferDocid:5467073529026857963,imageDocid:868881818324049919,rds:PC_5217149473192476413|PROD_PC_5217149473192476413,gpcid:5217149473192476413,mid:576462883877467297,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-06"
+     "date": "2026-12-08"
     }
    ],
    "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTrgCRw4qwxqGUoE2XRYQiW2hLBQZxH062qtIcsppGFc1iETngi0c_14a7nM62f9G8Vh6mCljduVed2I6X6PFLKzUKjewGto915aS0k3qccbls28T2vm2U_"
@@ -313,7 +313,7 @@
    "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSq-At7YduGk9Aiw9VEGUrwefBml6XeN4chtZwYFt99CqA11aIxS_seN1s4z-GbDFYeq4QcxmAT5qKOh6TwiHfgVUmFP5PJIxxQqlLn0eVP-IEupTz7mnn4"
   }
  },
- "actualizado": "2026-12-07",
+ "actualizado": "2026-12-08",
  "img_intentos": {
   "a26": 1,
   "x7p": 1,
