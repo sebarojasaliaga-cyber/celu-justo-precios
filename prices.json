@@ -165,19 +165,25 @@
   "s25u": {
    "offers": [
     {
-     "store": "Entel",
-     "price": 699990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 Ultra 256GB&prds=catalogid:3013971520808259056,productid:12313053304472514506,headlineOfferDocid:18009579634539733949,imageDocid:5310626272411072312,rds:PC_17817985598720773820|PROD_PC_17817985598720773820,gpcid:17817985598720773820,mid:576462810925288181,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-09"
+     "store": "Paris",
+     "price": 799990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 Ultra 256GB&prds=catalogid:3013971520808259056,productid:12313053304472514506,headlineOfferDocid:18151438379314381285,imageDocid:1628289580754800842,rds:PC_17817985598720773820|PROD_PC_17817985598720773820,gpcid:17817985598720773820,mid:576462810925288181,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-12"
     },
     {
      "store": "Lider",
      "price": 829990,
      "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 Ultra 256GB&prds=productid:1944503928529652373,headlineOfferDocid:1944503928529652373,imageDocid:12958690001123202774,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-09"
+     "date": "2026-12-12"
+    },
+    {
+     "store": "WOM",
+     "price": 991200,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S25 Ultra 256GB&prds=catalogid:3013971520808259056,productid:12313053304472514506,headlineOfferDocid:6035461518648262968,imageDocid:1628289580754800842,rds:PC_17817985598720773820|PROD_PC_17817985598720773820,gpcid:17817985598720773820,mid:576462810925288181,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-12"
     }
    ],
-   "img": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSRGwubtqpKnDGgwAAYsjWUckjT6Ku0-XHYVqg1Y1eAPW19KGVHhCYQakoDSDDpKdvHW8jyXLTJDlVTJcS0L65AlSfRKwxVA0kFiI6gAU-SpbvIlRS2Bd6rXw"
+   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSmqQK8AZ-OhzSXIgtg5sONgzdmcYhD3Pj0GvdL9zxcWNQ20P4SMBoUVxqgRcqejkDnsX8BwSzXel7kBUV9MpAytPEfHFnL_Zw50PK11XLEgFW--wVzXiqrhg"
   },
   "s25fe": {
    "offers": [
@@ -219,9 +225,15 @@
    "offers": [
     {
      "store": "Paris",
-     "price": 364990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=POCO X7 Pro 256GB&prds=catalogid:8905590478451669374,productid:9876510897274585430,headlineOfferDocid:7164723340330870073,imageDocid:11950559615523457731,rds:PC_415775077933142838|PROD_PC_415775077933142838,gpcid:6186852630867991887,mid:576462913282667828,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-05"
+     "price": 379990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=POCO X7 Pro 256GB&prds=catalogid:13181676912895063283,productid:15077399175309387733,headlineOfferDocid:6053162347211149561,imageDocid:12805645449249350675,gpcid:7789442710985568617,mid:576462581216638042,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 504470,
+     "url": "https://www.google.cl/search?ibp=oshop&q=POCO X7 Pro 256GB&prds=catalogid:8905590478451669374,productid:9876510897274585430,headlineOfferDocid:9987850958925248152,imageDocid:11950559615523457731,rds:PC_6186852630867991887|PROD_PC_6186852630867991887,gpcid:6186852630867991887,mid:576462913282667828,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-12"
     }
    ]
   },
@@ -229,51 +241,57 @@
    "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSpr0jJzJaFMqLEjxhh6kby8QrsS5luPFSI4p66KKmOC-j0N58rFuNfjCrWehoB8y3GMwoyEQXEcUN2oxwem6IaAvXX-XbXBQ-kBIq-i2O7F-wrG7UTuo3XYg",
    "offers": [
     {
+     "store": "Paris",
+     "price": 1199990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=catalogid:12743907380496615165,productid:12344592312667657884,headlineOfferDocid:10884622378023272135,imageDocid:11478490749187503161,rds:PC_16418233158843180078|PROD_PC_16418233158843180078,gpcid:16418233158843180078,mid:576462881578705767,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-12"
+    },
+    {
      "store": "MercadoLibre",
-     "price": 1517727,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=productid:15621246482027771738,headlineOfferDocid:15621246482027771738,imageDocid:15874992693719995525,rds:PC_16418233158843180078|PROD_PC_16418233158843180078,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-09"
+     "price": 1495431,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=productid:10832466168166047061,headlineOfferDocid:10832466168166047061,imageDocid:12520615106055879459,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-12"
     },
     {
      "store": "Entel",
-     "price": 1573990,
+     "price": 1595990,
      "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=productid:12257354434301878418,headlineOfferDocid:12257354434301878418,imageDocid:7271246267728595644,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-09"
+     "date": "2026-12-12"
     },
     {
      "store": "Falabella",
-     "price": 1584990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=catalogid:12743907380496615165,productid:12344592312667657884,headlineOfferDocid:16704486903164434613,imageDocid:11478490749187503161,rds:PC_16418233158843180078|PROD_PC_16418233158843180078,gpcid:16418233158843180078,mid:576462881578705767,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-09"
+     "price": 1699990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=catalogid:12743907380496615165,productid:12344592312667657884,headlineOfferDocid:2581177293758797972,imageDocid:11478490749187503161,rds:PC_16418233158843180078|PROD_PC_16418233158843180078,gpcid:16418233158843180078,mid:576462881578705767,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Hites",
+     "price": 1759990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S26 Ultra 512GB&prds=catalogid:12743907380496615165,productid:12344592312667657884,headlineOfferDocid:3985826748559868601,imageDocid:11478490749187503161,rds:PC_16418233158843180078|PROD_PC_16418233158843180078,gpcid:16418233158843180078,mid:576462881578705767,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-12"
     }
    ]
   },
   "x17u": {
-   "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQI4d4_Rw78G75w2mQmU4uFHSzz86OecY-x1O9wl0kVkUVBZ2h6hdYAa1uQ-LkUY4Vl9s83DJtQPzVVO7IFJyGFGIOJPmv8cqx9PFU4yGqjq_nB0rXARYbs",
+   "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSwgGB5pWZ7SqzQI5kpIt9LtGa77bvBql_sFtGcrnCKYT4p2hjKp4hS91e7VtlEPqTHE8u0u3eqsH-Ro3REnwaxerDthWBC1ftGMCqC3Yciu30xBPxaiBUX",
    "offers": [
     {
      "store": "Ripley",
      "price": 1249990,
      "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi 17 Ultra 512GB&prds=productid:15429685734178352597,headlineOfferDocid:15429685734178352597,imageDocid:1723836883168825334,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-30"
+     "date": "2026-12-12"
     },
     {
      "store": "MercadoLibre",
      "price": 1265811,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi 17 Ultra 512GB&prds=productid:4387182660271691659,headlineOfferDocid:4387182660271691659,imageDocid:13343330269825278408,rds:PC_14631857112563792326|PROD_PC_14631857112563792326,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-30"
-    },
-    {
-     "store": "PC Factory",
-     "price": 1399990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi 17 Ultra 512GB&prds=catalogid:5183239765344573451,productid:1309719874711502431,headlineOfferDocid:8074099447464014970,imageDocid:8996514858527801434,rds:PC_15376467509667381009|PROD_PC_15376467509667381009,gpcid:15376467509667381009,mid:576462912481843176,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-30"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi 17 Ultra 512GB&prds=productid:8618300861163123700,headlineOfferDocid:8618300861163123700,imageDocid:9497478952478878771,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-12"
     },
     {
      "store": "Falabella",
      "price": 1449990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi 17 Ultra 512GB&prds=catalogid:5863021760855486246,productid:331007970429256653,headlineOfferDocid:7647052796295194967,imageDocid:2763176516073424230,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-11-30"
+     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi 17 Ultra 512GB&prds=productid:12592040309982613053,headlineOfferDocid:12592040309982613053,imageDocid:3200967800451757651,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-12"
     }
    ]
   },
@@ -287,30 +305,12 @@
    "offers": [
     {
      "store": "Entel",
-     "price": 839990,
+     "price": 829990,
      "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi 17 512GB&prds=catalogid:7306050497796872923,productid:15172986748551105844,headlineOfferDocid:5892315325290767588,imageDocid:3323859870946467544,rds:PC_6101884729901874556|PROD_PC_6101884729901874556,gpcid:6101884729901874556,mid:576462567155727387,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
-    },
-    {
-     "store": "Ripley",
-     "price": 839990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi 17 512GB&prds=catalogid:5413641224480958463,productid:13157492217796529071,headlineOfferDocid:1052289930382317195,imageDocid:16765138513977125571,rds:PC_12960805900206068695|PROD_PC_12960805900206068695,gpcid:12960805900206068695,mid:576462896457776165,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 929990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi 17 512GB&prds=productid:8452149894855846461,headlineOfferDocid:8452149894855846461,imageDocid:782643726898410835,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
-    },
-    {
-     "store": "Falabella",
-     "price": 1210990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Xiaomi 17 512GB&prds=catalogid:4774160029298493955,productid:4444437080849151017,headlineOfferDocid:169345640533510660,imageDocid:11950233158579539804,rds:PC_16462597084962088227|PROD_PC_16462597084962088227,gpcid:16462597084962088227,mid:576462576506329584,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-02"
+     "date": "2026-12-12"
     }
    ],
-   "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSgEbtCoBkxanA9nKYJNDlXbbkxbxTl74_9Z5QLQd9iPKVsllDTUI5yUqBScMEzfCsqvKuJyuAjT5TTJdqEDwxlEJWGQxIj4W90ZtHAP3QWawybUS5SABp_Xg"
+   "img": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSBbLi0Gb1lSHqA8Avwv5d7_hjDjWaQVer5VJ4rtVhV4WwVO3Bw92IRv_DvjgwlN5da9Zc_l2waIRae3MZUFN3esA0vVibReFFFyKmTT7hqKH98t0vav1NO"
   },
   "fx10": {
    "img": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSWeiAfL9LSo5-iCLRykkrMz8FboKn4HWBd8eDbikK_VO_Ue8ECA1M6kM7IxbBnKOonrUH4gczjkqcQm8W7qomAtWkqffyqV83y7iLq4pIb27tqrNA9V4Cv"
@@ -319,7 +319,7 @@
    "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSq-At7YduGk9Aiw9VEGUrwefBml6XeN4chtZwYFt99CqA11aIxS_seN1s4z-GbDFYeq4QcxmAT5qKOh6TwiHfgVUmFP5PJIxxQqlLn0eVP-IEupTz7mnn4"
   }
  },
- "actualizado": "2026-12-11",
+ "actualizado": "2026-12-12",
  "img_intentos": {
   "a26": 1,
   "x7p": 1,
