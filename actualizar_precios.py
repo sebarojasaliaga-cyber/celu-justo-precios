@@ -45,7 +45,7 @@ MODELOS = {
     "x17":   {"st": "xiaomi 17", "q": "Xiaomi 17 512GB",                    "debe": ["xiaomi 17"],    "gb": "512",  "ref": 899990,
               "no": ["ultra", "17t", "17 pro", "17 max"]},
     # Modelos extra (solo foto; su precio viene de tiendas leídas a mano). Sin "st": no se consultan en SoloTodo
-    "idu":   {"st": "iphone duo", "q": "iPhone Duo 256GB", "debe": ["duo"], "gb": "256", "ref": 2499990},
+    "idu":   {"plegable": True, "st": "iphone duo", "q": "iPhone Duo 256GB", "debe": ["duo"], "gb": "256", "ref": 2499990},
     "i17pm": {"q": "iPhone 17 Pro Max", "debe": ["17 pro max"], "solo_img": True},
     "i17p":  {"q": "iPhone 17 Pro", "debe": ["17 pro"], "no": ["max"], "solo_img": True},
     "i17":   {"q": "iPhone 17", "debe": ["iphone 17"], "no": ["pro", "air", "17e"], "solo_img": True},
@@ -210,17 +210,17 @@ def unidades(im):
     return grandes, bw / bh
 
 
-def un_solo_celular(im):
+def un_solo_celular(im, plegable=False):
     n, r = unidades(im)
-    return n == 1 and 0.3 <= r <= 0.9
+    return n == 1 and 0.3 <= r <= (1.9 if plegable else 0.9)
 
 
-def evaluar(im):
+def evaluar(im, plegable=False):
     """Puntaje de 0 a 1 de qué tan parecida es a una foto limpia de tienda: un celular, fondo blanco liso."""
     w, h = im.size
-    if w < 80 or h < 80 or not (0.4 <= w / h <= 1.35):
+    if w < 80 or h < 80 or not (0.4 <= w / h <= (2.0 if plegable else 1.35)):
         return 0
-    if not un_solo_celular(im):
+    if not un_solo_celular(im, plegable):
         return 0
     px = im.convert("RGB").load()
     borde = [px[x, 0] for x in range(0, w, 3)] + [px[x, h - 1] for x in range(0, w, 3)] \
@@ -433,7 +433,7 @@ def main():
             try:
                 with Image.open(ruta) as im0:
                     im0.load()
-                    bien = un_solo_celular(im0)
+                    bien = un_solo_celular(im0, MODELOS.get(pid, {}).get("plegable", False))
             except Exception:
                 bien = False
             if not bien:
