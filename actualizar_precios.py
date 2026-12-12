@@ -14,8 +14,12 @@ Respaldo: Google Shopping vía SerpApi, solo si existe SERPAPI_KEY (en GitHub: u
 Siempre conserva las ofertas anteriores de un modelo si ese día no salió nada útil
 (cada oferta lleva su fecha). Filtra almacenamiento correcto y precios fuera de rango.
 """
-import json, os, time, unicodedata, urllib.parse, urllib.request
+import io, json, os, time, unicodedata, urllib.parse, urllib.request
 from datetime import date
+try:
+    from PIL import Image
+except Exception:  # sin Pillow se usa la primera foto, como antes
+    Image = None
 
 POR_DIA = 5
 ARCHIVO = "prices.json"
@@ -40,6 +44,63 @@ MODELOS = {
     "x500":  {"st": "x500", "q": "Vivo X500 Pro Max",                  "debe": ["x500", "max"],  "solo_img": True},
     "x17":   {"st": "xiaomi 17", "q": "Xiaomi 17 512GB",                    "debe": ["xiaomi 17"],    "gb": "512",  "ref": 899990,
               "no": ["ultra", "17t", "17 pro", "17 max"]},
+    # Modelos extra (solo foto; su precio viene de tiendas leídas a mano). Sin "st": no se consultan en SoloTodo
+    "i17pm": {"q": "iPhone 17 Pro Max", "debe": ["17 pro max"], "solo_img": True},
+    "i17p":  {"q": "iPhone 17 Pro", "debe": ["17 pro"], "no": ["max"], "solo_img": True},
+    "i17":   {"q": "iPhone 17", "debe": ["iphone 17"], "no": ["pro", "air", "17e"], "solo_img": True},
+    "iair":  {"q": "iPhone Air", "debe": ["iphone air"], "solo_img": True},
+    "i16":   {"q": "iPhone 16", "debe": ["iphone 16"], "no": ["pro", "plus", "16e"], "solo_img": True},
+    "i16e":  {"q": "iPhone 16e", "debe": ["16e"], "solo_img": True},
+    "i15":   {"q": "iPhone 15", "debe": ["iphone 15"], "no": ["pro", "plus"], "solo_img": True},
+    "s26p":  {"q": "Samsung Galaxy S26+", "debe": ["s26"], "no": ["ultra", "fe"], "solo_img": True},
+    "s26":   {"q": "Samsung Galaxy S26", "debe": ["s26"], "no": ["ultra", "fe", "+", "plus"], "solo_img": True},
+    "s25p":  {"q": "Samsung Galaxy S25+", "debe": ["s25"], "no": ["ultra", "fe"], "solo_img": True},
+    "s25":   {"q": "Samsung Galaxy S25", "debe": ["s25"], "no": ["ultra", "fe", "+", "plus"], "solo_img": True},
+    "s24fe": {"q": "Samsung Galaxy S24 FE", "debe": ["s24 fe"], "solo_img": True},
+    "s24":   {"q": "Samsung Galaxy S24", "debe": ["s24"], "no": ["ultra", "fe", "+", "plus"], "solo_img": True},
+    "a36":   {"q": "Samsung Galaxy A36 5G", "debe": ["a36"], "solo_img": True},
+    "a17":   {"q": "Samsung Galaxy A17 5G", "debe": ["a17"], "no": ["lte", "4g"], "solo_img": True},
+    "e70":   {"q": "Motorola Edge 70", "debe": ["edge 70"], "no": ["fusion"], "solo_img": True},
+    "g86p":  {"q": "Motorola Moto G86 Power", "debe": ["g86", "power"], "solo_img": True},
+    "g56":   {"q": "Motorola Moto G56 5G", "debe": ["g56"], "solo_img": True},
+    "e60":   {"q": "Motorola Edge 60", "debe": ["edge 60"], "no": ["fusion", "pro"], "solo_img": True},
+    "e50p":  {"q": "Motorola Edge 50 Pro", "debe": ["edge 50 pro"], "solo_img": True},
+    "e50":   {"q": "Motorola Edge 50", "debe": ["edge 50"], "no": ["pro", "fusion", "neo", "ultra"], "solo_img": True},
+    "g86":   {"q": "Motorola Moto G86 5G", "debe": ["g86"], "no": ["power"], "solo_img": True},
+    "g35":   {"q": "Motorola Moto G35 5G", "debe": ["g35"], "solo_img": True},
+    "g06":   {"q": "Motorola Moto G06", "debe": ["g06"], "no": ["power"], "solo_img": True},
+    "a07":   {"q": "Samsung Galaxy A07 5G", "debe": ["a07"], "no": ["lte", "4g"], "solo_img": True},
+    "i18pm": {"q": "iPhone 18 Pro Max", "debe": ["18 pro max"], "solo_img": True},
+    "i18p":  {"q": "iPhone 18 Pro", "debe": ["18 pro"], "no": ["max"], "solo_img": True},
+    "s26fe": {"q": "Samsung Galaxy S26 FE", "debe": ["s26 fe"], "solo_img": True},
+    "a37":   {"q": "Samsung Galaxy A37 5G", "debe": ["a37"], "solo_img": True},
+    "x17tp": {"q": "Xiaomi 17T Pro", "debe": ["17t pro"], "solo_img": True},
+    "x17t":  {"q": "Xiaomi 17T", "debe": ["17t"], "no": ["pro"], "solo_img": True},
+    "x15tp": {"q": "Xiaomi 15T Pro", "debe": ["15t pro"], "solo_img": True},
+    "x15t":  {"q": "Xiaomi 15T", "debe": ["15t"], "no": ["pro"], "solo_img": True},
+    "rn15pp": {"q": "Xiaomi Redmi Note 15 Pro+ 5G", "debe": ["note 15 pro+"], "solo_img": True},
+    "rn15p": {"q": "Xiaomi Redmi Note 15 Pro 5G", "debe": ["note 15 pro"], "no": ["+", "plus"], "solo_img": True},
+    "rn15":  {"q": "Xiaomi Redmi Note 15 5G", "debe": ["note 15"], "no": ["pro", "4g"], "solo_img": True},
+    "r15":   {"q": "Xiaomi Redmi 15 5G", "debe": ["redmi 15"], "no": ["note", "15c"], "solo_img": True},
+    "pm8p":  {"q": "POCO M8 Pro 5G", "debe": ["m8 pro"], "solo_img": True},
+    "pm8":   {"q": "POCO M8 5G", "debe": ["m8"], "no": ["pro"], "solo_img": True},
+    "hx6b":  {"q": "Honor X6b 5G", "debe": ["x6b"], "solo_img": True},
+    "za76":  {"q": "ZTE Blade A76 5G", "debe": ["a76"], "solo_img": True},
+    "nair":  {"q": "ZTE nubia Air", "debe": ["nubia air"], "solo_img": True},
+    "nf2":   {"q": "ZTE nubia Focus 2", "debe": ["focus 2"], "solo_img": True},
+    "nn5":   {"q": "ZTE nubia Neo 5", "debe": ["neo 5"], "no": ["gt"], "solo_img": True},
+    "ih60i": {"q": "Infinix Hot 60i 5G", "debe": ["hot 60i"], "solo_img": True},
+    "ih50":  {"q": "Infinix Hot 50 5G", "debe": ["hot 50"], "no": ["pro"], "solo_img": True},
+    "vy29s": {"q": "vivo Y29s 5G", "debe": ["y29s"], "solo_img": True},
+    "a27":   {"q": "Samsung Galaxy A27 5G", "debe": ["a27"], "solo_img": True},
+    "a17l":  {"q": "Samsung Galaxy A17 4G LTE", "debe": ["a17"], "no": ["5g"], "solo_img": True},
+    "a07l":  {"q": "Samsung Galaxy A07 4G LTE", "debe": ["a07"], "no": ["5g"], "solo_img": True},
+    "s23u":  {"q": "Samsung Galaxy S23 Ultra", "debe": ["s23", "ultra"], "solo_img": True},
+    "s22u":  {"q": "Samsung Galaxy S22 Ultra", "debe": ["s22", "ultra"], "solo_img": True},
+    "s22p":  {"q": "Samsung Galaxy S22+", "debe": ["s22"], "no": ["ultra"], "solo_img": True},
+    "zfl7":  {"q": "Samsung Galaxy Z Flip7", "debe": ["flip", "7"], "no": ["fe", "flip 8", "flip8"], "solo_img": True},
+    "zfl7fe": {"q": "Samsung Galaxy Z Flip7 FE", "debe": ["flip", "fe"], "solo_img": True},
+    "zf7":   {"q": "Samsung Galaxy Z Fold7", "debe": ["fold", "7"], "no": ["fold 8", "fold8"], "solo_img": True},
 }
 
 # Tiendas chilenas aceptadas (se compara sin tildes ni mayúsculas) y cómo se muestran.
@@ -106,15 +167,110 @@ def ofertas_de(data, m, hoy):
     return sorted(por_tienda.values(), key=lambda o: o["price"])
 
 
-def mejor_img(data, m):
-    """Foto del primer resultado que corresponde al modelo (miniatura de Google Shopping)."""
+def candidatas(data, m):
+    """Miniaturas de Google Shopping de los resultados que corresponden al modelo."""
+    urls = []
     for it in data.get("shopping_results", []):
         t = norm(it.get("title", ""))
-        img = it.get("thumbnail")
-        if img and all(p in t for p in m["debe"]) and not any(x in t for x in EXCLUIR + m.get("no", [])) \
+        if all(p in t for p in m["debe"]) and not any(x in t for x in EXCLUIR + m.get("no", [])) \
                 and almacenamiento_ok(it.get("title", ""), m.get("gb")):
-            return img
-    return None
+            for u in [it.get("thumbnail")] + list(it.get("thumbnails") or [])[:2]:
+                if u and u not in urls:
+                    urls.append(u)
+    return urls[:8]
+
+
+def unidades(im):
+    """Cuántos celulares hay en la foto y qué proporción ancho/alto tiene el contenido (sin el margen blanco).
+    Un celular solo mide ~0,4 a 0,6 de ancho/alto; varios juntos (abanico, frente y espalda separados) dan más."""
+    g = im.convert("L")
+    caja = g.point(lambda v: 255 if v < 238 else 0).getbbox()
+    if not caja:
+        return 0, 0
+    bw, bh = caja[2] - caja[0], caja[3] - caja[1]
+    m = g.point(lambda v: 255 if v < 238 else 0).crop(caja)
+    m.thumbnail((200, 200))
+    w, h = m.size
+    datos = list(m.getdata())
+    col = [sum(1 for y in range(h) if datos[y * w + x]) for x in range(w)]
+    umbral, hueco = max(2, h * 0.02), max(3, w * 0.05)
+    tramos, ini = [], -1
+    for x in range(w + 1):
+        on = x < w and col[x] > umbral
+        if on and ini < 0:
+            ini = x
+        if not on and ini >= 0:
+            if tramos and ini - tramos[-1][1] < hueco:
+                tramos[-1][1] = x - 1
+            else:
+                tramos.append([ini, x - 1])
+            ini = -1
+    grandes = sum(1 for a, b in tramos if b - a + 1 >= w * 0.12)
+    return grandes, bw / bh
+
+
+def un_solo_celular(im):
+    n, r = unidades(im)
+    return n == 1 and 0.3 <= r <= 0.9
+
+
+def evaluar(im):
+    """Puntaje de 0 a 1 de qué tan parecida es a una foto limpia de tienda: un celular, fondo blanco liso."""
+    w, h = im.size
+    if w < 80 or h < 80 or not (0.4 <= w / h <= 1.35):
+        return 0
+    if not un_solo_celular(im):
+        return 0
+    px = im.convert("RGB").load()
+    borde = [px[x, 0] for x in range(0, w, 3)] + [px[x, h - 1] for x in range(0, w, 3)] \
+        + [px[0, y] for y in range(0, h, 3)] + [px[w - 1, y] for y in range(0, h, 3)]
+    blanco = sum(1 for p in borde if min(p) >= 236) / len(borde)
+    if blanco < 0.9:
+        return 0
+    g = im.convert("L").resize((40, 40))
+    ocupado = sum(1 for v in g.getdata() if v < 235) / 1600
+    if not (0.12 <= ocupado <= 0.78):
+        return 0
+    return blanco - abs(ocupado - 0.4) * 0.3
+
+
+def limpiar(im):
+    """Recorta el margen blanco y deja la foto a un tamaño parejo, sobre blanco."""
+    im = im.convert("RGB")
+    caja = Image.eval(im.convert("L"), lambda v: 255 if v < 240 else 0).getbbox()
+    if caja:
+        mx, my = int((caja[2] - caja[0]) * 0.06) + 2, int((caja[3] - caja[1]) * 0.06) + 2
+        caja = (max(0, caja[0] - mx), max(0, caja[1] - my), min(im.width, caja[2] + mx), min(im.height, caja[3] + my))
+        im = im.crop(caja)
+    im.thumbnail((420, 420))
+    return im
+
+
+def mejor_img(data, m, pid=None):
+    """Elige la mejor foto entre los resultados. Con Pillow la descarga, la revisa y la guarda en img/<id>.png
+    (así la app la sirve desde el mismo sitio y puede quitarle el fondo). Devuelve la ruta o None."""
+    cands = candidatas(data, m)
+    if not cands:
+        return None
+    if Image is None or not pid:
+        return cands[0]
+    mejor, mp = None, 0
+    for u in cands:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+                im = Image.open(io.BytesIO(r.read()))
+                im.load()
+        except Exception:
+            continue
+        p = evaluar(im)
+        if p > mp:
+            mejor, mp = im, p
+    if mejor is None:
+        print(f"    {pid}: ninguna foto limpia entre {len(cands)}")
+        return None
+    os.makedirs("img", exist_ok=True)
+    limpiar(mejor).save(f"img/{pid}.png", optimize=True)
+    return f"img/{pid}.png"
 
 
 # ---------------------------------------------------------------- SoloTodo
@@ -211,10 +367,29 @@ def main():
         salida = {"phones": {}}
     salida.setdefault("phones", {})
 
+    # Revisa las fotos ya guardadas: si alguna muestra varios celulares, se borra y se vuelve a buscar
+    intentos = salida.setdefault("img_intentos2", {})
+    for pid, ent in salida["phones"].items():
+        ruta = str(ent.get("img") or "")
+        if Image is not None and ruta.startswith("img/") and os.path.exists(ruta):
+            try:
+                with Image.open(ruta) as im0:
+                    im0.load()
+                    bien = un_solo_celular(im0)
+            except Exception:
+                bien = False
+            if not bien:
+                print(f"  {pid}: la foto guardada muestra varios celulares, se descarta")
+                os.remove(ruta)
+                ent.pop("img", None)
+                intentos[pid] = 0
+
     # 1) SoloTodo: todos los modelos, todos los días
     sin_precio = []
     print("SoloTodo:")
     for pid, m in MODELOS.items():
+        if "st" not in m:
+            continue
         entrada = salida["phones"].setdefault(pid, {})
         try:
             lista, foto = ofertas_solotodo(m, hoy.isoformat())
@@ -250,18 +425,20 @@ def main():
                     print(f"  {pid}: SerpApi dice {data['error']}")
                     continue
                 lista = ofertas_de(data, m, hoy.isoformat())
-                img = mejor_img(data, m)
-                print(f"  {pid}: {len(lista)} tiendas -> " + ", ".join(f"{o['store']} {o['price']}" for o in lista))
+                img = mejor_img(data, m, pid)
+                print(f"  {pid}: {len(lista)} tiendas, foto {'si' if img else 'no'} -> " + ", ".join(f"{o['store']} {o['price']}" for o in lista))
                 entrada = salida["phones"].setdefault(pid, {})
                 if lista:  # si no salió nada útil, se conservan las ofertas anteriores
                     entrada["offers"] = lista
-                if img and not entrada.get("img"):
+                if img:
                     entrada["img"] = img
 
-        # Fotos que siguen faltando (2 intentos por modelo, dentro del mismo tope diario)
-        intentos = salida.setdefault("img_intentos", {})
-        faltan = [p for p in MODELOS
-                  if not salida["phones"].get(p, {}).get("img") and intentos.get(p, 0) < 2]
+        # Fotos que faltan o que no se guardaron limpias en img/ (2 intentos por modelo, dentro del mismo tope diario)
+        def sin_buena(p):
+            im = salida["phones"].get(p, {}).get("img")
+            return not im or not str(im).startswith("img/")
+        faltan = [p for p in MODELOS if sin_buena(p) and intentos.get(p, 0) < 2]
+        faltan.sort(key=lambda p: bool(salida["phones"].get(p, {}).get("img")))  # primero los que no tienen ninguna
         for pid in faltan[:max(0, POR_DIA - gastadas)]:
             m = MODELOS[pid]
             intentos[pid] = intentos.get(pid, 0) + 1
@@ -270,7 +447,7 @@ def main():
             except Exception as e:
                 print(f"  foto {pid}: error {e}")
                 continue
-            img = mejor_img(data, m)
+            img = mejor_img(data, m, pid)
             print(f"  foto {pid}: {'si' if img else 'no'}")
             if img:
                 salida["phones"].setdefault(pid, {})["img"] = img
