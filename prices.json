@@ -1610,28 +1610,13 @@
    "plan_offers": [],
    "offers": [
     {
-     "store": "MercadoLibre",
-     "price": 16990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Motorola Moto G55 5G 256GB&prds=productid:16877795950861596517,headlineOfferDocid:16877795950861596517,imageDocid:8548519377617834872,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-12"
-    },
-    {
      "store": "Paris",
      "price": 194990,
      "url": "https://www.google.cl/search?ibp=oshop&q=Motorola Moto G55 5G 256GB&prds=catalogid:15438153061415592939,productid:720626579792837490,headlineOfferDocid:2271873577560891598,imageDocid:13004908072479815253,rds:PC_8890544697591818734|PROD_PC_8890544697591818734,gpcid:8890544697591818734,mid:576462891237514501,pvt:hg&hl=es&gl=cl&udm=28",
      "date": "2026-12-12"
     }
    ],
-   "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSyBFO_WAbxLvHbt1QFRT_4D0pOo0FyHty1nXjVdRKnzNZN7L2h9R1eoiuRu6w_xejtoUloBCF5UeFXW1c7DrCGjW-llhROG2ZC728Aqhw",
-   "price_stats": {
-    "days": 1,
-    "since": "2026-12-12",
-    "today": 16990,
-    "min_30": 16990,
-    "min_90": 16990,
-    "min_all": 16990,
-    "signal": "sin_datos"
-   }
+   "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSyBFO_WAbxLvHbt1QFRT_4D0pOo0FyHty1nXjVdRKnzNZN7L2h9R1eoiuRu6w_xejtoUloBCF5UeFXW1c7DrCGjW-llhROG2ZC728Aqhw"
   },
   "r14c": {
    "name": "Xiaomi Redmi 14C 256GB",

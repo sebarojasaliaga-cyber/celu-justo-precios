@@ -129,11 +129,18 @@ def ofertas_de(data, m, hoy):
 def filtrar_mediana(ofertas, m):
     """Para modelos sin precio de referencia: descarta precios muy lejos de la mediana
     (accesorios, otra versión, errores de la tienda)."""
-    if m.get("ref") or len(ofertas) < 3:
+    if m.get("ref") or not ofertas:
         return ofertas
+    ofertas = [o for o in ofertas if o["price"] >= PRECIO_MINIMO]
     precios = sorted(o["price"] for o in ofertas)
-    med = precios[len(precios) // 2]
-    return [o for o in ofertas if 0.6 * med <= o["price"] <= 1.6 * med]
+    if len(precios) >= 3:
+        med = precios[len(precios) // 2]
+        return [o for o in ofertas if 0.6 * med <= o["price"] <= 1.6 * med]
+    # con una o dos ofertas no hay mediana confiable: se descarta lo que vale menos de la mitad
+    return [o for o in ofertas if o["price"] >= 0.5 * max(precios)] if precios else []
+
+
+PRECIO_MINIMO = 50000  # ningún celular de la lista cuesta menos; bajo esto es un accesorio
 
 
 def mejor_img(data, m):
@@ -163,6 +170,12 @@ NUEVO = "https://schema.org/NewCondition"
 REACONDICIONADO = "https://schema.org/RefurbishedCondition"
 # Marketplaces: pueden vender equipos importados, así que no cuentan como "tienda chilena".
 TIENDAS_MARKETPLACE = {"MercadoLibre"}
+# El "precio oferta" de SoloTodo es el precio con un medio de pago especial. Solo en estas
+# tiendas corresponde a su propia tarjeta; en operadores y tiendas de computación significa
+# otra cosa (portabilidad, transferencia), así que ahí no se guarda.
+TARJETAS = {"Falabella": "CMR", "Tottus": "CMR", "Sodimac": "CMR", "Paris": "Tarjeta Cencosud",
+            "Ripley": "Tarjeta Ripley", "Lider": "Tarjeta Lider BCI", "Hites": "Tarjeta Hites",
+            "ABC": "Tarjeta ABC", "La Polar": "Tarjeta La Polar"}
 PAUSA = 1.0  # segundos entre consultas, para no cargar el servidor de SoloTodo
 
 
@@ -242,7 +255,7 @@ def datos_solotodo(m, hoy):
                     if condicion == NUEVO:
                         plan.append({"store": tienda, "plan": e.get("cell_plan_name") or "",
                                      "price": normal,
-                                     "monthly": precio(reg.get("cell_monthly_payment")),
+                                     "monthly": precio(reg.get("cell_monthly_payment")) or None,
                                      "url": url, "date": hoy})
                     continue
 
@@ -257,8 +270,9 @@ def datos_solotodo(m, hoy):
                 if m.get("ref") and not (minimo * m["ref"] <= normal <= maximo * m["ref"]):
                     continue
                 o = {"store": tienda, "price": normal, "url": url, "date": hoy}
-                if oferta and oferta < normal:
+                if oferta and oferta < normal and tienda in TARJETAS:
                     o["card_price"] = oferta  # precio pagando con la tarjeta de la tienda
+                    o["card_name"] = TARJETAS[tienda]
                 actual = destino.get(tienda)
                 if not actual or min(o["price"], o.get("card_price", o["price"])) < \
                         min(actual["price"], actual.get("card_price", actual["price"])):
@@ -269,7 +283,13 @@ def datos_solotodo(m, hoy):
     if ofertas:  # un reacondicionado que cuesta más que el nuevo no sirve de nada
         tope = min(o["price"] for o in ofertas)
         reacond = [o for o in reacond if o["price"] < tope]
-    plan = sorted(plan, key=lambda o: (o["monthly"] or 10**9, o["price"]))[:6]
+    vistos, unicos = set(), []
+    for o in sorted(plan, key=lambda o: (o["monthly"] or 10**9, o["price"])):
+        clave = (o["store"], o["price"], o["monthly"])
+        if clave not in vistos:
+            vistos.add(clave)
+            unicos.append(o)
+    plan = unicos[:6]
     return {"ofertas": ofertas, "reacondicionados": reacond, "con_plan": plan,
             "en_tienda_chilena": en_tienda_chilena, "foto": foto}
 

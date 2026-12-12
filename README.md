@@ -17,10 +17,10 @@ Los campos de siempre no cambian (`offers` con `store`, `price`, `url`, `date`, 
 | Campo | Qué es |
 |---|---|
 | `name` | Nombre del modelo, para mostrarlo aunque la app no lo conozca. |
-| `offers[].card_price` | Precio pagando con la tarjeta de esa tienda (CMR, Ripley, etc.), si es más bajo que el normal. |
+| `offers[].card_price`, `offers[].card_name` | Precio pagando con la tarjeta propia de esa tienda y el nombre de la tarjeta (CMR, Tarjeta Ripley, Tarjeta Cencosud, etc.), si es más bajo que el normal. Solo en multitiendas y supermercados: en operadores el precio especial suele ser con portabilidad, y en tiendas de computación es por transferencia, así que ahí no se guarda. |
 | `refurbished` | Mismo formato que `offers`, pero equipos reacondicionados. Solo los que cuestan menos que el nuevo más barato. |
-| `plan_offers` | El equipo vendido con plan de operador: `store`, `plan`, `price` (lo que se paga por el equipo), `monthly` (cuota del plan), `url`, `date`. |
-| `sold_in_chile` | `true` si alguna tienda chilena establecida (no un marketplace) lo vende nuevo. Por ley, esos equipos deben estar homologados (multibanda y alertas SAE). Si es `false`, conviene avisar que es importado: revisar bandas y garantía. |
+| `plan_offers` | El equipo vendido con plan de operador: `store`, `plan`, `price` (lo que se paga por el equipo), `monthly` (pago mensual que informa la tienda, o `null` si no lo informa), `url`, `date`. |
+| `sold_in_chile` | `true` si alguna tienda chilena establecida (no Mercado Libre) lo vende nuevo. Es una pista, no una garantía: los sitios de Falabella, Paris y Ripley también tienen vendedores externos. Si es `false`, conviene avisar que puede ser importado y que hay que revisar bandas, alertas SAE y garantía. |
 | `price_stats` | Resumen del historial: `today`, `min_30`, `min_90`, `min_all`, `change_7d` (%), `days`, `since` y `signal`. |
 
 `signal` vale:
