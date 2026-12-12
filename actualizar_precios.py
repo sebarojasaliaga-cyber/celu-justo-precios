@@ -38,7 +38,7 @@ MODELOS = {
     "s26u":  {"st": "galaxy s26 ultra", "q": "Samsung Galaxy S26 Ultra 512GB",     "debe": ["s26", "ultra"], "gb": "512",  "ref": 1399990},
     "x17u":  {"st": "xiaomi 17 ultra", "q": "Xiaomi 17 Ultra 512GB",              "debe": ["17 ultra"],     "gb": "512",  "ref": 1299990},
     # Solo para traer la foto (su precio viene de MSF Sale, no de este script)
-    "p11p":  {"st": "pixel 11 pro", "q": "Google Pixel 11 Pro",               "debe": ["pixel 11 pro"], "no": ["xl", "fold"], "solo_img": True},
+    "p11p":  {"manual": True, "st": "pixel 11 pro", "q": "Google Pixel 11 Pro",               "debe": ["pixel 11 pro"], "no": ["xl", "fold"], "solo_img": True},
     "fold8": {"st": "fold 8", "q": "Samsung Galaxy Z Fold 8",           "debe": ["fold", "8"],    "solo_img": True},
     "fx10":  {"st": "find x10", "q": "Oppo Find X10 Pro Max",              "debe": ["find x10", "max"], "solo_img": True},
     "x500":  {"manual": True, "st": "x500", "q": "Vivo X500 Pro Max",                  "debe": ["x500", "max"],  "solo_img": True},
