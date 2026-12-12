@@ -52,9 +52,9 @@ MODELOS = {
     "i16":   {"q": "iPhone 16", "debe": ["iphone 16"], "no": ["pro", "plus", "16e"], "solo_img": True},
     "i16e":  {"q": "iPhone 16e", "debe": ["16e"], "solo_img": True},
     "i15":   {"q": "iPhone 15", "debe": ["iphone 15"], "no": ["pro", "plus"], "solo_img": True},
-    "s26p":  {"q": "Samsung Galaxy S26+", "debe": ["s26"], "no": ["ultra", "fe"], "solo_img": True},
+    "s26p":  {"q": "Samsung Galaxy S26+", "debe": ["s26+"], "no": ["ultra", "fe"], "solo_img": True},
     "s26":   {"q": "Samsung Galaxy S26", "debe": ["s26"], "no": ["ultra", "fe", "+", "plus"], "solo_img": True},
-    "s25p":  {"q": "Samsung Galaxy S25+", "debe": ["s25"], "no": ["ultra", "fe"], "solo_img": True},
+    "s25p":  {"q": "Samsung Galaxy S25+", "debe": ["s25+"], "no": ["ultra", "fe"], "solo_img": True},
     "s25":   {"q": "Samsung Galaxy S25", "debe": ["s25"], "no": ["ultra", "fe", "+", "plus"], "solo_img": True},
     "s24fe": {"q": "Samsung Galaxy S24 FE", "debe": ["s24 fe"], "solo_img": True},
     "s24":   {"q": "Samsung Galaxy S24", "debe": ["s24"], "no": ["ultra", "fe", "+", "plus"], "solo_img": True},
@@ -97,7 +97,7 @@ MODELOS = {
     "a07l":  {"q": "Samsung Galaxy A07 4G LTE", "debe": ["a07"], "no": ["5g"], "solo_img": True},
     "s23u":  {"q": "Samsung Galaxy S23 Ultra", "debe": ["s23", "ultra"], "solo_img": True},
     "s22u":  {"q": "Samsung Galaxy S22 Ultra", "debe": ["s22", "ultra"], "solo_img": True},
-    "s22p":  {"q": "Samsung Galaxy S22+", "debe": ["s22"], "no": ["ultra"], "solo_img": True},
+    "s22p":  {"q": "Samsung Galaxy S22+", "debe": ["s22+"], "no": ["ultra"], "solo_img": True},
     "zfl7":  {"q": "Samsung Galaxy Z Flip7", "debe": ["flip", "7"], "no": ["fe", "flip 8", "flip8"], "solo_img": True},
     "zfl7fe": {"q": "Samsung Galaxy Z Flip7 FE", "debe": ["flip", "fe"], "solo_img": True},
     "zf7":   {"q": "Samsung Galaxy Z Fold7", "debe": ["fold", "7"], "no": ["fold 8", "fold8"], "solo_img": True},
@@ -289,6 +289,8 @@ def foto_local(url, pid):
     except Exception:
         return None
     if evaluar(im) <= 0:
+        n, r = unidades(im)
+        print(f"    {pid}: foto de SoloTodo descartada ({n} celulares, proporción {r:.2f}, {im.size[0]}x{im.size[1]})")
         return None
     os.makedirs("img", exist_ok=True)
     limpiar(im).save(f"img/{pid}.png")
@@ -355,7 +357,7 @@ def productos_solotodo(m):
 def ofertas_solotodo(m, hoy):
     """Devuelve (ofertas, foto) del modelo según SoloTodo. Una oferta por tienda, la más barata."""
     productos = productos_solotodo(m)
-    foto = next((p.get("picture_url") for p in productos if p.get("picture_url")), None)
+    foto = list(dict.fromkeys(p["picture_url"] for p in productos if p.get("picture_url")))[:6]  # una por color
     if m.get("solo_img"):
         return [], foto
     por_tienda = {}
@@ -398,6 +400,9 @@ def main():
     intentos = salida.setdefault("img_intentos2", {})
     for pid, ent in salida["phones"].items():
         ruta = str(ent.get("img") or "")
+        if ruta.startswith("https://media.solotodo.com"):  # sin revisar: se vuelve a evaluar más abajo
+            ent.pop("img", None)
+            continue
         if Image is not None and ruta.startswith("img/") and os.path.exists(ruta):
             try:
                 with Image.open(ruta) as im0:
@@ -420,13 +425,17 @@ def main():
             lista, foto = ofertas_solotodo(m, hoy.isoformat())
         except Exception as e:
             print(f"  {pid}: error {e}")
-            lista, foto = [], None
+            lista, foto = [], []
         if lista:
             entrada["offers"] = lista
         elif not m.get("solo_img"):
             sin_precio.append(pid)
         if foto and not str(entrada.get("img") or "").startswith("img/"):
-            entrada["img"] = foto_local(foto, pid) or entrada.get("img") or foto
+            for u in foto:
+                loc = foto_local(u, pid)
+                if loc:
+                    entrada["img"] = loc
+                    break
         print(f"  {pid}: {len(lista)} tiendas -> " + ", ".join(f"{o['store']} {o['price']}" for o in lista))
 
     # 2) SerpApi (opcional): solo para lo que SoloTodo no trajo, con tope diario
