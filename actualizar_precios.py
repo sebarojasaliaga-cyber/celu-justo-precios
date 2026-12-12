@@ -45,6 +45,7 @@ MODELOS = {
     "x17":   {"st": "xiaomi 17", "q": "Xiaomi 17 512GB",                    "debe": ["xiaomi 17"],    "gb": "512",  "ref": 899990,
               "no": ["ultra", "17t", "17 pro", "17 max"]},
     # Modelos extra (solo foto; su precio viene de tiendas leídas a mano). Sin "st": no se consultan en SoloTodo
+    "idu":   {"st": "iphone duo", "q": "iPhone Duo 256GB", "debe": ["duo"], "gb": "256", "ref": 2499990},
     "i17pm": {"q": "iPhone 17 Pro Max", "debe": ["17 pro max"], "solo_img": True},
     "i17p":  {"q": "iPhone 17 Pro", "debe": ["17 pro"], "no": ["max"], "solo_img": True},
     "i17":   {"q": "iPhone 17", "debe": ["iphone 17"], "no": ["pro", "air", "17e"], "solo_img": True},
