@@ -9,7 +9,7 @@
      "date": "2026-12-12"
     }
    ],
-   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSUhvRW9-viAvhOaNMpp69GZPB8eHuE_z5pM_8E8cAYJPEBodkFRoHS95UMS0Fy_FdV5Y-zWrMbxH4oarARl2vd9sxFXFt1YVce9wJ2DXkj2ctG_4Q1J2gh"
+   "img": "img/x8p.png"
   },
   "a26": {
    "offers": [
@@ -26,7 +26,7 @@
      "date": "2026-12-12"
     }
    ],
-   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTXHbxQ5RD16_WzCGMwPCGKaHV71jZL72rL5SdOZp9IuDrYzmAXaJ9dASlEDKPU9-OjBbN9YMgNZS4MXrCEp5rkr1awp5qUcQzGuC6aCs7kQhIhMKz2e0aSDw"
+   "img": "img/a26.png"
   },
   "a57": {
    "offers": [
@@ -221,7 +221,7 @@
    "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQJtzVILujRxTeBuMVgKBSyCrkLKN68EqtgqDVZnWIrcYzgs9iSKGwNbiqYjsRw-gzr5og2GDOm2_o70ETNJcx7ikWRK6UK7uLQFqE7VwkLjA5a43eJLbJv"
   },
   "x7p": {
-   "img": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSIHjws2GbVN963AJQ0BZl0vrZ4xaxdxo0_GF1Im1NhRiqRyynyXBIvEDTTLpOoQbu7gYSF0NmYmnA7euM_6Wjce_u9V1oleXcvpGgCl18cr09zwn6nU7qhBQ",
+   "img": "img/x7p.png",
    "offers": [
     {
      "store": "Paris",
@@ -353,6 +353,9 @@
   },
   "x500": {
    "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSq-At7YduGk9Aiw9VEGUrwefBml6XeN4chtZwYFt99CqA11aIxS_seN1s4z-GbDFYeq4QcxmAT5qKOh6TwiHfgVUmFP5PJIxxQqlLn0eVP-IEupTz7mnn4"
+  },
+  "i17pm": {
+   "img": "img/i17pm.png"
   }
  },
  "actualizado": "2026-12-12",
@@ -367,5 +370,9 @@
   "fold8": 1,
   "fx10": 1,
   "x500": 1
+ },
+ "img_intentos2": {
+  "i17pm": 1,
+  "i17p": 1
  }
 }
