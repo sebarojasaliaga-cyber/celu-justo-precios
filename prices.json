@@ -356,6 +356,153 @@
   },
   "i17pm": {
    "img": "img/i17pm.png"
+  },
+  "i17p": {
+   "img": "https://media.solotodo.com/media/products/2551801_picture_1758691838.png"
+  },
+  "i17": {
+   "img": "https://media.solotodo.com/media/products/2551494_picture_1758616822.png"
+  },
+  "iair": {
+   "img": "https://media.solotodo.com/media/products/2553328_picture_1758813550.png"
+  },
+  "i16": {
+   "img": "https://media.solotodo.com/media/products/1956591_picture_1728476122.jpeg"
+  },
+  "i16e": {
+   "img": "https://media.solotodo.com/media/products/2028895_picture_1741686073.jpg"
+  },
+  "i15": {
+   "img": "https://media.solotodo.com/media/products/1829760_picture_1697484110.jpg"
+  },
+  "s26p": {
+   "img": "https://media.solotodo.com/media/products/2704973_picture_1772087642.png"
+  },
+  "s26": {
+   "img": "https://media.solotodo.com/media/products/2704973_picture_1772087642.png"
+  },
+  "s25p": {
+   "img": "https://media.solotodo.com/media/products/2012298_picture_1737608946.jpg"
+  },
+  "s25": {
+   "img": "https://media.solotodo.com/media/products/2012298_picture_1737608946.jpg"
+  },
+  "s24fe": {
+   "img": "https://media.solotodo.com/media/products/1965867_picture_1728456851.jpg"
+  },
+  "s24": {
+   "img": "img/s24.png"
+  },
+  "a36": {
+   "img": "https://media.solotodo.com/media/products/2050519_picture_1743003988.jpeg"
+  },
+  "a17": {
+   "img": "https://media.solotodo.com/media/products/2550439_picture_1758105586.jpg"
+  },
+  "e70": {
+   "img": "https://media.solotodo.com/media/products/2719473_picture_1774347708.png"
+  },
+  "g86p": {
+   "img": "https://media.solotodo.com/media/products/2116228_picture_1754732556.png"
+  },
+  "g56": {
+   "img": "https://media.solotodo.com/media/products/2099776_picture_1771051815.png"
+  },
+  "e60": {
+   "img": "https://media.solotodo.com/media/products/2071009_picture_1746216645.png"
+  },
+  "e50p": {
+   "img": "https://media.solotodo.com/media/products/1907968_picture_1714109415.png"
+  },
+  "e50": {
+   "img": "https://media.solotodo.com/media/products/1972447_picture_1730129565.jpg"
+  },
+  "g86": {
+   "img": "https://media.solotodo.com/media/products/2164844_picture_1754983597.png"
+  },
+  "g35": {
+   "img": "img/g35.png"
+  },
+  "g06": {
+   "img": "https://media.solotodo.com/media/products/2571176_picture_1760377450.png"
+  },
+  "a07": {
+   "img": "https://media.solotodo.com/media/products/2549822_picture_1758028214.webp"
+  },
+  "i18pm": {
+   "img": "https://media.solotodo.com/media/products/2827230_picture_1789468960.png"
+  },
+  "i18p": {
+   "img": "https://media.solotodo.com/media/products/2827555_picture_1789471004.png"
+  },
+  "s26fe": {
+   "img": "https://media.solotodo.com/media/products/2820822_picture_1788346276.png"
+  },
+  "a37": {
+   "img": "https://media.solotodo.com/media/products/2720845_picture_1774520684.png"
+  },
+  "x17tp": {
+   "img": "https://media.solotodo.com/media/products/2764309_picture_1779464270.webp"
+  },
+  "x17t": {
+   "img": "https://media.solotodo.com/media/products/2761458_picture_1783513274.png"
+  },
+  "x15tp": {
+   "img": "https://media.solotodo.com/media/products/2552045_picture_1758718549.png"
+  },
+  "x15t": {
+   "img": "https://media.solotodo.com/media/products/2550750_picture_1758121187.jpg"
+  },
+  "rn15pp": {
+   "img": "https://media.solotodo.com/media/products/2624954_picture_1768485214.webp"
+  },
+  "rn15p": {
+   "img": "https://media.solotodo.com/media/products/2624851_picture_1768483887.webp"
+  },
+  "r15": {
+   "img": "https://media.solotodo.com/media/products/2540132_picture_1756973245.png"
+  },
+  "pm8p": {
+   "img": "https://media.solotodo.com/media/products/2622899_picture_1767967920.webp"
+  },
+  "pm8": {
+   "img": "img/pm8.png"
+  },
+  "hx6b": {
+   "img": "https://media.solotodo.com/media/products/1979801_picture_1737647582.png"
+  },
+  "za76": {
+   "img": "https://media.solotodo.com/media/products/2549612_picture_1758011875.png"
+  },
+  "nair": {
+   "img": "https://media.solotodo.com/media/products/2586746_picture_1762596284.png"
+  },
+  "nf2": {
+   "img": "https://media.solotodo.com/media/products/2164904_picture_1754993176.png"
+  },
+  "nn5": {
+   "img": "https://media.solotodo.com/media/products/2754420_picture_1778251946.jpg"
+  },
+  "a27": {
+   "img": "https://media.solotodo.com/media/products/2785660_picture_1782486665.avif"
+  },
+  "a17l": {
+   "img": "https://media.solotodo.com/media/products/2561840_picture_1759419691.avif"
+  },
+  "a07l": {
+   "img": "https://media.solotodo.com/media/products/2549822_picture_1758028214.webp"
+  },
+  "s23u": {
+   "img": "https://media.solotodo.com/media/products/1714740_picture_1675314062.webp"
+  },
+  "s22u": {
+   "img": "https://media.solotodo.com/media/products/1541152_picture_1644500839.webp"
+  },
+  "zfl7fe": {
+   "img": "https://media.solotodo.com/media/products/2168618_picture_1755025588.png"
+  },
+  "zf7": {
+   "img": "https://media.solotodo.com/media/products/2168530_picture_1755024427.png"
   }
  },
  "actualizado": "2026-12-12",
@@ -373,6 +520,8 @@
  },
  "img_intentos2": {
   "i17pm": 1,
-  "i17p": 1
+  "i17p": 1,
+  "rn15": 1,
+  "pm8": 1
  }
 }
