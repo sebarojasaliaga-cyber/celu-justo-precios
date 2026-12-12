@@ -14,7 +14,7 @@ Respaldo: Google Shopping vía SerpApi, solo si existe SERPAPI_KEY (en GitHub: u
 Siempre conserva las ofertas anteriores de un modelo si ese día no salió nada útil
 (cada oferta lleva su fecha). Filtra almacenamiento correcto y precios fuera de rango.
 """
-import io, json, os, time, unicodedata, urllib.parse, urllib.request
+import io, json, os, re, time, unicodedata, urllib.parse, urllib.request
 from datetime import date
 try:
     from PIL import Image
@@ -273,6 +273,28 @@ def mejor_img(data, m, pid=None):
     return f"img/{pid}.png"
 
 
+def foto_local(url, pid):
+    """Baja la foto de SoloTodo, la revisa (un solo celular, fondo blanco) y la guarda en img/<id>.png. None si no sirve."""
+    if Image is None:
+        return None
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+            im = Image.open(io.BytesIO(r.read()))
+            im.load()
+        if im.mode in ("RGBA", "LA", "P"):
+            im = im.convert("RGBA")
+            fondo = Image.new("RGBA", im.size, (255, 255, 255, 255))
+            fondo.alpha_composite(im)
+            im = fondo.convert("RGB")
+    except Exception:
+        return None
+    if evaluar(im) <= 0:
+        return None
+    os.makedirs("img", exist_ok=True)
+    limpiar(im).save(f"img/{pid}.png")
+    return f"img/{pid}.png"
+
+
 # ---------------------------------------------------------------- SoloTodo
 SOLOTODO = "https://publicapi.solotodo.com"
 CATEGORIA_CELULARES = 6
@@ -313,9 +335,14 @@ def nombre_ok(nombre, m):
             and almacenamiento_ok(nombre, m.get("gb")))
 
 
+def texto_st(m):
+    """Texto que se busca en SoloTodo: el campo "st" o, si no existe, la búsqueda "q" sin 5G/4G/LTE."""
+    return m.get("st") or re.sub(r"\b(5g|4g|lte)\b", " ", norm(m["q"])).strip()
+
+
 def productos_solotodo(m):
     """Productos de SoloTodo (cada color es uno distinto) que calzan con el modelo."""
-    data = st_get(f"/categories/{CATEGORIA_CELULARES}/browse/", {"search": m["st"], "page_size": 50})
+    data = st_get(f"/categories/{CATEGORIA_CELULARES}/browse/", {"search": texto_st(m), "page_size": 50})
     vistos = {}
     for bucket in data.get("results", []):
         for entrada in bucket.get("product_entries", []):
@@ -388,8 +415,6 @@ def main():
     sin_precio = []
     print("SoloTodo:")
     for pid, m in MODELOS.items():
-        if "st" not in m:
-            continue
         entrada = salida["phones"].setdefault(pid, {})
         try:
             lista, foto = ofertas_solotodo(m, hoy.isoformat())
@@ -400,8 +425,8 @@ def main():
             entrada["offers"] = lista
         elif not m.get("solo_img"):
             sin_precio.append(pid)
-        if foto and not entrada.get("img"):
-            entrada["img"] = foto
+        if foto and not str(entrada.get("img") or "").startswith("img/"):
+            entrada["img"] = foto_local(foto, pid) or entrada.get("img") or foto
         print(f"  {pid}: {len(lista)} tiendas -> " + ", ".join(f"{o['store']} {o['price']}" for o in lista))
 
     # 2) SerpApi (opcional): solo para lo que SoloTodo no trajo, con tope diario
