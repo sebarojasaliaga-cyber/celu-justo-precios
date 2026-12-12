@@ -41,11 +41,11 @@ MODELOS = {
     "p11p":  {"st": "pixel 11 pro", "q": "Google Pixel 11 Pro",               "debe": ["pixel 11 pro"], "no": ["xl", "fold"], "solo_img": True},
     "fold8": {"st": "fold 8", "q": "Samsung Galaxy Z Fold 8",           "debe": ["fold", "8"],    "solo_img": True},
     "fx10":  {"st": "find x10", "q": "Oppo Find X10 Pro Max",              "debe": ["find x10", "max"], "solo_img": True},
-    "x500":  {"st": "x500", "q": "Vivo X500 Pro Max",                  "debe": ["x500", "max"],  "solo_img": True},
+    "x500":  {"manual": True, "st": "x500", "q": "Vivo X500 Pro Max",                  "debe": ["x500", "max"],  "solo_img": True},
     "x17":   {"st": "xiaomi 17", "q": "Xiaomi 17 512GB",                    "debe": ["xiaomi 17"],    "gb": "512",  "ref": 899990,
               "no": ["ultra", "17t", "17 pro", "17 max"]},
     # Modelos extra (solo foto; su precio viene de tiendas leídas a mano). Sin "st": no se consultan en SoloTodo
-    "idu":   {"plegable": True, "st": "iphone duo", "q": "iPhone Duo 256GB", "debe": ["duo"], "gb": "256", "ref": 2499990},
+    "idu":   {"manual": True, "plegable": True, "st": "iphone duo", "q": "iPhone Duo 256GB", "debe": ["duo"], "gb": "256", "ref": 2499990},
     "i17pm": {"q": "iPhone 17 Pro Max", "debe": ["17 pro max"], "solo_img": True},
     "i17p":  {"q": "iPhone 17 Pro", "debe": ["17 pro"], "no": ["max"], "solo_img": True},
     "i17":   {"q": "iPhone 17", "debe": ["iphone 17"], "no": ["pro", "air", "17e"], "solo_img": True},
@@ -71,8 +71,8 @@ MODELOS = {
     "g35":   {"q": "Motorola Moto G35 5G", "debe": ["g35"], "solo_img": True},
     "g06":   {"q": "Motorola Moto G06", "debe": ["g06"], "no": ["power"], "solo_img": True},
     "a07":   {"q": "Samsung Galaxy A07 5G", "debe": ["a07"], "no": ["lte", "4g"], "solo_img": True},
-    "i18pm": {"q": "iPhone 18 Pro Max", "debe": ["18 pro max"], "solo_img": True},
-    "i18p":  {"q": "iPhone 18 Pro", "debe": ["18 pro"], "no": ["max"], "solo_img": True},
+    "i18pm": {"manual": True, "q": "iPhone 18 Pro Max", "debe": ["18 pro max"], "solo_img": True},
+    "i18p":  {"manual": True, "q": "iPhone 18 Pro", "debe": ["18 pro"], "no": ["max"], "solo_img": True},
     "s26fe": {"q": "Samsung Galaxy S26 FE", "debe": ["s26 fe"], "solo_img": True},
     "a37":   {"q": "Samsung Galaxy A37 5G", "debe": ["a37"], "solo_img": True},
     "x17tp": {"q": "Xiaomi 17T Pro", "debe": ["17t pro"], "solo_img": True},
@@ -428,6 +428,8 @@ def main():
         ruta = str(ent.get("img") or "")
         if ruta.startswith("https://media.solotodo.com"):  # sin revisar: se vuelve a evaluar más abajo
             ent.pop("img", None)
+            continue
+        if MODELOS.get(pid, {}).get("manual"):  # foto puesta a mano: no se revisa ni se reemplaza
             continue
         if Image is not None and ruta.startswith("img/") and os.path.exists(ruta):
             try:
