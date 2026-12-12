@@ -11,6 +11,11 @@ Respaldo: Google Shopping vía SerpApi, solo si existe SERPAPI_KEY (en GitHub: u
 - Se usa para los modelos que SoloTodo no trajo ese día, máximo POR_DIA búsquedas,
   para no pasar de las 250 búsquedas gratis al mes.
 
+Además guarda, por modelo: precio con tarjeta de la tienda (card_price en cada oferta),
+reacondicionados (refurbished), ofertas con plan de operador (plan_offers), si se vende
+nuevo en una tienda chilena establecida (sold_in_chile) y un resumen del historial de
+precios con la señal de "buen precio" (price_stats). El historial diario va en historial.json.
+
 Siempre conserva las ofertas anteriores de un modelo si ese día no salió nada útil
 (cada oferta lleva su fecha). Filtra almacenamiento correcto y precios fuera de rango.
 """
@@ -40,6 +45,21 @@ MODELOS = {
     "x500":  {"st": "x500", "q": "Vivo X500 Pro Max",                  "debe": ["x500", "max"],  "solo_img": True},
     "x17":   {"st": "xiaomi 17", "q": "Xiaomi 17 512GB",                    "debe": ["xiaomi 17"],    "gb": "512",  "ref": 899990,
               "no": ["ultra", "17t", "17 pro", "17 max"]},
+    # Los más vendidos en Chile (rankings 2025 de Movistar, Claro y WOM). Sin "ref":
+    # el rango de precio se calcula solo, descartando lo que se aleja mucho de la mediana.
+    "ip13":  {"st": "iphone 13", "q": "iPhone 13 128GB",                  "debe": ["iphone 13"],    "gb": "128",  "no": ["pro", "mini"]},
+    "ip15":  {"st": "iphone 15", "q": "iPhone 15 128GB",                  "debe": ["iphone 15"],    "gb": "128",  "no": ["pro", "plus"]},
+    "ip16":  {"st": "iphone 16", "q": "iPhone 16 128GB",                  "debe": ["iphone 16"],    "gb": "128",  "no": ["pro", "plus", "16e"]},
+    "ip17":  {"st": "iphone 17", "q": "iPhone 17 256GB",                  "debe": ["iphone 17"],    "gb": "256",  "no": ["pro", "air", "17e"]},
+    "a06":   {"st": "galaxy a06", "q": "Samsung Galaxy A06 128GB",        "debe": ["a06"],          "gb": "128"},
+    "a16":   {"st": "galaxy a16", "q": "Samsung Galaxy A16 5G 128GB",     "debe": ["a16"],          "gb": "128",  "no": ["4g"]},
+    "hx6b":  {"st": "honor x6b", "q": "Honor X6b 256GB",                  "debe": ["x6b"],          "gb": "256"},
+    "hx5bp": {"st": "honor x5b plus", "q": "Honor X5b Plus 256GB",        "debe": ["x5b", "plus"],  "gb": "256"},
+    "hm7l":  {"st": "honor magic 7 lite", "q": "Honor Magic 7 Lite 512GB", "debe": ["magic 7 lite"], "gb": "512"},
+    "g35":   {"st": "moto g35", "q": "Motorola Moto G35 5G 128GB",        "debe": ["g35"],          "gb": "128"},
+    "g55":   {"st": "moto g55", "q": "Motorola Moto G55 5G 256GB",        "debe": ["g55"],          "gb": "256"},
+    "r14c":  {"st": "redmi 14c", "q": "Xiaomi Redmi 14C 256GB",           "debe": ["redmi 14c"],    "gb": "256"},
+    "rn14":  {"st": "redmi note 14", "q": "Xiaomi Redmi Note 14 5G 256GB", "debe": ["note 14"],     "gb": "256",  "no": ["pro", "4g"]},
 }
 
 # Tiendas chilenas aceptadas (se compara sin tildes ni mayúsculas) y cómo se muestran.
@@ -98,12 +118,22 @@ def ofertas_de(data, m, hoy):
             continue
         if not almacenamiento_ok(titulo, m["gb"]):
             continue
-        if not (0.55 * m["ref"] <= precio <= 1.45 * m["ref"]):
+        if m.get("ref") and not (0.55 * m["ref"] <= precio <= 1.45 * m["ref"]):
             continue
         url = it.get("product_link") or it.get("link") or ""
         if tienda not in por_tienda or precio < por_tienda[tienda]["price"]:
             por_tienda[tienda] = {"store": tienda, "price": int(round(precio)), "url": url, "date": hoy}
-    return sorted(por_tienda.values(), key=lambda o: o["price"])
+    return filtrar_mediana(sorted(por_tienda.values(), key=lambda o: o["price"]), m)
+
+
+def filtrar_mediana(ofertas, m):
+    """Para modelos sin precio de referencia: descarta precios muy lejos de la mediana
+    (accesorios, otra versión, errores de la tienda)."""
+    if m.get("ref") or len(ofertas) < 3:
+        return ofertas
+    precios = sorted(o["price"] for o in ofertas)
+    med = precios[len(precios) // 2]
+    return [o for o in ofertas if 0.6 * med <= o["price"] <= 1.6 * med]
 
 
 def mejor_img(data, m):
@@ -130,6 +160,9 @@ TIENDAS_SOLOTODO = {
     260: "MercadoLibre", 12: "PC Factory", 86: "SP Digital",
 }
 NUEVO = "https://schema.org/NewCondition"
+REACONDICIONADO = "https://schema.org/RefurbishedCondition"
+# Marketplaces: pueden vender equipos importados, así que no cuentan como "tienda chilena".
+TIENDAS_MARKETPLACE = {"MercadoLibre"}
 PAUSA = 1.0  # segundos entre consultas, para no cargar el servidor de SoloTodo
 
 
@@ -169,13 +202,25 @@ def productos_solotodo(m):
     return list(vistos.values())
 
 
-def ofertas_solotodo(m, hoy):
-    """Devuelve (ofertas, foto) del modelo según SoloTodo. Una oferta por tienda, la más barata."""
+def precio(valor):
+    try:
+        return int(round(float(valor)))
+    except (TypeError, ValueError):
+        return None
+
+
+def datos_solotodo(m, hoy):
+    """Todo lo que SoloTodo dice del modelo, en un solo recorrido:
+    - ofertas: equipos nuevos sin plan, una por tienda (la más barata), con precio con tarjeta si hay.
+    - reacondicionados: misma idea, pero equipos reacondicionados.
+    - con_plan: el equipo vendido junto a un plan de operador (cuota mensual del plan).
+    - en_tienda_chilena: si alguna tienda establecida lo vende nuevo (y por ley debe estar
+      homologado: multibanda y alertas SAE).
+    - foto."""
     productos = productos_solotodo(m)
     foto = next((p.get("picture_url") for p in productos if p.get("picture_url")), None)
-    if m.get("solo_img"):
-        return [], foto
-    por_tienda = {}
+    nuevas, reacond, plan = {}, {}, []
+    en_tienda_chilena = False
     for prod in productos:
         data = st_get("/products/available_entities/", {"ids": prod["id"]})
         for res in data.get("results", []):
@@ -184,31 +229,115 @@ def ofertas_solotodo(m, hoy):
             for e in res.get("entities", []):
                 tienda = TIENDAS_SOLOTODO.get(e.get("store_id"))
                 reg = e.get("active_registry") or {}
-                if not tienda or e.get("condition") != NUEVO or e.get("is_visible") is False:
+                if not tienda or e.get("is_visible") is False or not reg.get("is_available"):
                     continue
-                if e.get("cell_plan_name") or reg.get("cell_monthly_payment") or not reg.get("is_available"):
+                normal = precio(reg.get("normal_price"))
+                if not normal:
                     continue
-                try:
-                    precio = int(round(float(reg["normal_price"])))
-                except (KeyError, TypeError, ValueError):
+                oferta = precio(reg.get("offer_price"))
+                url = e.get("external_url") or ""
+                condicion = e.get("condition") or ""
+
+                if e.get("cell_plan_name") or reg.get("cell_monthly_payment"):
+                    if condicion == NUEVO:
+                        plan.append({"store": tienda, "plan": e.get("cell_plan_name") or "",
+                                     "price": normal,
+                                     "monthly": precio(reg.get("cell_monthly_payment")),
+                                     "url": url, "date": hoy})
                     continue
-                if m.get("ref") and not (0.55 * m["ref"] <= precio <= 1.45 * m["ref"]):
+
+                if condicion == NUEVO:
+                    if tienda not in TIENDAS_MARKETPLACE:
+                        en_tienda_chilena = True
+                    destino, minimo, maximo = nuevas, 0.55, 1.45
+                elif condicion == REACONDICIONADO:
+                    destino, minimo, maximo = reacond, 0.25, 1.2
+                else:
                     continue
-                if tienda not in por_tienda or precio < por_tienda[tienda]["price"]:
-                    por_tienda[tienda] = {"store": tienda, "price": precio,
-                                          "url": e.get("external_url") or "", "date": hoy}
-    return sorted(por_tienda.values(), key=lambda o: o["price"]), foto
+                if m.get("ref") and not (minimo * m["ref"] <= normal <= maximo * m["ref"]):
+                    continue
+                o = {"store": tienda, "price": normal, "url": url, "date": hoy}
+                if oferta and oferta < normal:
+                    o["card_price"] = oferta  # precio pagando con la tarjeta de la tienda
+                actual = destino.get(tienda)
+                if not actual or min(o["price"], o.get("card_price", o["price"])) < \
+                        min(actual["price"], actual.get("card_price", actual["price"])):
+                    destino[tienda] = o
+
+    ofertas = filtrar_mediana(sorted(nuevas.values(), key=lambda o: o["price"]), m)
+    reacond = sorted(reacond.values(), key=lambda o: o["price"])
+    if ofertas:  # un reacondicionado que cuesta más que el nuevo no sirve de nada
+        tope = min(o["price"] for o in ofertas)
+        reacond = [o for o in reacond if o["price"] < tope]
+    plan = sorted(plan, key=lambda o: (o["monthly"] or 10**9, o["price"]))[:6]
+    return {"ofertas": ofertas, "reacondicionados": reacond, "con_plan": plan,
+            "en_tienda_chilena": en_tienda_chilena, "foto": foto}
+
+
+# ---------------------------------------------------------------- historial
+HISTORIAL = "historial.json"
+DIAS_HISTORIAL = 400
+
+
+def minimos(ofertas, hoy):
+    """Precio más bajo de hoy: normal y pagando con tarjeta de la tienda."""
+    de_hoy = [o for o in ofertas if o.get("date") == hoy]
+    if not de_hoy:
+        return None
+    normal = min(o["price"] for o in de_hoy)
+    tarjeta = min(o.get("card_price", o["price"]) for o in de_hoy)
+    return [normal, tarjeta]
+
+
+def resumen_precio(serie, hoy):
+    """Compara el precio de hoy con su historia. serie = {fecha: [normal, tarjeta]}.
+    signal: "buen_precio" (cerca del mínimo de 90 días), "alto" (sobre lo habitual del
+    último mes, típico de alzas antes de un evento), "normal" o "sin_datos" (menos de 14 días)."""
+    from datetime import date as _d
+    h = _d.fromisoformat(hoy)
+    puntos = sorted((_d.fromisoformat(f), v[0]) for f, v in serie.items())
+    if not puntos or puntos[-1][0] != h:
+        return None
+    actual = puntos[-1][1]
+    ult = lambda dias: [p for f, p in puntos if (h - f).days < dias]
+    d30, d90 = ult(30), ult(90)
+    r = {"days": len(puntos), "since": puntos[0][0].isoformat(), "today": actual,
+         "min_30": min(d30), "min_90": min(d90), "min_all": min(p for _, p in puntos)}
+    hace7 = [p for f, p in puntos if (h - f).days == 7]
+    if hace7:
+        r["change_7d"] = round(100 * (actual - hace7[0]) / hace7[0], 1)
+    if len(puntos) < 14:
+        r["signal"] = "sin_datos"
+    else:
+        mediana30 = sorted(d30)[len(d30) // 2]
+        if actual <= 1.03 * r["min_90"]:
+            r["signal"] = "buen_precio"
+        elif actual >= 1.05 * mediana30:
+            r["signal"] = "alto"
+        else:
+            r["signal"] = "normal"
+    return r
+
+
+def cargar(nombre, vacio):
+    try:
+        with open(nombre, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return vacio
+
+
+def guardar(nombre, datos):
+    with open(nombre, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, indent=1)
 
 
 # ---------------------------------------------------------------- principal
 def main():
     key = os.environ.get("SERPAPI_KEY", "").strip()
     hoy = date.today()
-    try:
-        with open(ARCHIVO, encoding="utf-8") as f:
-            salida = json.load(f)
-    except Exception:
-        salida = {"phones": {}}
+    hoy_s = hoy.isoformat()
+    salida = cargar(ARCHIVO, {"phones": {}})
     salida.setdefault("phones", {})
 
     # 1) SoloTodo: todos los modelos, todos los días
@@ -216,18 +345,30 @@ def main():
     print("SoloTodo:")
     for pid, m in MODELOS.items():
         entrada = salida["phones"].setdefault(pid, {})
+        entrada["name"] = m["q"]
         try:
-            lista, foto = ofertas_solotodo(m, hoy.isoformat())
+            d = datos_solotodo(m, hoy_s)
         except Exception as e:
             print(f"  {pid}: error {e}")
-            lista, foto = [], None
+            d = None
+        if d:
+            entrada["sold_in_chile"] = d["en_tienda_chilena"]
+            if d["foto"] and not entrada.get("img"):
+                entrada["img"] = d["foto"]
+        if m.get("solo_img"):
+            print(f"  {pid}: solo foto, en tienda chilena: {d and d['en_tienda_chilena']}")
+            continue
+        lista = d["ofertas"] if d else []
         if lista:
             entrada["offers"] = lista
-        elif not m.get("solo_img"):
+        else:
             sin_precio.append(pid)
-        if foto and not entrada.get("img"):
-            entrada["img"] = foto
-        print(f"  {pid}: {len(lista)} tiendas -> " + ", ".join(f"{o['store']} {o['price']}" for o in lista))
+        if d:
+            entrada["refurbished"] = d["reacondicionados"]
+            entrada["plan_offers"] = d["con_plan"]
+        print(f"  {pid}: {len(lista)} tiendas -> " + ", ".join(
+            f"{o['store']} {o['price']}" + (f" (tarjeta {o['card_price']})" if "card_price" in o else "")
+            for o in lista) + (f" | {len(d['reacondicionados'])} reacond., {len(d['con_plan'])} con plan" if d else ""))
 
     # 2) SerpApi (opcional): solo para lo que SoloTodo no trajo, con tope diario
     if not key:
@@ -249,7 +390,7 @@ def main():
                 if data.get("error"):
                     print(f"  {pid}: SerpApi dice {data['error']}")
                     continue
-                lista = ofertas_de(data, m, hoy.isoformat())
+                lista = ofertas_de(data, m, hoy_s)
                 img = mejor_img(data, m)
                 print(f"  {pid}: {len(lista)} tiendas -> " + ", ".join(f"{o['store']} {o['price']}" for o in lista))
                 entrada = salida["phones"].setdefault(pid, {})
@@ -275,10 +416,30 @@ def main():
             if img:
                 salida["phones"].setdefault(pid, {})["img"] = img
 
-    salida["phones"] = {k: v for k, v in salida["phones"].items() if v}
-    salida["actualizado"] = hoy.isoformat()
-    with open(ARCHIVO, "w", encoding="utf-8") as f:
-        json.dump(salida, f, ensure_ascii=False, indent=1)
+    # 3) Historial diario y señal de "buen precio"
+    historial = cargar(HISTORIAL, {"phones": {}})
+    historial.setdefault("phones", {})
+    limite = date.fromordinal(hoy.toordinal() - DIAS_HISTORIAL).isoformat()
+    for pid, entrada in salida["phones"].items():
+        hoy_min = minimos(entrada.get("offers", []), hoy_s)
+        serie = historial["phones"].setdefault(pid, {})
+        if hoy_min:
+            serie[hoy_s] = hoy_min
+        for f in [f for f in serie if f < limite]:
+            del serie[f]
+        r = resumen_precio(serie, hoy_s) if hoy_min else None
+        if r:
+            entrada["price_stats"] = r
+        else:
+            entrada.pop("price_stats", None)
+    historial["phones"] = {k: v for k, v in historial["phones"].items() if v}
+    historial["actualizado"] = hoy_s
+
+    salida["phones"] = {k: v for k, v in salida["phones"].items() if any(
+        c in v for c in ("offers", "img", "refurbished", "plan_offers"))}
+    salida["actualizado"] = hoy_s
+    guardar(ARCHIVO, salida)
+    guardar(HISTORIAL, historial)
 
 
 if __name__ == "__main__":
