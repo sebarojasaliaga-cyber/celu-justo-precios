@@ -40,7 +40,7 @@ MODELOS = {
     # Solo para traer la foto (su precio viene de MSF Sale, no de este script)
     "p11p":  {"manual": True, "st": "pixel 11 pro", "q": "Google Pixel 11 Pro",               "debe": ["pixel 11 pro"], "no": ["xl", "fold"], "solo_img": True},
     "fold8": {"st": "fold 8", "q": "Samsung Galaxy Z Fold 8",           "debe": ["fold", "8"],    "solo_img": True},
-    "fx10":  {"st": "find x10", "q": "Oppo Find X10 Pro Max",              "debe": ["find x10", "max"], "solo_img": True},
+    "fx10":  {"manual": True, "st": "find x10", "q": "Oppo Find X10 Pro Max",              "debe": ["find x10", "max"], "solo_img": True},
     "x500":  {"manual": True, "st": "x500", "q": "Vivo X500 Pro Max",                  "debe": ["x500", "max"],  "solo_img": True},
     "x17":   {"st": "xiaomi 17", "q": "Xiaomi 17 512GB",                    "debe": ["xiaomi 17"],    "gb": "512",  "ref": 899990,
               "no": ["ultra", "17t", "17 pro", "17 max"]},
