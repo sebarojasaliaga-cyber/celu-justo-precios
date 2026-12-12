@@ -297,6 +297,31 @@ def foto_local(url, pid):
     return f"img/{pid}.png"
 
 
+# Fotos desde MSF Sale (importadora): para los modelos que no están en SoloTodo
+MSF = {
+    "fx10":  "https://msfsale.cl/product/oppo-find-x10-pro-max-512gb-version-global/",
+    "x500":  "https://msfsale.cl/product/vivo-x500-pro-max-512gb-version-global/",
+    "p11p":  "https://msfsale.cl/product/productos-google-pixel-11-pro-5g/",
+    "fold8": "https://msfsale.cl/product/galaxy-z-fold-8-256gb-graphite/",
+}
+
+
+def fotos_msf(url):
+    """Direcciones de las fotos de la ficha de MSF Sale (la principal y la galería), de mayor a menor prioridad."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "es-CL,es;q=0.9"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        html = r.read().decode("utf-8", "ignore")
+    urls = []
+    pats = [r'property=["\']og:image["\'][^>]*content=["\']([^"\']+)', r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image',
+            r'data-large_image=["\']([^"\']+)', r'data-src=["\']([^"\']+\.(?:jpg|jpeg|png|webp))', r'src=["\']([^"\']+/wp-content/uploads/[^"\']+\.(?:jpg|jpeg|png|webp))']
+    for pat in pats:
+        for u in re.findall(pat, html, re.I):
+            for v in (re.sub(r"-\d+x\d+(\.\w+)$", r"\1", u), u):  # primero la de tamaño completo, luego la que trae la ficha
+                if v.startswith("http") and v not in urls:
+                    urls.append(v)
+    return urls[:12]
+
+
 # ---------------------------------------------------------------- SoloTodo
 SOLOTODO = "https://publicapi.solotodo.com"
 CATEGORIA_CELULARES = 6
@@ -437,6 +462,24 @@ def main():
                     entrada["img"] = loc
                     break
         print(f"  {pid}: {len(lista)} tiendas -> " + ", ".join(f"{o['store']} {o['price']}" for o in lista))
+
+    # 1b) MSF Sale: fotos de los modelos que SoloTodo no tiene
+    print("MSF Sale (fotos):")
+    for pid, url in MSF.items():
+        entrada = salida["phones"].setdefault(pid, {})
+        if str(entrada.get("img") or "").startswith("img/"):
+            continue
+        try:
+            cands = fotos_msf(url)
+        except Exception as e:
+            print(f"  {pid}: no se pudo abrir la ficha ({e})")
+            continue
+        for u in cands:
+            loc = foto_local(u, pid)
+            if loc:
+                entrada["img"] = loc
+                break
+        print(f"  {pid}: {len(cands)} fotos en la ficha -> {'guardada' if str(entrada.get('img') or '').startswith('img/') else 'ninguna sirvió'}")
 
     # 2) SerpApi (opcional): solo para lo que SoloTodo no trajo, con tope diario
     if not key:
