@@ -48,47 +48,15 @@
      "store": "Entel",
      "plan": "Plan 400 Gigas Portabilidad",
      "price": 219990,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2510050",
      "date": "2026-12-12"
     },
     {
      "store": "Entel",
-     "plan": "Plan Libre con Roaming Portabilidad",
-     "price": 219990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2510050",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan 400 Gigas",
-     "price": 219990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2510050",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan 800 Gigas Portabilidad",
-     "price": 219990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2510050",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan Libre con Roaming Pro",
-     "price": 219990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2510050",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan 1000 Gigas",
-     "price": 219990,
-     "monthly": 0,
+     "plan": "Entel Prepago",
+     "price": 289990,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2510050",
      "date": "2026-12-12"
     }
@@ -128,21 +96,22 @@
      "price": 509990,
      "url": "https://www.falabella.com/falabella-cl/product/17684254/celular-samsung-galaxy-a57-256gb/17684254",
      "date": "2026-12-12",
-     "card_price": 489990
+     "card_price": 489990,
+     "card_name": "CMR"
     },
     {
      "store": "Ripley",
      "price": 539990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a57-5g-256gb-8gb-ram-50mp-67-2000410252714",
      "date": "2026-12-12",
-     "card_price": 519990
+     "card_price": 519990,
+     "card_name": "Tarjeta Ripley"
     },
     {
      "store": "Entel",
      "price": 599990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710094",
-     "date": "2026-12-12",
-     "card_price": 489990
+     "date": "2026-12-12"
     },
     {
      "store": "Hites",
@@ -155,7 +124,8 @@
      "price": 649990,
      "url": "https://www.paris.cl/smartphone-galaxy-a57-5g-256gb-67-awesome-navy-liberado-424620999.html",
      "date": "2026-12-12",
-     "card_price": 629990
+     "card_price": 629990,
+     "card_name": "Tarjeta Cencosud"
     }
    ],
    "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSnjD3TImsF_5nHoy97TuuK2eVyHV9NabsGgaMZgwhbkPKnVedL_nBhCs9v9_dR0eVPtXXjoM2toSKUdDiM4_ibaPWgvjD_2GpSQsqZoEUUs2MPUVJetYhwsQ",
@@ -167,48 +137,48 @@
      "store": "Movistar",
      "plan": "Libre 900 (con cuota de arriendo)",
      "price": 429990,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
      "date": "2026-12-12"
     },
     {
-     "store": "Movistar",
-     "plan": "Libre 500 Portabilidad (con cuota de arriendo)",
-     "price": 429990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
+     "store": "Claro",
+     "plan": "Claro PLAN 800 GIGAS LIBRE",
+     "price": 459900,
+     "monthly": null,
+     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/samsung-a57-5g-128gb-awesome-gray-70016661pob",
      "date": "2026-12-12"
     },
     {
-     "store": "Movistar",
-     "plan": "Libre 700 (con cuota de arriendo)",
-     "price": 429990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
+     "store": "Entel",
+     "plan": "Plan Libre Full",
+     "price": 489990,
+     "monthly": null,
+     "url": "https://miportal.entel.cl/personas/producto/prod2710094",
      "date": "2026-12-12"
     },
     {
-     "store": "Movistar",
-     "plan": "Libre 900 Portabilidad (sin cuota de arriendo)",
-     "price": 429990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
+     "store": "WOM",
+     "plan": "WOM Prepago",
+     "price": 506400,
+     "monthly": null,
+     "url": "https://store.wom.cl/equipos/SM-A576B_1/Samsung-Galaxy-A57-5G-256GB",
      "date": "2026-12-12"
     },
     {
-     "store": "Movistar",
-     "plan": "Libre 500 Portabilidad (sin cuota de arriendo)",
-     "price": 429990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
+     "store": "Claro",
+     "plan": "Claro Prepago",
+     "price": 509990,
+     "monthly": null,
+     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/samsung-a57-5g-128gb-awesome-gray-70016661pre",
      "date": "2026-12-12"
     },
     {
-     "store": "Movistar",
-     "plan": "Libre 700 (sin cuota de arriendo)",
-     "price": 429990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
+     "store": "Entel",
+     "plan": "Entel Prepago",
+     "price": 599990,
+     "monthly": null,
+     "url": "https://miportal.entel.cl/personas/producto/prod2710094",
      "date": "2026-12-12"
     }
    ],
@@ -270,47 +240,7 @@
      "store": "Entel",
      "plan": "Plan Libre Full",
      "price": 439990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2480084",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan 800 Gigas Portabilidad",
-     "price": 439990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2480084",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan Libre Full Portabilidad",
-     "price": 439990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2480084",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan 400 Gigas",
-     "price": 439990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2480084",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan 400 Gigas Portabilidad",
-     "price": 439990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2480084",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan 800 Gigas",
-     "price": 439990,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2480084",
      "date": "2026-12-12"
     }
@@ -332,7 +262,8 @@
      "price": 359990,
      "url": "https://www.paris.cl/smartphone-redmi-note-17-pro-5g-256gb-683-negro-liberado-audifonos-bluetooth-562602999.html",
      "date": "2026-12-12",
-     "card_price": 339990
+     "card_price": 339990,
+     "card_name": "Tarjeta Cencosud"
     },
     {
      "store": "Hites",
@@ -345,14 +276,14 @@
      "price": 379990,
      "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-PRO-256GB-NG-Headphones-Neo/00040005293853",
      "date": "2026-12-12",
-     "card_price": 329990
+     "card_price": 329990,
+     "card_name": "Tarjeta Lider BCI"
     },
     {
      "store": "PC Factory",
      "price": 381490,
      "url": "https://www.pcfactory.cl/producto/58044-xiaomi-celular-redmi-note-17-pro-256gb-6g-5g-negro-liberado",
-     "date": "2026-12-12",
-     "card_price": 369990
+     "date": "2026-12-12"
     },
     {
      "store": "Movistar",
@@ -365,14 +296,16 @@
      "price": 399990,
      "url": "https://www.falabella.com/falabella-cl/product/17765258/celular-redmi-note-17-pro-5g-256gb/17767411",
      "date": "2026-12-12",
-     "card_price": 379990
+     "card_price": 379990,
+     "card_name": "CMR"
     },
     {
      "store": "Ripley",
      "price": 429990,
      "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-note-17-pro-5g-256gb-6gb-ram-50mp-68-2000413739090",
      "date": "2026-12-12",
-     "card_price": 419990
+     "card_price": 419990,
+     "card_name": "Tarjeta Ripley"
     },
     {
      "store": "MercadoLibre",
@@ -383,9 +316,8 @@
     {
      "store": "Entel",
      "price": 504990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2780048",
-     "date": "2026-12-12",
-     "card_price": 359990
+     "url": "https://miportal.entel.cl/personas/producto/prod2780049",
+     "date": "2026-12-12"
     }
    ],
    "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS78Kgh4vbobOC9r_rZOAkk-4cVISEg8ZneJLRLeW7l1LCIXXPwR3tY-ojRtGj6uGiEIzhzOcvwzWEyAKZ-rkw-Kt6gGurqL-6RXA1gcM4f4qZ-wyPommJwqw",
@@ -403,22 +335,6 @@
     },
     {
      "store": "Claro",
-     "plan": "Claro PLAN 800 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 39900,
-     "monthly": 39000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/xiaomi-redmi-note-17-pro-256gb-5g-azul-headphones-neo-70017867epp",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Claro",
-     "plan": "Claro PLAN 1000 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 39900,
-     "monthly": 39000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/xiaomi-redmi-note-17-pro-256gb-5g-azul-headphones-neo-70017867epp",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Claro",
      "plan": "Claro PLAN 1000 GIGAS LIBRE Portabilidad Cuotas",
      "price": 59900,
      "monthly": 45000,
@@ -426,19 +342,35 @@
      "date": "2026-12-12"
     },
     {
-     "store": "Claro",
-     "plan": "Claro PLAN 800 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 59900,
-     "monthly": 45000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/xiaomi-redmi-note-17-pro-max-5g-negro-256gb-hp-neo-70017522pob",
+     "store": "Entel",
+     "plan": "Plan 800 Gigas",
+     "price": 359990,
+     "monthly": null,
+     "url": "https://miportal.entel.cl/personas/producto/prod2780048",
      "date": "2026-12-12"
     },
     {
      "store": "Claro",
-     "plan": "Claro PLAN 500 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 59900,
-     "monthly": 45000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/xiaomi-redmi-note-17-pro-max-5g-negro-256gb-hp-neo-70017522pob",
+     "plan": "Claro PLAN 800 GIGAS LIBRE Portabilidad",
+     "price": 363900,
+     "monthly": null,
+     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/xiaomi-redmi-note-17-pro-256gb-5g-azul-headphones-neo-70017867epp",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Movistar",
+     "plan": "Libre 500 Portabilidad (con cuota de arriendo)",
+     "price": 389990,
+     "monthly": null,
+     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "WOM",
+     "plan": "WOM Prepago",
+     "price": 400800,
+     "monthly": null,
+     "url": "https://store.wom.cl/equipos/2607DRA18T/Xiaomi-Redmi-Note-17-Pro-5G-256GB-con-Redmi-Headphone-Neo",
      "date": "2026-12-12"
     }
    ],
@@ -471,7 +403,8 @@
      "price": 959990,
      "url": "https://www.falabella.com/falabella-cl/product/prod129939632/celular-samsung-galaxy-s25-ultra-256gb/17354685",
      "date": "2026-12-12",
-     "card_price": 899990
+     "card_price": 899990,
+     "card_name": "CMR"
     },
     {
      "store": "MercadoLibre",
@@ -495,41 +428,41 @@
     },
     {
      "store": "Claro",
-     "plan": "Claro PLAN 800 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 299900,
-     "monthly": 90000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/samsung-s25-ultra-256gb-titanium-black-70013359pob",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Claro",
-     "plan": "Claro PLAN 1000 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 299900,
-     "monthly": 90000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/samsung-s25-ultra-256gb-titanium-black-70013359pob",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Claro",
      "plan": "Claro PLAN 500 GIGAS LIBRE",
      "price": 879900,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/samsung-s25-ultra-256gb-titanium-black-70013359pob",
      "date": "2026-12-12"
     },
     {
-     "store": "Claro",
-     "plan": "Claro PLAN 1000 GIGAS LIBRE Portabilidad",
-     "price": 879900,
-     "monthly": 0,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/samsung-s25-ultra-256gb-titanium-black-70013359pob",
+     "store": "Movistar",
+     "plan": "Libre 500 Portabilidad (sin cuota de arriendo)",
+     "price": 879990,
+     "monthly": null,
+     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Movistar",
+     "plan": "Libre 700 Portabilidad (con cuota de arriendo)",
+     "price": 899990,
+     "monthly": null,
+     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Entel",
+     "plan": "Plan Libre con Roaming Pro",
+     "price": 949990,
+     "monthly": null,
+     "url": "https://miportal.entel.cl/personas/producto/prod2480055",
      "date": "2026-12-12"
     },
     {
      "store": "Claro",
-     "plan": "Claro PLAN 800 GIGAS LIBRE",
-     "price": 879900,
-     "monthly": 0,
+     "plan": "Claro Prepago",
+     "price": 989990,
+     "monthly": null,
      "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/samsung-s25-ultra-256gb-titanium-black-70013359pob",
      "date": "2026-12-12"
     }
@@ -551,14 +484,16 @@
      "price": 569990,
      "url": "https://www.paris.cl/smartphone-galaxy-s25-fe-5g-256gb-67-negro-intenso-260839999.html",
      "date": "2026-12-12",
-     "card_price": 529990
+     "card_price": 529990,
+     "card_name": "Tarjeta Cencosud"
     },
     {
      "store": "Falabella",
      "price": 569990,
      "url": "https://www.falabella.com/falabella-cl/product/17558931/Celular-Samsung-Galaxy-S25-FE-256GB-/17558930",
      "date": "2026-12-12",
-     "card_price": 549990
+     "card_price": 549990,
+     "card_name": "CMR"
     },
     {
      "store": "Movistar",
@@ -576,47 +511,15 @@
      "store": "Entel",
      "plan": "Plan Libre con Roaming Pro Portabilidad",
      "price": 549990,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2640055",
      "date": "2026-12-12"
     },
     {
      "store": "Entel",
-     "plan": "Plan Libre con Roaming",
-     "price": 549990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2640055",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan 1000 Gigas",
-     "price": 549990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2640055",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan Libre con Roaming Pro",
-     "price": 549990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2640055",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan 800 Gigas Portabilidad",
-     "price": 549990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2640055",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan Libre Full",
-     "price": 549990,
-     "monthly": 0,
+     "plan": "Entel Prepago",
+     "price": 804990,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2640055",
      "date": "2026-12-12"
     }
@@ -682,7 +585,8 @@
      "price": 1699990,
      "url": "https://www.falabella.com/falabella-cl/product/17667497/celular-samsung-galaxy-s26-ultra-512gb/17667498",
      "date": "2026-12-12",
-     "card_price": 1599990
+     "card_price": 1599990,
+     "card_name": "CMR"
     },
     {
      "store": "Ripley",
@@ -699,48 +603,8 @@
      "store": "Movistar",
      "plan": "Libre 700 (sin cuota de arriendo)",
      "price": 1399990,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Movistar",
-     "plan": "Libre 500 Portabilidad (sin cuota de arriendo)",
-     "price": 1399990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Movistar",
-     "plan": "Libre 500 (sin cuota de arriendo)",
-     "price": 1399990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Movistar",
-     "plan": "Libre 900 (con cuota de arriendo)",
-     "price": 1399990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Movistar",
-     "plan": "Libre 500 (con cuota de arriendo)",
-     "price": 1399990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Movistar",
-     "plan": "Libre 900 Portabilidad (sin cuota de arriendo)",
-     "price": 1399990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
      "date": "2026-12-12"
     }
    ],
@@ -762,7 +626,8 @@
      "price": 1249990,
      "url": "https://simple.ripley.cl/smartphone-xiaomi-17-ultra-512gb-12gb-ram-200mp-69-2000411369176",
      "date": "2026-12-12",
-     "card_price": 1149990
+     "card_price": 1149990,
+     "card_name": "Tarjeta Ripley"
     },
     {
      "store": "MercadoLibre",
@@ -781,14 +646,14 @@
      "price": 1399990,
      "url": "https://www.paris.cl/smartphone-17-ultra-5g-512gb-69-negro-liberado-photography-kit-431009999.html",
      "date": "2026-12-12",
-     "card_price": 1299990
+     "card_price": 1299990,
+     "card_name": "Tarjeta Cencosud"
     },
     {
      "store": "PC Factory",
      "price": 1443290,
      "url": "https://www.pcfactory.cl/producto/57370-xiaomi-celular-xiaomi-17-ultra-512gb-16gb-negro-liberado",
-     "date": "2026-12-12",
-     "card_price": 1399990
+     "date": "2026-12-12"
     }
    ],
    "name": "Xiaomi 17 Ultra 512GB",
@@ -799,48 +664,8 @@
      "store": "Movistar",
      "plan": "Libre 700 (sin cuota de arriendo)",
      "price": 1299990,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Movistar",
-     "plan": "Libre 500 (con cuota de arriendo)",
-     "price": 1299990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Movistar",
-     "plan": "Libre 900 (con cuota de arriendo)",
-     "price": 1299990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Movistar",
-     "plan": "Libre 500 (sin cuota de arriendo)",
-     "price": 1299990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Movistar",
-     "plan": "Libre 500 Portabilidad (sin cuota de arriendo)",
-     "price": 1299990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Movistar",
-     "plan": "Libre 500 Portabilidad (con cuota de arriendo)",
-     "price": 1299990,
-     "monthly": 0,
-     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
      "date": "2026-12-12"
     }
    ],
@@ -870,8 +695,7 @@
      "store": "PC Factory",
      "price": 927790,
      "url": "https://www.pcfactory.cl/producto/56825-xiaomi-celular-xiaomi-17-512gb-12gb-5g-negro-liberdado",
-     "date": "2026-12-12",
-     "card_price": 899990
+     "date": "2026-12-12"
     },
     {
      "store": "MercadoLibre",
@@ -896,14 +720,14 @@
      "price": 999990,
      "url": "https://www.paris.cl/smartphone-17-5g-512gb-63-verde-liberado-powerbank-431007999.html",
      "date": "2026-12-12",
-     "card_price": 949990
+     "card_price": 949990,
+     "card_name": "Tarjeta Cencosud"
     },
     {
      "store": "Entel",
      "price": 1199990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710091",
-     "date": "2026-12-12",
-     "card_price": 829990
+     "date": "2026-12-12"
     }
    ],
    "img": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSBbLi0Gb1lSHqA8Avwv5d7_hjDjWaQVer5VJ4rtVhV4WwVO3Bw92IRv_DvjgwlN5da9Zc_l2waIRae3MZUFN3esA0vVibReFFFyKmTT7hqKH98t0vav1NO",
@@ -920,42 +744,34 @@
      "date": "2026-12-12"
     },
     {
-     "store": "Claro",
-     "plan": "Claro PLAN 500 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 299900,
-     "monthly": 84000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/xiaomi-17-512gb-5g-negro-powerbank-cargador-70016614pob",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Claro",
-     "plan": "Claro PLAN 800 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 299900,
-     "monthly": 84000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/xiaomi-17-512gb-5g-negro-powerbank-cargador-70016614pob",
-     "date": "2026-12-12"
-    },
-    {
      "store": "Entel",
      "plan": "Plan 800 Gigas",
      "price": 829990,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2710091",
      "date": "2026-12-12"
     },
     {
-     "store": "Entel",
-     "plan": "Plan Libre con Roaming Pro Portabilidad",
-     "price": 829990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2710091",
+     "store": "Claro",
+     "plan": "Claro PLAN 800 GIGAS LIBRE",
+     "price": 849900,
+     "monthly": null,
+     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/xiaomi-17-512gb-5g-negro-powerbank-cargador-70016614pob",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Claro",
+     "plan": "Claro Prepago",
+     "price": 949990,
+     "monthly": null,
+     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/xiaomi-17-512gb-5g-negro-powerbank-cargador-70016614pre",
      "date": "2026-12-12"
     },
     {
      "store": "Entel",
-     "plan": "Plan Libre con Roaming",
-     "price": 829990,
-     "monthly": 0,
+     "plan": "Entel Prepago",
+     "price": 1199990,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2710091",
      "date": "2026-12-12"
     }
@@ -995,8 +811,7 @@
      "store": "Entel",
      "price": 887990,
      "url": "https://miportal.entel.cl/personas/producto/prod1720054",
-     "date": "2026-12-12",
-     "card_price": 569990
+     "date": "2026-12-12"
     }
    ],
    "refurbished": [
@@ -1004,8 +819,7 @@
      "store": "Entel",
      "price": 649990,
      "url": "https://miportal.entel.cl/personas/producto/prod2810046",
-     "date": "2026-12-12",
-     "card_price": 499990
+     "date": "2026-12-12"
     }
    ],
    "plan_offers": [
@@ -1013,48 +827,32 @@
      "store": "Entel",
      "plan": "Plan Libre con Roaming",
      "price": 499990,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2810046",
      "date": "2026-12-12"
     },
     {
      "store": "Entel",
-     "plan": "Plan Libre con Roaming Portabilidad",
-     "price": 499990,
-     "monthly": 0,
+     "plan": "Plan Libre con Roaming",
+     "price": 569990,
+     "monthly": null,
+     "url": "https://miportal.entel.cl/personas/producto/prod1720054",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Entel",
+     "plan": "Entel Prepago",
+     "price": 649990,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2810046",
      "date": "2026-12-12"
     },
     {
      "store": "Entel",
-     "plan": "Plan Libre con Roaming Pro Portabilidad",
-     "price": 499990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2810046",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan Libre Full",
-     "price": 499990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2810046",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan Libre Full Portabilidad",
-     "price": 499990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2810046",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan Libre con Roaming Pro",
-     "price": 499990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2810046",
+     "plan": "Entel Prepago",
+     "price": 887990,
+     "monthly": null,
+     "url": "https://miportal.entel.cl/personas/producto/prod1720054",
      "date": "2026-12-12"
     }
    ],
@@ -1078,14 +876,16 @@
      "price": 759990,
      "url": "https://www.lider.cl/ip/iPhone-15-5G-128GB-Negro/00019594903591",
      "date": "2026-12-12",
-     "card_price": 729990
+     "card_price": 729990,
+     "card_name": "Tarjeta Lider BCI"
     },
     {
      "store": "Hites",
      "price": 769990,
      "url": "https://www.hites.com/iphone-15-apple-5g-128-gb-negro-liberado-931175001.html",
      "date": "2026-12-12",
-     "card_price": 699990
+     "card_price": 699990,
+     "card_name": "Tarjeta Hites"
     },
     {
      "store": "Movistar",
@@ -1098,14 +898,16 @@
      "price": 799990,
      "url": "https://www.paris.cl/iphone-15-128gb-negro-549926999.html",
      "date": "2026-12-12",
-     "card_price": 779990
+     "card_price": 779990,
+     "card_name": "Tarjeta Cencosud"
     },
     {
      "store": "Ripley",
      "price": 799990,
      "url": "https://simple.ripley.cl/iphone-15-128-gb-12mp-61-2000398327893p",
      "date": "2026-12-12",
-     "card_price": 779990
+     "card_price": 779990,
+     "card_name": "Tarjeta Ripley"
     },
     {
      "store": "MercadoLibre",
@@ -1117,8 +919,7 @@
      "store": "Entel",
      "price": 1019990,
      "url": "https://miportal.entel.cl/personas/producto/prod2190071",
-     "date": "2026-12-12",
-     "card_price": 799990
+     "date": "2026-12-12"
     }
    ],
    "refurbished": [],
@@ -1132,43 +933,43 @@
      "date": "2026-12-12"
     },
     {
-     "store": "Claro",
-     "plan": "Claro PLAN 1000 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 129900,
-     "monthly": 63000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-15-128gb-negro-70011841pob",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Claro",
-     "plan": "Claro PLAN 500 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 129900,
-     "monthly": 63000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-15-128gb-negro-70011841pob",
-     "date": "2026-12-12"
-    },
-    {
      "store": "Entel",
      "plan": "Plan Libre con Roaming Pro Portabilidad",
      "price": 699990,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2810048",
      "date": "2026-12-12"
     },
     {
-     "store": "Entel",
-     "plan": "Plan 400 Gigas Portabilidad",
-     "price": 699990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2810048",
+     "store": "Claro",
+     "plan": "Claro PLAN 1000 GIGAS LIBRE Portabilidad",
+     "price": 779760,
+     "monthly": null,
+     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-15-128gb-negro-70011841pob",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Movistar",
+     "plan": "Libre 700 Portabilidad (con cuota de arriendo)",
+     "price": 779990,
+     "monthly": null,
+     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
      "date": "2026-12-12"
     },
     {
      "store": "Entel",
-     "plan": "Plan 800 Gigas",
-     "price": 699990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2810048",
+     "plan": "Plan Libre con Roaming Pro",
+     "price": 799990,
+     "monthly": null,
+     "url": "https://miportal.entel.cl/personas/producto/prod2190071",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "WOM",
+     "plan": "WOM Prepago",
+     "price": 861600,
+     "monthly": null,
+     "url": "https://store.wom.cl/equipos/A3090-128GB/Apple-iPhone-15-5G-128GB",
      "date": "2026-12-12"
     }
    ],
@@ -1198,35 +999,36 @@
      "price": 849990,
      "url": "https://www.paris.cl/iphone-16-128gb-negro-liberado-837803999.html",
      "date": "2026-12-12",
-     "card_price": 819990
+     "card_price": 819990,
+     "card_name": "Tarjeta Cencosud"
     },
     {
      "store": "PC Factory",
      "price": 927790,
      "url": "https://www.pcfactory.cl/producto/57160-apple-iphone-16-128gb-negro-liberado",
-     "date": "2026-12-12",
-     "card_price": 899990
+     "date": "2026-12-12"
     },
     {
      "store": "Hites",
      "price": 929990,
      "url": "https://www.hites.com/iphone-16-apple-5g-128-gb-negro-liberado-947845001.html",
      "date": "2026-12-12",
-     "card_price": 849990
+     "card_price": 849990,
+     "card_name": "Tarjeta Hites"
     },
     {
      "store": "Ripley",
      "price": 949990,
      "url": "https://simple.ripley.cl/iphone-16-128gb-48mp-61-2000403722538",
      "date": "2026-12-12",
-     "card_price": 929990
+     "card_price": 929990,
+     "card_name": "Tarjeta Ripley"
     },
     {
      "store": "Entel",
      "price": 1069090,
      "url": "https://miportal.entel.cl/personas/producto/prod2430067",
-     "date": "2026-12-12",
-     "card_price": 949990
+     "date": "2026-12-12"
     }
    ],
    "refurbished": [],
@@ -1241,42 +1043,42 @@
     },
     {
      "store": "Claro",
-     "plan": "Claro PLAN 500 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 249900,
-     "monthly": 62000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-16-5g-128gb-negro-70012943epp",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Claro",
-     "plan": "Claro PLAN 800 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 249900,
-     "monthly": 62000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-16-5g-128gb-negro-70012943epp",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Claro",
      "plan": "Claro PLAN 500 GIGAS LIBRE Portabilidad",
      "price": 849900,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-16-5g-128gb-negro-70012943epp",
      "date": "2026-12-12"
     },
     {
-     "store": "Claro",
-     "plan": "Claro PLAN 500 GIGAS LIBRE",
-     "price": 849900,
-     "monthly": 0,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-16-5g-128gb-negro-70012943epp",
+     "store": "Movistar",
+     "plan": "Libre 700 Portabilidad (con cuota de arriendo)",
+     "price": 859990,
+     "monthly": null,
+     "url": "https://ww2.movistar.cl/ofertas/equipo-plan/",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Entel",
+     "plan": "Plan 1000 Gigas Portabilidad",
+     "price": 949990,
+     "monthly": null,
+     "url": "https://miportal.entel.cl/personas/producto/prod2430067",
      "date": "2026-12-12"
     },
     {
      "store": "Claro",
-     "plan": "Claro PLAN 800 GIGAS LIBRE",
-     "price": 849900,
-     "monthly": 0,
+     "plan": "Claro Prepago",
+     "price": 949990,
+     "monthly": null,
      "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-16-5g-128gb-negro-70012943epp",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Entel",
+     "plan": "Entel Prepago",
+     "price": 1069090,
+     "monthly": null,
+     "url": "https://miportal.entel.cl/personas/producto/prod2430067",
      "date": "2026-12-12"
     }
    ],
@@ -1300,14 +1102,16 @@
      "price": 999990,
      "url": "https://www.lider.cl/ip/iPhone-17-5G-256GB-Negro/00019595064341",
      "date": "2026-12-12",
-     "card_price": 979990
+     "card_price": 979990,
+     "card_name": "Tarjeta Lider BCI"
     },
     {
      "store": "Paris",
      "price": 1029990,
      "url": "https://www.paris.cl/iphone-17-256gb-negro-liberado-278046999.html",
      "date": "2026-12-12",
-     "card_price": 999990
+     "card_price": 999990,
+     "card_name": "Tarjeta Cencosud"
     },
     {
      "store": "Falabella",
@@ -1326,14 +1130,16 @@
      "price": 1049990,
      "url": "https://www.hites.com/iphone-17-apple-5g-256-gb-negro-liberado-964815001.html",
      "date": "2026-12-12",
-     "card_price": 949990
+     "card_price": 949990,
+     "card_name": "Tarjeta Hites"
     },
     {
      "store": "Ripley",
      "price": 1049990,
      "url": "https://simple.ripley.cl/iphone-17-256gb-48mp-63-2000408331513",
      "date": "2026-12-12",
-     "card_price": 999990
+     "card_price": 999990,
+     "card_name": "Tarjeta Ripley"
     },
     {
      "store": "Movistar",
@@ -1345,8 +1151,7 @@
      "store": "Entel",
      "price": 1199990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630049",
-     "date": "2026-12-12",
-     "card_price": 1059990
+     "date": "2026-12-12"
     }
    ],
    "refurbished": [],
@@ -1361,42 +1166,42 @@
     },
     {
      "store": "Claro",
-     "plan": "Claro PLAN 800 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 499900,
-     "monthly": 54000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-17-5g-256gb-lavender-70015392pob",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Claro",
-     "plan": "Claro PLAN 1000 GIGAS LIBRE Portabilidad Cuotas",
-     "price": 499900,
-     "monthly": 54000,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-17-5g-256gb-lavender-70015392pob",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Claro",
      "plan": "Claro PLAN 1000 GIGAS LIBRE Portabilidad",
      "price": 978960,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-17-5g-256gb-lavender-70015392pob",
      "date": "2026-12-12"
     },
     {
-     "store": "Claro",
-     "plan": "Claro PLAN 500 GIGAS LIBRE Portabilidad",
-     "price": 978960,
-     "monthly": 0,
-     "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-17-5g-256gb-lavender-70015392pob",
+     "store": "Entel",
+     "plan": "Plan Libre con Roaming Portabilidad",
+     "price": 1059990,
+     "monthly": null,
+     "url": "https://miportal.entel.cl/personas/producto/prod2630049",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Movistar",
+     "plan": "Libre 900 (con cuota de arriendo)",
+     "price": 1069990,
+     "monthly": null,
+     "url": "https://ww2.movistar.cl/ofertas/linea-nueva/",
      "date": "2026-12-12"
     },
     {
      "store": "Claro",
-     "plan": "Claro PLAN 800 GIGAS LIBRE Portabilidad",
-     "price": 978960,
-     "monthly": 0,
+     "plan": "Claro Prepago",
+     "price": 1098990,
+     "monthly": null,
      "url": "https://tienda.clarochile.cl/catalogo/equiposclaro/iphone-17-5g-256gb-lavender-70015392pob",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "WOM",
+     "plan": "WOM Prepago",
+     "price": 1099200,
+     "monthly": null,
+     "url": "https://store.wom.cl/equipos/A3520/Apple-iPhone-17-5G-256GB",
      "date": "2026-12-12"
     }
    ],
@@ -1548,47 +1353,15 @@
      "store": "Entel",
      "plan": "Plan Libre con Roaming Pro",
      "price": 119990,
-     "monthly": 0,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2440055",
      "date": "2026-12-12"
     },
     {
      "store": "Entel",
-     "plan": "Plan 1000 Gigas Portabilidad",
-     "price": 119990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2440055",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan Libre con Roaming",
-     "price": 119990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2440055",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan Libre con Roaming Pro Portabilidad",
-     "price": 119990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2440055",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan 400 Gigas Portabilidad",
-     "price": 119990,
-     "monthly": 0,
-     "url": "https://miportal.entel.cl/personas/producto/prod2440055",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "plan": "Plan 1000 Gigas",
-     "price": 119990,
-     "monthly": 0,
+     "plan": "Entel Prepago",
+     "price": 199990,
+     "monthly": null,
      "url": "https://miportal.entel.cl/personas/producto/prod2440055",
      "date": "2026-12-12"
     }
@@ -1616,7 +1389,16 @@
      "date": "2026-12-12"
     }
    ],
-   "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSyBFO_WAbxLvHbt1QFRT_4D0pOo0FyHty1nXjVdRKnzNZN7L2h9R1eoiuRu6w_xejtoUloBCF5UeFXW1c7DrCGjW-llhROG2ZC728Aqhw"
+   "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSyBFO_WAbxLvHbt1QFRT_4D0pOo0FyHty1nXjVdRKnzNZN7L2h9R1eoiuRu6w_xejtoUloBCF5UeFXW1c7DrCGjW-llhROG2ZC728Aqhw",
+   "price_stats": {
+    "days": 1,
+    "since": "2026-12-12",
+    "today": 194990,
+    "min_30": 194990,
+    "min_90": 194990,
+    "min_all": 194990,
+    "signal": "sin_datos"
+   }
   },
   "r14c": {
    "name": "Xiaomi Redmi 14C 256GB",
