@@ -18,12 +18,6 @@
      "price": 212042,
      "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:543697160225477513,productid:7628972466992786883,headlineOfferDocid:12198712595781835779,imageDocid:5255983939079319314,rds:PC_9800894503606511347|PROD_PC_9800894503606511347,gpcid:9800894503606511347,mid:576462568013555676,pvt:hg&hl=es&gl=cl&udm=28",
      "date": "2026-12-12"
-    },
-    {
-     "store": "Entel",
-     "price": 219990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:1469725689961519857,productid:7793634314900860678,headlineOfferDocid:11567197193642625429,imageDocid:208625739413321138,rds:PC_1720436587522476372|PROD_PC_1720436587522476372,gpcid:17525312830161686849,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-12"
     }
    ],
    "img": "img/a26.png"
@@ -142,6 +136,12 @@
      "date": "2026-12-12"
     },
     {
+     "store": "Falabella",
+     "price": 399990,
+     "url": "https://www.falabella.com/falabella-cl/product/17765258/celular-redmi-note-17-pro-5g-256gb/17767411",
+     "date": "2026-12-12"
+    },
+    {
      "store": "Ripley",
      "price": 429990,
      "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-note-17-pro-5g-256gb-6gb-ram-50mp-68-2000413739090",
@@ -157,12 +157,6 @@
      "store": "Entel",
      "price": 504990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780049",
-     "date": "2026-12-12"
-    },
-    {
-     "store": "Falabella",
-     "price": 529990,
-     "url": "https://www.falabella.com/falabella-cl/product/17767412/celular-redmi-note-17-pro-max-5g-256gb-negro/17767412",
      "date": "2026-12-12"
     }
    ],
@@ -397,13 +391,151 @@
    "img": "img/s25p.png"
   },
   "i18pm": {
-   "img": "img/i18pm.png"
+   "img": "img/i18pm.png",
+   "offers": [
+    {
+     "store": "Hites",
+     "price": 1599990,
+     "url": "https://www.hites.com/iphone-18-pro-max-apple-5g-256-gb-burdeo-982581001.html",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 1599990,
+     "url": "https://www.mercadolibre.cl/p/MLC1077855480?pdp_filters=official_store%3Aall",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Falabella",
+     "price": 1619990,
+     "url": "https://www.falabella.com/falabella-cl/product/17776877/iphone-18-pro-max-256gb-burgundy/17776877",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Ripley",
+     "price": 1619990,
+     "url": "https://simple.ripley.cl/iphone-18-pro-max-256gb-48mp-69-2000412932492",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Lider",
+     "price": 1649990,
+     "url": "https://www.lider.cl/ip/iPhone-18-Pro-Max-256GB-Burgundy/00019595140956",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Paris",
+     "price": 1669990,
+     "url": "https://www.paris.cl/iphone-18-pro-max-256gb-burdeo-liberado-605592999.html",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Movistar",
+     "price": 1699990,
+     "url": "https://catalogo.movistar.cl/tienda/iphone-18-pro-max-256gb-borgona",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Entel",
+     "price": 1869990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2780063",
+     "date": "2026-12-12"
+    }
+   ]
   },
   "i18p": {
-   "img": "img/i18p.png"
+   "img": "img/i18p.png",
+   "offers": [
+    {
+     "store": "Hites",
+     "price": 1439990,
+     "url": "https://www.hites.com/iphone-18-pro-apple-5g-256-gb-negro-982572001.html",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 1459990,
+     "url": "https://www.mercadolibre.cl/p/MLC1077855486?pdp_filters=official_store%3Aall",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Falabella",
+     "price": 1469990,
+     "url": "https://www.falabella.com/falabella-cl/product/17776863/iphone-18-pro-256gb-black/17776863",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Ripley",
+     "price": 1499990,
+     "url": "https://simple.ripley.cl/iphone-18-pro-256gb-48mp-63-2000412932393",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Lider",
+     "price": 1499990,
+     "url": "https://www.lider.cl/ip/iPhone-18-Pro-256GB-Black/00019595141518",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Paris",
+     "price": 1539990,
+     "url": "https://www.paris.cl/iphone-18-pro-256gb-negro-liberado-605571999.html",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Movistar",
+     "price": 1549990,
+     "url": "https://catalogo.movistar.cl/tienda/iphone-18-pro-256gb-negro",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Entel",
+     "price": 1699990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2780062",
+     "date": "2026-12-12"
+    }
+   ]
   },
   "idu": {
-   "img": "img/idu.png"
+   "img": "img/idu.png",
+   "offers": [
+    {
+     "store": "MercadoLibre",
+     "price": 2449990,
+     "url": "https://www.mercadolibre.cl/p/MLC1077712453?pdp_filters=official_store%3Aall",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Falabella",
+     "price": 2499990,
+     "url": "https://www.falabella.com/falabella-cl/product/17776888/iphone-duo-256gb-night-sky/17776887",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Paris",
+     "price": 2499990,
+     "url": "https://www.paris.cl/iphone-duo-256gb-blanco-liberado-605627999.html",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Movistar",
+     "price": 2499990,
+     "url": "https://catalogo.movistar.cl/tienda/iphone-duo-256gb-5g-cielo-nocturno",
+     "date": "2026-12-12"
+    },
+    {
+     "store": "Entel",
+     "price": 2999990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2790058",
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  "s24fe": {
+   "img": "img/s24fe.png"
+  },
+  "a36": {
+   "img": "img/a36.png"
   }
  },
  "actualizado": "2026-12-12",
@@ -426,6 +558,8 @@
   "pm8": 1,
   "i17": 1,
   "s26p": 1,
-  "s25p": 1
+  "s25p": 1,
+  "s24fe": 1,
+  "a36": 1
  }
 }
