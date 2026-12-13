@@ -4,8 +4,8 @@
    "offers": [
     {
      "store": "MercadoLibre",
-     "price": 479990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=POCO X8 Pro 256GB&prds=catalogid:11022189925754927075,productid:211746327407559234,headlineOfferDocid:7250882463169594226,imageDocid:11163039544939951860,gpcid:4115943862442150953,mid:576462917000145773,pvt:hg&hl=es&gl=cl&udm=28",
+     "price": 536679,
+     "url": "https://www.google.cl/search?ibp=oshop&q=POCO X8 Pro 256GB&prds=catalogid:1163159993727981368,productid:3714499187164482612,headlineOfferDocid:7049714732537637414,imageDocid:6956590016470723143,rds:PC_3060021848644428111|PROD_PC_3060021848644428111,gpcid:3060021848644428111,mid:576462898570983759,pvt:hg&hl=es&gl=cl&udm=28",
      "date": "2026-12-13"
     }
    ],
@@ -16,13 +16,13 @@
     {
      "store": "MercadoLibre",
      "price": 212042,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:543697160225477513,productid:7628972466992786883,headlineOfferDocid:12198712595781835779,imageDocid:5255983939079319314,rds:PC_9800894503606511347|PROD_PC_9800894503606511347,gpcid:9800894503606511347,mid:576462568013555676,pvt:hg&hl=es&gl=cl&udm=28",
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=productid:12198712595781835779,headlineOfferDocid:12198712595781835779,imageDocid:5255983939079319314,rds:PC_9800894503606511347|PROD_PC_9800894503606511347,pvt:hg&hl=es&gl=cl&udm=28",
      "date": "2026-12-13"
     },
     {
      "store": "Entel",
      "price": 219990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:9509006337866753995,productid:6034546499648864220,headlineOfferDocid:11567197193642625429,imageDocid:13974032264700769,rds:PC_17525312830161686849|PROD_PC_17525312830161686849,gpcid:17525312830161686849,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:1469725689961519857,productid:7793634314900860678,headlineOfferDocid:11567197193642625429,imageDocid:208625739413321138,rds:PC_1720436587522476372|PROD_PC_1720436587522476372,gpcid:17525312830161686849,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
      "date": "2026-12-13"
     }
    ],
@@ -30,12 +30,6 @@
   },
   "a57": {
    "offers": [
-    {
-     "store": "MercadoLibre",
-     "price": 399990,
-     "url": "https://www.mercadolibre.cl/p/MLC78749054?pdp_filters=official_store%3Aall",
-     "date": "2026-12-13"
-    },
     {
      "store": "Movistar",
      "price": 429990,
@@ -52,6 +46,12 @@
      "store": "Falabella",
      "price": 509990,
      "url": "https://www.falabella.com/falabella-cl/product/17684254/celular-samsung-galaxy-a57-256gb/17684254",
+     "date": "2026-12-13"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 521961,
+     "url": "https://www.mercadolibre.cl/p/MLC78749054?pdp_filters=official_store%3Aall",
      "date": "2026-12-13"
     },
     {
@@ -162,7 +162,7 @@
     {
      "store": "Entel",
      "price": 504990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2780049",
+     "url": "https://miportal.entel.cl/personas/producto/prod2780048",
      "date": "2026-12-13"
     }
    ],
@@ -170,12 +170,6 @@
   },
   "s25u": {
    "offers": [
-    {
-     "store": "Lider",
-     "price": 849990,
-     "url": "https://www.lider.cl/ip/Smartphone-Galaxy-S25-Ultra-5G-256GB-Negro/00880609587222",
-     "date": "2026-12-13"
-    },
     {
      "store": "Movistar",
      "price": 879990,
@@ -235,15 +229,15 @@
    "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSpr0jJzJaFMqLEjxhh6kby8QrsS5luPFSI4p66KKmOC-j0N58rFuNfjCrWehoB8y3GMwoyEQXEcUN2oxwem6IaAvXX-XbXBQ-kBIq-i2O7F-wrG7UTuo3XYg",
    "offers": [
     {
-     "store": "MercadoLibre",
-     "price": 1364848,
-     "url": "https://www.mercadolibre.cl/p/MLC65503970?pdp_filters=official_store%3Aall",
-     "date": "2026-12-13"
-    },
-    {
      "store": "Movistar",
      "price": 1399990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-s26-ultra-5g-512gb-negro",
+     "date": "2026-12-13"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 1495431,
+     "url": "https://www.mercadolibre.cl/p/MLC65503970?pdp_filters=official_store%3Aall",
      "date": "2026-12-13"
     },
     {
@@ -412,15 +406,15 @@
      "date": "2026-12-13"
     },
     {
-     "store": "Falabella",
-     "price": 1619990,
-     "url": "https://www.falabella.com/falabella-cl/product/17776877/iphone-18-pro-max-256gb-burgundy/17776877",
-     "date": "2026-12-13"
-    },
-    {
      "store": "Ripley",
      "price": 1619990,
      "url": "https://simple.ripley.cl/iphone-18-pro-max-256gb-48mp-69-2000412932492",
+     "date": "2026-12-13"
+    },
+    {
+     "store": "Falabella",
+     "price": 1619990,
+     "url": "https://www.falabella.com/falabella-cl/product/17776877/iphone-18-pro-max-256gb-burgundy/17776875",
      "date": "2026-12-13"
     },
     {
@@ -548,6 +542,15 @@
   },
   "e70": {
    "img": "img/e70.png"
+  },
+  "g86p": {
+   "img": "img/g86p.png"
+  },
+  "g56": {
+   "img": "img/g56.png"
+  },
+  "rn15": {
+   "img": "img/rn15.png"
   }
  },
  "actualizado": "2026-12-13",
@@ -574,6 +577,8 @@
   "s24fe": 1,
   "a36": 1,
   "a17": 1,
-  "e70": 1
+  "e70": 1,
+  "g86p": 1,
+  "g56": 1
  }
 }
