@@ -73,6 +73,8 @@ MODELOS = {
     "a07":   {"q": "Samsung Galaxy A07 5G", "debe": ["a07"], "no": ["lte", "4g"], "solo_img": True},
     "i18pm": {"manual": True, "q": "iPhone 18 Pro Max", "debe": ["18 pro max"]},
     "i18p":  {"manual": True, "q": "iPhone 18 Pro", "debe": ["18 pro"], "no": ["max"]},
+    "hm80p": {"st": "mate 80 pro", "q": "Huawei Mate 80 Pro", "debe": ["mate 80 pro"], "no": ["max", "rs", "porsche"]},
+    "hp80p": {"st": "pura 80 pro", "q": "Huawei Pura 80 Pro", "debe": ["pura 80 pro"], "no": ["+", "plus", "ultra"]},
     "s26fe": {"q": "Samsung Galaxy S26 FE", "debe": ["s26 fe"], "solo_img": True},
     "a37":   {"q": "Samsung Galaxy A37 5G", "debe": ["a37"], "solo_img": True},
     "x17tp": {"q": "Xiaomi 17T Pro", "debe": ["17t pro"], "solo_img": True},
