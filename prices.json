@@ -629,6 +629,50 @@
   },
   "e50p": {
    "img": "img/e50p.png"
+  },
+  "g86": {
+   "img": "img/g86.png"
+  },
+  "a07": {
+   "img": "img/a07.png"
+  },
+  "hm80p": {
+   "offers": [
+    {
+     "store": "Falabella",
+     "price": 999990,
+     "url": "https://www.falabella.com/falabella-cl/product/17687720/celular-huawei-mate-80-pro-512gb-negro/17687720",
+     "date": "2026-12-14"
+    },
+    {
+     "store": "Ripley",
+     "price": 999990,
+     "url": "https://simple.ripley.cl/smartphone-huawei-mate-80-pro-512gb-16gb-ram-50mp-67-2000410411982",
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  "hp80p": {
+   "offers": [
+    {
+     "store": "Paris",
+     "price": 749990,
+     "url": "https://www.paris.cl/smartphone-pura-80-pro-12gb-ram-512gb-68-rojo-liberado-374034999.html",
+     "date": "2026-12-14"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 759990,
+     "url": "https://www.mercadolibre.cl/p/MLC53469209?pdp_filters=official_store%3Aall",
+     "date": "2026-12-14"
+    },
+    {
+     "store": "Falabella",
+     "price": 799990,
+     "url": "https://www.falabella.com/falabella-cl/product/17548856/Celular-Huawei-Pura-80-Pro-512GB/17548856",
+     "date": "2026-12-14"
+    }
+   ]
   }
  },
  "actualizado": "2026-12-14",
@@ -657,6 +701,8 @@
   "g86p": 1,
   "g56": 1,
   "e60": 1,
-  "e50p": 1
+  "e50p": 1,
+  "g86": 1,
+  "a07": 1
  }
 }
