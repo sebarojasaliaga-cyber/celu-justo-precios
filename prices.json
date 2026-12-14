@@ -650,7 +650,8 @@
      "url": "https://simple.ripley.cl/smartphone-huawei-mate-80-pro-512gb-16gb-ram-50mp-67-2000410411982",
      "date": "2026-12-14"
     }
-   ]
+   ],
+   "img": "img/hm80p.png"
   },
   "hp80p": {
    "offers": [
@@ -672,7 +673,11 @@
      "url": "https://www.falabella.com/falabella-cl/product/17548856/Celular-Huawei-Pura-80-Pro-512GB/17548856",
      "date": "2026-12-14"
     }
-   ]
+   ],
+   "img": "img/hp80p.png"
+  },
+  "s26p": {
+   "img": "img/s26p.png"
   }
  },
  "actualizado": "2026-12-14",
