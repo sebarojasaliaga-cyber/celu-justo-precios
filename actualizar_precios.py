@@ -53,11 +53,11 @@ MODELOS = {
     "i16":   {"q": "iPhone 16", "debe": ["iphone 16"], "no": ["pro", "plus", "16e"], "solo_img": True},
     "i16e":  {"q": "iPhone 16e", "debe": ["16e"], "solo_img": True},
     "i15":   {"q": "iPhone 15", "debe": ["iphone 15"], "no": ["pro", "plus"], "solo_img": True},
-    "s26p":  {"q": "Samsung Galaxy S26+", "debe": ["s26+"], "no": ["ultra", "fe"], "solo_img": True},
+    "s26p":  {"sin_foto": True, "q": "Samsung Galaxy S26+", "debe": ["s26+"], "no": ["ultra", "fe"], "solo_img": True},
     "s26":   {"q": "Samsung Galaxy S26", "debe": ["s26"], "no": ["ultra", "fe", "+", "plus"], "solo_img": True},
     "s25p":  {"q": "Samsung Galaxy S25+", "debe": ["s25+"], "no": ["ultra", "fe"], "solo_img": True},
     "s25":   {"q": "Samsung Galaxy S25", "debe": ["s25"], "no": ["ultra", "fe", "+", "plus"], "solo_img": True},
-    "s24fe": {"q": "Samsung Galaxy S24 FE", "debe": ["s24 fe"], "solo_img": True},
+    "s24fe": {"sin_foto": True, "q": "Samsung Galaxy S24 FE", "debe": ["s24 fe"], "solo_img": True},
     "s24":   {"q": "Samsung Galaxy S24", "debe": ["s24"], "no": ["ultra", "fe", "+", "plus"], "solo_img": True},
     "a36":   {"q": "Samsung Galaxy A36 5G", "debe": ["a36"], "solo_img": True},
     "a17":   {"q": "Samsung Galaxy A17 5G", "debe": ["a17"], "no": ["lte", "4g"], "solo_img": True},
@@ -458,7 +458,7 @@ def main():
             entrada["offers"] = lista
         elif not m.get("solo_img"):
             sin_precio.append(pid)
-        if foto and not str(entrada.get("img") or "").startswith("img/"):
+        if foto and not m.get("sin_foto") and not str(entrada.get("img") or "").startswith("img/"):
             for u in foto:
                 loc = foto_local(u, pid)
                 if loc:
@@ -517,7 +517,7 @@ def main():
         def sin_buena(p):
             im = salida["phones"].get(p, {}).get("img")
             return not im or not str(im).startswith("img/")
-        faltan = [p for p in MODELOS if sin_buena(p) and intentos.get(p, 0) < 2]
+        faltan = [p for p in MODELOS if sin_buena(p) and intentos.get(p, 0) < 2 and not MODELOS[p].get("sin_foto")]
         faltan.sort(key=lambda p: bool(salida["phones"].get(p, {}).get("img")))  # primero los que no tienen ninguna
         for pid in faltan[:max(0, POR_DIA - gastadas)]:
             m = MODELOS[pid]
