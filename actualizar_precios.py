@@ -27,15 +27,15 @@ ARCHIVO = "prices.json"
 # id de la app: búsqueda, palabras obligatorias en el título, almacenamiento, precio de referencia
 MODELOS = {
     "a26":   {"manual": True, "st": "galaxy a26", "q": "Samsung Galaxy A26 5G 128GB",        "debe": ["a26"],          "gb": "128",  "ref": 179900},
-    "ef60":  {"st": "edge 60 fusion", "q": "Motorola Edge 60 Fusion 256GB",      "debe": ["edge 60 fusion"], "gb": "256", "ref": 199990},
+    "ef60":  {"manual": True, "st": "edge 60 fusion", "q": "Motorola Edge 60 Fusion 256GB",      "debe": ["edge 60 fusion"], "gb": "256", "ref": 199990},
     "rn14p": {"manual": True, "st": "redmi note 14 pro", "q": "Xiaomi Redmi Note 14 Pro 5G 256GB",  "debe": ["note 14 pro"],  "gb": "256",  "ref": 283990, "no": ["pro+", "pro 4g"]},
     "rn17p": {"st": "redmi note 17 pro", "q": "Xiaomi Redmi Note 17 Pro 5G 256GB",  "debe": ["note 17 pro"],  "gb": "256",  "ref": 379990, "no": ["pro+", "pro 4g"]},
     "x7p":   {"st": "poco x7 pro", "q": "POCO X7 Pro 256GB",                  "debe": ["x7 pro"],       "gb": "256",  "ref": 409990},
     "s25fe": {"st": "galaxy s25 fe", "q": "Samsung Galaxy S25 FE 5G 256GB",     "debe": ["s25 fe"],       "gb": "256",  "ref": 448800},
     "x8p":   {"manual": True, "st": "poco x8 pro", "q": "POCO X8 Pro 256GB",                  "debe": ["x8 pro"],       "gb": "256",  "ref": 449990},
-    "a57":   {"st": "galaxy a57", "q": "Samsung Galaxy A57 5G 256GB",        "debe": ["a57"],          "gb": "256",  "ref": 479990},
-    "s25u":  {"st": "galaxy s25 ultra", "q": "Samsung Galaxy S25 Ultra 256GB",     "debe": ["s25", "ultra"], "gb": "256",  "ref": 769990},
-    "s26u":  {"st": "galaxy s26 ultra", "q": "Samsung Galaxy S26 Ultra 512GB",     "debe": ["s26", "ultra"], "gb": "512",  "ref": 1399990},
+    "a57":   {"manual": True, "st": "galaxy a57", "q": "Samsung Galaxy A57 5G 256GB",        "debe": ["a57"],          "gb": "256",  "ref": 479990},
+    "s25u":  {"manual": True, "st": "galaxy s25 ultra", "q": "Samsung Galaxy S25 Ultra 256GB",     "debe": ["s25", "ultra"], "gb": "256",  "ref": 769990},
+    "s26u":  {"manual": True, "st": "galaxy s26 ultra", "q": "Samsung Galaxy S26 Ultra 512GB",     "debe": ["s26", "ultra"], "gb": "512",  "ref": 1399990},
     "x17u":  {"manual": True, "st": "xiaomi 17 ultra", "q": "Xiaomi 17 Ultra 512GB",              "debe": ["17 ultra"],     "gb": "512",  "ref": 1299990},
     # Solo para traer la foto (su precio viene de MSF Sale, no de este script)
     "p11p":  {"manual": True, "st": "pixel 11 pro", "q": "Google Pixel 11 Pro",               "debe": ["pixel 11 pro"], "no": ["xl", "fold"], "solo_img": True},
