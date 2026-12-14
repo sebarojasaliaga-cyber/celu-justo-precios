@@ -107,7 +107,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTUo8AP6D3v6KRe8JE0FqE60DxfRQqwk35a1iUKkP2vg7AlHUvSM3oxOxZJvPpinioqbgNWureqHKpcstAYnw6fJrUQDhRoNyaToJpUsG4cqPGMazmK0pIy"
+   "img": "img/rn14p.png"
   },
   "rn17p": {
    "offers": [
@@ -249,7 +249,7 @@
    ]
   },
   "x17u": {
-   "img": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSwgGB5pWZ7SqzQI5kpIt9LtGa77bvBql_sFtGcrnCKYT4p2hjKp4hS91e7VtlEPqTHE8u0u3eqsH-Ro3REnwaxerDthWBC1ftGMCqC3Yciu30xBPxaiBUX",
+   "img": "img/x17u.png",
    "offers": [
     {
      "store": "Ripley",
@@ -328,7 +328,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSBbLi0Gb1lSHqA8Avwv5d7_hjDjWaQVer5VJ4rtVhV4WwVO3Bw92IRv_DvjgwlN5da9Zc_l2waIRae3MZUFN3esA0vVibReFFFyKmTT7hqKH98t0vav1NO"
+   "img": "img/x17.png"
   },
   "fx10": {
    "img": "img/fx10.png"
@@ -711,6 +711,30 @@
   },
   "s26fe": {
    "img": "img/s26fe.png"
+  },
+  "pm8p": {
+   "img": "img/pm8p.png"
+  },
+  "rn15p": {
+   "img": "img/rn15p.png"
+  },
+  "rn15pp": {
+   "img": "img/rn15pp.png"
+  },
+  "x15t": {
+   "img": "img/x15t.png"
+  },
+  "x15tp": {
+   "img": "img/x15tp.png"
+  },
+  "x17t": {
+   "img": "img/x17t.png"
+  },
+  "x17tp": {
+   "img": "img/x17tp.png"
+  },
+  "r15": {
+   "img": "img/r15.png"
   }
  },
  "actualizado": "2026-12-14",
