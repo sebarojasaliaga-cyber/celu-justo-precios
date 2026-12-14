@@ -47,7 +47,7 @@ MODELOS = {
     # Modelos extra (solo foto; su precio viene de tiendas leídas a mano). Sin "st": no se consultan en SoloTodo
     "idu":   {"manual": True, "plegable": True, "st": "iphone duo", "q": "iPhone Duo 256GB", "debe": ["duo"], "gb": "256", "ref": 2499990},
     "i17pm": {"q": "iPhone 17 Pro Max", "debe": ["17 pro max"]},
-    "i17p":  {"q": "iPhone 17 Pro", "debe": ["17 pro"], "no": ["max"]},
+    "i17p":  {"manual": True, "q": "iPhone 17 Pro", "debe": ["17 pro"], "no": ["max"]},
     "i17":   {"manual": True, "q": "iPhone 17", "debe": ["iphone 17"], "no": ["pro", "air", "17e"], "solo_img": True},
     "iair":  {"q": "iPhone Air", "debe": ["iphone air"], "solo_img": True},
     "i16":   {"q": "iPhone 16", "debe": ["iphone 16"], "no": ["pro", "plus", "16e"], "solo_img": True},
