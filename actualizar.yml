@@ -8,6 +8,9 @@ on:
 permissions:
   contents: write
 
+env:
+  TZ: America/Santiago   # fechas en hora de Chile
+
 jobs:
   precios:
     runs-on: ubuntu-latest
