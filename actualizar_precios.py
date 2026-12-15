@@ -401,6 +401,22 @@ def productos_solotodo(m):
     return list(vistos.values())
 
 
+DESCONOCIDAS = {}  # store_id -> modelos nuevos y disponibles que vende una tienda que no está en TIENDAS_SOLOTODO
+
+
+def tiendas_desconocidas():
+    """Muestra en el registro las tiendas fuera de la lista que venden algún modelo, con su nombre en SoloTodo."""
+    if not DESCONOCIDAS:
+        return
+    print("Tiendas que no están en la lista (revisar si agregarlas a TIENDAS_SOLOTODO):")
+    for sid, d in sorted(DESCONOCIDAS.items(), key=lambda x: -len(x[1]["modelos"])):
+        try:
+            nombre = st_get(f"/stores/{sid}/", {}).get("name", "?")
+        except Exception:
+            nombre = "?"
+        print(f"  TIENDA {sid} = {nombre}: {len(d['modelos'])} modelos, ej. {', '.join(sorted(d['modelos'])[:4])} | {d['ejemplo'][:90]}")
+
+
 def ofertas_solotodo(m, hoy):
     """Devuelve (ofertas, foto) del modelo según SoloTodo. Una oferta por tienda, la más barata."""
     productos = productos_solotodo(m)
@@ -414,7 +430,14 @@ def ofertas_solotodo(m, hoy):
             for e in res.get("entities", []):
                 tienda = TIENDAS_SOLOTODO.get(e.get("store_id"))
                 reg = e.get("active_registry") or {}
-                if not tienda or e.get("condition") != NUEVO or e.get("is_visible") is False:
+                if not tienda:  # tienda fuera de la lista: se anota para revisarla (ver tiendas_desconocidas)
+                    if e.get("condition") == NUEVO and reg.get("is_available") and not e.get("cell_plan_name") \
+                            and not reg.get("cell_monthly_payment"):
+                        d = DESCONOCIDAS.setdefault(e.get("store_id"), {"modelos": set(), "ejemplo": ""})
+                        d["modelos"].add(m.get("q", ""))
+                        d["ejemplo"] = d["ejemplo"] or (e.get("external_url") or "")
+                    continue
+                if e.get("condition") != NUEVO or e.get("is_visible") is False:
                     continue
                 if e.get("cell_plan_name") or reg.get("cell_monthly_payment") or not reg.get("is_available"):
                     continue
@@ -594,6 +617,7 @@ def main():
             if img:
                 salida["phones"].setdefault(pid, {})["img"] = img
 
+    tiendas_desconocidas()
     salida["phones"] = {k: v for k, v in salida["phones"].items() if v}
     salida["actualizado"] = hoy.isoformat()
     guardar_historial(salida, hoy)
