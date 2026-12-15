@@ -355,6 +355,10 @@ TIENDAS_SOLOTODO = {
     38: "Entel", 181: "Entel", 37: "Movistar", 167: "Movistar",
     61: "Claro", 176: "Claro", 85: "WOM",
     260: "MercadoLibre", 12: "PC Factory", 86: "SP Digital",
+    8015: "ABC",
+    # Tiendas oficiales de las marcas (agregadas el 14 de diciembre de 2026)
+    223: "Samsung", 225: "Samsung (Mercado Libre)", 6365: "Apple", 8411: "Xiaomi",
+    281: "Huawei", 3362: "Motorola",
 }
 NUEVO = "https://schema.org/NewCondition"
 PAUSA = 1.0  # segundos entre consultas, para no cargar el servidor de SoloTodo

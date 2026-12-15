@@ -1858,7 +1858,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='7.5';
+const VERSION='7.6';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2071,7 +2071,7 @@ function applyPrices(data){
    dejó el script). Mismas reglas que el script: equipo nuevo, disponible, sin plan, en tiendas conocidas.
    Si falla (sin internet, o el navegador lo bloquea en la web), se queda el precio del archivo. */
 const hoyLocal=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const ST_TIENDAS={9:'Falabella',11:'Paris',18:'Ripley',43:'Lider',87:'Hites',30:'ABC',5:'La Polar',170:'Tottus',67:'Sodimac',38:'Entel',181:'Entel',37:'Movistar',167:'Movistar',61:'Claro',176:'Claro',85:'WOM',260:'MercadoLibre',12:'PC Factory',86:'SP Digital'};
+const ST_TIENDAS={9:'Falabella',11:'Paris',18:'Ripley',43:'Lider',87:'Hites',30:'ABC',5:'La Polar',170:'Tottus',67:'Sodimac',38:'Entel',181:'Entel',37:'Movistar',167:'Movistar',61:'Claro',176:'Claro',85:'WOM',260:'MercadoLibre',12:'PC Factory',86:'SP Digital',8015:'ABC',223:'Samsung',225:'Samsung (Mercado Libre)',6365:'Apple',8411:'Xiaomi',281:'Huawei',3362:'Motorola'};
 const LIVE={};
 function stJSON(url){
   const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.CapacitorHttp;
