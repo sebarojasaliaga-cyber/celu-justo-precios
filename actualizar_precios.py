@@ -70,7 +70,7 @@ MODELOS = {
     "g56":   {"manual": True, "q": "Motorola Moto G56 5G", "debe": ["g56"], "solo_img": True},
     "e60":   {"manual": True, "q": "Motorola Edge 60", "debe": ["edge 60"], "no": ["fusion", "pro"], "solo_img": True},
     "e50p":  {"q": "Motorola Edge 50 Pro", "debe": ["edge 50 pro"], "solo_img": True},
-    "e50":   {"q": "Motorola Edge 50", "debe": ["edge 50"], "no": ["pro", "fusion", "neo", "ultra"], "solo_img": True},
+    "e50":   {"manual": True, "q": "Motorola Edge 50", "debe": ["edge 50"], "no": ["pro", "fusion", "neo", "ultra"], "solo_img": True},
     "g86":   {"q": "Motorola Moto G86 5G", "debe": ["g86"], "no": ["power"], "solo_img": True},
     "g35":   {"q": "Motorola Moto G35 5G", "debe": ["g35"], "solo_img": True},
     "g06":   {"q": "Motorola Moto G06", "debe": ["g06"], "no": ["power"], "solo_img": True},
