@@ -443,11 +443,23 @@ def tiendas_desconocidas():
         print(f"  TIENDA {sid} = {nombre}: {len(d['modelos'])} modelos, ej. {', '.join(sorted(d['modelos'])[:4])} | {d['ejemplo'][:90]}")
 
 
+def color_de(nombre):
+    """Color desde el nombre de SoloTodo, p. ej. «Samsung Galaxy S26 (256 GB / 12 GB / Navy)» -> «Navy»."""
+    m = re.search(r"\(([^()]*)\)\s*$", nombre or "")
+    if not m:
+        return None
+    partes = [x.strip() for x in m.group(1).split("/")]
+    partes = [x for x in partes if x and not re.search(r"\d\s*(gb|tb)\b|^\d", x, re.I) and not re.search(r"\b(5g|4g|lte|dual sim|esim)\b", x, re.I)]
+    return partes[-1] if partes else None
+
+
 def ofertas_solotodo(m, hoy):
-    """Devuelve (ofertas, foto) del modelo según SoloTodo. Una oferta por tienda, la más barata."""
+    """Devuelve (ofertas, foto, ids, colores) del modelo según SoloTodo. Una oferta por tienda, la más barata.
+    colores: los colores que hoy están a la venta nuevos en alguna tienda de la lista."""
     productos = productos_solotodo(m)
     foto = list(dict.fromkeys(p["picture_url"] for p in productos if p.get("picture_url")))[:6]  # una por color
     por_tienda = {}
+    colores = {}
     for prod in productos:
         data = st_get("/products/available_entities/", {"ids": prod["id"]})
         for res in data.get("results", []):
@@ -473,11 +485,14 @@ def ofertas_solotodo(m, hoy):
                     continue
                 if not rango_ok(precio, m):
                     continue
+                c = color_de(prod.get("name"))
+                if c:
+                    colores.setdefault(c.lower(), c)
                 if tienda not in por_tienda or precio < por_tienda[tienda]["price"]:
                     por_tienda[tienda] = {"store": tienda, "price": precio,
                                           "url": e.get("external_url") or "", "date": hoy}
     ids = sorted(p["id"] for p in productos)
-    return sorted(por_tienda.values(), key=lambda o: o["price"]), foto, ids
+    return sorted(por_tienda.values(), key=lambda o: o["price"]), foto, ids, sorted(colores.values())
 
 
 # ---------------------------------------------------------------- historial
@@ -542,7 +557,9 @@ def main():
     for pid, m in MODELOS.items():
         entrada = salida["phones"].setdefault(pid, {})
         try:
-            lista, foto, ids = ofertas_solotodo(m, hoy.isoformat())
+            lista, foto, ids, colores = ofertas_solotodo(m, hoy.isoformat())
+            if colores:
+                entrada["colores"] = colores
             if ids:  # la app usa estos números para pedir el precio en vivo al abrir la ficha
                 entrada["st_ids"] = ids
             entrada["stock"] = bool(lista)

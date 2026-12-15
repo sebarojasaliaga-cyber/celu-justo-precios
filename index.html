@@ -845,6 +845,10 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .live{font-size:12.5px; color:var(--muted); margin:4px 0 0}
 .live.on{color:#1f9d55; font-weight:600}
 .live.warn{color:var(--warn)}
+
+.cols{display:flex; flex-wrap:wrap; gap:8px}
+.col{display:inline-flex; align-items:center; gap:7px; padding:6px 12px 6px 8px; border:1px solid var(--line); border-radius:999px; font-size:14px; background:var(--surface)}
+.col i{width:16px; height:16px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.15); flex:none}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1662,9 +1666,9 @@ const QUESTIONS=[
  {id:'juegos',type:'single',title:'¿Cuánto juegas?',help:'Define cuánta potencia necesitas.',options:[
    {v:'no',t:'No juego'},{v:'casual',t:'Juegos livianos',d:'Candy Crush, cartas, puzzles'},
    {v:'pesado',t:'Juegos exigentes',d:'Free Fire, Genshin, Call of Duty'}]},
- {id:'camara',type:'single',title:'¿Qué fotos sacas?',help:'De día casi todos andan bien; de noche y con zoom está la diferencia.',options:[
-   {v:'poco',t:'Pocas fotos',d:'Una que otra, de día'},{v:'normal',t:'De día, de todo un poco'},
-   {v:'mucho',t:'De noche, con zoom o video',d:'Carretes, conciertos, niños que no se quedan quietos'}]},
+ {id:'camara',type:'single',title:'¿Qué tan importante es la cámara para ti?',help:'De día casi todos andan bien; de noche y con zoom está la diferencia.',options:[
+   {v:'poco',t:'Poco importante',d:'Una que otra foto, de día'},{v:'normal',t:'Importante',d:'Que las fotos del día a día salgan bien'},
+   {v:'mucho',t:'Muy importante',d:'Fotos de noche, con zoom o video: carretes, conciertos, niños'}]},
  {id:'anios',type:'single',title:'¿Cuántos años piensas usarlo?',help:'Así vemos si sus actualizaciones te alcanzan.',options:[
    {v:'2',t:'2 años',d:'Lo cambio seguido'},{v:'3',t:'3 años'},{v:'5',t:'5 años o más',d:'Que me dure bastante'}]},
  {id:'tamano',type:'single',title:'¿Qué tamaño prefieres?',options:[
@@ -1867,7 +1871,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='7.8';
+const VERSION='7.9';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2070,6 +2074,7 @@ function applyPrices(data){
     const d=data.phones[p.id];if(!d)return;
     if(typeof d.stock==='boolean'){p.stock=d.stock;p.revisado=d.revisado||data.actualizado||null}
     if(Array.isArray(d.st_ids)&&d.st_ids.length)p.stIds=d.st_ids;
+    if(Array.isArray(d.colores)&&d.colores.length)p.colores=d.colores.map(String);
     if(Array.isArray(d.offers)&&d.offers.length)p.desde=!!d.desde;
     if(Array.isArray(d.offers)){
       const ok=d.offers.filter(o=>o&&o.store&&+o.price>0).map(o=>({store:String(o.store),price:+o.price,url:o.url||'',date:o.date||data.actualizado||p.date}));
@@ -2118,6 +2123,16 @@ function liveNote(p){
   if(L&&L.busy)return '<p class="live">Consultando precio actual…</p>';
   if(L&&L.ok)return L.n?'<p class="live on">● Precio en vivo de SoloTodo</p>':'<p class="live warn">Hoy no aparece a la venta nuevo en tiendas chilenas</p>';
   return '';
+}
+/* Colores: el nombre viene de la tienda (en inglés o español); el punto de color se adivina por palabras clave. */
+const COLMAP=[[/negr|black|graphite|grafito|onyx|midnight|medianoche|obsidian|carb[oó]n|phantom|shadow/i,'#1d1d1f'],[/blanc|white|silver|plat|glacier|cloud|nieve|starlight|blanco/i,'#f4f4f6'],
+ [/azul|blue|navy|sky|cielo|ocean|oc[eé]ano|teal|cyan|celeste|ice/i,'#3d6fb6'],[/verde|green|mint|menta|oliva|olive|jade|sage|lima/i,'#4f9d69'],[/rosa|pink|coral|peach|durazno|rose/i,'#f0b3c4'],
+ [/morad|violet|lavand|purple|lila|lilac|lavender/i,'#9b87c9'],[/dorad|gold|oro|beige|cream|crema|champ|sand|arena|titanio desierto|desert/i,'#d6bf8e'],[/naranj|orange|cobre|copper/i,'#ee8a3b'],
+ [/roj|red|burgund|vino|ruby|cereza|bord/i,'#9e2b35'],[/gris|gray|grey|titan|plomo|space/i,'#8e8e93'],[/amarill|yellow/i,'#f2d14b'],[/caf[eé]|brown|marr[oó]n|chocolate|mocha/i,'#7a5a43']];
+const colHex=n=>{for(const [re,h] of COLMAP)if(re.test(n))return h;return '#c7c7cc'};
+function coloresHtml(p){
+  if(!p.colores||!p.colores.length)return '';
+  return `<section class="dc"><h3>Colores disponibles</h3><div class="cols">${p.colores.map(c=>`<span class="col"><i style="background:${colHex(c)}"></i>${esc(c)}</span>`).join('')}</div><p class="sub cap">Colores a la venta hoy en tiendas chilenas, según SoloTodo. Confirma en la tienda.</p></section>`;
 }
 function loadPrices(){
   loadHist();
@@ -2471,6 +2486,7 @@ function detail(){
   </section>
   ${warn?`<div class="meta" style="margin:10px 0 0">${warn}</div>`:''}
   <section class="dc"><h3>Datos clave</h3>${specBoard(p)}</section>
+  ${coloresHtml(p)}
   <section class="dc"><h3>Lo bueno y lo malo</h3>
     <div class="pc"><div class="up"><h4>Lo bueno</h4><ul>${good.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>${bad.length?`<div class="down"><h4>Lo malo</h4><ul>${bad.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></section>
   <section class="dc"><h3>Puntajes</h3>${rows}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ${p.est?'Este modelo es estimado por su ficha técnica.':''}</p></section>
