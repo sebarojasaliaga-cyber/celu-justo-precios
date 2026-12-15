@@ -641,7 +641,7 @@ body.onlogin::before{display:none}
 .cact{display:flex; align-items:center; justify-content:space-between; gap:8px}
 .cact .btn.link{min-height:36px; padding:0 4px}
 .dh{position:relative; display:grid; grid-template-columns:38% 1fr; gap:14px; align-items:center; padding:18px 16px; border-radius:28px; color:#fff; background:linear-gradient(150deg,#2F3BD6 0%,#4A3BD0 55%,#6B3FD0 100%); box-shadow:0 10px 30px rgba(59,59,217,.28); margin-bottom:12px}
-.dph{background:#fff; border-radius:22px; padding:6px; box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.dph{background:var(--tile,#F2F2F4); border-radius:22px; padding:6px; box-shadow:none}
 .dph .thumb{width:100%!important; height:auto!important; aspect-ratio:3/4!important; max-width:none!important; background:none!important; border:0!important; box-shadow:none!important}
 .dph .thumb img,.dph .thumb svg{width:100%!important; height:100%!important; object-fit:contain!important}
 .dinfo{min-width:0; padding-right:2px}
@@ -691,7 +691,7 @@ body:has(.dh){padding-bottom:84px}
 .dinfo h1,.dpr{color:var(--fg)!important}
 .dbr{color:var(--muted)!important; opacity:1!important}
 .dst a{color:var(--accent)!important}
-.dph{box-shadow:0 4px 14px rgba(10,27,51,.12)!important}
+.dph{box-shadow:none!important}
 .dbadge{background:var(--surface)!important; border:1px solid var(--line)}
 .dbadge span{color:var(--muted)!important}
 
@@ -1097,12 +1097,12 @@ const PHONES=[
  {id:'a07',name:'Samsung Galaxy A07 5G',year:2026,price:167992,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP54',upd:6,bat:8.0,rend:3.6,cam:4.0,pan:5.1,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 6.000 mAh; GSMArena no trae prueba de autonomía: se estima por capacidad.',rendt:'Estimado: Dimensity 6300 (GSMArena no trae benchmarks): estimado por la categoría del chip.',cam:'Estimado: 50 MP principal (sin OIS) + sensor de apoyo. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" PLS LCD 120 Hz, 650 nits típicos.',act:'Samsung promete hasta 6 años de Android.'}},
- {id:'i18pm',name:'iPhone 18 Pro Max',year:2026,price:1599990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.9,ip:'IP68',upd:6,bat:8.6,rend:9.7,cam:9.2,pan:9.3,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.391 mAh (Notebookcheck); sin prueba de autonomía todavía: se estima por capacidad respecto al 17 Pro Max (53 h con 4.823 mAh).',rendt:'Estimado: chip A20 Pro (sin benchmarks todavía): estimado por ser la generación siguiente al A19 Pro.',cam:'Estimado: 3 cámaras de 48 MP: principal con apertura variable, ultra gran angular y tele 4x. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,9" LTPO OLED 120 Hz, hasta 3.000 nits (se asume similar al 17 Pro Max, sin medición propia).',act:'Apple no promete años; se estima unos 6 de iOS.'}},
- {id:'i18p',name:'iPhone 18 Pro',year:2026,price:1439990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.3,ip:'IP68',upd:6,bat:8.0,rend:9.7,cam:9.2,pan:9.3,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 4.056 mAh (Notebookcheck); sin prueba de autonomía todavía: se estima por capacidad respecto al 17 Pro (47 h con 3.998 mAh).',rendt:'Estimado: chip A20 Pro (sin benchmarks todavía): estimado por ser la generación siguiente al A19 Pro.',cam:'Estimado: 3 cámaras de 48 MP: principal con apertura variable, ultra gran angular y tele 4x. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,3" LTPO OLED 120 Hz, hasta 3.000 nits (se asume similar al 17 Pro, sin medición propia).',act:'Apple no promete años; se estima unos 6 de iOS.'}},
+ {id:'i18pm',name:'iPhone 18 Pro Max',year:2026,price:1599990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.9,ip:'IP68',upd:6,bat:9.0,rend:9.7,cam:8.9,pan:9.3,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/iphone-18-pro-max-review-bigger-battery-real-camera-controls-and-one-heavyweight-phone_id8053'},{n:'Tom’s Guide',u:'https://www.tomsguide.com/phones/iphones/iphone-18-pro-max-and-18-pro-battery-life-tested-the-results-are-surprising'}],
+   notes:{bat:'Tom’s Guide midió 18 h 27 min, la mejor batería en un iPhone (el 17 Pro Max hizo 17 h 54 min). PhoneArena la califica como sobresaliente.',rendt:'Chip A20 Pro. Tom’s Guide: mantiene 79% de su rendimiento en la prueba de estrés, más que el S26 Ultra (54%).',cam:'PhoneArena: 156 puntos de cámara, igual que el 17 Pro Max; cámara confiable y versátil, ahora con apertura variable.',pan:'Estimado: 6,9" LTPO OLED 120 Hz, hasta 3.000 nits (se asume similar al 17 Pro Max, sin medición propia).',act:'Apple no promete años; se estima unos 6 de iOS.'}},
+ {id:'i18p',name:'iPhone 18 Pro',year:2026,price:1439990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.3,ip:'IP68',upd:6,bat:7.8,rend:9.7,cam:8.9,pan:9.3,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/iphone-18-pro-review_id8043'},{n:'Tom’s Guide',u:'https://www.tomsguide.com/phones/iphones/iphone-18-pro-max-and-18-pro-battery-life-tested-the-results-are-surprising'}],
+   notes:{bat:'Tom’s Guide midió 16 h 17 min, una hora más que el 17 Pro (15 h 21 min). PhoneArena destaca la batería como su mejora principal.',rendt:'Chip A20 Pro; Tom’s Guide lo ubica entre los teléfonos más rápidos.',cam:'Mismas cámaras que el 18 Pro Max, con apertura variable en la principal.',pan:'Estimado: 6,3" LTPO OLED 120 Hz, hasta 3.000 nits (se asume similar al 17 Pro, sin medición propia).',act:'Apple no promete años; se estima unos 6 de iOS.'}},
  {id:'s26fe',name:'Samsung Galaxy S26 FE',year:2026,price:499990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP68',upd:7,bat:7.5,rend:7.9,cam:7.3,pan:7.5,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 4.900 mAh; sin prueba de autonomía todavía: se estima por capacidad, como el S25+ (43 h con la misma batería).',rendt:'Estimado: Exynos 2500 (sin benchmarks todavía): estimado por la categoría del chip, algo sobre el Exynos 2400 del S25 FE.',cam:'Estimado: 50 MP con OIS + 8 MP tele 3x + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" Dynamic AMOLED 2X 120 Hz, hasta 1.900 nits (cifra del fabricante).',act:'Samsung promete hasta 7 años de Android.'}},
@@ -1193,9 +1193,9 @@ const PHONES=[
  {id:'idu',name:'iPhone Duo',year:2026,price:2499990,store:'Falabella',url:'https://www.falabella.com/falabella-cl/product/17776888',date:'2026-12-12',size:7.6,ip:'IP68',upd:6,bat:7.6,rend:9.7,cam:8.8,pan:9.0,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: Apple no informa los mAh. Promete hasta 24 h de uso típico y hasta 31 h de video con la pantalla interior (44 h con la exterior). Sin prueba independiente todavía.',rendt:'Estimado: chip A20 Pro (sin benchmarks todavía): se asume el mismo nivel que en el iPhone 18 Pro.',cam:'Estimado: 48 MP principal + 12 MP tele 2x + 48 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: pantalla interior de 7,6" OLED plegable a 120 Hz, 1.000 nits típicos y hasta 3.000 de pico en exteriores (cifras de Apple).',act:'Apple no promete años; se estima unos 6 de iOS.'}},
- {id:'hm80p',name:'Huawei Mate 80 Pro',year:2025,price:999990,store:'Falabella',url:'https://www.falabella.com/falabella-cl/product/17687720/celular-huawei-mate-80-pro-512gb-negro/17687720',date:'2026-12-14',size:6.75,ip:'IP68',upd:3,bat:8.4,rend:7.8,cam:9.3,pan:9.5,spec:'ficha',est:true,nogms:true,
-   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/huawei-mate-80-pro-review_id7914'},{n:'GSMArena',u:'https://www.gsmarena.com/huawei_mate_80_pro_5g-14311.php'}],
-   notes:{bat:'Estimado: 5.750 mAh con carga de 100 W por cable y 80 W inalámbrica. La reseña de PhoneArena califica muy bien batería y carga, pero no trae horas medidas.',rendt:'Estimado: el Kirin 9030 queda por debajo de los chips de Apple, Qualcomm y MediaTek de este año en pruebas sintéticas.',cam:'Estimado: cámara principal de 50 MP con apertura variable, tele de 48 MP (4x) y ultra gran angular de 40 MP. La reseña de PhoneArena la pone entre sus puntos más fuertes.',pan:'Estimado: 6,75" LTPO OLED a 120 Hz; Huawei dice que llega hasta 8.000 nits de pico.',act:'Huawei no promete años de actualizaciones; se estiman unos 3 de HarmonyOS. PhoneArena lo marca como punto débil.'}},
+ {id:'hm80p',name:'Huawei Mate 80 Pro',year:2025,price:999990,store:'Falabella',url:'https://www.falabella.com/falabella-cl/product/17687720/celular-huawei-mate-80-pro-512gb-negro/17687720',date:'2026-12-14',size:6.75,ip:'IP68',upd:3,bat:9.0,rend:7.8,cam:8.4,pan:9.5,spec:'ficha',nogms:true,
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/huawei-mate-80-pro-review_id7914'},{n:'GSMArena',u:'https://www.gsmarena.com/huawei_mate_80_pro_in_for_review-news-72104.php'}],
+   notes:{bat:'PhoneArena le da 10 en batería: 10 h 23 min estimadas, sobre el Xiaomi 17 Ultra (9 h 2 min). 5.750 mAh con carga de 100 W.',rendt:'PhoneArena: el Kirin 9030 no tiene la potencia de los chips de Qualcomm o Apple (Geekbench 6 multinúcleo: 5.165).',cam:'PhoneArena le da 6,9 en calidad de foto, bajo el promedio de su precio (7,2), aunque dice que el sistema de cámaras es bueno.',pan:'Estimado: 6,75" LTPO OLED a 120 Hz; Huawei dice que llega hasta 8.000 nits de pico.',act:'Huawei no promete años de actualizaciones; se estiman unos 3 de HarmonyOS. PhoneArena lo marca como punto débil.'}},
  {id:'hp80p',name:'Huawei Pura 80 Pro',year:2025,price:749990,store:'Paris',url:'https://www.paris.cl/smartphone-pura-80-pro-12gb-ram-512gb-68-rojo-liberado-374034999.html',date:'2026-12-14',size:6.8,ip:'IP68',upd:3,bat:7.2,rend:7.2,cam:9.3,pan:9.3,spec:'ficha',est:true,nogms:true,
    src:[{n:'Notebookcheck',u:'https://www.notebookcheck.net/Android-smartphone-with-the-best-camera-hardware-requires-compromises-Huawei-Pura-80-Pro-review.1192664.0.html'},{n:'GSMArena',u:'https://m.gsmarena.com/huawei_pura_80_pro_5g-13946.php'}],
    notes:{bat:'Estimado: 5.170 mAh. Notebookcheck la califica con autonomía bajo el promedio; la etiqueta europea de GSMArena marca 41 h de autonomía.',rendt:'Estimado: el Kirin 9020 es un chip de gama alta de hace un año y Notebookcheck lo califica de flojo para este nivel de precio.',cam:'Estimado: sensor principal de 1 pulgada de 50 MP con apertura variable, tele periscopio de 48 MP y ultra gran angular de 40 MP. Notebookcheck destaca su calidad de foto directa.',pan:'Estimado: 6,8" LTPO OLED a 120 Hz y 3.000 nits de pico.',act:'Huawei no promete años de actualizaciones; se estiman unos 3 de HarmonyOS.'}},
@@ -1357,19 +1357,19 @@ FICHAS.a07={pan:'6,7" PLS LCD 120 Hz, 650 nits típicos',peso:'199 g',chip:'Medi
   menos:['Rendimiento básico','Pantalla LCD, no AMOLED','Cámara simple']};
 FICHAS.i18pm={pan:'6,9" LTPO OLED 120 Hz, hasta 3.000 nits (se asume similar al 17 Pro Max, sin medición propia)',peso:'249 g',chip:'Apple A20 Pro',gb:'sin dato',bat:'5.391 mAh',carga:'60 W o más (50% en ~15 min); MagSafe 25 W',
   mas:['Batería más grande de la línea iPhone (5.391 mAh)','Apertura variable en la cámara principal y tele 4x','Chip A20 Pro de 2 nm'],
-  menos:['Pesado (249 g)','Es el más caro de la lista','Aún sin pruebas independientes de batería y rendimiento']};
+  menos:['Pesado (249 g)','No usa 120 Hz tan seguido como debería (PhoneArena)','Precio muy alto']};
 FICHAS.i18p={pan:'6,3" LTPO OLED 120 Hz, hasta 3.000 nits (se asume similar al 17 Pro, sin medición propia)',peso:'211 g',chip:'Apple A20 Pro',gb:'sin dato',bat:'4.056 mAh',carga:'60 W o más (50% en ~15 min); MagSafe 25 W',
   mas:['Apertura variable en la cámara principal y tele 4x','Chip A20 Pro de 2 nm','Compacto para ser Pro (6,3")'],
-  menos:['Precio muy alto','Batería menor que la del Pro Max','Aún sin pruebas independientes de batería y rendimiento']};
+  menos:['Precio muy alto','Batería menor que la del Pro Max']};
 FICHAS.s26fe={pan:'6,7" Dynamic AMOLED 2X 120 Hz, hasta 1.900 nits (cifra del fabricante)',peso:'193 g',chip:'Exynos 2500',gb:'sin dato',bat:'4.900 mAh',carga:'45 W',
   mas:['7 años de actualizaciones','Zoom óptico 3x','Pantalla AMOLED de 120 Hz y carga de 45 W'],
-  menos:['Mejoras mínimas frente al S25 FE','Pantalla menos brillante que un S26','Aún sin pruebas independientes de batería']};
+  menos:['Mejoras mínimas frente al S25 FE','Pantalla menos brillante que un S26']};
 FICHAS.a37={pan:'6,7" Super AMOLED 120 Hz, 1.200 nits típicos y hasta 1.900',peso:'196 g',chip:'Exynos 1480',gb:'sin dato',bat:'5.000 mAh',carga:'45 W',
   mas:['Pantalla AMOLED destacada (Xataka: 8,5/10)','6 años de actualizaciones y IP68','Cámara principal con OIS de buenas fotos de día'],
   menos:['Ultra gran angular y macro flojos','Batería para un día, no más','Precio alto frente a rivales con más batería o potencia']};
 FICHAS.x17tp={pan:'6,83" AMOLED 144 Hz (brillo pico no informado; se estima como el 17T)',peso:'219 g',chip:'MediaTek Dimensity 9500',gb:'sin dato',bat:'7.000 mAh',carga:'100 W (50 W inalámbrica)',
   mas:['Batería de 7.000 mAh y carga de 100 W','Teleobjetivo 5x con OIS','Resiste agua y polvo (IP68)'],
-  menos:['Pesado (219 g)','Sin pruebas independientes de batería ni rendimiento todavía','Solo 4 actualizaciones de Android']};
+  menos:['Pesado (219 g)','Solo 4 actualizaciones de Android']};
 FICHAS.x17t={pan:'6,59" AMOLED 120 Hz, 1.035 nits medidos (pico 3.500)',peso:'200 g',chip:'MediaTek Dimensity 8500 Ultra',gb:'sin dato / 6.607',bat:'6.500 mAh',carga:'67 W',
   mas:['Batería excelente: 65 h en la prueba','Teleobjetivo periscópico 5x con OIS a este precio','Resiste agua y polvo (IP68)'],
   menos:['Brillo medido de 1.035 nits, bajo frente a rivales','Sin carga inalámbrica','Solo 4 actualizaciones de Android']};
@@ -1381,13 +1381,13 @@ FICHAS.x15t={pan:'6,83" AMOLED 120 Hz, 1.525 nits medidos (pico 3.200)',peso:'19
   menos:['Tele de solo 2x y sin OIS','Sin carga inalámbrica','Solo 4 actualizaciones de Android']};
 FICHAS.rn15pp={pan:'6,83" AMOLED 120 Hz, pico de 3.200 nits (cifra del fabricante)',peso:'207 g',chip:'Snapdragon 7s Gen 4',gb:'sin dato',bat:'6.500 mAh',carga:'100 W',
   mas:['Batería de 6.500 mAh y carga de 100 W','Cámara principal de 200 MP con OIS','Resiste agua y polvo (IP68 e IP69K)'],
-  menos:['Sin teleobjetivo','Rendimiento medio','Sin pruebas independientes de batería']};
+  menos:['Sin teleobjetivo','Rendimiento medio']};
 FICHAS.rn15p={pan:'6,83" AMOLED 120 Hz, pico de 3.200 nits (cifra del fabricante)',peso:'210 g',chip:'MediaTek Dimensity 7400 Ultra',gb:'sin dato',bat:'6.580 mAh',carga:'45 W',
   mas:['Batería de 6.580 mAh','Cámara principal de 200 MP con OIS','Resiste agua y polvo (IP68 e IP69K)'],
   menos:['Carga de 45 W, más lenta que la del Pro+','Sin teleobjetivo','Rendimiento medio']};
 FICHAS.rn15={pan:'6,77" AMOLED 120 Hz, 800 nits típicos y pico de 3.200 (cifra del fabricante)',peso:'178 g',chip:'Snapdragon 6 Gen 3',gb:'sin dato',bat:'5.520 mAh',carga:'45 W',
   mas:['Liviano (178 g) con pantalla AMOLED','Cámara de 108 MP con OIS','Ranura microSD'],
-  menos:['Resistencia IP66: no aguanta inmersión','Rendimiento básico','Sin pruebas independientes de batería']};
+  menos:['Resistencia IP66: no aguanta inmersión','Rendimiento básico']};
 FICHAS.r15={pan:'6,9" IPS LCD 144 Hz, pico de 850 nits',peso:'217 g',chip:'Snapdragon 6s Gen 3',gb:'sin dato / 2.179',bat:'7.000 mAh',carga:'33 W',
   mas:['Batería enorme: 67 h en la prueba','Pantalla grande de 144 Hz','Precio muy bajo'],
   menos:['Pantalla LCD de brillo medio','Pesado (217 g)','Rendimiento y cámara básicos']};
@@ -1411,7 +1411,7 @@ FICHAS.nf2={pan:'6,7" IPS LCD 120 Hz, hasta 1.000 nits (cifra del fabricante)',p
   menos:['Pantalla LCD','Sin certificación de resistencia al agua','Rendimiento básico']};
 FICHAS.nn5={pan:'6,8" IPS LCD 120 Hz, hasta 1.000 nits (cifra del fabricante)',peso:'sin dato',chip:'Unisoc T9300',gb:'sin dato',bat:'6.050 mAh',carga:'45 W',
   mas:['Batería de 6.050 mAh y carga de 45 W','8 GB de RAM','Android 16 de fábrica'],
-  menos:['Pantalla LCD','Rendimiento básico','Sin pruebas independientes todavía']};
+  menos:['Pantalla LCD','Rendimiento básico']};
 FICHAS.ih60i={pan:'6,75" IPS LCD 120 Hz, pico de 670 nits (cifra del fabricante)',peso:'199 g',chip:'MediaTek Dimensity 6400',gb:'sin dato',bat:'6.000 mAh',carga:'18 W',
   mas:['Batería de 6.000 mAh','Pantalla de 120 Hz','Precio muy bajo con 5G'],
   menos:['Carga lenta de 18 W','Pantalla LCD de poco brillo','Solo 4 GB de RAM']};
@@ -1450,7 +1450,7 @@ FICHAS.zf7={pan:'8,0" LTPO AMOLED 120 Hz plegable, 1.408 nits medidos (pico 2.60
   menos:['Precio muy alto (visto con plan de Entel)','Carga lenta de 25 W y batería mejorable','Zoom 3x flojo']};
 FICHAS.idu={pan:'7,6" OLED plegable 120 Hz (exterior 5,4"), hasta 3.000 nits de pico (cifra de Apple)',peso:'254 g',chip:'Apple A20 Pro',gb:'sin dato',bat:'Doble batería (capacidad no informada)',carga:'60 W o más (50% en ~20 min); MagSafe y Qi2 25 W',
   mas:['IP68: resiste agua y polvo','Muy delgado: 5,2 mm abierto','Hasta 31 h de video con la pantalla interior y 44 h con la exterior'],
-  menos:['Es el más caro de la lista','Solo eSIM: no usa SIM física','Aún sin pruebas independientes de batería y cámara']};
+  menos:['Es el más caro de la lista','Solo eSIM: no usa SIM física']};
 const ANTUTU={s26u:3722911,x17u:3827789,x17:3433492,s25u:3034642,s25fe:2331611,x8p:2092143,x7p:2076441,a57:1510056};
 const dots=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 /* GSMArena (lectura de su ficha técnica; solo se usan los campos que la página entrega). Lo que ya viene de reseñas
@@ -1548,7 +1548,7 @@ Object.assign(GSM,{
  idu:{u:'https://www.apple.com/iphone-duo/specs/',n:'Apple',grosor:'5,2 mm abierto',cam:'48 + 12 + 48 MP',sel:'12 MP',os:'iOS 27'}
 });
 FICHAS.hm80p={pan:'6,75" LTPO OLED 120 Hz',chip:'Kirin 9030 Pro',bat:'5.750 mAh',carga:'100 W con cable · 80 W inalámbrica',
-  mas:['Cámara entre las mejores del mercado','Batería de 5.750 mAh y carga muy rápida','Pantalla muy brillante y resistente (IP68)'],
+  mas:['Batería sobresaliente (10 en PhoneArena) y carga muy rápida','Pantalla preciosa y muy brillante','Diseño llamativo y resistente (IP68)'],
   menos:['Sin Google: no trae Play Store, YouTube ni Gmail','Chip más lento que los de la competencia','Pocas actualizaciones prometidas']};
 FICHAS.ef70={pan:'6,78" AMOLED curva 144 Hz',chip:'Gama media',bat:'5.200 mAh',carga:'68 W',
   mas:['Pantalla muy buena','Carga rápida de 68 W','Resiste agua y polvo (IP68 e IP69)'],
@@ -1867,7 +1867,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='7.7';
+const VERSION='7.8';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -1978,6 +1978,8 @@ function cutAll(){
     const redo=()=>{if(!p0||!img.parentNode)return;const th=img.parentNode;CUT.set(src,{bad:true});th.innerHTML=thumbIn(p0);cutAll()};
     const chk=()=>{const r=img.naturalWidth/img.naturalHeight;if(!/\/img\/[^\/?#]+\.png/.test(src)&&(r>(plegable?2.1:1.35)||r<.4))redo()};
     if(img.complete&&img.naturalWidth)chk();else img.addEventListener('load',chk,{once:true});
+    /* Fotos propias (carpeta img del repositorio): ya vienen sin fondo, no hace falta recortarlas. */
+    if(/\/img\/[^\/?#]+\.png/.test(src)){img.classList.add('cut');return}
     cutout(src,r=>{
       if(!img.isConnected)return;
       if(r.url){img.src=r.url;img.classList.add('cut')}
@@ -2200,7 +2202,7 @@ function results(){
   const shown=ev.list.slice(0,6);
   const cards=shown.map((r,i)=>{
     const rs=reasons(r,w,a), picked=S.picks.includes(r.p.id);
-    const bl=BRL[tint(r.p.name)], warn=(r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(r.p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(r.p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+(r.p.est?'<span class="chip plain">Estimado</span>':'')+staleChip(r.p);
+    const bl=BRL[tint(r.p.name)], warn=(r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(r.p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(r.p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+(r.p.est?'<span class="chip plain" title="Las notas salen de la ficha técnica, no de una reseña completa">Notas estimadas</span>':'')+staleChip(r.p);
     return `<article class="card${i===0?' first':''}">
       <div class="hd" data-act="detail" data-v="${r.p.id}">${thumb(r.p)}<div class="in">
         ${i===0?'<span class="best">★ La mejor para ti</span>':''}
@@ -2445,7 +2447,7 @@ function detail(){
   const order=CATS.map(c=>c.k).sort((x,y)=>w[y]-w[x]);
   const good=(f&&f.mas&&f.mas.length)?f.mas:rs.good, bad=(f&&f.menos&&f.menos.length)?f.menos:(rs.ojo?[rs.ojo]:[]);
   const col=r.pct>=80?'#1FA34A':r.pct>=65?'#D97706':'#8A94A6';
-  const warn=(r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+(p.est?'<span class="chip plain">Estimado</span>':'')+staleChip(p);
+  const warn=(r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+(p.est?'<span class="chip plain" title="Las notas salen de la ficha técnica, no de una reseña completa">Notas estimadas</span>':'')+staleChip(p);
   const rows=order.map(k=>{
     const v=+r.s[k];
     return `<div class="srow"><div class="sl"><span class="ic" style="--a:${ACOL[k]}">${icn(k)}</span><b>${CN[k]}</b>${w[k]>=2.5?'<span class="imp">Te importa</span>':''}<span class="sv" style="--a:${ACOL[k]}">${v.toFixed(1).replace('.',',')}<small>/10</small></span></div><div class="meter"><i style="width:${v*10}%;background:${ACOL[k]}"></i></div><p class="sub">${text(k,p,a)}</p></div>`;

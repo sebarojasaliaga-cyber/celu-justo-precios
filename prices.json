@@ -9,7 +9,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/x8p.png",
+   "img": "img/x8p.png?v=3",
    "stock": false,
    "revisado": "2026-12-14"
   },
@@ -28,7 +28,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/a26.png",
+   "img": "img/a26.png?v=3",
    "st_ids": [
     274274,
     274275
@@ -81,7 +81,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/a57.png",
+   "img": "img/a57.png?v=3",
    "st_ids": [
     385288,
     385289,
@@ -100,7 +100,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/ef60.png",
+   "img": "img/ef60.png?v=3",
    "st_ids": [
     273257,
     292870
@@ -117,7 +117,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/rn14p.png",
+   "img": "img/rn14p.png?v=3",
    "st_ids": [
     264139,
     264147
@@ -182,7 +182,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/rn17p.png",
+   "img": "img/rn17p.png?v=3",
    "st_ids": [
     404096,
     404097,
@@ -219,7 +219,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/s25u.png",
+   "img": "img/s25u.png?v=3",
    "st_ids": [
     264814,
     264828,
@@ -243,7 +243,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/s25fe.png",
+   "img": "img/s25fe.png?v=3",
    "st_ids": [
     355689,
     355806,
@@ -253,7 +253,7 @@
    "revisado": "2026-12-14"
   },
   "x7p": {
-   "img": "img/x7p.png",
+   "img": "img/x7p.png?v=3",
    "offers": [
     {
      "store": "Paris",
@@ -266,7 +266,7 @@
    "revisado": "2026-12-14"
   },
   "s26u": {
-   "img": "img/s26u.png",
+   "img": "img/s26u.png?v=3",
    "offers": [
     {
      "store": "Movistar",
@@ -309,7 +309,7 @@
    "revisado": "2026-12-14"
   },
   "x17u": {
-   "img": "img/x17u.png",
+   "img": "img/x17u.png?v=3",
    "offers": [
     {
      "store": "Ripley",
@@ -352,12 +352,12 @@
    "revisado": "2026-12-14"
   },
   "p11p": {
-   "img": "img/p11p.png",
+   "img": "img/p11p.png?v=3",
    "stock": false,
    "revisado": "2026-12-14"
   },
   "fold8": {
-   "img": "img/fold8.png",
+   "img": "img/fold8.png?v=3",
    "stock": false,
    "revisado": "2026-12-14"
   },
@@ -400,7 +400,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/x17.png",
+   "img": "img/x17.png?v=3",
    "st_ids": [
     385548,
     385549,
@@ -410,12 +410,12 @@
    "revisado": "2026-12-14"
   },
   "fx10": {
-   "img": "img/fx10.png",
+   "img": "img/fx10.png?v=3",
    "stock": false,
    "revisado": "2026-12-14"
   },
   "x500": {
-   "img": "img/x500.png",
+   "img": "img/x500.png?v=3",
    "st_ids": [
     421115,
     421135
@@ -424,7 +424,7 @@
    "revisado": "2026-12-14"
   },
   "i17pm": {
-   "img": "img/i17pm.png",
+   "img": "img/i17pm.png?v=3",
    "offers": [
     {
      "store": "MercadoLibre",
@@ -482,7 +482,7 @@
    "desde": true
   },
   "i17": {
-   "img": "img/i17.png",
+   "img": "img/i17.png?v=3",
    "st_ids": [
     355678,
     355679,
@@ -550,7 +550,7 @@
    "desde": true
   },
   "iair": {
-   "img": "img/iair.png",
+   "img": "img/iair.png?v=3",
    "st_ids": [
     355904,
     355905,
@@ -596,7 +596,7 @@
    "desde": true
   },
   "i16": {
-   "img": "img/i16.png",
+   "img": "img/i16.png?v=3",
    "st_ids": [
     254396,
     254397,
@@ -642,7 +642,7 @@
    "desde": true
   },
   "i16e": {
-   "img": "img/i16e.png",
+   "img": "img/i16e.png?v=3",
    "st_ids": [
     267807,
     267808
@@ -666,7 +666,7 @@
    "desde": true
   },
   "i15": {
-   "img": "img/i15.png",
+   "img": "img/i15.png?v=3",
    "st_ids": [
     221864,
     221866,
@@ -727,7 +727,7 @@
    "desde": true
   },
   "s26": {
-   "img": "img/s26.png",
+   "img": "img/s26.png?v=3",
    "st_ids": [
     382346,
     382468,
@@ -792,7 +792,7 @@
    "desde": true
   },
   "s25": {
-   "img": "img/s25.png",
+   "img": "img/s25.png?v=3",
    "st_ids": [
     264818,
     264819,
@@ -840,7 +840,7 @@
    "desde": true
   },
   "s24": {
-   "img": "img/s24.png",
+   "img": "img/s24.png?v=3",
    "st_ids": [
     230426,
     230430
@@ -849,7 +849,7 @@
    "revisado": "2026-12-14"
   },
   "e50": {
-   "img": "img/e50.png?v=2",
+   "img": "img/e50.png?v=3",
    "st_ids": [
     256684,
     256786,
@@ -868,7 +868,7 @@
    "desde": true
   },
   "g35": {
-   "img": "img/g35.png",
+   "img": "img/g35.png?v=3",
    "st_ids": [
     256680,
     256681,
@@ -896,7 +896,7 @@
    "desde": true
   },
   "g06": {
-   "img": "img/g06.png",
+   "img": "img/g06.png?v=3",
    "st_ids": [
     358686,
     358687,
@@ -946,7 +946,7 @@
    "desde": true
   },
   "pm8": {
-   "img": "img/pm8.png",
+   "img": "img/pm8.png?v=3",
    "stock": false,
    "revisado": "2026-12-14",
    "offers": [
@@ -959,7 +959,7 @@
    ]
   },
   "a27": {
-   "img": "img/a27.png",
+   "img": "img/a27.png?v=3",
    "st_ids": [
     397104,
     397105,
@@ -1017,12 +1017,12 @@
    "desde": true
   },
   "s25p": {
-   "img": "img/s25p.png",
+   "img": "img/s25p.png?v=3",
    "stock": false,
    "revisado": "2026-12-14"
   },
   "i18pm": {
-   "img": "img/i18pm.png",
+   "img": "img/i18pm.png?v=3",
    "offers": [
     {
      "store": "Hites",
@@ -1096,7 +1096,7 @@
    "desde": true
   },
   "i18p": {
-   "img": "img/i18p.png",
+   "img": "img/i18p.png?v=3",
    "offers": [
     {
      "store": "Hites",
@@ -1170,7 +1170,7 @@
    "desde": true
   },
   "idu": {
-   "img": "img/idu.png",
+   "img": "img/idu.png?v=3",
    "offers": [
     {
      "store": "MercadoLibre",
@@ -1221,7 +1221,7 @@
    "revisado": "2026-12-14"
   },
   "a36": {
-   "img": "img/a36.png",
+   "img": "img/a36.png?v=3",
    "st_ids": [
     271029
    ],
@@ -1244,7 +1244,7 @@
    "desde": true
   },
   "a17": {
-   "img": "img/a17.png",
+   "img": "img/a17.png?v=3",
    "st_ids": [
     355345,
     355461,
@@ -1295,7 +1295,7 @@
    "desde": true
   },
   "e70": {
-   "img": "img/e70.png",
+   "img": "img/e70.png?v=3",
    "st_ids": [
     380896,
     385081,
@@ -1350,7 +1350,7 @@
    "desde": true
   },
   "g86p": {
-   "img": "img/g86p.png",
+   "img": "img/g86p.png?v=3",
    "st_ids": [
     280811,
     280812,
@@ -1376,7 +1376,7 @@
    "desde": true
   },
   "g56": {
-   "img": "img/g56.png",
+   "img": "img/g56.png?v=3",
    "st_ids": [
     278416,
     278418,
@@ -1395,7 +1395,7 @@
    "desde": true
   },
   "rn15": {
-   "img": "img/rn15.png",
+   "img": "img/rn15.png?v=3",
    "stock": false,
    "revisado": "2026-12-14",
    "offers": [
@@ -1464,7 +1464,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/i17p.png",
+   "img": "img/i17p.png?v=3",
    "st_ids": [
     355709,
     355710,
@@ -1481,7 +1481,7 @@
    "desde": true
   },
   "e60": {
-   "img": "img/e60.png",
+   "img": "img/e60.png?v=3",
    "st_ids": [
     273118
    ],
@@ -1489,7 +1489,7 @@
    "revisado": "2026-12-14"
   },
   "e50p": {
-   "img": "img/e50p.png",
+   "img": "img/e50p.png?v=3",
    "st_ids": [
     241771
    ],
@@ -1511,7 +1511,7 @@
    ]
   },
   "g86": {
-   "img": "img/g86.png",
+   "img": "img/g86.png?v=3",
    "st_ids": [
     289997
    ],
@@ -1528,7 +1528,7 @@
    "desde": true
   },
   "a07": {
-   "img": "img/a07.png",
+   "img": "img/a07.png?v=3",
    "st_ids": [
     384849
    ],
@@ -1565,7 +1565,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/hm80p.png",
+   "img": "img/hm80p.png?v=3",
    "st_ids": [
     384803,
     384804,
@@ -1596,7 +1596,7 @@
      "date": "2026-12-14"
     }
    ],
-   "img": "img/hp80p.png",
+   "img": "img/hp80p.png?v=3",
    "st_ids": [
     298258,
     298259,
@@ -1607,7 +1607,7 @@
    "desde": true
   },
   "s26p": {
-   "img": "img/s26p.png",
+   "img": "img/s26p.png?v=3",
    "st_ids": [
     382348,
     382472,
@@ -1638,7 +1638,7 @@
    "desde": true
   },
   "s24fe": {
-   "img": "img/s24fe.png",
+   "img": "img/s24fe.png?v=3",
    "st_ids": [
     255751,
     255754
@@ -1647,7 +1647,7 @@
    "revisado": "2026-12-14"
   },
   "nn5": {
-   "img": "img/nn5.png",
+   "img": "img/nn5.png?v=3",
    "st_ids": [
     391804,
     391805,
@@ -1678,7 +1678,7 @@
    "desde": true
   },
   "nf2": {
-   "img": "img/nf2.png",
+   "img": "img/nf2.png?v=3",
    "st_ids": [
     290003,
     355060
@@ -1696,7 +1696,7 @@
    "desde": true
   },
   "nair": {
-   "img": "img/nair.png",
+   "img": "img/nair.png?v=3",
    "st_ids": [
     361157
    ],
@@ -1713,7 +1713,7 @@
    "desde": true
   },
   "za76": {
-   "img": "img/za76.png",
+   "img": "img/za76.png?v=3",
    "st_ids": [
     355302,
     403062,
@@ -1738,7 +1738,7 @@
    "desde": true
   },
   "hx6b": {
-   "img": "img/hx6b.png",
+   "img": "img/hx6b.png?v=3",
    "st_ids": [
     257960
    ],
@@ -1755,7 +1755,7 @@
    "desde": true
   },
   "zf7": {
-   "img": "img/zf7.png",
+   "img": "img/zf7.png?v=3",
    "st_ids": [
     290640,
     290641
@@ -1773,7 +1773,7 @@
    "desde": true
   },
   "zfl7fe": {
-   "img": "img/zfl7fe.png",
+   "img": "img/zfl7fe.png?v=3",
    "st_ids": [
     290644
    ],
@@ -1790,7 +1790,7 @@
    "desde": true
   },
   "zfl7": {
-   "img": "img/zfl7.png",
+   "img": "img/zfl7.png?v=3",
    "st_ids": [
     213596
    ],
@@ -1798,7 +1798,7 @@
    "revisado": "2026-12-14"
   },
   "a37": {
-   "img": "img/a37.png",
+   "img": "img/a37.png?v=3",
    "st_ids": [
     385292,
     385293,
@@ -1864,7 +1864,7 @@
    "desde": true
   },
   "s26fe": {
-   "img": "img/s26fe.png",
+   "img": "img/s26fe.png?v=3",
    "st_ids": [
     405060,
     405061,
@@ -1925,7 +1925,7 @@
    "desde": true
   },
   "pm8p": {
-   "img": "img/pm8p.png",
+   "img": "img/pm8p.png?v=3",
    "st_ids": [
     368713,
     368717,
@@ -1951,7 +1951,7 @@
    ]
   },
   "rn15p": {
-   "img": "img/rn15p.png",
+   "img": "img/rn15p.png?v=3",
    "st_ids": [
     369279,
     369281,
@@ -1978,7 +1978,7 @@
    "desde": true
   },
   "rn15pp": {
-   "img": "img/rn15pp.png",
+   "img": "img/rn15pp.png?v=3",
    "st_ids": [
     369286,
     369287
@@ -2002,7 +2002,7 @@
    "desde": true
   },
   "x15t": {
-   "img": "img/x15t.png",
+   "img": "img/x15t.png?v=3",
    "st_ids": [
     355557,
     355804
@@ -2026,7 +2026,7 @@
    "desde": true
   },
   "x15tp": {
-   "img": "img/x15tp.png",
+   "img": "img/x15tp.png?v=3",
    "st_ids": [
     355771
    ],
@@ -2043,7 +2043,7 @@
    "desde": true
   },
   "x17t": {
-   "img": "img/x17t.png",
+   "img": "img/x17t.png?v=3",
    "st_ids": [
     392914,
     393688,
@@ -2107,7 +2107,7 @@
    "desde": true
   },
   "x17tp": {
-   "img": "img/x17tp.png",
+   "img": "img/x17tp.png?v=3",
    "st_ids": [
     393217,
     393687,
@@ -2163,7 +2163,7 @@
    "desde": true
   },
   "r15": {
-   "img": "img/r15.png",
+   "img": "img/r15.png?v=3",
    "st_ids": [
     385458
    ],
@@ -2180,17 +2180,17 @@
    "desde": true
   },
   "vy29s": {
-   "img": "img/vy29s.png",
+   "img": "img/vy29s.png?v=3",
    "stock": false,
    "revisado": "2026-12-14"
   },
   "ih50": {
-   "img": "img/ih50.png",
+   "img": "img/ih50.png?v=3",
    "stock": false,
    "revisado": "2026-12-14"
   },
   "ih60i": {
-   "img": "img/ih60i.png",
+   "img": "img/ih60i.png?v=3",
    "stock": false,
    "revisado": "2026-12-14",
    "offers": [
@@ -2203,7 +2203,7 @@
    ]
   },
   "hpu80": {
-   "img": "img/hpu80.png",
+   "img": "img/hpu80.png?v=3",
    "st_ids": [
     298261,
     298262

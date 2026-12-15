@@ -315,8 +315,30 @@ def foto_local(url, pid):
         print(f"    {pid}: foto de SoloTodo descartada ({n} celulares, proporción {r:.2f}, {im.size[0]}x{im.size[1]})")
         return None
     os.makedirs("img", exist_ok=True)
-    limpiar(im).save(f"img/{pid}.png")
+    sin_fondo(limpiar(im)).save(f"img/{pid}.png")
     return f"img/{pid}.png"
+
+
+def sin_fondo(im):
+    """Quita el fondo blanco que toca los bordes (queda transparente) y recorta al celular.
+    Así la foto se ve bien sobre fondo gris o en modo oscuro."""
+    from PIL import ImageChops, ImageDraw
+    rgb = im.convert("RGB")
+    w, h = rgb.size
+    r, g, b = rgb.split()
+    minimo = ImageChops.darker(ImageChops.darker(r, g), b)
+    marca = minimo.point(lambda v: 255 if v >= 236 else 0)
+    for x, y in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, 0), (w // 2, h - 1), (0, h // 2), (w - 1, h // 2)]:
+        if marca.getpixel((x, y)) == 255:
+            ImageDraw.floodfill(marca, (x, y), 128)
+    alfa = marca.point(lambda v: 0 if v == 128 else 255)
+    out = rgb.convert("RGBA")
+    out.putalpha(alfa)
+    caja = alfa.getbbox()
+    if caja:
+        m = int(0.03 * (caja[3] - caja[1]))
+        out = out.crop((max(0, caja[0] - m), max(0, caja[1] - m), min(w, caja[2] + m), min(h, caja[3] + m)))
+    return out
 
 
 # Fotos desde MSF Sale (importadora): para los modelos que no están en SoloTodo
