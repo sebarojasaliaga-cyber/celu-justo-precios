@@ -111,6 +111,9 @@ MODELOS = {
     "hm80p": {"st": "mate 80 pro", "q": "Huawei Mate 80 Pro 512GB", "debe": ["mate 80 pro"], "no": ["max", "rs"], "gb": "512", "ref": 999990},
     "hp80p": {"st": "pura 80 pro", "q": "Huawei Pura 80 Pro 512GB", "debe": ["pura 80 pro"], "no": ["ultra", "pro+"], "gb": "512", "ref": 749990},
     "hpu80": {"st": "pura 80 ultra", "q": "Huawei Pura 80 Ultra 512GB", "debe": ["pura 80 ultra"], "gb": "512", "ref": 1399990},
+    "ef70":  {"st": "edge 70 fusion", "q": "Motorola Edge 70 Fusion 256GB", "debe": ["edge 70 fusion"], "gb": "256", "ref": 399990},
+    "mg26":  {"st": "moto g 2026", "q": "Motorola Moto G 2026 128GB", "debe": ["moto g", "2026"], "no": ["power", "play", "stylus"], "gb": "128", "ref": 324990},
+    "rma7":  {"st": "redmi a7", "q": "Xiaomi Redmi A7 64GB", "debe": ["redmi a7"], "no": ["pro"], "gb": "64", "ref": 119990},
 }
 
 # Tiendas chilenas aceptadas (se compara sin tildes ni mayúsculas) y cómo se muestran.
