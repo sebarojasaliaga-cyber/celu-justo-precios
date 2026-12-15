@@ -159,6 +159,16 @@ def buscar(q, key):
         return json.load(r)
 
 
+def rango_ok(precio, m):
+    """Descarta precios muy lejos del de referencia (otro modelo, accesorio o error).
+    Si la referencia es un precio «desde» anotado a mano, el margen es más amplio porque puede estar desactualizado."""
+    ref = m.get("ref")
+    if not ref:
+        return True
+    lo, hi = (0.5, 2.0) if m.get("desde") else (0.55, 1.45)
+    return lo * ref <= precio <= hi * ref
+
+
 def ofertas_de(data, m, hoy):
     por_tienda = {}
     for it in data.get("shopping_results", []):
@@ -169,9 +179,9 @@ def ofertas_de(data, m, hoy):
         t = norm(titulo)
         if not all(p in t for p in m["debe"]) or any(x in t for x in EXCLUIR + m.get("no", [])):
             continue
-        if not almacenamiento_ok(titulo, m["gb"]):
+        if not almacenamiento_ok(titulo, m.get("gb")):
             continue
-        if not (0.55 * m["ref"] <= precio <= 1.45 * m["ref"]):
+        if not rango_ok(precio, m):
             continue
         url = it.get("product_link") or it.get("link") or ""
         if tienda not in por_tienda or precio < por_tienda[tienda]["price"]:
@@ -412,7 +422,7 @@ def ofertas_solotodo(m, hoy):
                     precio = int(round(float(reg["normal_price"])))
                 except (KeyError, TypeError, ValueError):
                     continue
-                if m.get("ref") and not (0.55 * m["ref"] <= precio <= 1.45 * m["ref"]):
+                if not rango_ok(precio, m):
                     continue
                 if tienda not in por_tienda or precio < por_tienda[tienda]["price"]:
                     por_tienda[tienda] = {"store": tienda, "price": precio,
@@ -528,9 +538,14 @@ def main():
         print(f"  {pid}: {len(cands)} fotos en la ficha -> {'guardada' if str(entrada.get('img') or '').startswith('img/') else 'ninguna sirvió'}")
 
     # 2) SerpApi (opcional): solo para lo que SoloTodo no trajo, con tope diario
+    #    Ahora el script corre cada 3 horas: SerpApi se usa solo en la primera pasada del día,
+    #    para no gastar más de las 250 búsquedas gratis al mes.
     if not key:
         print("Sin SERPAPI_KEY: se omite el respaldo de Google Shopping.")
+    elif salida.get("serpapi_dia") == hoy.isoformat():
+        print("SerpApi: ya se usó hoy, se omite.")
     else:
+        salida["serpapi_dia"] = hoy.isoformat()
         gastadas = 0
         if sin_precio:
             inicio = hoy.toordinal() % len(sin_precio)
@@ -547,8 +562,12 @@ def main():
                 if data.get("error"):
                     print(f"  {pid}: SerpApi dice {data['error']}")
                     continue
-                lista = ofertas_de(data, m, hoy.isoformat())
-                img = mejor_img(data, m, pid)
+                try:
+                    lista = ofertas_de(data, m, hoy.isoformat())
+                    img = mejor_img(data, m, pid)
+                except Exception as e:
+                    print(f"  {pid}: error al leer SerpApi ({e})")
+                    continue
                 print(f"  {pid}: {len(lista)} tiendas, foto {'si' if img else 'no'} -> " + ", ".join(f"{o['store']} {o['price']}" for o in lista))
                 entrada = salida["phones"].setdefault(pid, {})
                 if lista:  # si no salió nada útil, se conservan las ofertas anteriores
