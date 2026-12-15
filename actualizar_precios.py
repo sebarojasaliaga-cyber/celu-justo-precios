@@ -108,6 +108,9 @@ MODELOS = {
     "zfl7":  {"manual": True, "q": "Samsung Galaxy Z Flip7", "debe": ["flip", "7"], "no": ["fe", "flip 8", "flip8"], "solo_img": True},
     "zfl7fe": {"manual": True, "q": "Samsung Galaxy Z Flip7 FE", "debe": ["flip", "fe"], "solo_img": True},
     "zf7":   {"manual": True, "q": "Samsung Galaxy Z Fold7", "debe": ["fold", "7"], "no": ["fold 8", "fold8"], "solo_img": True},
+    "hm80p": {"st": "mate 80 pro", "q": "Huawei Mate 80 Pro 512GB", "debe": ["mate 80 pro"], "no": ["max", "rs"], "gb": "512", "ref": 999990},
+    "hp80p": {"st": "pura 80 pro", "q": "Huawei Pura 80 Pro 512GB", "debe": ["pura 80 pro"], "no": ["ultra", "pro+"], "gb": "512", "ref": 749990},
+    "hpu80": {"st": "pura 80 ultra", "q": "Huawei Pura 80 Ultra 512GB", "debe": ["pura 80 ultra"], "gb": "512", "ref": 1399990},
 }
 
 # Tiendas chilenas aceptadas (se compara sin tildes ni mayúsculas) y cómo se muestran.
