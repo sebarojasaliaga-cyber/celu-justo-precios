@@ -6,6 +6,8 @@ Fuente principal: la API pública de SoloTodo (publicapi.solotodo.com).
 - Solo equipos nuevos, disponibles, sin plan de operador, de las tiendas de TIENDAS_SOLOTODO.
 - El precio guardado es el precio normal (el de cualquier medio de pago), no el de tarjeta.
 - Si un modelo no tiene foto, se toma la de SoloTodo.
+- Cada modelo lleva "stock" (true/false): si hoy hay alguna tienda que lo venda nuevo. La app oculta los que no.
+- historial.json guarda el precio más bajo de cada día, para el aviso "Buen precio" / "Esperar".
 
 Respaldo: Google Shopping vía SerpApi, solo si existe SERPAPI_KEY (en GitHub: un "secret").
 - Se usa para los modelos que SoloTodo no trajo ese día, máximo POR_DIA búsquedas,
@@ -23,6 +25,8 @@ except Exception:  # sin Pillow se usa la primera foto, como antes
 
 POR_DIA = 5
 ARCHIVO = "prices.json"
+HISTORIAL = "historial.json"   # precio más bajo de cada día por modelo, últimos DIAS_HIST días
+DIAS_HIST = 60
 
 # id de la app: búsqueda, palabras obligatorias en el título, almacenamiento, precio de referencia
 MODELOS = {
@@ -386,8 +390,6 @@ def ofertas_solotodo(m, hoy):
     """Devuelve (ofertas, foto) del modelo según SoloTodo. Una oferta por tienda, la más barata."""
     productos = productos_solotodo(m)
     foto = list(dict.fromkeys(p["picture_url"] for p in productos if p.get("picture_url")))[:6]  # una por color
-    if m.get("solo_img"):
-        return [], foto
     por_tienda = {}
     for prod in productos:
         data = st_get("/products/available_entities/", {"ids": prod["id"]})
@@ -411,6 +413,27 @@ def ofertas_solotodo(m, hoy):
                     por_tienda[tienda] = {"store": tienda, "price": precio,
                                           "url": e.get("external_url") or "", "date": hoy}
     return sorted(por_tienda.values(), key=lambda o: o["price"]), foto
+
+
+# ---------------------------------------------------------------- historial
+def guardar_historial(salida, hoy):
+    """Anota el precio más bajo de hoy de cada modelo (solo ofertas con fecha de hoy) y borra lo de más de DIAS_HIST días.
+    La app lo usa para decir "Buen precio" o "Esperar" comparando con los últimos 30 días."""
+    try:
+        with open(HISTORIAL, encoding="utf-8") as f:
+            hist = json.load(f)
+    except Exception:
+        hist = {}
+    h = hoy.isoformat()
+    for pid, ent in salida["phones"].items():
+        hoy_precios = [o["price"] for o in ent.get("offers") or [] if o.get("date") == h and o.get("price")]
+        if hoy_precios:
+            hist.setdefault(pid, {})[h] = min(hoy_precios)
+    corte = date.fromordinal(hoy.toordinal() - DIAS_HIST).isoformat()
+    hist = {pid: {d: p for d, p in dias.items() if d >= corte} for pid, dias in hist.items()}
+    hist = {pid: dias for pid, dias in hist.items() if dias}
+    with open(HISTORIAL, "w", encoding="utf-8") as f:
+        json.dump(hist, f, ensure_ascii=False, indent=0, sort_keys=True)
 
 
 # ---------------------------------------------------------------- principal
@@ -446,19 +469,25 @@ def main():
                 ent.pop("img", None)
                 intentos[pid] = 0
 
-    # 1) SoloTodo: todos los modelos, todos los días
+    # 1) SoloTodo: todos los modelos, todos los días.
+    #    "stock" dice si hoy hay al menos una tienda con el equipo nuevo y disponible; la app oculta los que no.
+    #    Si SoloTodo falla para un modelo, se deja el "stock" anterior (no se oculta por un error de red).
     sin_precio = []
     print("SoloTodo:")
     for pid, m in MODELOS.items():
         entrada = salida["phones"].setdefault(pid, {})
         try:
             lista, foto = ofertas_solotodo(m, hoy.isoformat())
+            entrada["stock"] = bool(lista)
+            entrada["revisado"] = hoy.isoformat()
         except Exception as e:
             print(f"  {pid}: error {e}")
             lista, foto = [], []
-        if lista:
+        if m.get("solo_img"):
+            lista = []  # de estos solo se usa la foto y el stock; el precio sigue siendo el de la app
+        elif lista:
             entrada["offers"] = lista
-        elif not m.get("solo_img"):
+        else:
             sin_precio.append(pid)
         if foto and not m.get("sin_foto") and not str(entrada.get("img") or "").startswith("img/"):
             for u in foto:
@@ -536,6 +565,7 @@ def main():
 
     salida["phones"] = {k: v for k, v in salida["phones"].items() if v}
     salida["actualizado"] = hoy.isoformat()
+    guardar_historial(salida, hoy)
     with open(ARCHIVO, "w", encoding="utf-8") as f:
         json.dump(salida, f, ensure_ascii=False, indent=1)
 
