@@ -2,7 +2,7 @@ name: Actualizar precios
 
 on:
   schedule:
-    - cron: "17 8 * * *"   # todos los dias, ~05:17 hora de Chile
+    - cron: "17 */3 * * *"   # cada 3 horas
   workflow_dispatch:        # tambien se puede lanzar a mano
 
 permissions:

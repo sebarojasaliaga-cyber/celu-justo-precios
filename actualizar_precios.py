@@ -417,7 +417,8 @@ def ofertas_solotodo(m, hoy):
                 if tienda not in por_tienda or precio < por_tienda[tienda]["price"]:
                     por_tienda[tienda] = {"store": tienda, "price": precio,
                                           "url": e.get("external_url") or "", "date": hoy}
-    return sorted(por_tienda.values(), key=lambda o: o["price"]), foto
+    ids = sorted(p["id"] for p in productos)
+    return sorted(por_tienda.values(), key=lambda o: o["price"]), foto, ids
 
 
 # ---------------------------------------------------------------- historial
@@ -482,7 +483,9 @@ def main():
     for pid, m in MODELOS.items():
         entrada = salida["phones"].setdefault(pid, {})
         try:
-            lista, foto = ofertas_solotodo(m, hoy.isoformat())
+            lista, foto, ids = ofertas_solotodo(m, hoy.isoformat())
+            if ids:  # la app usa estos números para pedir el precio en vivo al abrir la ficha
+                entrada["st_ids"] = ids
             entrada["stock"] = bool(lista)
             entrada["revisado"] = hoy.isoformat()
         except Exception as e:
