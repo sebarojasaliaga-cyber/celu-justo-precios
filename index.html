@@ -1788,10 +1788,19 @@ const pasaFiltro=p=>!(S.f&&S.f.nob.includes(marca(p.name)))&&!(S.f&&S.f.g5&&es4G
 const WKEY='celujusto.guardados';
 function getW(){try{const o=JSON.parse(localStorage.getItem(WKEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
 function putW(o){try{localStorage.setItem(WKEY,JSON.stringify(o))}catch(e){}}
-function toggleW(id){const o=getW();const p=PHONES.find(x=>x.id===id);if(!p)return;if(o[id])delete o[id];else o[id]={price:p.price,date:hoyLocal()};putW(o)}
+function toggleW(id){const o=getW();const p=PHONES.find(x=>x.id===id);if(!p)return;const nuevo=!o[id];if(o[id])delete o[id];else o[id]={price:p.price,date:hoyLocal()};putW(o);syncRunner(nuevo)}
+/* En la app de Android, la lista se le pasa a la revisión en segundo plano (runners/precios.js), que manda una
+   notificación si baja el precio. La primera vez que sigues un celular, la app pide permiso para notificar. */
+const RUNNER='cl.celujusto.app.precios';
+function syncRunner(pedir){
+  const b=IS_APP&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BackgroundRunner;if(!b)return;
+  const w=getW(),g={};Object.keys(w).forEach(id=>{const p=PHONES.find(x=>x.id===id);g[id]={price:w[id].price,name:p?shortName(p.name):id}});
+  try{Promise.resolve(b.dispatchEvent({label:RUNNER,event:'guardar',details:{guardados:g}})).catch(()=>{})}catch(e){}
+  if(pedir){try{Promise.resolve(b.checkPermissions()).then(st=>{if(!st||st.notifications!=='granted')return b.requestPermissions({apis:['notifications']})}).catch(()=>{})}catch(e){}}
+}
 function cambioW(p){const w=getW()[p.id];if(!w)return null;const d=p.price-w.price;
   return d<0?{k:'ok',t:'Bajó '+fmt(-d)}:d>0?{k:'warn',t:'Subió '+fmt(d)}:{k:'plain',t:'Mismo precio'}}
-const wBtn=p=>{const on=!!getW()[p.id];return `<button class="btn link wbtn${on?' on':''}" data-act="watch" data-v="${p.id}" aria-pressed="${on}">${on?'★ Siguiendo precio':'☆ Avísame si baja'}</button>`};
+const wBtn=p=>{const on=!!getW()[p.id];return `<button class="btn link wbtn${on?' on':''}" data-act="watch" data-v="${p.id}" aria-pressed="${on}">${on?(IS_APP?'★ Te avisamos si baja':'★ Siguiendo precio'):'☆ Avísame si baja'}</button>`};
 /* Compartir por WhatsApp con el link a la web. */
 const WEB_URL='https://sebarojasaliaga-cyber.github.io/celu-justo-precios/';
 function shareHref(p){
@@ -1858,7 +1867,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='7.6';
+const VERSION='7.7';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -1882,6 +1891,7 @@ const IS_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capa
 /* Sin inicio de sesión (ni en la app ni en la web): se entra directo. */
 const SHOW_LOGIN=false;
 if(!S.user||!SHOW_LOGIN)S.user={type:'guest',name:'Invitado'};
+setTimeout(()=>syncRunner(false),1500);
 function setUser(u){S.user=u;try{if(u)localStorage.setItem(UKEY,JSON.stringify(u));else localStorage.removeItem(UKEY)}catch(e){}}
 function getRv(){try{const o=JSON.parse(localStorage.getItem(RKEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
 function putRv(id,r){const o=getRv();(o[id]=o[id]||[]).unshift(r);o[id]=o[id].slice(0,30);try{localStorage.setItem(RKEY,JSON.stringify(o))}catch(e){}}
