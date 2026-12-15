@@ -811,6 +811,36 @@ html body .welcome .lmail{background:transparent!important; color:var(--fg)!impo
 .how small{display:block; font-size:14px; color:var(--muted); margin-top:2px}
 .hero2 .wide{width:100%; justify-content:center; min-height:54px; border-radius:14px!important; font-size:17px}
 .hero2 .wide2{width:100%; justify-content:center; margin-top:8px}
+
+/* ===== v7.4: compartir, seguir precio, filtros ===== */
+.dsd{font-size:.5em; font-weight:500; color:var(--muted); margin-right:5px; letter-spacing:0; vertical-align:.25em}
+.shr{margin:12px 0 2px}
+html body .btn.share{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:46px; border-radius:12px; background:var(--surface)!important; color:var(--fg)!important; border:1px solid var(--line)!important; text-decoration:none; font-weight:600; box-shadow:none!important}
+.btn.share svg{color:#25D366}
+html body .wbtn{padding:6px 0; font-size:14px; color:var(--muted)!important; background:none!important; box-shadow:none!important}
+html body .wbtn.on{color:var(--fg)!important; font-weight:600}
+.cact{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.wchg{display:inline-block; margin-top:6px; font-size:12px!important}
+.dwatch{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:14px 0 6px}
+.filt{margin:14px 0 4px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:0 14px}
+.filt summary{list-style:none; cursor:pointer; padding:12px 0; font-weight:600; font-size:15px; display:flex; justify-content:space-between}
+.filt summary::after{content:"▾"; color:var(--muted)}
+.filt[open] summary::after{content:"▴"}
+.filt summary::-webkit-details-marker{display:none}
+.filt .fl{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin:2px 0 8px}
+.fchips,.frow{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.fc{border:1px solid var(--line); background:var(--surface); color:var(--fg); border-radius:999px; padding:6px 12px; font-size:14px}
+.fc.off{text-decoration:line-through; color:var(--muted); background:var(--bg)}
+.fc.on{background:var(--ink); color:var(--ink-fg); border-color:var(--ink)}
+.fclr{margin:0 0 12px; padding:0; font-size:14px}
+.saved{margin-top:30px}
+.saved h3{font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
+.srow2{display:flex; justify-content:space-between; align-items:center; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:8px}
+.srow2 b{display:block; font-weight:600}
+.srow2 small{color:var(--muted); font-size:13px}
+.srow2 .r{text-align:right}
+.srow2 em{font-style:normal; font-size:13px; font-weight:600}
+.srow2 em.ok{color:#1f9d55} .srow2 em.warn{color:var(--warn)} .srow2 em.plain{color:var(--muted)}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -988,15 +1018,15 @@ const PHONES=[
           bat:'PhoneArena: 8.000 mAh, pero rinde menos de lo esperado (unas 9 h 41 min de estimación; 21 h 51 min navegando). Carga completa en cerca de 1 hora.',
           rend:'PhoneArena: queda algo bajo el Snapdragon del S26 Ultra en CPU, pero supera al Pixel. La IA es más lenta.',
           pan:'PhoneArena: pico de 4.329 nits, 144 Hz y color excelente.'}},
- {id:'i17pm',name:'iPhone 17 Pro Max',year:2025,price:1359990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.9,ip:'IP68',upd:6,bat:8.6,rend:9.3,cam:9.0,pan:9.3,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 4.823 mAh; 53 h en la prueba de GSMArena.',rendt:'Estimado: chip A19 Pro; Geekbench 6: 10.118.',cam:'Estimado: 3 cámaras de 48 MP (principal con OIS y zoom 4x periscópico). Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,9" LTPO OLED 120 Hz, hasta 3.000 nits.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
- {id:'i17p',name:'iPhone 17 Pro',year:2025,price:1142991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.3,ip:'IP68',upd:6,bat:7.8,rend:9.3,cam:9.0,pan:9.3,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 3.998 mAh; 47 h en la prueba de GSMArena.',rendt:'Estimado: chip A19 Pro; Geekbench 6: 9.923.',cam:'Estimado: 3 cámaras de 48 MP (principal con OIS y zoom 4x periscópico). Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,3" LTPO OLED 120 Hz, hasta 3.000 nits.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
- {id:'i17',name:'iPhone 17',year:2025,price:881991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.3,ip:'IP68',upd:6,bat:7.1,rend:8.9,cam:8.0,pan:9.3,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 3.692 mAh; 41 h en la prueba de GSMArena.',rendt:'Estimado: chip A19; Geekbench 6: 9.360.',cam:'Estimado: 48 MP principal con OIS + 48 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,3" LTPO OLED 120 Hz, hasta 3.000 nits.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
+ {id:'i17pm',name:'iPhone 17 Pro Max',year:2025,price:1359990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.9,ip:'IP68',upd:6,bat:8.4,rend:9.3,cam:8.9,pan:9.3,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/iphone-17-pro-max-review_id7690'},{n:'Tom’s Guide',u:'https://www.tomsguide.com/phones/iphones/iphone-17-pro-max-review'},{n:'GSMArena',u:'https://gsmarena.com/apple_iphone_17_pro_max-review-2884.php'}],
+   notes:{bat:'GSMArena midió 17 h 58 min de uso activo, de las mejores; Tom’s Guide y TechRadar la destacan como la mejor batería en un iPhone.',rendt:'Estimado: chip A19 Pro; Geekbench 6: 10.118.',cam:'PhoneArena: el iPhone 17 Pro (mismas cámaras) saca 156 puntos, sobre el Xiaomi 17 Ultra (155). Tele de 8x mejorado.',pan:'Estimado: 6,9" LTPO OLED 120 Hz, hasta 3.000 nits.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
+ {id:'i17p',name:'iPhone 17 Pro',year:2025,price:1142991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.3,ip:'IP68',upd:6,bat:7.2,rend:9.3,cam:8.9,pan:9.3,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/iphone-17-pro-review_id7672'}],
+   notes:{bat:'PhoneArena le da 6,7 en batería, bajo el promedio de su precio (7,2), aunque mejoró respecto al 16 Pro.',rendt:'Estimado: chip A19 Pro; Geekbench 6: 9.923.',cam:'PhoneArena: 156 puntos de cámara, sobre el Xiaomi 17 Ultra (155) y cerca del mejor (158).',pan:'Estimado: 6,3" LTPO OLED 120 Hz, hasta 3.000 nits.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
+ {id:'i17',name:'iPhone 17',year:2025,price:881991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.3,ip:'IP68',upd:6,bat:6.6,rend:8.9,cam:8.1,pan:9.3,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/apple-iphone-17-review_id7677'},{n:'91mobiles',u:'https://www.91mobiles.com/reviews/apple-iphone-17-review/'}],
+   notes:{bat:'PhoneArena le da 5,9 en batería, bajo el promedio de su precio; dice que pudo ser mejor. 3.692 mAh.',rendt:'Estimado: chip A19; Geekbench 6: 9.360.',cam:'PhoneArena: 150 puntos de cámara, igual que el S26 (149). Sin teleobjetivo.',pan:'Estimado: 6,3" LTPO OLED 120 Hz, hasta 3.000 nits.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
  {id:'iair',name:'iPhone Air',year:2025,price:799990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.5,ip:'IP68',upd:6,bat:7.0,rend:8.8,cam:6.8,pan:9.3,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 3.149 mAh; 40 h en la prueba de GSMArena.',rendt:'Estimado: chip A19 Pro (sin Geekbench en la ficha), estimado como el 17 Pro con menos sostenido.',cam:'Estimado: una sola cámara de 48 MP con OIS. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,5" LTPO OLED 120 Hz, hasta 3.000 nits.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
@@ -1012,15 +1042,15 @@ const PHONES=[
  {id:'s26p',name:'Samsung Galaxy S26+',year:2026,price:859990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP68',upd:7,bat:7.6,rend:9.2,cam:8.1,pan:9.0,spec:'ficha',
    src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/samsung-galaxy-s26-plus-review_id7904'},{n:'TechRadar',u:'https://techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-s26-plus-review'},{n:'GSMArena',u:'https://m.gsmarena.com/samsung_galaxy_s26_plus-review-2941p6.php'}],
    notes:{bat:'PhoneArena le da 7,4 en batería, apenas sobre el promedio de su precio. TechRadar: buena, pero no de las mejores; el S26 Ultra y otros rivales duran más. 4.900 mAh.',rendt:'PhoneArena: 8,4 en uso pesado. En Chile suele venir con Exynos 2600; GSMArena destaca que mantiene bien el rendimiento.',cam:'PhoneArena: puntaje de cámara 149, bajo el S26 Ultra (158) y el Xiaomi 17 Ultra (155). Tele de solo 3x.',pan:'Estimado: 6,7" LTPO AMOLED 120 Hz, 1.498 nits medidos.',act:'Samsung promete hasta 7 años de Android.'}},
- {id:'s26',name:'Samsung Galaxy S26',year:2026,price:679990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.3,ip:'IP68',upd:7,bat:7.0,rend:9.2,cam:8.1,pan:8.8,spec:'ficha',est:true,
+ {id:'s26',name:'Samsung Galaxy S26',year:2026,price:679990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.3,ip:'IP68',upd:7,bat:7.0,rend:9.2,cam:8.1,pan:8.8,spec:'ficha',
    src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/samsung-galaxy-s26-review_id7907'}],
    notes:{bat:'PhoneArena le da 6,6 en batería, bajo el promedio de su precio (7,3). 4.300 mAh y carga lenta.',rendt:'Snapdragon 8 Elite Gen 5 o Exynos 2600 según el país; rápido en el día a día.',cam:'PhoneArena: puntaje de cámara 149 y tele débil. 50 MP con OIS + 10 MP tele 3x + 12 MP ultra gran angular.',pan:'Estimado: 6,3" LTPO AMOLED 120 Hz, 1.383 nits medidos.',act:'Samsung promete hasta 7 años de Android.'}},
  {id:'s25p',name:'Samsung Galaxy S25+',year:2025,price:569991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP68',upd:7,bat:7.4,rend:9.1,cam:8.2,pan:8.9,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 4.900 mAh; 43 h 38 min en la prueba de GSMArena.',rendt:'Estimado: Snapdragon 8 Elite; Geekbench 6: 9.669.',cam:'Estimado: 50 MP con OIS + 10 MP tele 3x + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" LTPO AMOLED 120 Hz, 1.449 nits medidos.',act:'Samsung promete hasta 7 años de Android.'}},
- {id:'s25',name:'Samsung Galaxy S25',year:2025,price:399990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.2,ip:'IP68',upd:7,bat:6.5,rend:9.3,cam:8.2,pan:8.8,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 4.000 mAh; 37 h 16 min en la prueba de GSMArena.',rendt:'Estimado: Snapdragon 8 Elite; Geekbench 6: 10.050.',cam:'Estimado: 50 MP con OIS + 10 MP tele 3x + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,2" LTPO AMOLED 120 Hz, 1.395 nits medidos.',act:'Samsung promete hasta 7 años de Android.'}},
+ {id:'s25',name:'Samsung Galaxy S25',year:2025,price:399990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.2,ip:'IP68',upd:7,bat:6.5,rend:9.3,cam:8.0,pan:8.8,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/samsung-galaxy-s25-review_id6900'},{n:'GSMArena',u:'https://gsmarena.com/samsung_galaxy_s25-review-2794p6.php'}],
+   notes:{bat:'PhoneArena: batería «solo correcta» y sin carga rápida (25 W). 4.000 mAh.',rendt:'Estimado: Snapdragon 8 Elite; Geekbench 6: 10.050.',cam:'GSMArena: la experiencia de cámara es «solo correcta»; incluso el iPhone 16 saca fotos algo mejores.',pan:'Estimado: 6,2" LTPO AMOLED 120 Hz, 1.395 nits medidos.',act:'Samsung promete hasta 7 años de Android.'}},
  {id:'s24fe',name:'Samsung Galaxy S24 FE',year:2024,price:289990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP68',upd:7,bat:7.2,rend:7.0,cam:7.2,pan:8.2,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 4.700 mAh; 42 h en la prueba de GSMArena.',rendt:'Estimado: Exynos 2400e; Geekbench 6: 6.299.',cam:'Estimado: 50 MP con OIS + 8 MP tele 3x + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" AMOLED 120 Hz, 1.372 nits medidos.',act:'Samsung promete hasta 7 años de Android.'}},
@@ -1075,9 +1105,9 @@ const PHONES=[
  {id:'a37',name:'Samsung Galaxy A37 5G',year:2026,price:279990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP68',upd:6,bat:7.0,rend:5.0,cam:6.4,pan:7.8,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 5.000 mAh; Xataka: dura cerca de un día, 55-57% en 30 min de carga a 45 W.',rendt:'Estimado: Exynos 1480 (Xataka no da cifras): se siente ágil en el día a día y limitado en juegos pesados.',cam:'Estimado: 50 MP con OIS + 8 MP ultra gran angular + 5 MP macro. Xataka: la principal es lo mejor; ultra gran angular y macro flojos. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" Super AMOLED 120 Hz, 1.200 nits típicos y hasta 1.900.',act:'Samsung promete hasta 6 años de Android.'}},
- {id:'x17tp',name:'Xiaomi 17T Pro',year:2026,price:749990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:9.7,rend:9.0,cam:8.0,pan:7.6,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 7.000 mAh; sin prueba de autonomía: se estima por capacidad, como el 17T (65 h con 6.500 mAh).',rendt:'Estimado: Dimensity 9500 (sin benchmarks todavía): estimado sobre el Dimensity 9400+ del 15T Pro (Geekbench 6: 7.914).',cam:'Estimado: 50 MP con OIS + 50 MP tele 5x con OIS + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,83" AMOLED 144 Hz (brillo pico no informado; se estima como el 17T).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
+ {id:'x17tp',name:'Xiaomi 17T Pro',year:2026,price:749990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:9.7,rend:9.0,cam:8.6,pan:8.0,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/xiaomi-17t-pro-review_id7943'},{n:'Android Central',u:'https://www.androidcentral.com/phones/xiaomi/xiaomi-17t-pro-review'},{n:'Amateur Photographer',u:'https://amateurphotographer.com/review/xiaomi-17t-pro-review-leica-quality-shots-for-a-lot-less-money/'}],
+   notes:{bat:'7.000 mAh: Android Central y Pocket Tactics destacan una autonomía sobresaliente, con carga de 100 W.',rendt:'Estimado: Dimensity 9500 (sin benchmarks todavía): estimado sobre el Dimensity 9400+ del 15T Pro (Geekbench 6: 7.914).',cam:'Amateur Photographer: muy buena cámara principal y tele 5x. PhoneArena lo elige como el teléfono con el que más le gusta sacar fotos.',pan:'BGR: pantalla sin LTPO, así que no baja a 1 Hz para ahorrar batería.',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
  {id:'x17t',name:'Xiaomi 17T',year:2026,price:499990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.59,ip:'IP68',upd:4,bat:9.5,rend:7.2,cam:7.8,pan:7.5,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 6.500 mAh; 65 h 40 min en la prueba de GSMArena.',rendt:'Estimado: Dimensity 8500 Ultra; Geekbench 6: 6.607.',cam:'Estimado: 50 MP con OIS + 50 MP tele periscópico 5x con OIS + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,59" AMOLED 120 Hz, 1.035 nits medidos (pico 3.500).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
@@ -1737,10 +1767,38 @@ function disponible(p){
   return true;
 }
 const sinStock=()=>PHONES.filter(p=>!disponible(p));
+/* Marca para los filtros: Redmi y POCO cuentan como Xiaomi; nubia como ZTE. */
+function marca(n){
+  if(/iphone|apple/i.test(n))return 'Apple';
+  if(/redmi|poco|xiaomi/i.test(n))return 'Xiaomi';
+  if(/nubia|zte/i.test(n))return 'ZTE';
+  const w=n.split(' ')[0];return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
+}
+const es4G=p=>/\b4G\b/i.test(p.name)||p.id==='rma7'||p.id==='g06';
+/* Filtros guardados en el teléfono: marcas que no quieres y solo 5G. */
+const FKEY='celujusto.filtros';
+function loadF(){try{const o=JSON.parse(localStorage.getItem(FKEY)||'{}');return {nob:Array.isArray(o.nob)?o.nob:[],g5:!!o.g5}}catch(e){return {nob:[],g5:false}}}
+function saveF(){try{localStorage.setItem(FKEY,JSON.stringify(S.f))}catch(e){}}
+const pasaFiltro=p=>!(S.f&&S.f.nob.includes(marca(p.name)))&&!(S.f&&S.f.g5&&es4G(p));
+/* "Avísame si baja": se guarda el precio del día en que lo marcaste y se compara con el de hoy. */
+const WKEY='celujusto.guardados';
+function getW(){try{const o=JSON.parse(localStorage.getItem(WKEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+function putW(o){try{localStorage.setItem(WKEY,JSON.stringify(o))}catch(e){}}
+function toggleW(id){const o=getW();const p=PHONES.find(x=>x.id===id);if(!p)return;if(o[id])delete o[id];else o[id]={price:p.price,date:new Date().toISOString().slice(0,10)};putW(o)}
+function cambioW(p){const w=getW()[p.id];if(!w)return null;const d=p.price-w.price;
+  return d<0?{k:'ok',t:'Bajó '+fmt(-d)}:d>0?{k:'warn',t:'Subió '+fmt(d)}:{k:'plain',t:'Mismo precio'}}
+const wBtn=p=>{const on=!!getW()[p.id];return `<button class="btn link wbtn${on?' on':''}" data-act="watch" data-v="${p.id}" aria-pressed="${on}">${on?'★ Siguiendo precio':'☆ Avísame si baja'}</button>`};
+/* Compartir por WhatsApp con el link a la web. */
+const WEB_URL='https://sebarojasaliaga-cyber.github.io/celu-justo-precios/';
+function shareHref(p){
+  const t=`Celu Justo me recomendó el ${p.name} por ${p.desde?'desde ':''}${fmt(p.price)} en ${ss(p.store).replace(/ · desde$/,'')}. Haz el test tú también: ${WEB_URL}`;
+  return 'https://wa.me/?text='+encodeURIComponent(t);
+}
+const shareBtn=p=>`<a class="btn share" href="${shareHref(p)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3z"/></svg>Compartir por WhatsApp</a>`;
 function evaluate(a){
   const w=weights(a), mode=modeOf(a), budget=budgetOf(a);
   const lps=PHONES.map(p=>Math.log(p.price)), lo=Math.min(...lps), hi=Math.max(...lps);
-  let list=PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)).map(p=>{
+  let list=PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)&&pasaFiltro(p)).map(p=>{
     const s=scores(p,a); let num=0,den=0;
     CATS.forEach(c=>{num+=w[c.k]*s[c.k];den+=w[c.k]*10});
     let pct=num/den*100;
@@ -1756,7 +1814,7 @@ function evaluate(a){
   let none=false;
   if(!list.length){
     none=true;
-    list=PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)).sort((x,y)=>x.price-y.price).slice(0,3).map(p=>{
+    list=PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)&&pasaFiltro(p)).sort((x,y)=>x.price-y.price).slice(0,3).map(p=>{
       const s=scores(p,a);let num=0,den=0;CATS.forEach(c=>{num+=w[c.k]*s[c.k];den+=w[c.k]*10});
       return {p,s,pct:Math.round(num/den*100),over:true};
     });
@@ -1796,7 +1854,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='7.3';
+const VERSION='7.4';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -1807,7 +1865,7 @@ function bars(t){try{window.CJBars&&CJBars.setDark(t==='dark')}catch(e){}}
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('celujusto.theme',t)}catch(e){}bars(t)}
 (function(){let t='light';try{t=localStorage.getItem('celujusto.theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t);bars(t)})();
 const isDark=()=>document.documentElement.getAttribute('data-theme')==='dark';
-const S={fine:false,view:'intro',step:0,ans:blank(),picks:[],saved:false,imp:true,user:null,after:'intro',lerr:'',draft:{},openRv:{}};
+const S={f:loadF(),fopen:false,fine:false,view:'intro',step:0,ans:blank(),picks:[],saved:false,imp:true,user:null,after:'intro',lerr:'',draft:{},openRv:{}};
 /* La pregunta del monto máximo solo aparece si elige "Tengo un tope". */
 const activeQ=()=>QUESTIONS;
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object'){S.ans=Object.assign(blank(),o,{usos:[],molestias:[],cuidado:null,precio:null});S.saved=true}}}catch(e){}
@@ -1817,8 +1875,9 @@ const UKEY='celujusto.user', RKEY='celujusto.reviews';
 try{const u=JSON.parse(localStorage.getItem(UKEY)||'null');if(u&&u.type)S.user=u}catch(e){}
 /* En la web (fuera de la app de Android) no hay inicio de sesión: se entra directo. */
 const IS_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-if(!IS_APP&&!S.user)S.user={type:'guest',name:'Invitado'};
-if(!S.user)S.view='login';
+/* Sin inicio de sesión (ni en la app ni en la web): se entra directo. */
+const SHOW_LOGIN=false;
+if(!S.user||!SHOW_LOGIN)S.user={type:'guest',name:'Invitado'};
 function setUser(u){S.user=u;try{if(u)localStorage.setItem(UKEY,JSON.stringify(u));else localStorage.removeItem(UKEY)}catch(e){}}
 function getRv(){try{const o=JSON.parse(localStorage.getItem(RKEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
 function putRv(id,r){const o=getRv();(o[id]=o[id]||[]).unshift(r);o[id]=o[id].slice(0,30);try{localStorage.setItem(RKEY,JSON.stringify(o))}catch(e){}}
@@ -1994,6 +2053,7 @@ function applyPrices(data){
     if(p.img0===undefined)p.img0=p.img||null;
     const d=data.phones[p.id];if(!d)return;
     if(typeof d.stock==='boolean'){p.stock=d.stock;p.revisado=d.revisado||data.actualizado||null}
+    if(Array.isArray(d.offers)&&d.offers.length)p.desde=!!d.desde;
     if(Array.isArray(d.offers)){
       const ok=d.offers.filter(o=>o&&o.store&&+o.price>0).map(o=>({store:String(o.store),price:+o.price,url:o.url||'',date:o.date||data.actualizado||p.date}));
       if(ok.length)p.offers=ok;
@@ -2024,7 +2084,7 @@ function menuHtml(){
     <div class="shh"><b>Ajustes</b><button class="btn link" data-act="menuclose">Listo</button></div>
     <div class="shrow"><span>Tema oscuro</span><button class="sw${isDark()?' on':''}" data-act="theme" role="switch" aria-checked="${isDark()}" aria-label="Tema oscuro"><i></i></button></div>
     ${IS_APP?`<div class="shrow"><span>Vibración al tocar</span><button class="sw${window.__novib?'':' on'}" data-act="vibtoggle" role="switch" aria-checked="${!window.__novib}" aria-label="Vibración al tocar"><i></i></button></div>`:''}
-    ${IS_APP?`<div class="shrow"><span>Cuenta<small>${esc(nm)}</small></span><button class="btn link" data-act="logout">${g?'Cerrar sesión':'Iniciar sesión'}</button></div>`:''}
+    ${SHOW_LOGIN?`<div class="shrow"><span>Cuenta<small>${esc(nm)}</small></span><button class="btn link" data-act="logout">${g?'Cerrar sesión':'Iniciar sesión'}</button></div>`:''}
     <div class="shrow"><span>Precios y stock<small>Datos de SoloTodo.cl</small></span><a class="btn link" href="https://www.solotodo.cl" target="_blank" rel="noopener">Ver</a></div>
     <div class="shrow"><span>Política de privacidad</span><a class="btn link" href="${PRIV_URL}" target="_blank" rel="noopener">Ver</a></div>
     <div class="shrow"><span>Versión</span><span class="sub">${VERSION}</span></div>
@@ -2044,6 +2104,9 @@ function intro(){
     </ol>
     <button class="btn primary wide" data-act="start">Empezar</button>
     ${S.saved?'<button class="btn link wide2" data-act="resume">Ver mi último resultado</button>':''}
+    ${(()=>{const w=getW(),ids=Object.keys(w).filter(id=>PHONES.find(p=>p.id===id));if(!ids.length)return '';
+      return `<section class="saved"><h3>Siguiendo precio</h3>${ids.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p);
+        return `<button class="srow2" data-act="detail" data-v="${id}"><span><b>${shortName(p.name)}</b><small>Guardado a ${fmt(w[id].price)}</small></span><span class="r"><b>${fmt(p.price)}</b>${ok?`<em class="${c.k}">${c.t}</em>`:'<em class="warn">Sin stock hoy</em>'}</span></button>`}).join('')}</section>`})()}
   </div>`;
 }
 function quiz(){
@@ -2088,7 +2151,7 @@ function results(){
         ${i===0?'<span class="best">★ La mejor para ti</span>':''}
         ${bl?`<div class="br">${bl}</div>`:''}
         <div class="name">${shortName(r.p.name)}</div>
-        <div class="price">${fmt(r.p.price)}</div>${pjHtml(r.p)}
+        <div class="price">${r.p.desde?'<small class="dsd">desde</small>':''}${fmt(r.p.price)}</div>${pjHtml(r.p)}${(()=>{const c=cambioW(r.p);return c?`<span class="chip ${c.k} wchg">${c.t} desde que lo guardaste</span>`:''})()}
         <div class="sub"><a href="${linkOf(r.p.offers[0],r.p)||r.p.url}" target="_blank" rel="noopener">${ss(r.p.store)} · ${dm(r.p.date)}</a></div>
       </div>${ring(r.pct)}</div>
       <div class="ics">${chipsOf(r.p)}</div>
@@ -2098,14 +2161,21 @@ function results(){
       ${fichaHtml(r.p)}
       <ul class="good">${rs.good.slice(0,2).map(t=>`<li>${t}</li>`).join('')}</ul>
       ${rs.ojo?`<div class="ojo">Ojo: ${rs.ojo.charAt(0).toLowerCase()+rs.ojo.slice(1)}</div>`:''}
-      <div class="cact"><label class="cmp"><input type="checkbox" data-act="cmp" data-v="${r.p.id}" ${picked?'checked':''}>Comparar</label><button class="btn link" data-act="detail" data-v="${r.p.id}">Ver ficha ›</button></div>
+      ${i===0?`<div class="shr">${shareBtn(r.p)}</div>`:''}
+      <div class="cact">${wBtn(r.p)}<label class="cmp"><input type="checkbox" data-act="cmp" data-v="${r.p.id}" ${picked?'checked':''}>Comparar</label><button class="btn link" data-act="detail" data-v="${r.p.id}">Ver ficha ›</button></div>
     </article>`;
   }).join('');
   const n=S.picks.length;
   return `${topbar('<button class="btn link" data-act="edit">‹ Cambiar respuestas</button>')}
     <div class="res-h">${ev.none?'<h2>Nada entra en tu presupuesto</h2><p class="lead" style="margin-bottom:0">Estos son los más baratos. Prueba subir el monto.</p>':''}
     <div class="prio" aria-label="Lo que más pesa para ti"><span class="sub" style="align-self:center">Priorizas:</span>${prio.map(k=>`<span class="chip">${CN[k]}</span>`).join('')}${modeOf(a)==='calidad'?'<span class="chip">Calidad-precio</span>':modeOf(a)==='libre'?'<span class="chip">Sin límite de precio</span>':''}</div></div>
-    <label class="cmp" style="margin-top:14px"><input type="checkbox" data-act="imp" ${S.imp?'checked':''}>Incluir importados de MSF Sale</label>
+    ${(()=>{const marcas=[...new Set(PHONES.filter(p=>disponible(p)&&(S.imp||!p.imp)).map(p=>marca(p.name)))].sort();
+      const n=S.f.nob.length+(S.f.g5?1:0)+(S.imp?0:1);
+      return `<details class="filt"${S.fopen?' open':''}><summary data-act="fopen">Filtrar${n?` · ${n} activo${n>1?'s':''}`:''}</summary>
+        <p class="fl">Marcas que no quieres</p><div class="fchips">${marcas.map(m=>`<button class="fc${S.f.nob.includes(m)?' off':''}" data-act="fbrand" data-v="${m}" aria-pressed="${S.f.nob.includes(m)}">${m}</button>`).join('')}</div>
+        <div class="frow"><button class="fc${S.f.g5?' on':''}" data-act="fg5" aria-pressed="${S.f.g5}">Solo 5G</button><button class="fc${S.imp?'':' on'}" data-act="fcl" aria-pressed="${!S.imp}">Solo con garantía chilena</button></div>
+        ${n?'<button class="btn link fclr" data-act="fclear">Quitar filtros</button>':''}
+      </details>`})()}
     ${(()=>{if(a.camara!=='mucho')return '';
       const top=ev.list.slice().sort((x,y)=>y.s.cam-x.s.cam).slice(0,3);
       return `<div class="camtop"><span class="ct">Mejores cámaras</span>${top.map(r=>`<button class="cp" data-act="detail" data-v="${r.p.id}">${shortN(r.p.name)} <b>${n1c(r.s.cam)}</b>${r.p.nogms?'<small>sin Google</small>':''}</button>`).join('')}</div>`})()}
@@ -2253,7 +2323,7 @@ function nosrc(t){
     ${hero}
     ${head}
     <div class="verdict"><h2>Te recomendamos el ${shortName(best.p.name)}</h2>
-    ${lines.length?`<ul>${lines.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}</div>
+    ${lines.length?`<ul>${lines.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}<div class="shr">${shareBtn(best.p)}</div></div>
     <section class="cmpx">${rowsMain}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ✓ marca al mejor de cada fila.</p></section>
     <details class="more"><summary>Especificaciones completas</summary>${specs}</details>
 
@@ -2337,7 +2407,7 @@ function detail(){
     <div class="dinfo">
       ${bl?`<div class="dbr">${bl}</div>`:''}
       <h1>${shortName(p.name)}</h1>
-      <div class="dpr">${fmt(p.price)}</div>${pjHtml(p)}
+      <div class="dpr">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</div>${pjHtml(p)}
       <div class="dst"><a href="${linkOf(p.offers[0],p)||p.url}" target="_blank" rel="noopener">${ss(p.store)} · ${dm(p.date)}</a></div>
     </div>
     <div class="dbadge" style="--c:${col}" aria-label="${r.pct}% de compatibilidad contigo"><b>${r.pct}</b><span>% compatible</span></div>
@@ -2347,6 +2417,7 @@ function detail(){
   <section class="dc"><h3>Lo bueno y lo malo</h3>
     <div class="pc"><div class="up"><h4>Lo bueno</h4><ul>${good.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>${bad.length?`<div class="down"><h4>Lo malo</h4><ul>${bad.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></section>
   <section class="dc"><h3>Puntajes</h3>${rows}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ${p.est?'Este modelo es estimado por su ficha técnica.':''}</p></section>
+  <div class="dwatch">${wBtn(p)}${(()=>{const c=cambioW(p);return c?`<span class="chip ${c.k}">${c.t} desde que lo guardaste</span>`:''})()}</div>
   ${offersHtml(p).replace('<details class="offers pr">','<details class="offers pr" open>')}
   ${reviewsHtml(p)}
   <details class="more"><summary>Especificaciones completas</summary>${specs}</details>
@@ -2378,6 +2449,14 @@ app.addEventListener('click',e=>{
   if(!el)return;
   const act=el.dataset.act, v=el.dataset.v;
   if(act==='cmp')return;
+  if(act==='watch'){toggleW(v);const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
+  if(act==='fopen'){e.preventDefault();S.fopen=!S.fopen;const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
+  if(act==='fbrand'||act==='fg5'||act==='fcl'||act==='fclear'){
+    if(act==='fbrand'){const i=S.f.nob.indexOf(v);if(i>=0)S.f.nob.splice(i,1);else S.f.nob.push(v)}
+    if(act==='fg5')S.f.g5=!S.f.g5;
+    if(act==='fcl'){S.imp=!S.imp;if(!S.imp)S.picks=S.picks.filter(id=>{const q=PHONES.find(x=>x.id===id);return q&&!q.imp})}
+    if(act==='fclear'){S.f={nob:[],g5:false};S.imp=true}
+    saveF();const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='vibtoggle'){window.__novib=window.__novib?0:1;try{localStorage.setItem('celujusto.vib',window.__novib?'0':'1')}catch(x){}render();if(!window.__novib)vib();return}
   if(act==='exp'){S.exp=S.exp||{};S.exp[v]=!S.exp[v];const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='detail'){if(e.target.closest('a'))return;S.det=v;S.view='detail';render();return}
