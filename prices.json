@@ -11,7 +11,7 @@
    ],
    "img": "img/x8p.png?v=3",
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "a26": {
    "offers": [
@@ -34,7 +34,7 @@
     274275
    ],
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "a57": {
    "offers": [
@@ -42,49 +42,55 @@
      "store": "Movistar",
      "price": 429990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-a57-5g-256gb-gris",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 489990,
+     "url": "https://www.mercadolibre.cl/p/MLC68212479?pdp_filters=official_store%3A462",
+     "date": "2026-12-16"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 489990,
+     "url": "https://www.mercadolibre.cl/p/MLC68212479?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 499990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-a57-256-gb-6.7-navy/29186677.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 499990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-a57-5g-256-gb-awesome-navy-liberado-973761001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Falabella",
+     "price": 509990,
+     "url": "https://www.falabella.com/falabella-cl/product/17684254/celular-samsung-galaxy-a57-256gb/17684254",
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 519990,
      "url": "https://www.paris.cl/smartphone-galaxy-a57-5g-256gb-67-awesome-navy-liberado-424620999.html",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 527436,
-     "url": "https://www.mercadolibre.cl/p/MLC68212479?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "Samsung (Mercado Libre)",
-     "price": 527436,
-     "url": "https://www.mercadolibre.cl/p/MLC68212479?pdp_filters=official_store%3A462",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 539990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a57-5g-256gb-8gb-ram-50mp-67-2000410252714",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 599990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710094",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "img": "img/a57.png?v=3",
@@ -95,7 +101,7 @@
     385291
    ],
    "stock": true,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "ef60": {
    "offers": [
@@ -103,17 +109,16 @@
      "store": "Lider",
      "price": 239990,
      "url": "https://www.lider.cl/ip/Smartphone-Moto-Edge-60-Fusion-5G-256GB-Azul/00084002328636",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "img": "img/ef60.png?v=3",
    "st_ids": [
     273257,
-    273258,
-    292870
+    273258
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "colores": [
     "Mocha Mousse"
    ]
@@ -124,13 +129,13 @@
      "store": "Lider",
      "price": 289990,
      "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-14-Pro-5G-256GB-Negro/00694181275782",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Xiaomi",
      "price": 399990,
      "url": "https://www.mi.com/cl/product/redmi-note-14-pro-5g/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "img": "img/rn14p.png?v=3",
@@ -139,7 +144,7 @@
     264147
    ],
    "stock": true,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "rn17p": {
    "offers": [
@@ -147,61 +152,67 @@
      "store": "Movistar",
      "price": 339990,
      "url": "https://catalogo.movistar.cl/tienda/xiaomi-redmi-note-17-pro-5g-256gb-negro-redmi-headphones-neo",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 349990,
      "url": "https://www.abc.cl/celular-xiaomi-redmi-note-17-pro-5g-256-gb-683-negro/29627398.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 360790,
      "url": "https://www.pcfactory.cl/producto/58044-xiaomi-celular-redmi-note-17-pro-256gb-6g-5g-negro-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Lider",
      "price": 379990,
      "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-PRO-256GB-NG-Headphones-Neo/00040005293853",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Xiaomi",
      "price": 399990,
      "url": "https://www.mi.com/cl/product/redmi-note-17-pro-5g/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 429990,
      "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-note-17-pro-5g-256gb-6gb-ram-50mp-68-2000412710922",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 429990,
      "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-pro-5g-256-gb-negro-liberado-984531001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 449990,
      "url": "https://www.paris.cl/smartphone-redmi-note-17-pro-5g-256gb-683-negro-liberado-audifonos-bluetooth-562602999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 449990,
+     "url": "https://www.mercadolibre.cl/p/MLC79506180?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 449990,
      "url": "https://www.falabella.com/falabella-cl/product/17765258/celular-redmi-note-17-pro-5g-256gb/17765258",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 504990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780049",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "img": "img/rn17p.png?v=3",
@@ -212,7 +223,7 @@
     404101
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "colores": [
     "Black",
     "Cloud Blush",
@@ -225,25 +236,37 @@
      "store": "Lider",
      "price": 849990,
      "url": "https://www.lider.cl/ip/Smartphone-Galaxy-S25-Ultra-5G-256GB-Negro/00880609587222",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 879990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-ultra-5g-256-gb-titanium-black",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 911357,
+     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3A462",
+     "date": "2026-12-16"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 911357,
+     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 959990,
      "url": "https://www.falabella.com/falabella-cl/product/prod129939632/celular-samsung-galaxy-s25-ultra-256gb/17354685",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 1099990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-s25-ultra-5g-256-gb-69-titanium-black/28325657.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "img": "img/s25u.png?v=3",
@@ -253,21 +276,27 @@
     264830
    ],
    "stock": true,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "s25fe": {
    "offers": [
     {
-     "store": "Movistar",
-     "price": 599990,
-     "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-s25-fe-5g-256gb-negro",
-     "date": "2026-12-15"
+     "store": "Falabella",
+     "price": 569990,
+     "url": "https://www.falabella.com/falabella-cl/product/17558931/Celular-Samsung-Galaxy-S25-FE-256GB-/17558930",
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 599990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-s25-fe-5g-256-gb-celeste-liberado-963491001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Movistar",
+     "price": 599990,
+     "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-s25-fe-5g-256gb-negro",
+     "date": "2026-12-16"
     }
    ],
    "img": "img/s25fe.png?v=3",
@@ -277,7 +306,7 @@
     355811
    ],
    "stock": true,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "x7p": {
    "img": "img/x7p.png?v=3",
@@ -290,52 +319,52 @@
     }
    ],
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "s26u": {
    "img": "img/s26u.png?v=3",
    "offers": [
     {
-     "store": "Movistar",
-     "price": 1399990,
-     "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-s26-ultra-5g-512gb-negro",
-     "date": "2026-12-15"
+     "store": "MercadoLibre",
+     "price": 1359990,
+     "url": "https://www.mercadolibre.cl/p/MLC65503970?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung (Mercado Libre)",
-     "price": 1599990,
-     "url": "https://www.mercadolibre.cl/p/MLC65503965?pdp_filters=official_store%3A462",
-     "date": "2026-12-15"
+     "price": 1359990,
+     "url": "https://www.mercadolibre.cl/p/MLC65503970?pdp_filters=official_store%3A462",
+     "date": "2026-12-16"
     },
     {
-     "store": "MercadoLibre",
-     "price": 1599990,
-     "url": "https://www.mercadolibre.cl/p/MLC65503965?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "store": "Movistar",
+     "price": 1399990,
+     "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-s26-ultra-5g-512gb-negro",
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 1699990,
      "url": "https://www.falabella.com/falabella-cl/product/17667497/celular-samsung-galaxy-s26-ultra-512gb/17667498",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 1699990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-s26-ultra-512gb-2000409988723",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 1799990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710046",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung",
      "price": 1849989,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-s26-ultra/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "st_ids": [
@@ -351,7 +380,7 @@
     388952
    ],
    "stock": true,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "x17u": {
    "img": "img/x17u.png?v=3",
@@ -360,49 +389,49 @@
      "store": "ABC",
      "price": 1097500,
      "url": "https://www.abc.cl/celular-xiaomi--17-ultra-5g-512-gb-69-negro-cargador-90w-hypercharge-kit-photography/29209766.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 1249990,
      "url": "https://simple.ripley.cl/smartphone-xiaomi-17-ultra-512gb-12gb-ram-200mp-69-2000411369176",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
      "price": 1265811,
      "url": "https://www.mercadolibre.cl/p/MLC75901162?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 1299990,
      "url": "https://catalogo.movistar.cl/tienda/xiaomi-17-ultra-512gb-negro-mas-photography-kit-mas-cargador-90w",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 1399990,
      "url": "https://www.paris.cl/smartphone-17-ultra-5g-512gb-69-negro-liberado-photography-kit-431009999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Xiaomi",
      "price": 1399990,
      "url": "https://www.mi.com/cl/product/xiaomi-17-ultra/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 1422690,
      "url": "https://www.pcfactory.cl/producto/57370-xiaomi-celular-xiaomi-17-ultra-512gb-16gb-negro-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 1749990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710092",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "st_ids": [
@@ -412,7 +441,7 @@
     387289
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "colores": [
     "Black",
     "White"
@@ -421,12 +450,12 @@
   "p11p": {
    "img": "img/p11p.png?v=3",
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "fold8": {
    "img": "img/fold8.png?v=3",
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "x17": {
    "offers": [
@@ -434,49 +463,49 @@
      "store": "ABC",
      "price": 821500,
      "url": "https://www.abc.cl/celular-xiaomi-17-5g-512-gb-63-verde-power-bank-cargador-90w-hypercharge/29209758.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 824790,
      "url": "https://www.pcfactory.cl/producto/56825-xiaomi-celular-xiaomi-17-512gb-12gb-5g-negro-liberdado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Xiaomi",
      "price": 849990,
      "url": "https://www.mi.com/cl/product/xiaomi-17/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 969990,
      "url": "https://simple.ripley.cl/smartphone-xiaomi-17-512gb-12gb-ram-50mp-63-2000411369145",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 999990,
-     "url": "https://www.mercadolibre.cl/p/MLC67975968?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 999990,
      "url": "https://catalogo.movistar.cl/tienda/xiaomi-17-512gb-negro-mas-power-bank-cargador-90w",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 999990,
+     "url": "https://www.mercadolibre.cl/p/MLC67975968?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 999990,
      "url": "https://www.paris.cl/smartphone-17-5g-512gb-63-verde-liberado-powerbank-431007999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 1199990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2710091",
-     "date": "2026-12-15"
+     "url": "https://miportal.entel.cl/personas/producto/prod2710090",
+     "date": "2026-12-16"
     }
    ],
    "img": "img/x17.png?v=3",
@@ -486,7 +515,7 @@
     387170
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "colores": [
     "Ice Blue",
     "Venture Green"
@@ -495,7 +524,7 @@
   "fx10": {
    "img": "img/fx10.png?v=3",
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "x500": {
    "img": "img/x500.png?v=3",
@@ -504,7 +533,7 @@
     421135
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "colores": [
     "Black",
     "Gray"
@@ -517,43 +546,43 @@
      "store": "MercadoLibre",
      "price": 1359990,
      "url": "https://www.mercadolibre.cl/p/MLC1055308620?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Lider",
      "price": 1379990,
      "url": "https://www.lider.cl/ip/iPhone-17-Pro-Max-5G-256GB-Naranja/00019595063892",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 1429990,
      "url": "https://www.abc.cl/iphone-17-pro-max-5g-256-gb-69-naranjo/28825340.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 1469990,
      "url": "https://catalogo.movistar.cl/tienda/apple-iphone-17-pro-max-256gb-naranja-cosmico",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "Falabella",
-     "price": 1499990,
-     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 1499990,
      "url": "https://simple.ripley.cl/iphone-17-pro-max-256gb-48mp-69-2000408331759",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Falabella",
+     "price": 1499990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 1579990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630051",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "st_ids": [
@@ -571,7 +600,7 @@
     355888
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "desde": true,
    "colores": [
     "Cosmic Orange",
@@ -594,67 +623,67 @@
     355903
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 980000,
      "url": "https://www.lider.cl/ip/iPhone-17-5G-512GB-Lavanda/00019595064501",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 1029990,
      "url": "https://simple.ripley.cl/iphone-17-256gb-48mp-63-2000408331513",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 1029990,
      "url": "https://www.paris.cl/iphone-17-256gb-negro-liberado-278046999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 1029990,
      "url": "https://www.falabella.com/falabella-cl/product/17564056/apple-iphone-17/17564056",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
      "price": 1029990,
      "url": "https://www.mercadolibre.cl/p/MLC1055308852?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 1049990,
      "url": "https://www.hites.com/iphone-17-apple-5g-256-gb-negro-liberado-964815001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 1049990,
      "url": "https://www.abc.cl/apple-iphone-17-256-gb-63-negro/28824300.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 1069990,
      "url": "https://catalogo.movistar.cl/tienda/apple-iphone-17-256gb-negro",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Apple",
      "price": 1099990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-17",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 1199990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630049",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -683,37 +712,37 @@
     355936
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Movistar",
      "price": 1069990,
      "url": "https://catalogo.movistar.cl/tienda/apple-iphone-air-256gb-negro-espacial",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 1079990,
      "url": "https://www.hites.com/iphone-air-apple-5g-256-gb-negro-liberado-964828001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Lider",
      "price": 1299990,
      "url": "https://www.lider.cl/ip/iPhone-Air-256-GB-5G-Negro-espacial/00019595062249",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 1299990,
      "url": "https://www.falabella.com/falabella-cl/product/17564087/apple-iphone-air/17564087",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Apple",
      "price": 1399990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-air",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -735,55 +764,55 @@
     254402
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 779990,
      "url": "https://www.lider.cl/ip/iPhone-16-5G-128GB-Black/00780959643474",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 859990,
      "url": "https://catalogo.movistar.cl/tienda/apple-iphone-16-128gb-negro",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 927790,
      "url": "https://www.pcfactory.cl/producto/57160-apple-iphone-16-128gb-negro-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 929990,
      "url": "https://www.hites.com/iphone-16-apple-5g-128-gb-negro-liberado-947845001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 949990,
      "url": "https://simple.ripley.cl/iphone-16-128gb-48mp-61-2000403722538",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 959990,
-     "url": "https://www.abc.cl/apple-iphone-16-128gb-blanco-61/28150750.html",
-     "date": "2026-12-15"
+     "url": "https://www.abc.cl/apple-iphone-16-5g-128-gb-61-negro/28017910.html",
+     "date": "2026-12-16"
     },
     {
      "store": "Apple",
      "price": 999990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-16",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 1069090,
      "url": "https://miportal.entel.cl/personas/producto/prod2430067",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -803,31 +832,37 @@
     267808
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 549990,
      "url": "https://www.lider.cl/ip/iPhone-16E-5G-128GB-Negro/00780959643457",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 679990,
      "url": "https://www.hites.com/iphone-16e-apple-5g-128-gb-blanco-liberado-954682001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 699990,
      "url": "https://www.abc.cl/apple-iphone-16e-128gb-blanco-61/28375760.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
      "price": 699990,
      "url": "https://www.mercadolibre.cl/p/MLC1046217031?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Entel",
+     "price": 779990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2500058",
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -848,55 +883,55 @@
     221879
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 759990,
      "url": "https://www.lider.cl/ip/iPhone-15-5G-128GB-Negro/00019594903591",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 769990,
      "url": "https://www.hites.com/iphone-15-apple-5g-128-gb-negro-liberado-931175001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 779990,
      "url": "https://catalogo.movistar.cl/tienda/apple-iphone-15-128gb-negro",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 799990,
      "url": "https://www.paris.cl/iphone-15-128gb-negro-549926999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 799990,
      "url": "https://simple.ripley.cl/iphone-15-128-gb-12mp-61-2000398327893p",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 799990,
      "url": "https://www.abc.cl/celular-apple-iphone-15-128-gb-61-azul/29418888.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
      "price": 809990,
      "url": "https://www.mercadolibre.cl/p/MLC1027172667?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 1019990,
      "url": "https://miportal.entel.cl/personas/producto/prod2190071",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -918,73 +953,73 @@
     382483
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 715390,
+     "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3A462",
+     "date": "2026-12-16"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 715390,
+     "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
+    },
     {
      "store": "Paris",
      "price": 729990,
      "url": "https://www.paris.cl/smartphone-galaxy-s26-5g-256gb-63-cobalt-violet-393984999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 749990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-s26-256gb-2000409988389",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 819990,
-     "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 829990,
      "url": "https://www.falabella.com/falabella-cl/product/17667491/celular-samsung-galaxy-s26-256gb/17667492",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "Samsung (Mercado Libre)",
-     "price": 861692,
-     "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3A462",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 869990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-s26-5g-256gb-negro",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 899990,
      "url": "https://www.abc.cl/samsung-galaxy-s26-256gb-6.3-violeta/29148740.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 899990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-s26-5g-256-gb-violeta-liberado-972165001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Lider",
      "price": 949990,
      "url": "https://www.lider.cl/ip/Smartphone-Samsung-Galaxy-S26-256-GB-5G-Celeste/00880609784860",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 1109990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710044",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung",
      "price": 1209990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-s26/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -1003,31 +1038,43 @@
     265036
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Paris",
      "price": 599990,
      "url": "https://www.paris.cl/smartphone-galaxy-s25-256gb-62-navy-liberado-924050999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 649990,
+     "url": "https://www.mercadolibre.cl/p/MLC45513356?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 649990,
+     "url": "https://www.mercadolibre.cl/p/MLC45513356?pdp_filters=official_store%3A462",
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 669990,
      "url": "https://www.falabella.com/falabella-cl/product/prod129935274/Celular-Samsung-Galaxy-S25-256GB/17354674",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 669990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-s25-256gb-2000404810548",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 699990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-s25-5g-128-gb-navy",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -1039,7 +1086,7 @@
     230430
    ],
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "e50": {
    "img": "img/e50.png?v=3",
@@ -1049,13 +1096,13 @@
     256788
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 190000,
      "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Naranjo/00084002326638",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -1075,19 +1122,19 @@
     358691
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 169990,
-     "url": "https://www.lider.cl/ip/Smartphone-MOTO-G35-128-GB-5G-Gris/00084002327443",
-     "date": "2026-12-15"
+     "url": "https://www.lider.cl/ip/Smartphone-MOTO-G35-128-GB-5G-Verde/00084002327008",
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 199990,
      "url": "https://miportal.entel.cl/personas/producto/prod2440055",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -1105,49 +1152,43 @@
     381161
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 110000,
      "url": "https://www.lider.cl/ip/Smartphone-Moto-G06-XT2535-2-4G-256GB-4GB-Caf/00084049361520",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "Entel",
-     "price": 119990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2650046",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 119990,
      "url": "https://simple.ripley.cl/smartphone-motorola-g06-128gb-4gb-ram-50mp-68-2000408964476",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 119990,
      "url": "https://www.falabella.com/falabella-cl/product/17632413/celular-motorola-g06-128gb/17632413",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 119990,
      "url": "https://catalogo.movistar.cl/tienda/motorola-moto-g06-256gb-azul",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
      "price": 121614,
      "url": "https://www.mercadolibre.cl/p/MLC58353028?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 129990,
      "url": "https://www.abc.cl/smartphone-motorola-g06-128-gb-6.88-verde/28970978.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -1158,7 +1199,7 @@
   "pm8": {
    "img": "img/pm8.png?v=3",
    "stock": false,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "MercadoLibre",
@@ -1179,67 +1220,67 @@
     397109
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "ABC",
      "price": 259990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-a27-5g-128-gb-67-negro/29437823.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 259990,
+     "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 259990,
+     "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3A462",
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 269990,
      "url": "https://www.paris.cl/smartphone-galaxy-a27-5g-128gb-67-awesome-black-532109999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 279990,
      "url": "https://www.falabella.com/falabella-cl/product/17743539/celular-samsung-galaxy-a27-5g-128-gb-awesome-black/17743539",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 289990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a27-5g-128gb-2000412072952",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 300371,
-     "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "Samsung (Mercado Libre)",
-     "price": 300371,
-     "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3A462",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 329990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-a27-5g-256-gb-black-liberado-978496001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 349990,
      "url": "https://miportal.entel.cl/personas/producto/prod2760044",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 350490,
      "url": "https://www.pcfactory.cl/producto/58084-samsung-celular-galaxy-a27-256gb-8gb-5g-negro-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung",
      "price": 409990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkkltl/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -1247,7 +1288,10 @@
   "s25p": {
    "img": "img/s25p.png",
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16",
+   "st_ids": [
+    264826
+   ]
   },
   "i18pm": {
    "img": "img/i18pm.png?v=3",
@@ -1256,61 +1300,61 @@
      "store": "ABC",
      "price": 1599990,
      "url": "https://www.abc.cl/apple-iphone-18-pro-max-5g-256-gb-69-negro/29639345.html",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "Hites",
-     "price": 1599990,
-     "url": "https://www.hites.com/iphone-18-pro-max-apple-5g-256-gb-burdeo-982581001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
      "price": 1599990,
-     "url": "https://www.mercadolibre.cl/p/MLC1077871415?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "url": "https://www.mercadolibre.cl/p/MLC1077855480?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Hites",
+     "price": 1599990,
+     "url": "https://www.hites.com/iphone-18-pro-max-apple-5g-256-gb-celeste-982580001.html",
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 1609990,
      "url": "https://www.paris.cl/iphone-18-pro-max-256gb-negro-liberado-605588999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 1619990,
      "url": "https://simple.ripley.cl/iphone-18-pro-max-256gb-48mp-69-2000412932492",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 1619990,
      "url": "https://www.falabella.com/falabella-cl/product/17776877/iphone-18-pro-max-256gb-burgundy/17776875",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Lider",
      "price": 1649990,
      "url": "https://www.lider.cl/ip/iPhone-18-Pro-Max-256GB-Black/00019595140954",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 1699990,
      "url": "https://catalogo.movistar.cl/tienda/iphone-18-pro-max-256gb-negro",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Apple",
      "price": 1699990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-18-pro",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 1869990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780063",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "st_ids": [
@@ -1332,7 +1376,7 @@
     406909
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "desde": true
   },
   "i18p": {
@@ -1342,61 +1386,61 @@
      "store": "Hites",
      "price": 1439990,
      "url": "https://www.hites.com/iphone-18-pro-apple-5g-256-gb-negro-982572001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 1459990,
      "url": "https://simple.ripley.cl/iphone-18-pro-256gb-48mp-63-2000412932393",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 1459990,
      "url": "https://www.paris.cl/iphone-18-pro-256gb-negro-liberado-605571999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 1459990,
      "url": "https://www.falabella.com/falabella-cl/product/17776863/iphone-18-pro-256gb-black/17776863",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
      "price": 1459990,
      "url": "https://www.mercadolibre.cl/p/MLC1077855486?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 1499990,
      "url": "https://www.abc.cl/apple-iphone-18-pro-5g-256-gb-63-negro/29639337.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Lider",
      "price": 1499990,
      "url": "https://www.lider.cl/ip/iPhone-18-Pro-256GB-Black/00019595141518",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 1549990,
      "url": "https://catalogo.movistar.cl/tienda/iphone-18-pro-256gb-negro",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Apple",
      "price": 1549990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-18-pro",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 1699990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780062",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "st_ids": [
@@ -1418,7 +1462,7 @@
     406935
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "desde": true
   },
   "idu": {
@@ -1427,44 +1471,44 @@
     {
      "store": "MercadoLibre",
      "price": 2449990,
-     "url": "https://www.mercadolibre.cl/p/MLC1077712453?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "url": "https://www.mercadolibre.cl/p/MLC1077712479?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 2499990,
-     "url": "https://www.falabella.com/falabella-cl/product/17776888/iphone-duo-256gb-night-sky/17776887",
-     "date": "2026-12-15"
+     "url": "https://www.falabella.com/falabella-cl/product/17776888/iphone-duo-256gb-night-sky/17776888",
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 2499990,
      "url": "https://simple.ripley.cl/iphone-duo-256gb-48mp-76-2000412932591",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Movistar",
+     "price": 2499990,
+     "url": "https://catalogo.movistar.cl/tienda/iphone-duo-256gb-5g-cielo-nocturno",
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Paris",
+     "price": 2499990,
+     "url": "https://www.paris.cl/iphone-duo-256gb-azul-liberado-605630999.html",
+     "date": "2026-12-16"
     },
     {
      "store": "Apple",
      "price": 2499990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-duo",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "Paris",
-     "price": 2499990,
-     "url": "https://www.paris.cl/iphone-duo-256gb-blanco-liberado-605627999.html",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "Movistar",
-     "price": 2499990,
-     "url": "https://catalogo.movistar.cl/tienda/iphone-duo-256gb-5g-blanco-estrella",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 2999990,
      "url": "https://miportal.entel.cl/personas/producto/prod2790058",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "st_ids": [
@@ -1476,7 +1520,7 @@
     415107
    ],
    "stock": true,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "a36": {
    "img": "img/a36.png?v=3",
@@ -1484,25 +1528,25 @@
     271029
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Ripley",
      "price": 299990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a36-128-gb-2000405596083",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Lider",
      "price": 399990,
      "url": "https://www.lider.cl/ip/Smartphone-A36-128-GB-5G-Negro/00880609710649",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 409990,
      "url": "https://miportal.entel.cl/personas/producto/prod2510048",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -1517,55 +1561,55 @@
     357000
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Ripley",
      "price": 219990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a17-5g-128gb-2000408130192",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 229990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-a17-5g-128-gb-negro-liberado-963489001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 229990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-a17-5g-128gb-6.7-negro/28803850.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 229990,
      "url": "https://www.paris.cl/smartphone-galaxy-a17-5g-128gb-67-negro-liberado-260834999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 254990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-a17-5g-128gb-negro",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 269990,
      "url": "https://miportal.entel.cl/personas/producto/prod2640057",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung",
      "price": 299989,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaoltl/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 299990,
      "url": "https://www.falabella.com/falabella-cl/product/17586084/Celular-Samsung-Galaxy-A17-5G-256GB/17586083",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -1578,49 +1622,49 @@
     385085
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Hites",
      "price": 399990,
      "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-5g-512-gb-gris-liberado-980742001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
-     "price": 429990,
-     "url": "https://www.mercadolibre.cl/p/MLC66526226?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "price": 428190,
+     "url": "https://www.mercadolibre.cl/p/MLC64319028?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 449990,
      "url": "https://www.falabella.com/falabella-cl/product/17703317/celular-motorola-edge-70-12512gb/17703317",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 449990,
      "url": "https://www.paris.cl/smartphone-edge-5g-70-512gb-667-gris-liberado-427907999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 449990,
      "url": "https://simple.ripley.cl/smartphone-motorola-edge-70-512gb-12gb-ram-50mp-66-2000410678736",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Lider",
      "price": 469990,
      "url": "https://www.lider.cl/ip/Smartphone-Motorola-Edge-70-512GB-5G-Cloud-Dancer/00084049361724",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 839990,
      "url": "https://miportal.entel.cl/personas/producto/prod2680100",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -1632,19 +1676,19 @@
     292320
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Ripley",
      "price": 279990,
      "url": "https://simple.ripley.cl/smartphone-motorola-moto-g86-power-5g-256gb-8gb-ram-50mp-66-2000408010319",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
      "price": 346550,
      "url": "https://www.mercadolibre.cl/p/MLC51761035?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -1655,12 +1699,11 @@
   "g56": {
    "img": "img/g56.png?v=3",
    "st_ids": [
-    278416,
     278418,
     324914
    ],
-   "stock": true,
-   "revisado": "2026-12-15",
+   "stock": false,
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Entel",
@@ -1674,13 +1717,13 @@
   "rn15": {
    "img": "img/rn15.png?v=3",
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Entel",
      "price": 319990,
      "url": "https://miportal.entel.cl/personas/producto/prod2680065",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "colores": [
@@ -1697,43 +1740,49 @@
      "store": "Lider",
      "price": 1200000,
      "url": "https://www.lider.cl/ip/iPhone-17-Pro-5G-256GB-Naranja/00019595062727",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
      "price": 1349990,
      "url": "https://www.mercadolibre.cl/p/MLC1055308774?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 1369990,
      "url": "https://www.abc.cl/apple-iphone-17-pro-256gb-63-silver/28825277.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 1399990,
      "url": "https://www.falabella.com/falabella-cl/product/17564066/apple-iphone-17-pro/17564067",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 1419990,
      "url": "https://catalogo.movistar.cl/tienda/apple-iphone-17-pro-256gb-azul-profundo",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 1494890,
      "url": "https://www.pcfactory.cl/producto/57162-apple-iphone-17-pro-256gb-silver-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 1549990,
      "url": "https://simple.ripley.cl/iphone-17-pro-512gb-48mp-63-2000408331674",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Entel",
+     "price": 1719990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2630050",
+     "date": "2026-12-16"
     }
    ],
    "img": "img/i17p.png?v=3",
@@ -1749,7 +1798,7 @@
     355876
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "desde": true,
    "colores": [
     "Cosmic Orange",
@@ -1763,7 +1812,7 @@
     273118
    ],
    "stock": false,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Claro",
@@ -1785,7 +1834,7 @@
     241771
    ],
    "stock": false,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Paris",
@@ -1807,13 +1856,13 @@
     289997
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 229990,
      "url": "https://www.lider.cl/ip/Smartphone-G86-5G-256GB-Lila/00084002329755",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -1824,31 +1873,31 @@
     384849
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Entel",
      "price": 199990,
      "url": "https://miportal.entel.cl/personas/producto/prod2750064",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 199990,
      "url": "https://www.abc.cl/celular-samsung-a07-5g-128-gb-67-negro/29582106.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 229990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-a07-5g-128-gb-negro-liberado-979424001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung",
      "price": 269990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076mzkbltl/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -1859,19 +1908,19 @@
      "store": "Falabella",
      "price": 899990,
      "url": "https://www.falabella.com/falabella-cl/product/17687720/celular-huawei-mate-80-pro-512gb-negro/17687720",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Huawei",
      "price": 999990,
      "url": "https://consumer.huawei.com/cl/offer/smartphones/mate80-pro-buy/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 999990,
      "url": "https://simple.ripley.cl/smartphone-huawei-mate-80-pro-512gb-16gb-ram-50mp-67-2000410411982",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "img": "img/hm80p.png?v=3",
@@ -1881,7 +1930,7 @@
     388112
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "desde": true,
    "colores": [
     "Black",
@@ -1895,19 +1944,25 @@
      "store": "Paris",
      "price": 749990,
      "url": "https://www.paris.cl/smartphone-pura-80-pro-12gb-ram-512gb-68-rojo-liberado-374034999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
-     "price": 759990,
+     "price": 756850,
      "url": "https://www.mercadolibre.cl/p/MLC53469209?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Falabella",
+     "price": 799990,
+     "url": "https://www.falabella.com/falabella-cl/product/17548856/Celular-Huawei-Pura-80-Pro-512GB/17548856",
+     "date": "2026-12-16"
     },
     {
      "store": "Huawei",
      "price": 799990,
      "url": "https://consumer.huawei.com/cl/offer/smartphones/pura-80-series-buy/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "img": "img/hp80p.png?v=3",
@@ -1917,7 +1972,7 @@
     298260
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "desde": true,
    "colores": [
     "Glazed Black",
@@ -1933,37 +1988,37 @@
     382474
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Ripley",
      "price": 949990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-s26-256gb-2000409988563",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 1349990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710045",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
      "price": 1364291,
      "url": "https://www.mercadolibre.cl/p/MLC65559887?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung (Mercado Libre)",
      "price": 1364291,
      "url": "https://www.mercadolibre.cl/p/MLC65559887?pdp_filters=official_store%3A462",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung",
      "price": 1439990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-s26/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -1972,10 +2027,11 @@
    "img": "img/s24fe.png",
    "st_ids": [
     255751,
+    255752,
     255754
    ],
    "stock": false,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "MercadoLibre",
@@ -1993,25 +2049,31 @@
     422884
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Movistar",
      "price": 209990,
      "url": "https://catalogo.movistar.cl/tienda/zte-nubia-neo-5-5g-256gb-negro-mas-gamepad",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 237090,
      "url": "https://www.pcfactory.cl/producto/56455-zte-celular-zte-neo-5-256gb-8gb-5g-negro-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 254490,
+     "url": "https://www.mercadolibre.cl/p/MLC70090853?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 279990,
      "url": "https://www.falabella.com/falabella-cl/product/17719772/celular-zte-nubia-neo-5-5g-8-256gb/17719772",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -2026,13 +2088,13 @@
     355060
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Falabella",
      "price": 279990,
      "url": "https://www.falabella.com/falabella-cl/product/17521762/Celular-Zte-Nubia-Focus-2-5G-256GB-Negro/17521762",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -2046,7 +2108,7 @@
     361157
    ],
    "stock": false,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Movistar",
@@ -2068,13 +2130,13 @@
     414049
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "PC Factory",
      "price": 113390,
      "url": "https://www.pcfactory.cl/producto/55290-zte-celular-zte-a76-128gb-4g-5g-negro-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -2088,13 +2150,13 @@
     257960
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 189990,
      "url": "https://www.lider.cl/ip/Smartphone-X6b-5G-256GB-Negro/00780959643331",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -2106,13 +2168,13 @@
     290641
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Ripley",
      "price": 1999990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-z-fold7-512gb-2000408010302",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -2123,25 +2185,25 @@
     290644
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Samsung (Mercado Libre)",
      "price": 899990,
      "url": "https://www.mercadolibre.cl/p/MLC52056868?pdp_filters=official_store%3A462",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
      "price": 899990,
      "url": "https://www.mercadolibre.cl/p/MLC52056868?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung",
      "price": 999990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-z-flip7-fe/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -2152,7 +2214,7 @@
     213596
    ],
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "a37": {
    "img": "img/a37.png?v=3",
@@ -2167,67 +2229,67 @@
     388674
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
+    {
+     "store": "MercadoLibre",
+     "price": 327990,
+     "url": "https://www.mercadolibre.cl/p/MLC67297951?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 327990,
+     "url": "https://www.mercadolibre.cl/p/MLC67297951?pdp_filters=official_store%3A462",
+     "date": "2026-12-16"
+    },
     {
      "store": "Ripley",
      "price": 339990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a37-5g-128gb-6gb-ram-50mp-67-2000410252561",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 349990,
      "url": "https://www.paris.cl/smartphone-galaxy-a37-5g-128gb-67-awesome-charcoal-liberado-424614999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 369990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-a37-128-gb-6.7-charcoal/29186618.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 369990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-a37-5g-128gb-gris",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 379990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-a37-5g-128-gb-awesome-charcoal-liberado-973755001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 409990,
      "url": "https://www.falabella.com/falabella-cl/product/17684249/celular-samsung-galaxy-a37-256gb/17684249",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 432990,
      "url": "https://www.pcfactory.cl/producto/56028-samsung-celular-galaxy-a37-128gb-6gb-5g-gris-verde-liberado",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "Samsung (Mercado Libre)",
-     "price": 455385,
-     "url": "https://www.mercadolibre.cl/p/MLC67297951?pdp_filters=official_store%3A462",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 455385,
-     "url": "https://www.mercadolibre.cl/p/MLC80589573?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 459990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710095",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -2246,67 +2308,67 @@
     405349
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Ripley",
      "price": 679990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-s26-fe-128gb-2000412700114",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 680390,
      "url": "https://www.pcfactory.cl/producto/58085-samsung-celular-galaxy-s26-fe-128gb-8gb-5g-grafito-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 699990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-s26-fe-5g-256-gb-67-grafito/29607702.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
-     "price": 741136,
-     "url": "https://www.mercadolibre.cl/up/MLCU4931401356?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "price": 736670,
+     "url": "https://www.mercadolibre.cl/p/MLC78829824?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung (Mercado Libre)",
      "price": 741136,
      "url": "https://www.mercadolibre.cl/up/MLCU4931401356?pdp_filters=official_store%3A462",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 749990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-s26-fe-5g-256-gb-blueberry-liberado-980541001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 749990,
      "url": "https://www.paris.cl/smartphone-galaxy-26-fe-5g-256gb-67-blueberry-liberado-578615999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 749990,
      "url": "https://www.falabella.com/falabella-cl/product/17765907/celular-samsung-galaxy-s26-fe-256-gb/17765908",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 789990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780056",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung",
      "price": 839990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-s/galaxy-s26-fe-graphite-128gb-sm-s741bzkjltl/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -2321,19 +2383,19 @@
     379012
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "MercadoLibre",
-     "price": 399990,
+     "price": 393990,
      "url": "https://www.mercadolibre.cl/p/MLC64637364?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Xiaomi",
-     "price": 499990,
+     "price": 399990,
      "url": "https://www.mi.com/cl/product/poco-m8-pro-5g/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "colores": [
@@ -2353,19 +2415,19 @@
     369285
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 270000,
      "url": "https://www.lider.cl/ip/XIAOMI-NOTE-15-PRO-5G-256GB-GRIS/00693255447027",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 459990,
      "url": "https://miportal.entel.cl/personas/producto/prod2680069",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -2378,27 +2440,41 @@
    "img": "img/rn15pp.png?v=3",
    "st_ids": [
     369286,
-    369287
+    369287,
+    369289
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
+    {
+     "store": "ABC",
+     "price": 359990,
+     "url": "https://www.abc.cl/celular-xiaomi-redmi-note-15-pro-5g-512-gb-683-negro-bundle/29449449.html",
+     "date": "2026-12-16"
+    },
     {
      "store": "Xiaomi",
      "price": 399990,
      "url": "https://www.mi.com/cl/product/redmi-note-15-pro-plus-5g/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 543990,
+     "url": "https://www.mercadolibre.cl/p/MLC65042780?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 569990,
      "url": "https://miportal.entel.cl/personas/producto/prod2680071",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
    "colores": [
-    "Black"
+    "Black",
+    "Mocha Brown"
    ]
   },
   "x15t": {
@@ -2408,19 +2484,19 @@
     355804
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 360000,
      "url": "https://www.lider.cl/ip/Smartphone-15T-5G-512GB-Negro/00693255444898",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 574990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630067",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -2435,13 +2511,13 @@
     355771
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Entel",
      "price": 834990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630069",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -2460,67 +2536,67 @@
     394285
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "PC Factory",
      "price": 544290,
      "url": "https://www.pcfactory.cl/producto/56464-xiaomi-celular-xiaomi-17t-256gb-12gb-5g-negro-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Lider",
      "price": 569990,
      "url": "https://www.lider.cl/ip/Smartphone-Xiaomi-17T-256GB-Negro/00693255444834",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 599990,
      "url": "https://www.abc.cl/celular-xiaomi-17t-5g-256-gb-659-negro/29592608.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
-     "store": "Hites",
-     "price": 599990,
-     "url": "https://www.hites.com/smartphone-xiaomi-17t-5g-256-gb-negro-liberado-976842001.html",
-     "date": "2026-12-15"
+     "store": "MercadoLibre",
+     "price": 643990,
+     "url": "https://www.mercadolibre.cl/up/MLCU4191591057?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 649990,
-     "url": "https://www.paris.cl/smartphone-17t-5g-256gb-66-negro-liberado-525192999.html",
-     "date": "2026-12-15"
+     "url": "https://www.paris.cl/smartphone-xiaomi-17t-5g-256gb-66-negro-parlante-sound-outdoor-30w-negro-489416999.html",
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 649990,
-     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740633",
-     "date": "2026-12-15"
+     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740634",
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 649990,
      "url": "https://simple.ripley.cl/smartphone-xiaomi-17t-256gb-12gb-ram-50mp-65-2000412852332",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 649990,
-     "url": "https://www.mercadolibre.cl/up/MLCU4191591057?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Xiaomi",
      "price": 649990,
      "url": "https://www.mi.com/cl/product/xiaomi-17t/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 749990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2740050",
-     "date": "2026-12-15"
+     "url": "https://miportal.entel.cl/personas/producto/prod2740044",
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Hites",
+     "price": 749990,
+     "url": "https://www.hites.com/smartphone-xiaomi-17t-5g-256-gb-negro-liberado-976842001.html",
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -2539,55 +2615,55 @@
     395024
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 749990,
      "url": "https://www.lider.cl/ip/Smartphone-17T-Pro-5G-512GB-Negro/00693255442257",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 752590,
      "url": "https://www.pcfactory.cl/producto/57000-xiaomi-celular-xiaomi-17t-pro-512gb-12gb-5g-negro-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "MercadoLibre",
-     "price": 785330,
-     "url": "https://www.mercadolibre.cl/up/MLCU3961857547?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "price": 843990,
+     "url": "https://www.mercadolibre.cl/up/MLCU4940398604?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 849990,
      "url": "https://www.paris.cl/smartphone-17t-pro-5g-512gb-683-black-liberado-539486999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 849990,
      "url": "https://www.falabella.com/falabella-cl/product/17731454/celular-xiaomi-17t-pro-512gb/17731454",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 849990,
      "url": "https://simple.ripley.cl/smartphone-xiaomi-17t-pro-512gb-12gb-ram-50mp-68-2000412852356",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Xiaomi",
      "price": 849990,
      "url": "https://www.mi.com/cl/product/xiaomi-17t-pro/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 999990,
      "url": "https://miportal.entel.cl/personas/producto/prod2740048",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -2603,19 +2679,19 @@
     385458
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Paris",
      "price": 219990,
      "url": "https://www.paris.cl/smartphone-redmi-15-5g-128gb-69-negro-liberado-431015999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 249990,
      "url": "https://miportal.entel.cl/personas/producto/prod2650045",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true,
@@ -2626,23 +2702,23 @@
   "vy29s": {
    "img": "img/vy29s.png?v=3",
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "ih50": {
    "img": "img/ih50.png?v=3",
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "ih60i": {
-   "img": "img/ih60i.png?v=3",
+   "img": "img/ih60i.png",
    "stock": false,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "ABC",
-     "price": 132500,
+     "price": 129990,
      "url": "https://www.google.cl/search?ibp=oshop&q=Infinix Hot 60i 5G&prds=productid:6558346056724272659,headlineOfferDocid:6558346056724272659,imageDocid:15809935379994615427,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-14"
+     "date": "2026-12-16"
     }
    ],
    "st_ids": [
@@ -2656,7 +2732,7 @@
     298262
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "colores": [
     "Golden Black",
     "Prestige Gold"
@@ -2666,7 +2742,7 @@
      "store": "Huawei",
      "price": 1099990,
      "url": "https://consumer.huawei.com/cl/offer/smartphones/pura-80-series-buy/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ]
   },
@@ -2677,55 +2753,55 @@
     357241
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Hites",
      "price": 169990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-a17-lte-4g-128-gb-negro-liberado-966182001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 179290,
+     "url": "https://www.mercadolibre.cl/p/MLC62751899?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 179290,
+     "url": "https://www.mercadolibre.cl/p/MLC62751899?pdp_filters=official_store%3A462",
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 189990,
      "url": "https://www.paris.cl/smartphone-galaxy-a17-128gb-67-negro-liberado-260830999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 199990,
      "url": "https://www.abc.cl/celular-samsung-a17-lte-4g-128gb-6.7-negro/28933428.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 209990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a17-lte-128gb-2000408483335",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Lider",
      "price": 229990,
      "url": "https://www.lider.cl/ip/Smartphone-Galaxy-A17-128-GB-4G-LTE-Negro/00880609769631",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "Samsung (Mercado Libre)",
-     "price": 238907,
-     "url": "https://www.mercadolibre.cl/p/MLC62751899?pdp_filters=official_store%3A462",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 238907,
-     "url": "https://www.mercadolibre.cl/p/MLC62751899?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung",
      "price": 259990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkfltl/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -2737,49 +2813,49 @@
     355463
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 100000,
      "url": "https://www.lider.cl/ip/Smartphone-Samsung-Galaxy-A07-128GB-128-GB-4G-Negro/00780959643429",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 159990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-a07-lte-128-gb-negro-liberado-963487001.html",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "Movistar",
-     "price": 169990,
-     "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-a07-4g-128gb-negro",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 169990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-a07-lte-4g-128-gb-67-negro/28805187.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Movistar",
+     "price": 169990,
+     "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-a07-4g-128gb-negro",
+     "date": "2026-12-16"
     },
     {
      "store": "Entel",
      "price": 189990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710065",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Ripley",
      "price": 189990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a07-lte-128gb-4gb-ram-50mp-67-2000408130123",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Samsung",
      "price": 239990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a07-black-128gb-sm-a075mzkgltl/",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "desde": true
@@ -2789,21 +2865,45 @@
     175938
    ],
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16",
+   "offers": [
+    {
+     "store": "Paris",
+     "price": 659990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S23 Ultra&prds=catalogid:12128030081046539728,productid:10819416759721466137,headlineOfferDocid:938219023977462710,imageDocid:2731061023209563875,rds:PC_10006281944175733777|PROD_PC_10006281944175733777,gpcid:10006281944175733777,mid:576462917839851224,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-16"
+    },
+    {
+     "store": "Falabella",
+     "price": 679990,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S23 Ultra&prds=catalogid:7761353020999114101,productid:15602804269609374617,headlineOfferDocid:18212205526368063650,imageDocid:1397618633927217320,rds:PC_10923672216308918264|PROD_PC_10923672216308918264,gpcid:10923672216308918264,mid:576462916522987348,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-16"
+    }
+   ],
+   "img": "img/s23u.png"
   },
   "s22u": {
    "st_ids": [
     211429
    ],
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16",
+   "offers": [
+    {
+     "store": "MercadoLibre",
+     "price": 350000,
+     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S22 Ultra&prds=productid:2233062790858992046,headlineOfferDocid:2233062790858992046,imageDocid:3795506926601403386,pvt:hg&hl=es&gl=cl&udm=28",
+     "date": "2026-12-16"
+    }
+   ],
+   "img": "img/s22u.png"
   },
   "s22p": {
    "st_ids": [
     131645
    ],
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "ef70": {
    "st_ids": [
@@ -2812,61 +2912,61 @@
     391148
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
+    {
+     "store": "MercadoLibre",
+     "price": 303990,
+     "url": "https://www.mercadolibre.cl/p/MLC66618502?pdp_filters=official_store%3Aall",
+     "date": "2026-12-16"
+    },
     {
      "store": "Lider",
      "price": 309990,
      "url": "https://www.lider.cl/ip/Smartphone-Edge-70-Fusion-Silhouette-8Gb-256Gb-Azul/00084049361695",
-     "date": "2026-12-15"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 309990,
-     "url": "https://www.mercadolibre.cl/p/MLC74346728?pdp_filters=official_store%3Aall",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Movistar",
      "price": 324990,
      "url": "https://catalogo.movistar.cl/tienda/motorola-edge-70-5g-fusion-azul",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Paris",
      "price": 349990,
      "url": "https://www.paris.cl/smartphone-edge-70-fusion-256gb-678-azul-liberado-516516999.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 349990,
      "url": "https://www.abc.cl/celular-motorola-edge-70-fusion-5g-256-gb-678-azul/29632588.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Motorola",
      "price": 349990,
      "url": "https://www.motorola.cl/motorola-edge-70-fusion/p?skuId=422",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Falabella",
      "price": 359990,
      "url": "https://www.falabella.com/falabella-cl/product/17714325/celular-motorola-edge-70-fusion-256gb/17714325",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 515490,
      "url": "https://www.pcfactory.cl/producto/58484-motorola-celular-moto-edge-70-fusion-256gb-8gb-fifa-color-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ]
   },
   "mg26": {
    "stock": false,
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-16"
   },
   "rma7": {
    "st_ids": [
@@ -2874,31 +2974,31 @@
     403344
    ],
    "stock": true,
-   "revisado": "2026-12-15",
+   "revisado": "2026-12-16",
    "offers": [
     {
      "store": "Lider",
      "price": 119990,
      "url": "https://www.lider.cl/ip/Smartphone-Redmi-A7-4-64GB/00693255442805",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "PC Factory",
      "price": 123690,
      "url": "https://www.pcfactory.cl/producto/57643-xiaomi-celular-xiaomi-redmi-a7-64gb-3g-negro-liberado",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "Hites",
      "price": 129990,
      "url": "https://www.hites.com/smartphone-xiaomi-redmi-a7-64-gb-azul-liberado-978532001.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     },
     {
      "store": "ABC",
      "price": 129990,
      "url": "https://www.abc.cl/celular-xiaomi-redmi-a7-4g-64-gb-688-negro/29591210.html",
-     "date": "2026-12-15"
+     "date": "2026-12-16"
     }
    ],
    "colores": [
@@ -2907,7 +3007,7 @@
    ]
   }
  },
- "actualizado": "2026-12-15",
+ "actualizado": "2026-12-16",
  "img_intentos": {
   "a26": 1,
   "x7p": 1,
@@ -2928,5 +3028,5 @@
   "g86": 1,
   "a07": 1
  },
- "serpapi_dia": "2026-12-15"
+ "serpapi_dia": "2026-12-16"
 }
