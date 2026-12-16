@@ -347,7 +347,68 @@ MSF = {
     "x500":  "https://msfsale.cl/product/vivo-x500-pro-max-512gb-version-global/",
     "p11p":  "https://msfsale.cl/product/productos-google-pixel-11-pro-5g/",
     "fold8": "https://msfsale.cl/product/galaxy-z-fold-8-256gb-graphite/",
+    "zfl8":  "https://msfsale.cl/product/galaxy-z-flip-8-256gb-negro/",
 }
+MSF_TIENDA = "MSF Sale (importado)"
+
+
+def html_de(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "es-CL,es;q=0.9"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return r.read().decode("utf-8", "ignore")
+
+
+def a_pesos(v):
+    """'1599990.00' -> 1599990 ; '$1.599.990' -> 1599990"""
+    t = str(v).strip()
+    if re.fullmatch(r"\d+(\.\d{1,2})?", t):
+        return int(float(t))
+    d = re.sub(r"[^\d]", "", t.split(",")[0])
+    return int(d) if d else None
+
+
+def precio_msf(html):
+    """(precio, disponible) desde la ficha de MSF Sale (WooCommerce). Prueba, en orden: datos estructurados,
+    la etiqueta meta de precio y el bloque de precio visible (si hay oferta, el precio rebajado)."""
+    precio, disp = None, None
+    for bloque in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', html, re.S | re.I):
+        try:
+            data = json.loads(bloque.strip())
+        except Exception:
+            continue
+        nodos = data.get("@graph", [data]) if isinstance(data, dict) else data
+        for n in nodos if isinstance(nodos, list) else [nodos]:
+            if not isinstance(n, dict) or "Product" not in str(n.get("@type")):
+                continue
+            ofs = n.get("offers")
+            for o in (ofs if isinstance(ofs, list) else [ofs]):
+                if not isinstance(o, dict):
+                    continue
+                v = o.get("price") or o.get("lowPrice")
+                ps = o.get("priceSpecification")
+                if not v and isinstance(ps, list) and ps and isinstance(ps[0], dict):
+                    v = ps[0].get("price")
+                if v and not precio:
+                    precio = a_pesos(v)
+                av = str(o.get("availability") or "")
+                if av:
+                    disp = "InStock" in av or "PreOrder" in av
+    if not precio:
+        m = re.search(r'product:price:amount["\'][^>]*content=["\']([\d.,]+)', html, re.I) or \
+            re.search(r'content=["\']([\d.,]+)["\'][^>]*product:price:amount', html, re.I)
+        if m:
+            precio = a_pesos(m.group(1))
+    if not precio:
+        m = re.search(r'<p[^>]*class=["\'][^"\']*\bprice\b[^"\']*["\'][^>]*>(.*?)</p>', html, re.S | re.I)
+        if m:
+            montos = re.findall(r'woocommerce-Price-amount[^>]*>.*?([\d.]{5,})', m.group(1), re.S)
+            if montos:
+                precio = a_pesos(montos[-1])  # con oferta, el último es el precio rebajado
+    if disp is None:
+        disp = not re.search(r'class=["\'][^"\']*\boutofstock\b|>\s*(Agotado|Sin existencias)\s*<', html, re.I)
+    if precio and not (50_000 <= precio <= 5_000_000):
+        precio = None
+    return precio, disp
 
 
 def fotos_msf(url):
@@ -453,6 +514,22 @@ def color_de(nombre):
     return partes[-1] if partes else None
 
 
+COLORES_TXT = ["azul marino", "verde menta", "negro", "blanco", "azul", "verde", "rosado", "rosa", "morado", "violeta",
+               "lavanda", "gris", "plata", "plateado", "dorado", "celeste", "grafito", "titanio", "crema", "beige",
+               "naranjo", "naranja", "rojo", "amarillo", "menta", "black", "white", "blue", "green", "pink", "purple",
+               "violet", "lavender", "gray", "grey", "silver", "gold", "graphite", "titanium", "cream", "orange", "red",
+               "yellow", "mint", "navy"]
+
+
+def color_en_texto(txt):
+    """Color dentro del nombre que pone la tienda («Celular Galaxy S26 256GB Azul» -> «Azul»), si no viene en SoloTodo."""
+    t = " " + re.sub(r"[^a-záéíóúñ ]", " ", (txt or "").lower()) + " "
+    for c in COLORES_TXT:
+        if f" {c} " in t:
+            return c.capitalize()
+    return None
+
+
 def ofertas_solotodo(m, hoy):
     """Devuelve (ofertas, foto, ids, colores) del modelo según SoloTodo. Una oferta por tienda, la más barata.
     colores: los colores que hoy están a la venta nuevos en alguna tienda de la lista."""
@@ -485,7 +562,7 @@ def ofertas_solotodo(m, hoy):
                     continue
                 if not rango_ok(precio, m):
                     continue
-                c = color_de(prod.get("name"))
+                c = color_de(prod.get("name")) or color_en_texto(e.get("name"))
                 if c:
                     colores.setdefault(c.lower(), c)
                 if tienda not in por_tienda or precio < por_tienda[tienda]["price"]:
@@ -555,6 +632,8 @@ def main():
     sin_precio = []
     print("SoloTodo:")
     for pid, m in MODELOS.items():
+        if pid in MSF:  # importados: su precio y stock vienen de MSF Sale (paso 1b)
+            continue
         entrada = salida["phones"].setdefault(pid, {})
         try:
             lista, foto, ids, colores = ofertas_solotodo(m, hoy.isoformat())
@@ -585,10 +664,22 @@ def main():
                     break
         print(f"  {pid}: {len(lista)} tiendas -> " + ", ".join(f"{o['store']} {o['price']}" for o in lista))
 
-    # 1b) MSF Sale: fotos de los modelos que SoloTodo no tiene
-    print("MSF Sale (fotos):")
+    # 1b) MSF Sale: precio, stock y fotos de los importados (no están en SoloTodo)
+    print("MSF Sale (precios y fotos):")
     for pid, url in MSF.items():
         entrada = salida["phones"].setdefault(pid, {})
+        try:
+            precio, disp = precio_msf(html_de(url))
+        except Exception as e:
+            print(f"  {pid}: no se pudo leer el precio ({e})")
+            precio, disp = None, None
+        if precio:
+            entrada["offers"] = [{"store": MSF_TIENDA, "price": precio, "url": url, "date": hoy.isoformat()}]
+            entrada.pop("desde", None)
+        if disp is not None and (precio or disp is False):
+            entrada["stock"] = bool(disp)
+            entrada["revisado"] = hoy.isoformat()
+        print(f"  {pid}: precio {precio} · {'disponible' if disp else 'agotado' if disp is False else 'sin dato'}")
         if str(entrada.get("img") or "").startswith("img/"):
             continue
         try:

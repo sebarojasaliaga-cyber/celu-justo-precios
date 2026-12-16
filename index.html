@@ -849,6 +849,23 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .cols{display:flex; flex-wrap:wrap; gap:8px}
 .col{display:inline-flex; align-items:center; gap:7px; padding:6px 12px 6px 8px; border:1px solid var(--line); border-radius:999px; font-size:14px; background:var(--surface)}
 .col i{width:16px; height:16px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.15); flex:none}
+
+/* ===== v8.0: catálogo ===== */
+.hero2 .wcat{width:100%; justify-content:center; min-height:50px; border-radius:14px!important; margin-top:10px}
+.ctitle{font-size:30px!important; letter-spacing:-.04em!important; margin:6px 0 14px!important}
+.csearch{width:100%; padding:14px 16px; border-radius:14px; border:1px solid var(--line); background:var(--surface); color:var(--fg); font:inherit; font-size:16px}
+.csort{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:12px 0 2px}
+.ccount{margin-left:auto; color:var(--muted); font-size:13px}
+.clist{display:grid; gap:10px; margin-top:12px; padding-bottom:90px}
+.crow{display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:10px 12px}
+.crow .cimg{flex:none; width:76px; padding:0; border:0; background:none}
+.crow .thumb{width:76px!important; height:96px!important; aspect-ratio:auto!important; border-radius:12px}
+.cinfo{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.cbrand{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
+.cinfo b{font-weight:600; font-size:16px; line-height:1.2}
+.cprice{font-weight:600; font-size:17px; margin-top:2px}
+.cfoot{display:flex; justify-content:space-between; align-items:center; margin-top:4px}
+.cfoot .btn.link{padding:4px 0; font-size:14px}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1035,15 +1052,15 @@ const PHONES=[
  {id:'i17',name:'iPhone 17',year:2025,price:881991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.3,ip:'IP68',upd:6,bat:6.6,rend:8.9,cam:8.1,pan:9.3,spec:'ficha',
    src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/apple-iphone-17-review_id7677'},{n:'91mobiles',u:'https://www.91mobiles.com/reviews/apple-iphone-17-review/'}],
    notes:{bat:'PhoneArena le da 5,9 en batería, bajo el promedio de su precio; dice que pudo ser mejor. 3.692 mAh.',rendt:'Estimado: chip A19; Geekbench 6: 9.360.',cam:'PhoneArena: 150 puntos de cámara, igual que el S26 (149). Sin teleobjetivo.',pan:'Estimado: 6,3" LTPO OLED 120 Hz, hasta 3.000 nits.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
- {id:'iair',name:'iPhone Air',year:2025,price:799990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.5,ip:'IP68',upd:6,bat:7.0,rend:8.8,cam:6.8,pan:9.3,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 3.149 mAh; 40 h en la prueba de GSMArena.',rendt:'Estimado: chip A19 Pro (sin Geekbench en la ficha), estimado como el 17 Pro con menos sostenido.',cam:'Estimado: una sola cámara de 48 MP con OIS. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,5" LTPO OLED 120 Hz, hasta 3.000 nits.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
- {id:'i16',name:'iPhone 16',year:2024,price:664991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.1,ip:'IP68',upd:6,bat:6.5,rend:8.1,cam:7.8,pan:7.9,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 3.561 mAh; 37 h en la prueba de GSMArena.',rendt:'Estimado: chip A18; Geekbench 6: 7.929.',cam:'Estimado: 48 MP principal con OIS + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,1" OLED 60 Hz, 1.708 nits medidos.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
- {id:'i16e',name:'iPhone 16e',year:2025,price:436991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.1,ip:'IP68',upd:6,bat:7.1,rend:8.3,cam:6.6,pan:5.9,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 4.005 mAh; 41 h en la prueba de GSMArena.',rendt:'Estimado: chip A18; Geekbench 6: 8.224.',cam:'Estimado: una sola cámara de 48 MP. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,1" OLED 60 Hz, 799 nits medidos.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
+ {id:'iair',name:'iPhone Air',year:2025,price:799990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.5,ip:'IP68',upd:6,bat:6.3,rend:8.8,cam:6.8,pan:9.3,spec:'ficha',
+   src:[{n:'Tom’s Guide',u:'https://www.tomsguide.com/phones/iphones/iphone-air-battery-life-tested'},{n:'GSMArena',u:'https://m.gsmarena.com/apple_iphone_air-review-2885p7.php'},{n:'TechRadar',u:'https://www.techradar.com/phones/does-the-iphone-air-really-have-all-day-battery-life-our-test-results-are-in-heres-how-it-compares'}],
+   notes:{bat:'Tom’s Guide: 12 h 2 min navegando, 45 min menos que el iPhone 17 y bastante menos que los Pro. Alcanza para un día normal.',rendt:'Estimado: chip A19 Pro (sin Geekbench en la ficha), estimado como el 17 Pro con menos sostenido.',cam:'GSMArena: para ser tan delgado, la cámara es donde más sacrifica; solo una cámara trasera.',pan:'Estimado: 6,5" LTPO OLED 120 Hz, hasta 3.000 nits.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
+ {id:'i16',name:'iPhone 16',year:2024,price:664991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.1,ip:'IP68',upd:6,bat:6.5,rend:8.1,cam:8.0,pan:7.9,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://phonearena.com/reviews/apple-iphone-16-preview_id6566'},{n:'GSMArena',u:'https://www.gsmarena.com/google_pixel_9-review-2749p6.php'},{n:'Digital Trends',u:'https://www.digitaltrends.com/phones/iphone-16-review/'}],
+   notes:{bat:'PhoneArena le da 6,4 en batería; GSMArena la considera sólida para su tamaño. Carga lenta.',rendt:'Estimado: chip A18; Geekbench 6: 7.929.',cam:'PhoneArena: 149 puntos de cámara; GSMArena destaca fotos y video de gran calidad en todas las cámaras.',pan:'Pantalla de 60 Hz, el punto más criticado en las reseñas.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
+ {id:'i16e',name:'iPhone 16e',year:2025,price:436991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.1,ip:'IP68',upd:6,bat:6.8,rend:8.3,cam:6.6,pan:5.9,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/iphone-16e-review_id6994'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/Apple-s-new-budget-wonder-weapon-against-die-competition-Apple-iPhone-16e-review.1009234.0.html'},{n:'Laptop Mag',u:'https://www.laptopmag.com/phones/iphone/iphone-16e-vs-iphone-16-pro-battery-performance-camera'}],
+   notes:{bat:'Resultados mixtos: PhoneArena le da 6,1 en batería (bajo el promedio de su precio), pero Notebookcheck y Laptop Mag la ven algo mejor que la del iPhone 16.',rendt:'Estimado: chip A18; Geekbench 6: 8.224.',cam:'PhoneArena: 118 puntos de cámara; buena cámara principal pero sin ultra gran angular.',pan:'Estimado: 6,1" OLED 60 Hz, 799 nits medidos.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
  {id:'i15',name:'iPhone 15',year:2023,price:579990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.1,ip:'IP68',upd:6,bat:5.5,rend:7.2,cam:7.5,pan:7.8,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 3.349 mAh (GSMArena no trae autonomía en su formato actual): se estima por capacidad.',rendt:'Estimado: chip A16 Bionic; Geekbench 6: 6.526.',cam:'Estimado: 48 MP principal con OIS + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,1" OLED 60 Hz, 1.643 nits medidos.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
@@ -1065,18 +1082,18 @@ const PHONES=[
  {id:'s24',name:'Samsung Galaxy S24',year:2024,price:329990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.2,ip:'IP68',upd:7,bat:6.3,rend:7.3,cam:8.0,pan:8.8,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 4.000 mAh; GSMArena la mide con otro método (12 h de uso activo): se estima como el S25.',rendt:'Estimado: Exynos 2400 / Snapdragon 8 Gen 3; Geekbench 6: 6.747.',cam:'Estimado: 50 MP con OIS + 10 MP tele 3x + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,2" LTPO AMOLED 120 Hz, 1.401 nits medidos.',act:'Samsung promete hasta 7 años de Android.'}},
- {id:'a36',name:'Samsung Galaxy A36 5G',year:2025,price:269990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP67',upd:6,bat:7.2,rend:4.8,cam:6.2,pan:7.9,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.000 mAh; 41 h 28 min en la prueba de GSMArena.',rendt:'Estimado: Snapdragon 6 Gen 3; Geekbench 6: 2.917.',cam:'Estimado: 50 MP con OIS + 8 MP ultra gran angular + 5 MP macro. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" Super AMOLED 120 Hz, 1.233 nits medidos.',act:'Samsung promete hasta 6 años de Android.'}},
- {id:'a17',name:'Samsung Galaxy A17 5G',year:2025,price:199990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP54',upd:6,bat:7.5,rend:3.9,cam:5.0,pan:6.2,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.000 mAh; 43 h 52 min en la prueba de GSMArena.',rendt:'Estimado: Exynos 1330; Geekbench 6: 2.048.',cam:'Estimado: 50 MP con OIS + 5 MP ultra gran angular + 2 MP macro. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" Super AMOLED 90 Hz, 738 nits medidos.',act:'Samsung promete hasta 6 años de Android.'}},
- {id:'e70',name:'Motorola Edge 70',year:2025,price:479990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.7,ip:'IP68',upd:4,bat:8.2,rend:6.3,cam:6.6,pan:8.3,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 4.800 mAh; 50 h 14 min en la prueba de GSMArena. Carga a 68 W.',rendt:'Estimado: Snapdragon 7 Gen 4 (GSMArena no trae benchmarks): estimado por la categoría del chip.',cam:'Estimado: 50 MP con OIS + 50 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" P-OLED 120 Hz, hasta 4.500 nits (cifra del fabricante).',act:'Motorola promete 4 actualizaciones de Android según GSMArena.'}},
- {id:'g86p',name:'Motorola Moto G86 Power 5G',year:2025,price:229990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.67,ip:'IP68',upd:2,bat:9.6,rend:4.8,cam:5.8,pan:8.3,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 6.720 mAh; 67 h 39 min en la prueba de GSMArena: de las mejores baterías.',rendt:'Estimado: Dimensity 7300 (GSMArena no trae benchmarks): estimado por la categoría del chip, similar al Edge 60 Fusion.',cam:'Estimado: 50 MP con OIS + 8 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,67" P-OLED 120 Hz, hasta 4.500 nits (cifra del fabricante).',act:'Motorola promete 2 actualizaciones de Android según GSMArena.'}},
+ {id:'a36',name:'Samsung Galaxy A36 5G',year:2025,price:269990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP67',upd:6,bat:6.8,rend:4.8,cam:6.0,pan:7.9,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/samsung-galaxy-a36-review_id7067'},{n:'GSMArena',u:'https://www.gsmarena.com/samsung_galaxy_a36-review-2814p6.php'},{n:'91mobiles',u:'https://www.91mobiles.com/hub/samsung-galaxy-a36-review/'}],
+   notes:{bat:'PhoneArena le da 7 en batería, bajo el promedio de su precio (7,4); GSMArena la ve adecuada pero no de las mejores.',rendt:'Snapdragon 6 Gen 3. PhoneArena: rendimiento mediocre.',cam:'PhoneArena: cámara poco impresionante y video decepcionante; 91mobiles le da 6,5 en cámara.',pan:'Estimado: 6,7" Super AMOLED 120 Hz, 1.233 nits medidos.',act:'Samsung promete hasta 6 años de Android.'}},
+ {id:'a17',name:'Samsung Galaxy A17 5G',year:2025,price:199990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP54',upd:6,bat:6.8,rend:3.5,cam:5.0,pan:6.2,spec:'ficha',
+   src:[{n:'GSMArena',u:'https://www.gsmarena.com/samsung_galaxy_a17_5g-review-2869p3.php'},{n:'PhoneArena',u:'https://www.phonearena.com/reviews/samsung-galaxy-a17-5g-review_id7827'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/Can-you-go-wrong-with-updates-until-2031-at-a-low-price-Samsung-Galaxy-A17-5G-smartphone-review.1123889.0.html'}],
+   notes:{bat:'GSMArena: 11 h 48 min de uso activo, bajo el promedio de su precio. Notebookcheck también la ve más corta que la competencia; PhoneArena la encuentra buena.',rendt:'Exynos 1330. GSMArena: su mayor problema es que se siente lento.',cam:'PhoneArena: 124 puntos de cámara; correcta si no esperas mucho.',pan:'Estimado: 6,7" Super AMOLED 90 Hz, 738 nits medidos.',act:'Samsung promete hasta 6 años de Android.'}},
+ {id:'e70',name:'Motorola Edge 70',year:2025,price:479990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.7,ip:'IP68',upd:4,bat:7.6,rend:6.3,cam:7.0,pan:8.3,spec:'ficha',
+   src:[{n:'GSMArena',u:'https://m.gsmarena.com/motorola_edge_70-review-2899p6.php'},{n:'91mobiles',u:'https://www.91mobiles.com/reviews/motorola-edge-70-review/'},{n:'Tech Advisor',u:'https://www.techadvisor.com/article/2979610/motorola-edge-70-review.html'},{n:'Creative Bloq',u:'https://creativebloq.com/tech/phones-tablets/motorola-edge-70-review-gorgeous-camera-phone-outshines-iphone-air'}],
+   notes:{bat:'Tech Advisor: batería confiable para ser tan delgado. 91mobiles le da 7,8. 4.800 mAh.',rendt:'Estimado: Snapdragon 7 Gen 4 (GSMArena no trae benchmarks): estimado por la categoría del chip.',cam:'Creative Bloq: saca fotos sorprendentemente buenas; 91mobiles le da 8,6 en cámara. Sin tele.',pan:'Estimado: 6,7" P-OLED 120 Hz, hasta 4.500 nits (cifra del fabricante).',act:'Motorola promete 4 actualizaciones de Android según GSMArena.'}},
+ {id:'g86p',name:'Motorola Moto G86 Power 5G',year:2025,price:229990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.67,ip:'IP68',upd:2,bat:9.6,rend:4.8,cam:5.8,pan:8.3,spec:'ficha',
+   src:[{n:'Notebookcheck',u:'https://www.notebookcheck.net/Motorola-Moto-G86-Power-review-bright-OLED-display-and-massive-battery-for-long-runtimes.1132774.0.html'},{n:'Pocket Tactics',u:'https://www.pockettactics.com/moto-g86-power-review'},{n:'GadgetGuy',u:'https://www.gadgetguy.com.au/motorola-moto-g86-power-5g-review'}],
+   notes:{bat:'6.720 mAh. Notebookcheck: dura cerca de 30% más que el Moto G86; Pocket Tactics habla de días, no horas.',rendt:'Estimado: Dimensity 7300 (GSMArena no trae benchmarks): estimado por la categoría del chip, similar al Edge 60 Fusion.',cam:'Estimado: 50 MP con OIS + 8 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,67" P-OLED 120 Hz, hasta 4.500 nits (cifra del fabricante).',act:'Motorola promete 2 actualizaciones de Android según GSMArena.'}},
  {id:'g56',name:'Motorola Moto G56 5G',year:2025,price:189990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.72,ip:'IP68',upd:2,bat:8.1,rend:4.0,cam:5.2,pan:5.4,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 5.200 mAh; 49 h en la prueba de GSMArena.',rendt:'Estimado: Dimensity 7060 (GSMArena no trae benchmarks): estimado por la categoría del chip.',cam:'Estimado: 50 MP + 8 MP ultra gran angular (la ficha no indica OIS). Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,72" IPS LCD 120 Hz (la ficha no entrega brillo).',act:'Motorola promete 2 actualizaciones de Android según GSMArena.'}},
@@ -1086,18 +1103,18 @@ const PHONES=[
  {id:'e50p',name:'Motorola Edge 50 Pro',year:2024,price:455991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.7,ip:'IP68',upd:3,bat:6.7,rend:5.0,cam:7.2,pan:8.0,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 4.500 mAh; GSMArena la mide con otro método (12 h de uso activo): se estima por capacidad.',rendt:'Estimado: Snapdragon 7 Gen 3; Geekbench 6: 3.083.',cam:'Estimado: 50 MP con OIS + 10 MP tele con OIS + 13 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" P-OLED 144 Hz, 1.295 nits medidos.',act:'Motorola promete 3 actualizaciones de Android según GSMArena.'}},
- {id:'e50',name:'Motorola Edge 50',year:2024,price:229990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.7,ip:'IP68',upd:5,bat:6.3,rend:4.8,cam:7.0,pan:8.3,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.000 mAh; GSMArena la mide con otro método (9 h 56 min de uso activo): se estima por capacidad.',rendt:'Estimado: Snapdragon 7 Gen 1 AE; Geekbench 6: 2.940.',cam:'Estimado: 50 MP con OIS + 10 MP tele con OIS + 13 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" P-OLED 120 Hz, 1.416 nits medidos.',act:'Motorola promete 5 actualizaciones de Android según GSMArena.'}},
- {id:'g86',name:'Motorola Moto G86 5G',year:2025,price:359990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.67,ip:'IP68',upd:2,bat:8.8,rend:4.8,cam:5.8,pan:8.3,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.200 mAh; 55 h 44 min en la prueba de GSMArena.',rendt:'Estimado: Dimensity 7300 (GSMArena no trae benchmarks): estimado por la categoría del chip.',cam:'Estimado: 50 MP con OIS + 8 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,67" P-OLED 120 Hz, hasta 4.500 nits (cifra del fabricante).',act:'Motorola promete 2 actualizaciones de Android según GSMArena.'}},
- {id:'g35',name:'Motorola Moto G35 5G',year:2024,price:124990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.72,ip:'Sin IP',upd:2,bat:8.0,rend:3.5,cam:4.8,pan:5.4,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.000 mAh; 48 h 27 min en la prueba de GSMArena.',rendt:'Estimado: Unisoc T760 (GSMArena no trae benchmarks): estimado por la categoría del chip.',cam:'Estimado: 50 MP + 8 MP ultra gran angular (la ficha no indica OIS). Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,72" IPS LCD 120 Hz, hasta 1.000 nits (cifra del fabricante).',act:'Motorola promete 2 actualizaciones de Android según GSMArena.'}},
- {id:'g06',name:'Motorola Moto G06',year:2025,price:104990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.88,ip:'IP64',upd:2,bat:8.8,rend:3.0,cam:3.8,pan:5.4,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.200 mAh; 55 h 21 min en la prueba de GSMArena.',rendt:'Estimado: Helio G81 Ultra (GSMArena no trae benchmarks): estimado por la categoría del chip.',cam:'Estimado: una sola cámara de 50 MP (sin OIS). Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,88" IPS LCD 120 Hz (la ficha no entrega brillo).',act:'Motorola promete 2 actualizaciones de Android según GSMArena.'}},
+ {id:'e50',name:'Motorola Edge 50',year:2024,price:229990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.7,ip:'IP68',upd:5,bat:5.2,rend:4.8,cam:7.0,pan:8.3,spec:'ficha',
+   src:[{n:'GSMArena',u:'https://m.gsmarena.com/motorola_edge_50-review-2764p3.php'},{n:'91mobiles',u:'https://www.91mobiles.com/hub/motorola-edge-50-review/'},{n:'PhoneArena',u:'https://www.phonearena.com/reviews/motorola-edge-50-review_id6737'}],
+   notes:{bat:'GSMArena: uso activo mediocre de 9 h 56 min; sus rivales duran más. 91mobiles también la califica de regular.',rendt:'Snapdragon 7 Gen 1: rendimiento bajo para su precio según GSMArena.',cam:'91mobiles le da 7,9 en cámara; GSMArena destaca las selfies.',pan:'Estimado: 6,7" P-OLED 120 Hz, 1.416 nits medidos.',act:'Motorola promete 5 actualizaciones de Android según GSMArena.'}},
+ {id:'g86',name:'Motorola Moto G86 5G',year:2025,price:359990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.67,ip:'IP68',upd:2,bat:8.8,rend:4.8,cam:5.8,pan:8.8,spec:'ficha',
+   src:[{n:'Notebookcheck',u:'https://www.notebookcheck.net/The-brightest-star-in-the-midrange-Motorola-Moto-G86-smartphone-review.1069107.0.html'},{n:'Tech Advisor',u:'https://www.techadvisor.com/article/2957147/motorola-moto-g86-5g-review.html'},{n:'Amateur Photographer',u:'https://amateurphotographer.com/review/motorola-g86-review/'}],
+   notes:{bat:'Notebookcheck: batería de larga duración. 5.200 mAh con carga de 30 W.',rendt:'Estimado: Dimensity 7300 (GSMArena no trae benchmarks): estimado por la categoría del chip.',cam:'Tech Advisor: cámaras correctas; le falta tele y mejor video.',pan:'Notebookcheck: pantalla muy brillante y detallada, lo que más lo distingue en su rango.',act:'Motorola promete 2 actualizaciones de Android según GSMArena.'}},
+ {id:'g35',name:'Motorola Moto G35 5G',year:2024,price:124990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.72,ip:'Sin IP',upd:2,bat:7.4,rend:3.2,cam:4.8,pan:5.4,spec:'ficha',
+   src:[{n:'Notebookcheck',u:'https://www.notebookcheck.net/Motorola-Moto-G35-smartphone-review-Yes-the-processor-is-slow-but-it-s-still-a-fun-device.902643.0.html'},{n:'Expert Reviews',u:'https://www.expertreviews.co.uk/technology/mobile-phones/motorola-moto-g35-5g-review'}],
+   notes:{bat:'Reseñas: dura más de un día de uso normal; algunos usuarios reportan descarga rápida. 5.000 mAh.',rendt:'Notebookcheck: el procesador Unisoc T760 es lento, aunque el teléfono es entretenido.',cam:'Estimado: 50 MP + 8 MP ultra gran angular (la ficha no indica OIS). Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,72" IPS LCD 120 Hz, hasta 1.000 nits (cifra del fabricante).',act:'Motorola promete 2 actualizaciones de Android según GSMArena.'}},
+ {id:'g06',name:'Motorola Moto G06',year:2025,price:104990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-motorola',date:'2026-11-23',size:6.88,ip:'IP64',upd:2,bat:8.0,rend:2.8,cam:3.8,pan:5.4,spec:'ficha',
+   src:[{n:'Notebookcheck',u:'https://www.notebookcheck.net/Motorola-Moto-G06-smartphone-test-Large-discount-phone-with-a-premium-look.1164713.0.html'},{n:'Tech Advisor',u:'https://www.notebookcheck.net/Motorola-Moto-G06.1179512.0.html'}],
+   notes:{bat:'Notebookcheck: la batería no está mal para su precio; Tech Advisor la encuentra sólida. 5.200 mAh, carga lenta de 10 W.',rendt:'Helio G81: Notebookcheck advierte que no hay que esperar mucho rendimiento; Trusted Reviews lo ve justo incluso para lo básico.',cam:'Estimado: una sola cámara de 50 MP (sin OIS). Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,88" IPS LCD 120 Hz (la ficha no entrega brillo).',act:'Motorola promete 2 actualizaciones de Android según GSMArena.'}},
  {id:'a07',name:'Samsung Galaxy A07 5G',year:2026,price:167992,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP54',upd:6,bat:8.0,rend:3.6,cam:4.0,pan:5.1,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 6.000 mAh; GSMArena no trae prueba de autonomía: se estima por capacidad.',rendt:'Estimado: Dimensity 6300 (GSMArena no trae benchmarks): estimado por la categoría del chip.',cam:'Estimado: 50 MP principal (sin OIS) + sensor de apoyo. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" PLS LCD 120 Hz, 650 nits típicos.',act:'Samsung promete hasta 6 años de Android.'}},
@@ -1107,39 +1124,39 @@ const PHONES=[
  {id:'i18p',name:'iPhone 18 Pro',year:2026,price:1439990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.3,ip:'IP68',upd:6,bat:7.8,rend:9.7,cam:8.9,pan:9.3,spec:'ficha',
    src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/iphone-18-pro-review_id8043'},{n:'Tom’s Guide',u:'https://www.tomsguide.com/phones/iphones/iphone-18-pro-max-and-18-pro-battery-life-tested-the-results-are-surprising'}],
    notes:{bat:'Tom’s Guide midió 16 h 17 min, una hora más que el 17 Pro (15 h 21 min). PhoneArena destaca la batería como su mejora principal.',rendt:'Chip A20 Pro; Tom’s Guide lo ubica entre los teléfonos más rápidos.',cam:'Mismas cámaras que el 18 Pro Max, con apertura variable en la principal.',pan:'Estimado: 6,3" LTPO OLED 120 Hz, hasta 3.000 nits (se asume similar al 17 Pro, sin medición propia).',act:'Apple no promete años; se estima unos 6 de iOS.'}},
- {id:'s26fe',name:'Samsung Galaxy S26 FE',year:2026,price:499990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP68',upd:7,bat:7.5,rend:7.9,cam:7.3,pan:7.5,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 4.900 mAh; sin prueba de autonomía todavía: se estima por capacidad, como el S25+ (43 h con la misma batería).',rendt:'Estimado: Exynos 2500 (sin benchmarks todavía): estimado por la categoría del chip, algo sobre el Exynos 2400 del S25 FE.',cam:'Estimado: 50 MP con OIS + 8 MP tele 3x + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" Dynamic AMOLED 2X 120 Hz, hasta 1.900 nits (cifra del fabricante).',act:'Samsung promete hasta 7 años de Android.'}},
- {id:'a37',name:'Samsung Galaxy A37 5G',year:2026,price:279990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP68',upd:6,bat:7.0,rend:5.0,cam:6.4,pan:7.8,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.000 mAh; Xataka: dura cerca de un día, 55-57% en 30 min de carga a 45 W.',rendt:'Estimado: Exynos 1480 (Xataka no da cifras): se siente ágil en el día a día y limitado en juegos pesados.',cam:'Estimado: 50 MP con OIS + 8 MP ultra gran angular + 5 MP macro. Xataka: la principal es lo mejor; ultra gran angular y macro flojos. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" Super AMOLED 120 Hz, 1.200 nits típicos y hasta 1.900.',act:'Samsung promete hasta 6 años de Android.'}},
+ {id:'s26fe',name:'Samsung Galaxy S26 FE',year:2026,price:499990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP68',upd:7,bat:6.6,rend:7.9,cam:7.5,pan:7.5,spec:'ficha',
+   src:[{n:'GSMArena',u:'https://www.gsmarena.com/samsung_galaxy_s26_fe-review-2999p3.php'},{n:'Android Authority',u:'https://androidauthority.com/samsung-galaxy-s26-fe-review-3725050'},{n:'91mobiles',u:'https://www.91mobiles.com/reviews/samsung-galaxy-s26-fe-review'},{n:'Tom’s Guide',u:'https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s26-fe-review-the-perfect-cure-for-samsungs-recent-price-hike-frenzy'}],
+   notes:{bat:'GSMArena: la mayoría de sus rivales duran más. Android Authority: dura bastante menos que el S26 Ultra; 91mobiles midió 10,3 h en PCMark. 4.900 mAh.',rendt:'Estimado: Exynos 2500 (sin benchmarks todavía): estimado por la categoría del chip, algo sobre el Exynos 2400 del S25 FE.',cam:'Tom’s Guide y Digital Trends: cámara principal confiable y de buena calidad; 91mobiles le da 8,5 en cámara.',pan:'Estimado: 6,7" Dynamic AMOLED 2X 120 Hz, hasta 1.900 nits (cifra del fabricante).',act:'Samsung promete hasta 7 años de Android.'}},
+ {id:'a37',name:'Samsung Galaxy A37 5G',year:2026,price:279990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-samsung',date:'2026-11-23',size:6.7,ip:'IP68',upd:6,bat:7.4,rend:5.0,cam:6.6,pan:7.8,spec:'ficha',
+   src:[{n:'GSMArena',u:'https://www.gsmarena.com/samsung_galaxy_a37-review-2952p3.php'},{n:'Engadget',u:'https://engadget.com/2164208/samsung-galaxy-a37-5g-review'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/Samsung-Galaxy-A37-5G.1262295.0.html'},{n:'Android Authority',u:'https://www.androidauthority.com/samsung-galaxy-a37-review-3726330/'}],
+   notes:{bat:'Engadget: 29 h 10 min en su prueba de video. Notebookcheck: batería confiable. 5.000 mAh, igual que los últimos cuatro modelos.',rendt:'Notebookcheck: rendimiento apenas suficiente; WhistleOut notó tirones desde el primer día.',cam:'Android Authority: el sensor principal más grande saca fotos realmente buenas; las cámaras secundarias son débiles.',pan:'Estimado: 6,7" Super AMOLED 120 Hz, 1.200 nits típicos y hasta 1.900.',act:'Samsung promete hasta 6 años de Android.'}},
  {id:'x17tp',name:'Xiaomi 17T Pro',year:2026,price:749990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:9.7,rend:9.0,cam:8.6,pan:8.0,spec:'ficha',
    src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/xiaomi-17t-pro-review_id7943'},{n:'Android Central',u:'https://www.androidcentral.com/phones/xiaomi/xiaomi-17t-pro-review'},{n:'Amateur Photographer',u:'https://amateurphotographer.com/review/xiaomi-17t-pro-review-leica-quality-shots-for-a-lot-less-money/'}],
    notes:{bat:'7.000 mAh: Android Central y Pocket Tactics destacan una autonomía sobresaliente, con carga de 100 W.',rendt:'Estimado: Dimensity 9500 (sin benchmarks todavía): estimado sobre el Dimensity 9400+ del 15T Pro (Geekbench 6: 7.914).',cam:'Amateur Photographer: muy buena cámara principal y tele 5x. PhoneArena lo elige como el teléfono con el que más le gusta sacar fotos.',pan:'BGR: pantalla sin LTPO, así que no baja a 1 Hz para ahorrar batería.',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
- {id:'x17t',name:'Xiaomi 17T',year:2026,price:499990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.59,ip:'IP68',upd:4,bat:9.5,rend:7.2,cam:7.8,pan:7.5,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 6.500 mAh; 65 h 40 min en la prueba de GSMArena.',rendt:'Estimado: Dimensity 8500 Ultra; Geekbench 6: 6.607.',cam:'Estimado: 50 MP con OIS + 50 MP tele periscópico 5x con OIS + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,59" AMOLED 120 Hz, 1.035 nits medidos (pico 3.500).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
- {id:'x15tp',name:'Xiaomi 15T Pro',year:2025,price:554990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:9.0,rend:8.1,cam:7.8,pan:8.3,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.500 mAh; 57 h 43 min en la prueba de GSMArena.',rendt:'Estimado: Dimensity 9400+; Geekbench 6: 7.914.',cam:'Estimado: 50 MP con OIS + 50 MP tele 5x con OIS + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,83" AMOLED 144 Hz, 1.419 nits medidos (pico 3.200).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
- {id:'x15t',name:'Xiaomi 15T',year:2025,price:299990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:9.0,rend:7.0,cam:6.8,pan:8.6,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.500 mAh; 57 h 44 min en la prueba de GSMArena.',rendt:'Estimado: Dimensity 8400 Ultra; Geekbench 6: 6.327.',cam:'Estimado: 50 MP con OIS + 50 MP tele 2x (sin OIS) + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,83" AMOLED 120 Hz, 1.525 nits medidos (pico 3.200).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
- {id:'rn15pp',name:'Xiaomi Redmi Note 15 Pro+ 5G',year:2026,price:349990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:9.0,rend:5.1,cam:6.6,pan:7.6,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 6.500 mAh; sin prueba de autonomía: se estima por capacidad y 100 W de carga.',rendt:'Estimado: Snapdragon 7s Gen 4 (GSMArena no trae benchmarks de este modelo): estimado con el Poco M8 Pro, que usa el mismo chip (Geekbench 6: 3.245).',cam:'Estimado: 200 MP con OIS + 8 MP ultra gran angular (sin tele). Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,83" AMOLED 120 Hz, pico de 3.200 nits (cifra del fabricante).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
- {id:'rn15p',name:'Xiaomi Redmi Note 15 Pro 5G',year:2026,price:329990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:9.0,rend:4.9,cam:6.5,pan:7.6,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 6.580 mAh; sin prueba de autonomía: se estima por capacidad.',rendt:'Estimado: Dimensity 7400 Ultra (sin benchmarks): estimado por la categoría del chip.',cam:'Estimado: 200 MP con OIS + 8 MP ultra gran angular (sin tele). Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,83" AMOLED 120 Hz, pico de 3.200 nits (cifra del fabricante).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
- {id:'rn15',name:'Xiaomi Redmi Note 15 5G',year:2026,price:249990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.77,ip:'IP66',upd:4,bat:8.2,rend:4.8,cam:5.8,pan:7.6,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.520 mAh; sin prueba de autonomía: se estima por capacidad.',rendt:'Estimado: Snapdragon 6 Gen 3 (sin benchmarks de este modelo): estimado con el Galaxy A36, que usa el mismo chip (Geekbench 6: 2.917).',cam:'Estimado: 108 MP con OIS + 8 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,77" AMOLED 120 Hz, 800 nits típicos y pico de 3.200 (cifra del fabricante).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
- {id:'r15',name:'Xiaomi Redmi 15 5G',year:2025,price:178990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.9,ip:'IP64',upd:2,bat:9.6,rend:4.0,cam:4.2,pan:5.4,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 7.000 mAh; 67 h 3 min en la prueba de GSMArena.',rendt:'Estimado: Snapdragon 6s Gen 3; Geekbench 6: 2.179.',cam:'Estimado: 50 MP (sin OIS) + lente de apoyo. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,9" IPS LCD 144 Hz, pico de 850 nits.',act:'Xiaomi no indica los años de actualizaciones; se estiman 2.'}},
- {id:'pm8p',name:'POCO M8 Pro 5G',year:2026,price:399990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:9.0,rend:5.1,cam:5.8,pan:8.9,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 6.500 mAh; GSMArena la mide con otro método (16 h 11 min de uso activo): se estima por capacidad y 100 W de carga.',rendt:'Estimado: Snapdragon 7s Gen 4; Geekbench 6: 3.245.',cam:'Estimado: 50 MP con OIS + 8 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,83" AMOLED 120 Hz, 1.800 nits medidos.',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
+ {id:'x17t',name:'Xiaomi 17T',year:2026,price:499990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.59,ip:'IP68',upd:4,bat:9.5,rend:7.2,cam:8.2,pan:7.5,spec:'ficha',
+   src:[{n:'TechRadar',u:'https://techradar.com/phones/xiaomi-phones/xiaomi-17t-review'},{n:'91mobiles',u:'https://www.91mobiles.com/reviews/xiaomi-17t-review/'},{n:'Digital Trends',u:'https://digitaltrends.com/phones/xiaomi-17t-review/'}],
+   notes:{bat:'TechRadar: le duró unos tres días con una carga. 91mobiles le da 8,7 en batería. 6.500 mAh.',rendt:'Estimado: Dimensity 8500 Ultra; Geekbench 6: 6.607.',cam:'Digital Trends y 91mobiles destacan su excelente tele 5x (8,7 en cámara para 91mobiles).',pan:'Estimado: 6,59" AMOLED 120 Hz, 1.035 nits medidos (pico 3.500).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
+ {id:'x15tp',name:'Xiaomi 15T Pro',year:2025,price:554990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:9.4,rend:8.1,cam:7.8,pan:8.3,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/xiaomi-15t-pro-review_id7696'},{n:'GSMArena',u:'https://m.gsmarena.com/xiaomi_15t_pro-review-2888p6.php'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/Xiaomi-15T-Pro-review-%E2%80%93-an-underrated-gem-among-camera-phones.1157940.0.html'}],
+   notes:{bat:'PhoneArena le da 9,6 en batería y lo llama su nuevo campeón de autonomía. 5.500 mAh con carga de 90 W.',rendt:'Estimado: Dimensity 9400+; Geekbench 6: 7.914.',cam:'PhoneArena: 140 puntos de cámara y buen tele; Notebookcheck lo llama una joya subestimada entre los teléfonos con buena cámara.',pan:'Estimado: 6,83" AMOLED 144 Hz, 1.419 nits medidos (pico 3.200).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
+ {id:'x15t',name:'Xiaomi 15T',year:2025,price:299990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:8.4,rend:7.0,cam:7.3,pan:8.6,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/xiaomi-15t-review_id7698'},{n:'GSMArena',u:'https://m.gsmarena.com/xiaomi_15t-review-2889p6.php'},{n:'Expert Reviews',u:'https://www.expertreviews.co.uk/technology/phones/xiaomi-15t-review'}],
+   notes:{bat:'Expert Reviews: 27 h 55 min en su prueba de video. GSMArena: buena autonomía, algo bajo el 15T Pro.',rendt:'Estimado: Dimensity 8400 Ultra; Geekbench 6: 6.327.',cam:'PhoneArena: 136 puntos de cámara; la principal es correcta, pero le parece caro para lo que ofrece.',pan:'Estimado: 6,83" AMOLED 120 Hz, 1.525 nits medidos (pico 3.200).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
+ {id:'rn15pp',name:'Xiaomi Redmi Note 15 Pro+ 5G',year:2026,price:349990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:8.4,rend:5.1,cam:6.6,pan:7.6,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/redmi-note-15-pro-5g-review-xiaomis-best-mid-ranger-takes-on-pixel-9a_id7812'},{n:'TechRadar',u:'https://www.techradar.com/phones/redmi-phones/redmi-note-15-pro-plus-5g-review'},{n:'91mobiles',u:'https://www.91mobiles.com/reviews/redmi-note-15-pro-plus-review/'}],
+   notes:{bat:'PhoneArena le da 7,6 en batería, igual al promedio de su precio. 6.500 mAh con carga de 100 W.',rendt:'TechRadar: cambia rendimiento puro por resistencia; es de los más duros contra golpes.',cam:'PhoneArena: 6,6 en calidad de foto, apenas sobre el promedio de su precio.',pan:'Estimado: 6,83" AMOLED 120 Hz, pico de 3.200 nits (cifra del fabricante).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
+ {id:'rn15p',name:'Xiaomi Redmi Note 15 Pro 5G',year:2026,price:329990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:9.2,rend:4.9,cam:6.5,pan:7.6,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/xiaomi-redmi-note-15-pro-5g-review_id7818'},{n:'GSMArena',u:'https://m.gsmarena.com/xiaomi_redmi_note_15_pro_5g-review-2915p6.php'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/Xiaomi-Redmi-Note-15-Pro-5G-Smartphone-Review-Near-bezel-less-mid-range-phone-with-IP68-rating-and-30-hour-battery-life.1212512.0.html'}],
+   notes:{bat:'6.580 mAh. PhoneArena: batería es su mayor ventaja, con 9 h 5 min estimadas, sobre el Galaxy A56 (7 h 3 min).',rendt:'Estimado: Dimensity 7400 Ultra (sin benchmarks): estimado por la categoría del chip.',cam:'GSMArena: la cámara principal saca buenas fotos, con buen detalle y colores.',pan:'Estimado: 6,83" AMOLED 120 Hz, pico de 3.200 nits (cifra del fabricante).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
+ {id:'rn15',name:'Xiaomi Redmi Note 15 5G',year:2026,price:249990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.77,ip:'IP66',upd:4,bat:8.4,rend:4.8,cam:6.2,pan:7.6,spec:'ficha',
+   src:[{n:'GSMArena',u:'https://m.gsmarena.com/redmi_note_15-review-2927p3.php'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/Can-the-Redmi-Note-15-5G-win-everyone-over.1237258.0.html'},{n:'91mobiles',u:'https://www.91mobiles.com/reviews/redmi-note-15-review/amp/'}],
+   notes:{bat:'GSMArena: batería excelente, con más de 14 h de uso activo; solo flojea en juegos. 5.520 mAh.',rendt:'Estimado: Snapdragon 6 Gen 3 (sin benchmarks de este modelo): estimado con el Galaxy A36, que usa el mismo chip (Geekbench 6: 2.917).',cam:'91mobiles le da 7,7 en cámara; correcta para su precio.',pan:'Notebookcheck: pantalla AMOLED de 120 Hz extremadamente brillante.',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
+ {id:'r15',name:'Xiaomi Redmi 15 5G',year:2025,price:178990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.9,ip:'IP64',upd:2,bat:9.6,rend:4.0,cam:4.2,pan:5.4,spec:'ficha',
+   src:[{n:'Notebookcheck',u:'https://www.notebookcheck.net/Xiaomi-Redmi-15-5G-smartphone-review-A-hot-candidate-for-the-runtime-throne.1144382.0.html'},{n:'91mobiles',u:'https://www.91mobiles.com/reviews/redmi-15-5g-review/'}],
+   notes:{bat:'Notebookcheck: candidato al trono de autonomía; aguanta dos o tres días de uso normal. 7.000 mAh.',rendt:'Estimado: Snapdragon 6s Gen 3; Geekbench 6: 2.179.',cam:'Notebookcheck: cámaras de calidad más bien mediocre.',pan:'Estimado: 6,9" IPS LCD 144 Hz, pico de 850 nits.',act:'Xiaomi no indica los años de actualizaciones; se estiman 2.'}},
+ {id:'pm8p',name:'POCO M8 Pro 5G',year:2026,price:399990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.83,ip:'IP68',upd:4,bat:8.5,rend:5.1,cam:6.4,pan:8.9,spec:'ficha',
+   src:[{n:'GSMArena',u:'https://www.gsmarena.com/poco_m8_pro-review-2918p6.php'},{n:'Tech Advisor',u:'https://www.techadvisor.com/article/3066025/xiaomi-poco-m8-pro-review.html'},{n:'Stuff',u:'https://www.stuff.tv/review/poco-m8-pro-review/'}],
+   notes:{bat:'GSMArena: muy buena batería y carga rápida (100 W). Stuff: autonomía consistentemente buena. 6.500 mAh.',rendt:'Estimado: Snapdragon 7s Gen 4; Geekbench 6: 3.245.',cam:'GSMArena: muy buenas fotos y videos con la cámara principal; Tech Advisor la ve promedio en general.',pan:'Estimado: 6,83" AMOLED 120 Hz, 1.800 nits medidos.',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
  {id:'pm8',name:'POCO M8 5G',year:2026,price:229990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-xiaomi',date:'2026-11-23',size:6.77,ip:'IP66',upd:4,bat:8.2,rend:4.8,cam:4.6,pan:7.6,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 5.520 mAh; sin prueba de autonomía: se estima por capacidad.',rendt:'Estimado: Snapdragon 6 Gen 3 (sin benchmarks de este modelo): estimado con el Galaxy A36, mismo chip (Geekbench 6: 2.917).',cam:'Estimado: 50 MP (sin OIS) + lente de apoyo. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,77" AMOLED 120 Hz, 800 nits típicos y pico de 3.200 (cifra del fabricante).',act:'Xiaomi promete 4 actualizaciones de Android según GSMArena.'}},
@@ -1167,15 +1184,15 @@ const PHONES=[
  {id:'vy29s',name:'vivo Y29s 5G',year:2025,price:164990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares-5g',date:'2026-11-23',size:6.74,ip:'IP64',upd:2,bat:7.6,rend:3.6,cam:3.8,pan:4.4,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 5.500 mAh en el modelo global (5.150 mAh en Latinoamérica); sin prueba de autonomía: se estima por capacidad.',rendt:'Estimado: Dimensity 6300 (Sin pruebas de rendimiento: estimado por la categoría del chip).',cam:'Estimado: una sola cámara de 50 MP (sin OIS). Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,74" IPS LCD 90 Hz, 570 nits (cifra del fabricante).',act:'El fabricante no indica los años de actualizaciones: se estiman 2.'}},
- {id:'a27',name:'Samsung Galaxy A27 5G',year:2026,price:259990,store:'Paris',url:'https://www.paris.cl/tecnologia/celulares/samsung',date:'2026-12-03',size:6.7,ip:'IP64',upd:6,bat:8.3,rend:4.8,cam:5.2,pan:7.6,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.000 mAh; 51 h según la etiqueta europea (12 h 40 min de uso activo en GSMArena).',rendt:'Estimado: Snapdragon 6 Gen 3 (sin Geekbench 6 en la ficha): estimado por la categoría del chip.',cam:'Estimado: 50 MP con OIS + 5 MP ultra gran angular + 2 MP macro. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" Super AMOLED 120 Hz, 1.090 nits medidos.',act:'Samsung promete hasta 6 años de Android.'}},
+ {id:'a27',name:'Samsung Galaxy A27 5G',year:2026,price:259990,store:'Paris',url:'https://www.paris.cl/tecnologia/celulares/samsung',date:'2026-12-03',size:6.7,ip:'IP64',upd:6,bat:6.9,rend:4.8,cam:5.2,pan:7.6,spec:'ficha',
+   src:[{n:'GSMArena',u:'https://m.gsmarena.com/samsung_galaxy_a27-review-2977p6.php'},{n:'91mobiles',u:'https://www.91mobiles.com/reviews/samsung-galaxy-a27-5g-review/'}],
+   notes:{bat:'GSMArena: 12 h 40 min de uso activo, correcto pero no impresionante; igual que el Galaxy A36. 5.000 mAh.',rendt:'Estimado: Snapdragon 6 Gen 3 (sin Geekbench 6 en la ficha): estimado por la categoría del chip.',cam:'GSMArena: la cámara principal y la frontal cumplen bien en el día a día; 91mobiles nota que de noche sobreexpone.',pan:'Estimado: 6,7" Super AMOLED 120 Hz, 1.090 nits medidos.',act:'Samsung promete hasta 6 años de Android.'}},
  {id:'a17l',name:'Samsung Galaxy A17 4G',year:2025,price:189990,store:'Paris',url:'https://www.paris.cl/tecnologia/celulares/samsung',date:'2026-12-03',size:6.7,ip:'IP54',upd:6,bat:8.4,rend:3.8,cam:5.0,pan:5.9,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 5.000 mAh; 51 h 33 min en la prueba de GSMArena.',rendt:'Estimado: Helio G99 (GB6 de 1.941 medido en el A07 4G, mismo chip): estimado.',cam:'Estimado: 50 MP con OIS + 5 MP ultra gran angular + 2 MP macro. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" Super AMOLED 90 Hz (la ficha no entrega brillo).',act:'Samsung promete hasta 6 años de Android.'}},
- {id:'a07l',name:'Samsung Galaxy A07 4G',year:2025,price:199990,store:'Paris',url:'https://www.paris.cl/tecnologia/celulares/samsung',date:'2026-12-03',size:6.7,ip:'IP54',upd:6,bat:8.2,rend:3.7,cam:3.9,pan:4.4,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 5.000 mAh; 12 h 44 min de uso activo en GSMArena: se estima en línea con el A27.',rendt:'Estimado: Helio G99; Geekbench 6: 1.941.',cam:'Estimado: 50 MP (sin OIS) + 2 MP de profundidad. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" PLS LCD 90 Hz, 468 nits medidos.',act:'Samsung promete hasta 6 años de Android.'}},
+ {id:'a07l',name:'Samsung Galaxy A07 4G',year:2025,price:199990,store:'Paris',url:'https://www.paris.cl/tecnologia/celulares/samsung',date:'2026-12-03',size:6.7,ip:'IP54',upd:6,bat:7.0,rend:3.7,cam:3.9,pan:4.4,spec:'ficha',
+   src:[{n:'GSMArena',u:'https://www.gsmarena.com/samsung_galaxy_a07_4g-review-2883p6.php'}],
+   notes:{bat:'GSMArena: 12 h 44 min de uso activo; buena autonomía para su precio. 5.000 mAh con carga de 25 W.',rendt:'Estimado: Helio G99; Geekbench 6: 1.941.',cam:'Estimado: 50 MP (sin OIS) + 2 MP de profundidad. Sin reseña de calidad de foto todavía.',pan:'GSMArena: LCD 720p con baja densidad de píxeles (se nota a simple vista) y 468 nits.',act:'Samsung promete 6 versiones de Android, algo inédito en este precio.'}},
  {id:'s23u',name:'Samsung Galaxy S23 Ultra',year:2023,price:679990,store:'Falabella',url:'https://www.falabella.com/falabella-cl/collection/telefonia-csi',date:'2026-12-03',size:6.8,ip:'IP68',upd:2,bat:8.6,rend:6.4,cam:8.8,pan:8.5,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 5.000 mAh; la prueba antigua de GSMArena (126 h) no se compara con las actuales: se estima por capacidad.',rendt:'Estimado: Snapdragon 8 Gen 2 for Galaxy (sin Geekbench 6 en la ficha): estimado por la categoría del chip.',cam:'Estimado: 200 MP con OIS + 10 MP tele 3x + 10 MP tele 10x + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,8" LTPO AMOLED 120 Hz, 1.274 nits medidos (pico 1.750).',act:'Samsung prometió 4 actualizaciones de Android y 5 años de seguridad desde 2023: le quedan unos 2 años.'}},
@@ -1191,9 +1208,9 @@ const PHONES=[
  {id:'zfl7fe',name:'Samsung Galaxy Z Flip7 FE',year:2025,price:849990,store:'Paris',url:'https://www.paris.cl/tecnologia/celulares/samsung',date:'2026-12-03',size:6.7,ip:'IP48',upd:7,bat:5.4,rend:6.5,cam:6.5,pan:8.9,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 4.000 mAh; 10 h 9 min de uso activo en GSMArena (batería nueva).',rendt:'Estimado: Exynos 2400; Geekbench 6: 6.108 (baja a la mitad con carga prolongada).',cam:'Estimado: 50 MP con OIS + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,7" LTPO AMOLED 120 Hz plegable, 1.444 nits medidos (pico 2.600).',act:'Samsung promete hasta 7 años de Android.'}},
- {id:'zf7',name:'Samsung Galaxy Z Fold7',year:2025,price:1979990,store:'Entel Empresas (con plan Pro)',url:'https://empresas.entel.cl/catalogo-equipos/detalle/samsung-z-fold7-256-azul',date:'2026-12-03',size:8.0,ip:'IP48',upd:7,bat:6.0,rend:8.8,cam:8.0,pan:8.8,spec:'ficha',est:true,
-   src:[],
-   notes:{bat:'Estimado: 4.400 mAh; 11 h 44 min de uso activo en GSMArena (la reseña dice que la batería es mejorable).',rendt:'Estimado: Snapdragon 8 Elite; Geekbench 6: 9.152.',cam:'Estimado: 200 MP + 10 MP tele 3x con OIS + 12 MP ultra gran angular (el tele es el punto débil). Sin reseña de calidad de foto todavía.',pan:'Estimado: 8,0" LTPO AMOLED 120 Hz plegable, 1.408 nits medidos (pico 2.600); pantalla externa de 6,5".',act:'Samsung promete hasta 7 años de Android.'}},
+ {id:'zf7',name:'Samsung Galaxy Z Fold7',year:2025,price:1979990,store:'Entel Empresas (con plan Pro)',url:'https://empresas.entel.cl/catalogo-equipos/detalle/samsung-z-fold7-256-azul',date:'2026-12-03',size:8.0,ip:'IP48',upd:7,bat:5.6,rend:8.8,cam:8.0,pan:8.8,spec:'ficha',
+   src:[{n:'GSMArena',u:'https://m.gsmarena.com/samsung_galaxy_z_fold7-review-2856p6.php'},{n:'Tom’s Guide',u:'https://www.tomsguide.com/phones/samsung-galaxy-z-fold-7-review'},{n:'Stuff',u:'https://www.stuff.tv/?p=968662'}],
+   notes:{bat:'GSMArena: la batería podría ser mejor y la carga es lenta (25 W). Tom’s Guide la llama apenas aceptable. 4.400 mAh.',rendt:'Estimado: Snapdragon 8 Elite; Geekbench 6: 9.152.',cam:'Stuff: gran desempeño de las tres cámaras para ser plegable; cámara principal de 200 MP. GSMArena: el tele se queda corto.',pan:'Estimado: 8,0" LTPO AMOLED 120 Hz plegable, 1.408 nits medidos (pico 2.600); pantalla externa de 6,5".',act:'Samsung promete hasta 7 años de Android.'}},
  {id:'idu',name:'iPhone Duo',year:2026,price:2499990,store:'Falabella',url:'https://www.falabella.com/falabella-cl/product/17776888',date:'2026-12-12',size:7.6,ip:'IP68',upd:6,bat:7.6,rend:9.7,cam:8.8,pan:9.0,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: Apple no informa los mAh. Promete hasta 24 h de uso típico y hasta 31 h de video con la pantalla interior (44 h con la exterior). Sin prueba independiente todavía.',rendt:'Estimado: chip A20 Pro (sin benchmarks todavía): se asume el mismo nivel que en el iPhone 18 Pro.',cam:'Estimado: 48 MP principal + 12 MP tele 2x + 48 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: pantalla interior de 7,6" OLED plegable a 120 Hz, 1.000 nits típicos y hasta 3.000 de pico en exteriores (cifras de Apple).',act:'Apple no promete años; se estima unos 6 de iOS.'}},
@@ -1215,10 +1232,10 @@ const PHONES=[
  {id:'zfl8',name:'Samsung Galaxy Z Flip 8',year:2026,price:1199990,store:'MSF Sale (importado)',url:'https://msfsale.cl/product/galaxy-z-flip-8-256gb-negro/',date:'2026-12-14',size:6.9,ip:'IP48',upd:7,bat:6.4,rend:8.6,cam:7.0,pan:8.8,spec:'ficha',est:true,imp:true,
    src:[{n:'91mobiles',u:'https://www.91mobiles.com/reviews/samsung-galaxy-z-flip8-review/'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/Ultra-lightweight-smartphone-powerhouse-with-a-6-9-inch-OLED-screen-Samsung-Galaxy-Z-Flip-8-review.1398173.0.html'},{n:"Tom's Guide",u:'https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-z-flip-8-review'}],
    notes:{bat:'91mobiles: 4.300 mAh y 12,8 h en PCMark, algo mejor que el Z Flip 7. Notebookcheck la ve chica y con carga lenta (25 W).',rendt:'Exynos 2600, muy rápido en pruebas cortas; Notebookcheck y 91mobiles notan que se calienta y baja rendimiento bajo carga larga.',cam:"Misma cámara que el Z Flip 7 (50 + 12 MP, sin tele). Tom's Guide la destaca para grabarse (vlogs).",pan:'SamMobile: la pantalla se ve muy bien incluso a pleno sol.',act:'7 años de actualizaciones de Android (Digit).'}},
- {id:'hpu80',name:'Huawei Pura 80 Ultra',year:2025,price:1399990,store:'Huawei Shop',url:'https://www.solotodo.cl/products/298262-huawei-pura-80-ultra-512-gb-16-gb-golden-black',date:'2026-12-14',size:6.8,ip:'IP68',upd:3,bat:7.3,rend:7.2,pan:9.3,spec:'ficha',est:true,nogms:true,
+ {id:'hpu80',name:'Huawei Pura 80 Ultra',year:2025,price:1399990,store:'Huawei Shop',url:'https://www.solotodo.cl/products/298262-huawei-pura-80-ultra-512-gb-16-gb-golden-black',date:'2026-12-14',size:6.8,ip:'IP68',upd:3,bat:7.3,rend:7.2,pan:9.3,spec:'ficha',nogms:true,
    camx:{princ:9.6,zoom:9.8,noche:9.5,video:9.0},
-   src:[{n:'DXOMARK',u:'https://www.dxomark.com/huawei-pura-80-ultra-camera-test/'},{n:'GSMArena',u:'https://m.gsmarena.com/huawei_pura_80_ultra-review-2863p6.php'}],
-   notes:{cam:'DXOMARK: 175 puntos, el puntaje más alto de su ranking, con el mejor teleobjetivo. Sensor principal de 1 pulgada y tele doble intercambiable (3,7x y 9,4x).',bat:'Estimado: 5.170 mAh con carga de 100 W. GSMArena no la considera competitiva en autonomía.',rendt:'Estimado: Kirin 9020. GSMArena dice que no compite en rendimiento con otros equipos de su precio.',pan:'Estimado: 6,8" LTPO OLED a 120 Hz.',act:'Huawei no promete años de actualizaciones; se estiman unos 3 de HarmonyOS.'}},
+   src:[{n:'GSMArena',u:'https://m.gsmarena.com/huawei_pura_80_ultra-review-2863p6.php'},{n:'PhoneArena',u:'https://www.phonearena.com/reviews/huawei-pura-80-ultra-review_id7544'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/Huawei-Pura-80-Ultra-Smartphone-Review-Camera-monster-with-compromises.1209229.0.html'}],
+   notes:{cam:'Notebookcheck lo llama un monstruo de la cámara: sensor principal de 1 pulgada y tele doble intercambiable (3,7x y 9,4x).',bat:'Opiniones divididas: PhoneArena le da buena nota en batería y carga; GSMArena la ve poco competitiva. Carga de 100 W.',rendt:'Estimado: Kirin 9020. GSMArena dice que no compite en rendimiento con otros equipos de su precio.',pan:'Estimado: 6,8" LTPO OLED a 120 Hz.',act:'Huawei no promete años de actualizaciones; se estiman unos 3 de HarmonyOS.'}},
 ];
 PHONES.forEach(p=>{
   p.store0=p.store;p.url0=p.url;
@@ -1770,7 +1787,6 @@ const budgetOf=a=>modeOf(a)==='tope'?+a.budget:Infinity;
    (de hace 3 días o menos). Sin datos de stock (sin internet la primera vez) se muestra igual.
    Los importados de MSF Sale no están en SoloTodo: dependen de la casilla de importados. */
 function disponible(p){
-  if(p.imp)return true;
   if(p.stock===false&&p.revisado&&daysAgo(p.revisado)<=3)return false;
   return true;
 }
@@ -1871,7 +1887,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='7.9';
+const VERSION='8.0';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2072,7 +2088,7 @@ function applyPrices(data){
   PHONES.forEach(p=>{
     if(p.img0===undefined)p.img0=p.img||null;
     const d=data.phones[p.id];if(!d)return;
-    if(typeof d.stock==='boolean'){p.stock=d.stock;p.revisado=d.revisado||data.actualizado||null}
+    if(typeof d.stock==='boolean'&&(!p.imp||(d.offers||[]).some(o=>/MSF/.test(o.store)&&o.date===d.revisado))){p.stock=d.stock;p.revisado=d.revisado||data.actualizado||null}
     if(Array.isArray(d.st_ids)&&d.st_ids.length)p.stIds=d.st_ids;
     if(Array.isArray(d.colores)&&d.colores.length)p.colores=d.colores.map(String);
     if(Array.isArray(d.offers)&&d.offers.length)p.desde=!!d.desde;
@@ -2129,10 +2145,29 @@ const COLMAP=[[/negr|black|graphite|grafito|onyx|midnight|medianoche|obsidian|ca
  [/azul|blue|navy|sky|cielo|ocean|oc[eé]ano|teal|cyan|celeste|ice/i,'#3d6fb6'],[/verde|green|mint|menta|oliva|olive|jade|sage|lima/i,'#4f9d69'],[/rosa|pink|coral|peach|durazno|rose/i,'#f0b3c4'],
  [/morad|violet|lavand|purple|lila|lilac|lavender/i,'#9b87c9'],[/dorad|gold|oro|beige|cream|crema|champ|sand|arena|titanio desierto|desert/i,'#d6bf8e'],[/naranj|orange|cobre|copper/i,'#ee8a3b'],
  [/roj|red|burgund|vino|ruby|cereza|bord/i,'#9e2b35'],[/gris|gray|grey|titan|plomo|space/i,'#8e8e93'],[/amarill|yellow/i,'#f2d14b'],[/caf[eé]|brown|marr[oó]n|chocolate|mocha/i,'#7a5a43']];
+/* Nombres de colores en español: frases conocidas primero; si no, palabra por palabra con el color base adelante. */
+const COL_FRASE={'sky blue':'Celeste','navy':'Azul marino','jet black':'Negro intenso','starlight':'Blanco estelar','midnight':'Medianoche',
+ 'prestige gold':'Dorado','golden black':'Negro dorado','natural titanium':'Titanio natural','space black':'Negro espacial','space gray':'Gris espacial',
+ 'silver shadow':'Plata','pink gold':'Rosado dorado','rose gold':'Oro rosa','mint green':'Verde menta','ice blue':'Azul hielo','cosmic orange':'Naranja cósmico',
+ 'deep blue':'Azul profundo','teal':'Verde azulado','sage':'Verde salvia','cream':'Crema','beige':'Beige','graphite':'Grafito','titanium':'Titanio','cloud blush':'Rosado nube','cosmic sky':'Celeste cósmico','peach fuzz':'Durazno','mocha mousse':'Moca','mocha brown':'Café moca','tendril':'Verde brote','ultramarine':'Azul ultramar','venture green':'Verde aventura','jungle green':'Verde selva','sage green':'Verde salvia','obsidian black':'Negro obsidiana','titanium black':'Negro titanio','titanium gray':'Gris titanio','titanium silver':'Plata titanio'};
+const COL_PAL={black:'Negro',white:'Blanco',silver:'Plata',gray:'Gris',grey:'Gris',blue:'Azul',green:'Verde',mint:'Menta',olive:'Oliva',pink:'Rosado',rose:'Rosa',
+ purple:'Morado',violet:'Violeta',lavender:'Lavanda',lilac:'Lila',gold:'Dorado',golden:'Dorado',orange:'Naranja',red:'Rojo',yellow:'Amarillo',brown:'Café',coral:'Coral',
+ titanium:'Titanio',graphite:'Grafito',obsidian:'Obsidiana',onyx:'Ónix',
+ deep:'profundo',dark:'oscuro',light:'claro',mist:'niebla',ice:'hielo',sky:'cielo',ocean:'océano',cobalt:'cobalto',desert:'desierto',natural:'natural',
+ frost:'escarcha',glazed:'brillante',midnight:'medianoche',light:'claro',cloud:'nube',shadow:'sombra',storm:'tormenta',lunar:'lunar',cosmic:'cósmico',phantom:'fantasma',glacier:'glaciar',sand:'arena',forest:'bosque'};
+const COL_BASE=new Set(['black','white','silver','gray','grey','blue','green','mint','olive','pink','rose','purple','violet','lavender','lilac','gold','golden','orange','red','yellow','brown','coral','titanium','graphite','obsidian','onyx']);
+function colorES(n){
+  const k=String(n).trim().toLowerCase();if(COL_FRASE[k])return COL_FRASE[k];
+  const w=k.split(/\s+/);if(!w.every(x=>COL_PAL[x]))return n.charAt(0).toUpperCase()+n.slice(1);
+  const base=w.filter(x=>COL_BASE.has(x)),mod=w.filter(x=>!COL_BASE.has(x));
+  const out=[...base.map(x=>COL_PAL[x]),...mod.map(x=>COL_PAL[x])].join(' ').toLowerCase();
+  return out.charAt(0).toUpperCase()+out.slice(1);
+}
 const colHex=n=>{for(const [re,h] of COLMAP)if(re.test(n))return h;return '#c7c7cc'};
 function coloresHtml(p){
   if(!p.colores||!p.colores.length)return '';
-  return `<section class="dc"><h3>Colores disponibles</h3><div class="cols">${p.colores.map(c=>`<span class="col"><i style="background:${colHex(c)}"></i>${esc(c)}</span>`).join('')}</div><p class="sub cap">Colores a la venta hoy en tiendas chilenas, según SoloTodo. Confirma en la tienda.</p></section>`;
+  const cs=[...new Map(p.colores.map(c=>[colorES(c).toLowerCase(),c])).values()];
+  return `<section class="dc"><h3>Colores disponibles</h3><div class="cols">${cs.map(c=>`<span class="col"><i style="background:${colHex(c)}"></i>${esc(colorES(c))}</span>`).join('')}</div><p class="sub cap">Colores a la venta hoy en tiendas chilenas, según SoloTodo. Confirma en la tienda.</p></section>`;
 }
 function loadPrices(){
   loadHist();
@@ -2175,6 +2210,7 @@ function intro(){
       <li><span>3</span><div><b>Te mostramos dónde comprarlo</b><small>Precios de hoy en ${nTiendas()} tiendas chilenas.</small></div></li>
     </ol>
     <button class="btn primary wide" data-act="start">Empezar</button>
+    <button class="btn ghost wide wcat" data-act="catalog">Ver todos los celulares</button>
     ${S.saved?'<button class="btn link wide2" data-act="resume">Ver mi último resultado</button>':''}
     ${(()=>{const w=getW(),ids=Object.keys(w).filter(id=>PHONES.find(p=>p.id===id));if(!ids.length)return '';
       return `<section class="saved"><h3>Siguiendo precio</h3>${ids.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p);
@@ -2211,6 +2247,44 @@ function others(){
   const rows=OTHERS.filter(o=>S.imp||!/MSF/.test(o.store)).map(o=>`<li><a href="${o.url}" target="_blank" rel="noopener">${o.name}</a> <span class="sub">${fmt(o.price)} · ${o.store}</span></li>`).join('');
   return `<details class="more"><summary>También encontrados, aún sin evaluar (${OTHERS.filter(o=>S.imp||!/MSF/.test(o.store)).length})</summary><p class="sub">Tienen precio en tienda, pero falta su ficha técnica para puntuarlos.</p><ul>${rows}</ul></details>`;
 }
+function filtHtml(){const marcas=[...new Set(PHONES.filter(p=>disponible(p)&&(S.imp||!p.imp)).map(p=>marca(p.name)))].sort();
+      const n=S.f.nob.length+(S.f.g5?1:0)+(S.imp?0:1);
+      return `<details class="filt"${S.fopen?' open':''}><summary data-act="fopen">Filtrar${n?` · ${n} activo${n>1?'s':''}`:''}</summary>
+        <p class="fl">Marcas que no quieres</p><div class="fchips">${marcas.map(m=>`<button class="fc${S.f.nob.includes(m)?' off':''}" data-act="fbrand" data-v="${m}" aria-pressed="${S.f.nob.includes(m)}">${m}</button>`).join('')}</div>
+        <div class="frow"><button class="fc${S.f.g5?' on':''}" data-act="fg5" aria-pressed="${S.f.g5}">Solo 5G</button><button class="fc${S.imp?'':' on'}" data-act="fcl" aria-pressed="${!S.imp}">Solo con garantía chilena</button></div>
+        ${n?'<button class="btn link fclr" data-act="fclear">Quitar filtros</button>':''}
+      </details>`}
+/* Catálogo: todos los celulares a la venta, sin hacer el test. Buscador, orden y los mismos filtros. */
+const normTxt=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function catList(){
+  const q=normTxt(S.q).trim();
+  let l=PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)&&pasaFiltro(p));
+  if(q)l=l.filter(p=>q.split(/\s+/).every(w=>normTxt(p.name+' '+marca(p.name)).includes(w)));
+  const o=S.sort||'precio';
+  l.sort(o==='precio'?(a,b)=>a.price-b.price:o==='precio-d'?(a,b)=>b.price-a.price:(a,b)=>a.name.localeCompare(b.name));
+  return l;
+}
+function catRows(){
+  const l=catList();
+  if(!l.length)return '<p class="note">No encontramos celulares con esa búsqueda.</p>';
+  return l.map(p=>{const picked=S.picks.includes(p.id);return `<div class="crow">
+    <button class="cimg" data-act="detail" data-v="${p.id}" aria-label="Ver ficha de ${esc(p.name)}">${thumb(p)}</button>
+    <div class="cinfo"><span class="cbrand">${marca(p.name)}</span><b>${esc(shortName(p.name))}</b>
+      <span class="cprice">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</span>
+      <div class="cfoot"><label class="cmp"><input type="checkbox" data-act="cmp" data-v="${p.id}" ${picked?'checked':''}>Comparar</label><button class="btn link" data-act="detail" data-v="${p.id}">Ver ficha ›</button></div>
+    </div></div>`}).join('');
+}
+function catalog(){
+  const n=S.picks.length, tot=catList().length;
+  return `${topbar('<button class="btn link" data-act="home">‹ Inicio</button>')}
+  <h1 class="ctitle">Todos los celulares</h1>
+  <input id="q" class="csearch" type="search" placeholder="Buscar: iPhone, Galaxy S26, POCO…" value="${esc(S.q||'')}" autocomplete="off">
+  <div class="csort">${[['precio','Más baratos'],['precio-d','Más caros'],['nombre','A–Z']].map(([k,t])=>`<button class="fc${(S.sort||'precio')===k?' on':''}" data-act="csort" data-v="${k}">${t}</button>`).join('')}<span class="ccount" id="ccount">${tot} modelos</span></div>
+  ${filtHtml()}
+  <div id="clist" class="clist">${catRows()}</div>
+  <div class="dock"><div class="in"><span class="sub">${n<2?'Elige 2 o 3 modelos':n+' elegidos'}</span>
+  <button class="btn primary" data-act="gocompare" ${n<2?'disabled':''}>Comparar</button></div></div>`;
+}
 function results(){
   const a=S.ans, ev=evaluate(a), w=ev.w;
   const prio=CATS.map(c=>c.k).sort((x,y)=>w[y]-w[x]).slice(0,3);
@@ -2241,13 +2315,7 @@ function results(){
   return `${topbar('<button class="btn link" data-act="edit">‹ Cambiar respuestas</button>')}
     <div class="res-h">${ev.none?'<h2>Nada entra en tu presupuesto</h2><p class="lead" style="margin-bottom:0">Estos son los más baratos. Prueba subir el monto.</p>':''}
     <div class="prio" aria-label="Lo que más pesa para ti"><span class="sub" style="align-self:center">Priorizas:</span>${prio.map(k=>`<span class="chip">${CN[k]}</span>`).join('')}${modeOf(a)==='calidad'?'<span class="chip">Calidad-precio</span>':modeOf(a)==='libre'?'<span class="chip">Sin límite de precio</span>':''}</div></div>
-    ${(()=>{const marcas=[...new Set(PHONES.filter(p=>disponible(p)&&(S.imp||!p.imp)).map(p=>marca(p.name)))].sort();
-      const n=S.f.nob.length+(S.f.g5?1:0)+(S.imp?0:1);
-      return `<details class="filt"${S.fopen?' open':''}><summary data-act="fopen">Filtrar${n?` · ${n} activo${n>1?'s':''}`:''}</summary>
-        <p class="fl">Marcas que no quieres</p><div class="fchips">${marcas.map(m=>`<button class="fc${S.f.nob.includes(m)?' off':''}" data-act="fbrand" data-v="${m}" aria-pressed="${S.f.nob.includes(m)}">${m}</button>`).join('')}</div>
-        <div class="frow"><button class="fc${S.f.g5?' on':''}" data-act="fg5" aria-pressed="${S.f.g5}">Solo 5G</button><button class="fc${S.imp?'':' on'}" data-act="fcl" aria-pressed="${!S.imp}">Solo con garantía chilena</button></div>
-        ${n?'<button class="btn link fclr" data-act="fclear">Quitar filtros</button>':''}
-      </details>`})()}
+    ${filtHtml()}
     ${(()=>{if(a.camara!=='mucho')return '';
       const top=ev.list.slice().sort((x,y)=>y.s.cam-x.s.cam).slice(0,3);
       return `<div class="camtop"><span class="ct">Mejores cámaras</span>${top.map(r=>`<button class="cp" data-act="detail" data-v="${r.p.id}">${shortN(r.p.name)} <b>${n1c(r.s.cam)}</b>${r.p.nogms?'<small>sin Google</small>':''}</button>`).join('')}</div>`})()}
@@ -2310,7 +2378,7 @@ function barBlock(title,vals,fm,best,note){
   return `<div class="bblk"><h4>${title}</h4>${rows}${note?`<p class="cmpn">${note}</p>`:''}</div>`;
 }
 function compare(){
-  const a=S.ans, ev=evaluate(a), w=ev.w;
+  const a=(S.from==='catalog'&&!S.saved)?Object.assign(blank(),{budget:BMAX}):S.ans, ev=evaluate(a), w=ev.w;
   const picks=S.picks.map(id=>{
     const found=ev.list.find(r=>r.p.id===id);
     if(found)return found;
@@ -2402,7 +2470,7 @@ function nosrc(t){
 `;
 }
 /* Animación de entrada solo cuando cambia de pantalla (no en cada toque), con dirección: adelante entra desde la derecha. */
-const VO={login:-1,intro:0,quiz:1,results:2,detail:2.5,compare:3};
+const VO={login:-1,intro:0,quiz:1,results:2,catalog:2,detail:2.5,compare:3};
 let _last=null;
 
 /* Bienvenida: marca, tres razones para confiar y los botones abajo, al alcance del pulgar. */
@@ -2473,7 +2541,7 @@ function detail(){
   const fs=(p.src||[]).concat((f&&f.fuentes)||[]).concat(GSM[p.id]?[{n:GSM[p.id].n||'GSMArena',u:GSM[p.id].u}]:[]).filter((x,i,arr)=>arr.findIndex(y=>y.u===x.u)===i);
   const fu=fs.length?'Fuentes: '+fs.map(x=>`<a href="${x.u}" target="_blank" rel="noopener">${x.n}</a>`).join(', ')+'.':'Sin reseñas todavía: puntajes estimados.';
   const picked=S.picks.includes(p.id), n=S.picks.length;
-  return `${topbar('<button class="btn link" data-act="backresults">‹ Volver a resultados</button>')}
+  return `${topbar(`<button class="btn link" data-act="backresults">‹ Volver a ${S.from==='catalog'?'todos los celulares':'resultados'}</button>`)}
   <section class="dh">
     <div class="dph">${thumb(p)}</div>
     <div class="dinfo">
@@ -2499,7 +2567,7 @@ function detail(){
   <button class="btn primary" data-act="detpick" data-v="${p.id}">${picked?'Quitar de comparar':'Agregar a comparar'}</button></div></div>`;
 }
 function render(){
-  app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='detail'?detail():compare();
+  app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='detail'?detail():compare();
   document.body.classList.toggle('onlogin',S.view==='login');
   if(S.menu&&S.view!=='login')app.insertAdjacentHTML('beforeend',menuHtml());
   const key=S.view+':'+(S.view==='quiz'?S.step:'');
@@ -2532,7 +2600,7 @@ app.addEventListener('click',e=>{
     saveF();const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='vibtoggle'){window.__novib=window.__novib?0:1;try{localStorage.setItem('celujusto.vib',window.__novib?'0':'1')}catch(x){}render();if(!window.__novib)vib();return}
   if(act==='exp'){S.exp=S.exp||{};S.exp[v]=!S.exp[v];const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
-  if(act==='detail'){if(e.target.closest('a'))return;S.det=v;S.view='detail';render();const pp=PHONES.find(x=>x.id===v);if(pp){livePrice(pp);render()}return}
+  if(act==='detail'){if(e.target.closest('a'))return;if(S.view==='results'||S.view==='catalog')S.from=S.view;S.det=v;S.view='detail';render();const pp=PHONES.find(x=>x.id===v);if(pp){livePrice(pp);render()}return}
   if(act==='detpick'){const i=S.picks.indexOf(v);if(i>=0)S.picks.splice(i,1);else if(S.picks.length<3)S.picks.push(v);else{S.picks.shift();S.picks.push(v)}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(act==='google'){setUser({type:'google',name:'Usuario de Google'});S.view=S.after||'intro';S.after='intro';render();return}
@@ -2563,8 +2631,11 @@ app.addEventListener('click',e=>{
     const q=activeQ()[S.step],arr=S.ans[q.id],i=arr.indexOf(v);
     if(i>=0)arr.splice(i,1);else arr.push(v);render();
   }
-  else if(act==='gocompare'){if(S.picks.length>=2){S.view='compare';render()}}
-  else if(act==='backresults'){S.view='results';render()}
+  else if(act==='gocompare'){if(S.picks.length>=2){if(S.view==='results'||S.view==='catalog')S.from=S.view;S.view='compare';render()}}
+  else if(act==='backresults'){S.view=S.from==='catalog'?'catalog':'results';render()}
+  else if(act==='catalog'){S.view='catalog';S.from='catalog';render()}
+  else if(act==='home'){S.view='intro';render()}
+  else if(act==='csort'){S.sort=v;render()}
 });
 app.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.rv)S.openRv[d.dataset.rv]=d.open},true);
 app.addEventListener('change',e=>{
@@ -2584,6 +2655,7 @@ app.addEventListener('change',e=>{
   }
 });
 app.addEventListener('input',e=>{
+  if(e.target.id==='q'){S.q=e.target.value;const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}const c=document.getElementById('ccount');if(c)c.textContent=catList().length+' modelos';return}
   if(e.target.id==='budget'){
     S.ans.budget=+e.target.value;
     const o=document.getElementById('budgetOut');if(o)o.textContent=fmtB(S.ans.budget);
