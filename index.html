@@ -860,6 +860,7 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .crow{display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:10px 12px}
 .crow .cimg{flex:none; width:76px; padding:0; border:0; background:none}
 .crow .thumb{width:76px!important; height:96px!important; aspect-ratio:auto!important; border-radius:12px}
+.crow .thumb img{padding:6px!important} .crow .thumb svg{padding:10px!important}
 .cinfo{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
 .cbrand{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
 .cinfo b{font-weight:600; font-size:16px; line-height:1.2}
@@ -2177,7 +2178,7 @@ function loadPrices(){
   const to=setTimeout(()=>ctl&&ctl.abort(),8000);
   fetch(PRICES_URL+(PRICES_URL.includes('?')?'&':'?')+'t='+Date.now(),ctl?{signal:ctl.signal,cache:'no-store'}:{cache:'no-store'})
     .then(r=>r.ok?r.json():Promise.reject(r.status))
-    .then(j=>{if(applyPrices(j)){S.pstat='ok';try{localStorage.setItem(PCACHE,JSON.stringify(j))}catch(e){}if(S.view==='intro'||S.view==='results')render()}else S.pstat='datos vacíos'})
+    .then(j=>{if(applyPrices(j)){S.pstat='ok';try{localStorage.setItem(PCACHE,JSON.stringify(j))}catch(e){}if(S.view==='intro'||S.view==='results')render();else if(S.view==='catalog'){const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}}}else S.pstat='datos vacíos'})
     .catch(e=>{S.pstat='sin conexión ('+(e&&e.message||e)+')'}).finally(()=>clearTimeout(to));
 }
 
