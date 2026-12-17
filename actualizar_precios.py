@@ -119,6 +119,11 @@ MODELOS = {
     "h600p": {"st": "honor 600 pro", "q": "Honor 600 Pro", "debe": ["600 pro"], "ref": 1149990, "desde": True},
     "hm7p":  {"st": "magic7 pro", "q": "Honor Magic7 Pro", "debe": ["magic", "7 pro"], "no": ["lite"], "ref": 899990, "desde": True},
     "hm8p":  {"st": "magic8 pro", "q": "Honor Magic8 Pro", "debe": ["magic", "8 pro"], "no": ["lite", "air", "rsr"], "ref": 1229990, "desde": True},
+    # Nothing (llegó a Chile en agosto de 2026: Paris y Mercado Libre)
+    "np3":   {"st": "nothing phone (3)", "q": "Nothing Phone (3)", "debe": ["phone (3)"], "ref": 799990, "desde": True},
+    "np3ap": {"st": "nothing phone (3a) pro", "q": "Nothing Phone (3a) Pro", "debe": ["phone (3a) pro"], "ref": 449990, "desde": True},
+    "np3a":  {"st": "nothing phone (3a)", "q": "Nothing Phone (3a)", "debe": ["phone (3a)"], "no": ["pro", "lite"], "ref": 379990, "desde": True},
+    "np3al": {"st": "nothing phone (3a) lite", "q": "Nothing Phone (3a) Lite", "debe": ["phone (3a) lite"], "ref": 279990, "desde": True},
     "ef70":  {"st": "edge 70 fusion", "q": "Motorola Edge 70 Fusion 256GB", "debe": ["edge 70 fusion"], "gb": "256", "ref": 399990},
     "mg26":  {"st": "moto g 2026", "q": "Motorola Moto G 2026 128GB", "debe": ["moto g", "2026"], "no": ["power", "play", "stylus"], "gb": "128", "ref": 324990},
     "rma7":  {"st": "redmi a7", "q": "Xiaomi Redmi A7 64GB", "debe": ["redmi a7"], "no": ["pro"], "gb": "64", "ref": 119990},
