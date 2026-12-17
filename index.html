@@ -1880,9 +1880,10 @@ function marca(n){
 const es4G=p=>/\b4G\b/i.test(p.name)||p.id==='rma7'||p.id==='g06';
 /* Filtros guardados en el teléfono: marcas que no quieres y solo 5G. */
 const FKEY='celujusto.filtros';
-function loadF(){try{const o=JSON.parse(localStorage.getItem(FKEY)||'{}');return {nob:Array.isArray(o.nob)?o.nob:[],g5:!!o.g5}}catch(e){return {nob:[],g5:false}}}
+/* Marcas: se eligen las que SÍ se quieren ver (lista vacía = todas). El filtro antiguo de marcas excluidas se descarta. */
+function loadF(){try{const o=JSON.parse(localStorage.getItem(FKEY)||'{}');return {si:Array.isArray(o.si)?o.si:[],g5:!!o.g5}}catch(e){return {si:[],g5:false}}}
 function saveF(){try{localStorage.setItem(FKEY,JSON.stringify(S.f))}catch(e){}}
-const pasaFiltro=p=>!(S.f&&S.f.nob.includes(marca(p.name)))&&!(S.f&&S.f.g5&&es4G(p));
+const pasaFiltro=p=>!(S.f&&S.f.si.length&&!S.f.si.includes(marca(p.name)))&&!(S.f&&S.f.g5&&es4G(p));
 /* "Avísame si baja": se guarda el precio del día en que lo marcaste y se compara con el de hoy. */
 const WKEY='celujusto.guardados';
 function getW(){try{const o=JSON.parse(localStorage.getItem(WKEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
@@ -1966,7 +1967,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='8.3';
+const VERSION='8.4';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2361,9 +2362,9 @@ function others(){
   return `<details class="more"><summary>También encontrados, aún sin evaluar (${OTHERS.filter(o=>S.imp||!/MSF/.test(o.store)).length})</summary><p class="sub">Tienen precio en tienda, pero falta su ficha técnica para puntuarlos.</p><ul>${rows}</ul></details>`;
 }
 function filtHtml(){const marcas=[...new Set(PHONES.filter(p=>disponible(p)&&(S.imp||!p.imp)).map(p=>marca(p.name)))].sort();
-      const n=S.f.nob.length+(S.f.g5?1:0)+(S.imp?0:1);
+      const n=(S.f.si.length?1:0)+(S.f.g5?1:0)+(S.imp?0:1);
       return `<details class="filt"${S.fopen?' open':''}><summary data-act="fopen">Filtrar${n?` · ${n} activo${n>1?'s':''}`:''}</summary>
-        <p class="fl">Marcas que no quieres</p><div class="fchips">${marcas.map(m=>`<button class="fc${S.f.nob.includes(m)?' off':''}" data-act="fbrand" data-v="${m}" aria-pressed="${S.f.nob.includes(m)}">${m}</button>`).join('')}</div>
+        <p class="fl">Marcas que quieres ver <small>${S.f.si.length?'':'(sin marcar, se muestran todas)'}</small></p><div class="fchips">${marcas.map(m=>`<button class="fc${S.f.si.includes(m)?' on':''}" data-act="fbrand" data-v="${m}" aria-pressed="${S.f.si.includes(m)}">${m}</button>`).join('')}</div>
         <div class="frow"><button class="fc${S.f.g5?' on':''}" data-act="fg5" aria-pressed="${S.f.g5}">Solo 5G</button><button class="fc${S.imp?'':' on'}" data-act="fcl" aria-pressed="${!S.imp}">Solo con garantía chilena</button></div>
         ${n?'<button class="btn link fclr" data-act="fclear">Quitar filtros</button>':''}
       </details>`}
@@ -2706,10 +2707,10 @@ app.addEventListener('click',e=>{
   if(act==='watch'){toggleW(v);const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='fopen'){e.preventDefault();S.fopen=!S.fopen;const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='fbrand'||act==='fg5'||act==='fcl'||act==='fclear'){
-    if(act==='fbrand'){const i=S.f.nob.indexOf(v);if(i>=0)S.f.nob.splice(i,1);else S.f.nob.push(v)}
+    if(act==='fbrand'){const i=S.f.si.indexOf(v);if(i>=0)S.f.si.splice(i,1);else S.f.si.push(v)}
     if(act==='fg5')S.f.g5=!S.f.g5;
     if(act==='fcl'){S.imp=!S.imp;if(!S.imp)S.picks=S.picks.filter(id=>{const q=PHONES.find(x=>x.id===id);return q&&!q.imp})}
-    if(act==='fclear'){S.f={nob:[],g5:false};S.imp=true}
+    if(act==='fclear'){S.f={si:[],g5:false};S.imp=true}
     saveF();const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='vibtoggle'){window.__novib=window.__novib?0:1;try{localStorage.setItem('celujusto.vib',window.__novib?'0':'1')}catch(x){}render();if(!window.__novib)vib();return}
   if(act==='exp'){S.exp=S.exp||{};S.exp[v]=!S.exp[v];const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
