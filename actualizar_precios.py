@@ -341,6 +341,10 @@ def sin_fondo(im):
     return out
 
 
+# Fotos elegidas a mano (frente y espalda, de frente): el script no las revisa ni las cambia
+FOTOS_A_MANO = {"iair", "pm8p", "rn15", "a07", "g35", "s22p", "rma7", "ef70", "a17l", "zfl8", "a07l"}
+
+
 # Fotos desde MSF Sale (importadora): para los modelos que no están en SoloTodo
 MSF = {
     "fx10":  "https://msfsale.cl/product/oppo-find-x10-pro-max-512gb-version-global/",
@@ -611,7 +615,7 @@ def main():
         if ruta.startswith("https://media.solotodo.com"):  # sin revisar: se vuelve a evaluar más abajo
             ent.pop("img", None)
             continue
-        if MODELOS.get(pid, {}).get("manual"):  # foto puesta a mano: no se revisa ni se reemplaza
+        if MODELOS.get(pid, {}).get("manual") or pid in FOTOS_A_MANO:  # foto puesta a mano: no se revisa ni se reemplaza
             continue
         if Image is not None and ruta.startswith("img/") and os.path.exists(ruta):
             try:

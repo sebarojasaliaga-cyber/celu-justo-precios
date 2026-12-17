@@ -740,7 +740,7 @@
    ]
   },
   "iair": {
-   "img": "img/iair.png?v=3",
+   "img": "img/iair.png?v=4",
    "st_ids": [
     355904,
     355905,
@@ -1173,7 +1173,7 @@
    ]
   },
   "g35": {
-   "img": "img/g35.png?v=3",
+   "img": "img/g35.png?v=4",
    "st_ids": [
     256680,
     256681,
@@ -1816,7 +1816,7 @@
    "desde": true
   },
   "rn15": {
-   "img": "img/rn15.png?v=3",
+   "img": "img/rn15.png?v=4",
    "stock": true,
    "revisado": "2026-12-16",
    "offers": [
@@ -1970,7 +1970,7 @@
    "desde": true
   },
   "a07": {
-   "img": "img/a07.png?v=3",
+   "img": "img/a07.png?v=4",
    "st_ids": [
     384849
    ],
@@ -2510,7 +2510,7 @@
    ]
   },
   "pm8p": {
-   "img": "img/pm8p.png?v=3",
+   "img": "img/pm8p.png?v=4",
    "st_ids": [
     368713,
     379007,
@@ -2947,7 +2947,8 @@
     "Gray",
     "Gris",
     "Negro"
-   ]
+   ],
+   "img": "img/a17l.png?v=4"
   },
   "a07l": {
    "st_ids": [
@@ -3007,7 +3008,8 @@
     "Negro",
     "Verde",
     "Violet"
-   ]
+   ],
+   "img": "img/a07l.png?v=4"
   },
   "s23u": {
    "st_ids": [
@@ -3052,7 +3054,8 @@
     131645
    ],
    "stock": false,
-   "revisado": "2026-12-16"
+   "revisado": "2026-12-16",
+   "img": "img/s22p.png?v=4"
   },
   "ef70": {
    "st_ids": [
@@ -3117,7 +3120,8 @@
    "colores": [
     "Azul",
     "Celeste"
-   ]
+   ],
+   "img": "img/ef70.png?v=4"
   },
   "mg26": {
    "stock": false,
@@ -3159,7 +3163,11 @@
    "colores": [
     "Black",
     "Sky Blue"
-   ]
+   ],
+   "img": "img/rma7.png?v=4"
+  },
+  "zfl8": {
+   "img": "img/zfl8.png?v=4"
   }
  },
  "actualizado": "2026-12-16",
