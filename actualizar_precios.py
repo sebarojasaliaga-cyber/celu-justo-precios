@@ -46,7 +46,7 @@ MODELOS = {
     "p11p":  {"manual": True, "st": "pixel 11 pro", "q": "Google Pixel 11 Pro", "debe": ["pixel 11 pro"], "no": ["xl", "fold"], "solo_img": True},
     "fold8": {"manual": True, "plegable": True, "st": "fold 8", "q": "Samsung Galaxy Z Fold 8", "debe": ["fold", "8"], "solo_img": True},
     "fx10":  {"manual": True, "st": "find x10", "q": "Oppo Find X10 Pro Max", "debe": ["find x10", "max"], "solo_img": True},
-    "x500":  {"manual": True, "st": "x500", "q": "Vivo X500 Pro Max", "debe": ["x500", "max"], "solo_img": True},
+    "x500":  {"manual": True, "st": "x500", "q": "Vivo X500 Pro Max", "debe": ["x500", "max"], "ref": 1549990},
     "x17":   {"manual": True, "st": "xiaomi 17", "q": "Xiaomi 17 512GB",                    "debe": ["xiaomi 17"],    "gb": "512",  "ref": 899990,
               "no": ["ultra", "17t", "17 pro", "17 max"]},
     # Modelos extra (solo foto; su precio viene de tiendas leídas a mano). Sin "st": no se consultan en SoloTodo
@@ -110,6 +110,15 @@ MODELOS = {
     "zfl7fe": {"manual": True, "q": "Samsung Galaxy Z Flip7 FE", "debe": ["flip", "fe"], "ref": 849990, "desde": True},
     "zf7":   {"manual": True, "q": "Samsung Galaxy Z Fold7", "debe": ["fold", "7"], "no": ["fold 8", "fold8"], "ref": 1979990, "desde": True},
     "hpu80": {"manual": True, "st": "pura 80 ultra", "q": "Huawei Pura 80 Ultra 512GB", "debe": ["pura 80 ultra"], "gb": "512", "ref": 1399990},
+    # Honor y Motorola agregados el 16-12-2026
+    "g37":   {"st": "moto g37", "q": "Motorola Moto G37", "debe": ["g37"], "no": ["power"], "ref": 299990, "desde": True},
+    "h4s":   {"st": "honor 400 smart", "q": "Honor 400 Smart 5G", "debe": ["400 smart"], "ref": 199990, "desde": True},
+    "h4l":   {"st": "honor 400 lite", "q": "Honor 400 Lite", "debe": ["400 lite"], "ref": 249990, "desde": True},
+    "h400":  {"st": "honor 400", "q": "Honor 400 5G", "debe": ["honor 400"], "no": ["lite", "smart", "pro"], "ref": 449990, "desde": True},
+    "h600":  {"st": "honor 600", "q": "Honor 600", "debe": ["honor 600"], "no": ["lite", "smart", "pro", "600e", "600 e", "elite"], "ref": 749990, "desde": True},
+    "h600p": {"st": "honor 600 pro", "q": "Honor 600 Pro", "debe": ["600 pro"], "ref": 1149990, "desde": True},
+    "hm7p":  {"st": "magic7 pro", "q": "Honor Magic7 Pro", "debe": ["magic", "7 pro"], "no": ["lite"], "ref": 899990, "desde": True},
+    "hm8p":  {"st": "magic8 pro", "q": "Honor Magic8 Pro", "debe": ["magic", "8 pro"], "no": ["lite", "air", "rsr"], "ref": 1229990, "desde": True},
     "ef70":  {"st": "edge 70 fusion", "q": "Motorola Edge 70 Fusion 256GB", "debe": ["edge 70 fusion"], "gb": "256", "ref": 399990},
     "mg26":  {"st": "moto g 2026", "q": "Motorola Moto G 2026 128GB", "debe": ["moto g", "2026"], "no": ["power", "play", "stylus"], "gb": "128", "ref": 324990},
     "rma7":  {"st": "redmi a7", "q": "Xiaomi Redmi A7 64GB", "debe": ["redmi a7"], "no": ["pro"], "gb": "64", "ref": 119990},
@@ -354,6 +363,8 @@ MSF = {
     "zfl8":  "https://msfsale.cl/product/galaxy-z-flip-8-256gb-negro/",
 }
 MSF_TIENDA = "MSF Sale (importado)"
+# Importados que además venden tiendas chilenas (más caros): se muestran todas las ofertas juntas
+MSF_Y_TIENDAS = {"x500"}
 
 
 def html_de(url):
@@ -634,9 +645,10 @@ def main():
     #    "stock" dice si hoy hay al menos una tienda con el equipo nuevo y disponible; la app oculta los que no.
     #    Si SoloTodo falla para un modelo, se deja el "stock" anterior (no se oculta por un error de red).
     sin_precio = []
+    en_tiendas = {}  # ofertas de tiendas chilenas de los modelos que también vende MSF Sale
     print("SoloTodo:")
     for pid, m in MODELOS.items():
-        if pid in MSF:  # importados: su precio y stock vienen de MSF Sale (paso 1b)
+        if pid in MSF and pid not in MSF_Y_TIENDAS:  # importados: su precio y stock vienen de MSF Sale (paso 1b)
             continue
         entrada = salida["phones"].setdefault(pid, {})
         try:
@@ -650,6 +662,8 @@ def main():
         except Exception as e:
             print(f"  {pid}: error {e}")
             lista, foto = [], []
+        if pid in MSF_Y_TIENDAS:  # se junta con el precio de MSF Sale en el paso 1b
+            en_tiendas[pid] = lista
         if m.get("solo_img"):
             lista = []  # de estos solo se usa la foto y el stock; el precio sigue siendo el de la app
         elif lista:
@@ -677,10 +691,15 @@ def main():
         except Exception as e:
             print(f"  {pid}: no se pudo leer el precio ({e})")
             precio, disp = None, None
-        if precio:
-            entrada["offers"] = [{"store": MSF_TIENDA, "price": precio, "url": url, "date": hoy.isoformat()}]
+        tiendas = en_tiendas.get(pid, [])
+        msf = [{"store": MSF_TIENDA, "price": precio, "url": url, "date": hoy.isoformat()}] if precio and (disp is not False or not tiendas) else []
+        if msf or tiendas:
+            entrada["offers"] = sorted(msf + tiendas, key=lambda o: o["price"])
             entrada.pop("desde", None)
-        if disp is not None and (precio or disp is False):
+        if tiendas:  # se vende en tiendas chilenas: hay stock aunque MSF esté agotado
+            entrada["stock"] = True
+            entrada["revisado"] = hoy.isoformat()
+        elif disp is not None and (precio or disp is False):
             entrada["stock"] = bool(disp)
             entrada["revisado"] = hoy.isoformat()
         print(f"  {pid}: precio {precio} · {'disponible' if disp else 'agotado' if disp is False else 'sin dato'}")
