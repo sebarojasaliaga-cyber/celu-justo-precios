@@ -187,7 +187,7 @@
     },
     {
      "store": "Lider",
-     "price": 379990,
+     "price": 399990,
      "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-PRO-256GB-NG-Headphones-Neo/00040005293853",
      "date": "2026-12-17"
     },
@@ -594,14 +594,8 @@
    "offers": [
     {
      "store": "Lider",
-     "price": 1379990,
+     "price": 1399990,
      "url": "https://www.lider.cl/ip/iPhone-17-Pro-Max-5G-256GB-Naranja/00019595063892",
-     "date": "2026-12-17"
-    },
-    {
-     "store": "ABC",
-     "price": 1429990,
-     "url": "https://www.abc.cl/iphone-17-pro-max-5g-256-gb-69-naranjo/28825340.html",
      "date": "2026-12-17"
     },
     {
@@ -930,15 +924,15 @@
    "revisado": "2026-12-17",
    "offers": [
     {
-     "store": "Lider",
-     "price": 759990,
-     "url": "https://www.lider.cl/ip/iPhone-15-5G-128GB-Negro/00019594903591",
-     "date": "2026-12-17"
-    },
-    {
      "store": "Hites",
      "price": 769990,
      "url": "https://www.hites.com/iphone-15-apple-5g-128-gb-negro-liberado-931175001.html",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "Lider",
+     "price": 769990,
+     "url": "https://www.lider.cl/ip/iPhone-15-5G-128GB-Negro/00019594903591",
      "date": "2026-12-17"
     },
     {
@@ -948,15 +942,15 @@
      "date": "2026-12-17"
     },
     {
-     "store": "Paris",
-     "price": 799990,
-     "url": "https://www.paris.cl/iphone-15-128gb-negro-549926999.html",
-     "date": "2026-12-17"
-    },
-    {
      "store": "Ripley",
      "price": 799990,
      "url": "https://simple.ripley.cl/iphone-15-128-gb-12mp-61-2000398327893p",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "Paris",
+     "price": 799990,
+     "url": "https://www.paris.cl/iphone-15-128gb-negro-549926999.html",
      "date": "2026-12-17"
     },
     {
@@ -1000,15 +994,15 @@
    "revisado": "2026-12-17",
    "offers": [
     {
-     "store": "MercadoLibre",
-     "price": 715390,
-     "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3Aall",
-     "date": "2026-12-17"
-    },
-    {
      "store": "Samsung (Mercado Libre)",
      "price": 715390,
      "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3A462",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 715390,
+     "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3Aall",
      "date": "2026-12-17"
     },
     {
@@ -1223,15 +1217,15 @@
    "revisado": "2026-12-17",
    "offers": [
     {
-     "store": "Lider",
-     "price": 79990,
-     "url": "https://www.lider.cl/ip/Smartphone-MOTO-G06-4-128-GB-4G-Verde/00084049360242",
-     "date": "2026-12-17"
-    },
-    {
      "store": "Falabella",
      "price": 119990,
      "url": "https://www.falabella.com/falabella-cl/product/17632413/celular-motorola-g06-128gb/17632413",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "Lider",
+     "price": 119990,
+     "url": "https://www.lider.cl/ip/Smartphone-MOTO-G06-4-128-GB-4G-Azul/00084049360241",
      "date": "2026-12-17"
     },
     {
@@ -1256,8 +1250,7 @@
    "desde": true,
    "colores": [
     "Azul",
-    "Azul marino",
-    "Tendril"
+    "Azul marino"
    ]
   },
   "pm8": {
@@ -1287,15 +1280,15 @@
    "revisado": "2026-12-17",
    "offers": [
     {
-     "store": "Samsung (Mercado Libre)",
-     "price": 263216,
-     "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3A462",
-     "date": "2026-12-17"
-    },
-    {
      "store": "MercadoLibre",
      "price": 263216,
      "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3Aall",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 263216,
+     "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3A462",
      "date": "2026-12-17"
     },
     {
@@ -1498,15 +1491,15 @@
      "date": "2026-12-17"
     },
     {
-     "store": "ABC",
-     "price": 1499990,
-     "url": "https://www.abc.cl/apple-iphone-18-pro-5g-256-gb-63-negro/29639337.html",
+     "store": "Lider",
+     "price": 1479990,
+     "url": "https://www.lider.cl/ip/iPhone-18-Pro-256GB-Black/00019595141518",
      "date": "2026-12-17"
     },
     {
-     "store": "Lider",
+     "store": "ABC",
      "price": 1499990,
-     "url": "https://www.lider.cl/ip/iPhone-18-Pro-256GB-Black/00019595141518",
+     "url": "https://www.abc.cl/apple-iphone-18-pro-5g-256-gb-63-negro/29639337.html",
      "date": "2026-12-17"
     },
     {
@@ -1566,27 +1559,27 @@
      "date": "2026-12-17"
     },
     {
-     "store": "Falabella",
-     "price": 2499990,
-     "url": "https://www.falabella.com/falabella-cl/product/17776888/iphone-duo-256gb-night-sky/17776887",
-     "date": "2026-12-17"
-    },
-    {
      "store": "Ripley",
      "price": 2499990,
      "url": "https://simple.ripley.cl/iphone-duo-256gb-48mp-76-2000412932591",
      "date": "2026-12-17"
     },
     {
-     "store": "Apple",
+     "store": "Falabella",
      "price": 2499990,
-     "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-duo",
+     "url": "https://www.falabella.com/falabella-cl/product/17776888/iphone-duo-256gb-night-sky/17776888",
      "date": "2026-12-17"
     },
     {
      "store": "Paris",
      "price": 2499990,
-     "url": "https://www.paris.cl/iphone-duo-256gb-blanco-liberado-605627999.html",
+     "url": "https://www.paris.cl/iphone-duo-256gb-azul-liberado-605630999.html",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "Apple",
+     "price": 2499990,
+     "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-duo",
      "date": "2026-12-17"
     },
     {
@@ -1700,7 +1693,7 @@
     {
      "store": "Samsung",
      "price": 299989,
-     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaoltl/",
+     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkoltl/",
      "date": "2026-12-17"
     },
     {
@@ -1980,7 +1973,7 @@
    "offers": [
     {
      "store": "Lider",
-     "price": 229990,
+     "price": 249990,
      "url": "https://www.lider.cl/ip/Smartphone-G86-5G-256GB-Lila/00084002329755",
      "date": "2026-12-17"
     }
@@ -2416,7 +2409,7 @@
     {
      "store": "Falabella",
      "price": 409990,
-     "url": "https://www.falabella.com/falabella-cl/product/17684249/celular-samsung-galaxy-a37-256gb/17718487",
+     "url": "https://www.falabella.com/falabella-cl/product/17684249/celular-samsung-galaxy-a37-256gb/17684249",
      "date": "2026-12-17"
     },
     {
@@ -2484,7 +2477,7 @@
     {
      "store": "ABC",
      "price": 699990,
-     "url": "https://www.abc.cl/celular-samsung-galaxy-s26-fe-5g-256-gb-67-grafito/29607702.html",
+     "url": "https://www.abc.cl/celular-samsung-galaxy-s26-fe-5g-256-gb-67-blueberry/29607729.html",
      "date": "2026-12-17"
     },
     {
@@ -3379,7 +3372,7 @@
     {
      "store": "Ripley",
      "price": 699990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-2000411774215",
+     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-earbuds-2-pro-2000411774291",
      "date": "2026-12-17"
     },
     {
@@ -3940,7 +3933,7 @@
     {
      "store": "Lider",
      "price": 109990,
-     "url": "https://www.lider.cl/ip/Smartphone-Redmi-14C-4G-256GB-Azul/00040005087570",
+     "url": "https://www.lider.cl/ip/Smartphone-Redmi-14C-4G-256GB-Negro/00040005087403",
      "date": "2026-12-17"
     }
    ],
@@ -4188,15 +4181,15 @@
      "date": "2026-12-17"
     },
     {
-     "store": "Lider",
-     "price": 129990,
-     "url": "https://www.lider.cl/ip/Smartphone-Redmi-A7-PRO-64GB-Azul/00693255449362",
-     "date": "2026-12-17"
-    },
-    {
      "store": "PC Factory",
      "price": 133990,
      "url": "https://www.pcfactory.cl/producto/56460-xiaomi-celular-xiaomi-redmi-a7-pro-64gb-4gb-negro-liberado",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "Lider",
+     "price": 134990,
+     "url": "https://www.lider.cl/ip/Smartphone-Redmi-A7-PRO-64GB-Azul/00693255449362",
      "date": "2026-12-17"
     },
     {
@@ -4299,12 +4292,6 @@
      "date": "2026-12-17"
     },
     {
-     "store": "Lider",
-     "price": 279990,
-     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-128GB-Negro-Redmi-Buds6-Play/00040005293851",
-     "date": "2026-12-17"
-    },
-    {
      "store": "ABC",
      "price": 279990,
      "url": "https://www.abc.cl/celular-xiaomi-redmi-note-17-5g-128-gb-699-negro/29627371.html",
@@ -4326,6 +4313,12 @@
      "store": "Hites",
      "price": 299990,
      "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-5g-128-gb-negro-liberado-redmi-buds-play-6-980837001.html",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "Lider",
+     "price": 299990,
+     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-128GB-Negro-Redmi-Buds6-Play/00040005293851",
      "date": "2026-12-17"
     },
     {
@@ -4368,12 +4361,6 @@
    "revisado": "2026-12-17",
    "offers": [
     {
-     "store": "Lider",
-     "price": 449990,
-     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-Pro-Max-256GB-Headphones-Neo/00040005293854",
-     "date": "2026-12-17"
-    },
-    {
      "store": "PC Factory",
      "price": 453590,
      "url": "https://www.pcfactory.cl/producto/58042-xiaomi-celular-xiaomi-redmi-note-17-pro-max-256gb-8gb-5g-negro-liberado",
@@ -4383,6 +4370,12 @@
      "store": "ABC",
      "price": 459990,
      "url": "https://www.abc.cl/celular-xiaomi-redmi-note-17-pro-max-5g-256-gb-683-blanco/29627428.html",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "Lider",
+     "price": 479990,
+     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-Pro-Max-256GB-Headphones-Neo/00040005293854",
      "date": "2026-12-17"
     },
     {
@@ -4734,15 +4727,15 @@
      "date": "2026-12-17"
     },
     {
-     "store": "ABC",
+     "store": "Lider",
      "price": 149990,
-     "url": "https://www.abc.cl/smartphone-moto-g17-4g-128-gb-672-azul/29478015.html",
+     "url": "https://www.lider.cl/ip/Smartphone-Moto-G17-Celeste-4Gb-128Gb-Ss/00084049362193",
      "date": "2026-12-17"
     },
     {
-     "store": "Lider",
-     "price": 154990,
-     "url": "https://www.lider.cl/ip/Smartphone-Moto-G17-Celeste-4Gb-128Gb-Ss/00084049362193",
+     "store": "ABC",
+     "price": 149990,
+     "url": "https://www.abc.cl/smartphone-moto-g17-4g-128-gb-672-azul/29478015.html",
      "date": "2026-12-17"
     },
     {
@@ -5310,7 +5303,7 @@
     {
      "store": "ABC",
      "price": 389990,
-     "url": "https://www.abc.cl/celular-honor-h600-elite-5g-256-gb-68-negro/29592683.html",
+     "url": "https://www.abc.cl/celular-honor-h600-elite-5g-256-gb-68-gold-audifonos-honor-clip-2-pro/29592675.html",
      "date": "2026-12-17"
     }
    ],
@@ -5338,13 +5331,13 @@
     {
      "store": "ABC",
      "price": 329990,
-     "url": "https://www.abc.cl/celular-honor-600-smart-5g-256-gb-68-morado/29592659.html",
+     "url": "https://www.abc.cl/celular-honor-600-smart-5g-256-gb-68-gris/29592667.html",
      "date": "2026-12-17"
     },
     {
      "store": "Lider",
      "price": 349990,
-     "url": "https://www.lider.cl/ip/Smartphone-600-Smart-Plata-Meteoro-6-256GB/00694278510458",
+     "url": "https://www.lider.cl/ip/Smartphone-600-Smart-Morado-Niebla-6-256GB/00694278510459",
      "date": "2026-12-17"
     }
    ],
@@ -5410,7 +5403,7 @@
     {
      "store": "Paris",
      "price": 499990,
-     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-498559999.html",
+     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-cargador-supercharge-45w-498567999.html",
      "date": "2026-12-17"
     },
     {
