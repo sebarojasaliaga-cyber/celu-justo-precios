@@ -342,7 +342,7 @@ def sin_fondo(im):
 
 
 # Fotos elegidas a mano (frente y espalda, de frente): el script no las revisa ni las cambia
-FOTOS_A_MANO = {"iair", "pm8p", "rn15", "a07", "g35", "s22p", "rma7", "ef70", "a17l", "zfl8", "a07l"}
+FOTOS_A_MANO = {"g06", "s25u", "iair", "pm8p", "rn15", "a07", "g35", "s22p", "rma7", "ef70", "a17l", "zfl8", "a07l"}
 
 
 # Fotos desde MSF Sale (importadora): para los modelos que no están en SoloTodo
