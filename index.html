@@ -857,6 +857,12 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .csort{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:12px 0 2px}
 .ccount{margin-left:auto; color:var(--muted); font-size:13px}
 .clist{display:grid; gap:10px; margin-top:12px; padding-bottom:90px}
+.oprice{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.oprice s{color:var(--muted);font-size:13px} .oprice b{font-size:17px}
+.odesc{font-style:normal;font-weight:800;font-size:12px;padding:2px 7px;border-radius:99px;color:#0a7a3d;background:color-mix(in srgb,#0a7a3d 13%,transparent)}
+.osub{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.crow .osub b{font-size:inherit;font-weight:700;color:var(--fg);display:inline}
+.obadge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:12px;font-weight:800}
 .crow{display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:10px 12px}
 .crow .cimg{flex:none; width:76px; padding:0; border:0; background:none}
 .crow .thumb{width:76px!important; height:96px!important; aspect-ratio:auto!important; border-radius:12px}
@@ -1960,7 +1966,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='8.2';
+const VERSION='8.3';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2137,7 +2143,7 @@ function loadHist(){
   try{const c=localStorage.getItem(HCACHE);if(c)S.hist=JSON.parse(c)}catch(e){}
   if(!HIST_URL)return;
   fetch(HIST_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status))
-    .then(j=>{if(j&&typeof j==='object'){S.hist=j;try{localStorage.setItem(HCACHE,JSON.stringify(j))}catch(e){}if(S.view==='results'||S.view==='detail')render()}})
+    .then(j=>{if(j&&typeof j==='object'){S.hist=j;try{localStorage.setItem(HCACHE,JSON.stringify(j))}catch(e){}if(['results','detail','intro','ofertas'].includes(S.view))render()}})
     .catch(()=>{});
 }
 /* Compara el precio de hoy con los 30 días anteriores. Necesita al menos 7 días con precio; si no, no dice nada. */
@@ -2150,6 +2156,38 @@ function precioJusto(p){
   if(hoy<=min*1.01)return {k:'ok',t:'Buen precio',d:'El más bajo de los últimos 30 días'};
   if(hoy>=med*1.05){const dmin=ant.find(x=>x[1]===min)[0];return {k:'warn',t:'Esperar',d:`Estuvo a ${fmt(min)} el ${dm(dmin)}`};}
   return {k:'plain',t:'Precio normal',d:`Entre ${fmt(min)} y ${fmt(vals[vals.length-1])} este mes`};
+}
+/* Ofertas de hoy: celulares cuyo precio de hoy está bajo lo que costaron los días anteriores (historial real, hasta 30 días).
+   Se compara contra la mediana de esos días para que un solo día raro no cree una oferta falsa. */
+function ofertaDe(p){
+  const h=S.hist&&S.hist[p.id];if(!h||!p.offers||!p.offers.length)return null;
+  const hoy=Math.min(...p.offers.map(o=>o.price)), ref=S.pricesDate||p.offers[0].date;
+  const ant=Object.entries(h).filter(([d,v])=>d<ref&&daysAgo(d)<=30&&+v>0);
+  if(ant.length<2)return null;
+  const vals=ant.map(x=>+x[1]).sort((x,y)=>x-y), med=vals[Math.floor((vals.length-1)/2)], min=vals[0];
+  const baja=med-hoy, pct=baja/med;
+  if(pct<0.04||baja<5000)return null;
+  const o=p.offers.find(x=>x.price===hoy)||p.offers[0];
+  return {antes:med,hoy,baja,pct,minimo:hoy<=min,dias:ant.length,store:o.store,url:o.url};
+}
+function ofertasHoy(){
+  return PHONES.filter(p=>disponible(p)&&(S.imp||!p.imp)&&pasaFiltro(p)).map(p=>({p,o:ofertaDe(p)})).filter(x=>x.o).sort((a,b)=>b.o.pct-a.o.pct);
+}
+function diasHist(){let n=0;if(S.hist)Object.values(S.hist).forEach(h=>{n=Math.max(n,Object.keys(h).length)});return n}
+function ofertas(){
+  const l=ofertasHoy(), n=diasHist();
+  const rows=l.map(({p,o})=>`<div class="crow orow">
+    <button class="cimg" data-act="detail" data-v="${p.id}" aria-label="Ver ficha de ${esc(p.name)}">${thumb(p)}</button>
+    <div class="cinfo"><span class="cbrand">${marca(p.name)}</span><b>${esc(shortName(p.name))}</b>
+      <span class="oprice"><s>${fmt(o.antes)}</s> <b>${fmt(o.hoy)}</b> <em class="odesc">−${Math.round(o.pct*100)}%</em></span>
+      <small class="osub">Baja de ${fmt(o.baja)} · ${esc(o.store)}${o.minimo?` · <b>${o.dias>=14?'el más bajo del mes':'el más bajo registrado'}</b>`:''}</small>
+      <div class="cfoot">${o.url?`<a class="btn link" href="${o.url}" target="_blank" rel="noopener">Ir a la tienda ›</a>`:'<span></span>'}<button class="btn link" data-act="detail" data-v="${p.id}">Ver ficha ›</button></div>
+    </div></div>`).join('');
+  return `${topbar('<button class="btn link" data-act="home">‹ Inicio</button>')}
+  <h1 class="ctitle">Ofertas de hoy</h1>
+  <p class="note">Celulares que hoy están más baratos que su precio habitual de los últimos ${Math.min(30,Math.max(n-1,1))} días. Comparamos contra lo que realmente costaron, no contra un "precio normal" inventado.</p>
+  ${filtHtml()}
+  <div class="clist">${rows||`<p class="note">Hoy no hay bajas reales de precio${n<8?' (el historial de precios recién empieza y se llena solo cada día)':''}. Vuelve mañana o activa “Avísame si baja” en el celular que te interese.</p>`}</div>`;
 }
 const pjHtml=p=>{const j=precioJusto(p);return j?`<div class="pj ${j.k}"><b>${j.t}</b> · ${j.d}</div>`:''};
 /* Fotos de tienda que traen letras o gráficos de especificaciones: se muestra el contorno limpio en su lugar. */
@@ -2251,7 +2289,7 @@ function loadPrices(){
   const to=setTimeout(()=>ctl&&ctl.abort(),8000);
   fetch(PRICES_URL+(PRICES_URL.includes('?')?'&':'?')+'t='+Date.now(),ctl?{signal:ctl.signal,cache:'no-store'}:{cache:'no-store'})
     .then(r=>r.ok?r.json():Promise.reject(r.status))
-    .then(j=>{if(applyPrices(j)){S.pstat='ok';try{localStorage.setItem(PCACHE,JSON.stringify(j))}catch(e){}if(S.view==='intro'||S.view==='results')render();else if(S.view==='catalog'){const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}}}else S.pstat='datos vacíos'})
+    .then(j=>{if(applyPrices(j)){S.pstat='ok';try{localStorage.setItem(PCACHE,JSON.stringify(j))}catch(e){}if(['intro','results','ofertas'].includes(S.view))render();else if(S.view==='catalog'){const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}}}else S.pstat='datos vacíos'})
     .catch(e=>{S.pstat='sin conexión ('+(e&&e.message||e)+')'}).finally(()=>clearTimeout(to));
 }
 
@@ -2285,6 +2323,7 @@ function intro(){
     </ol>
     <button class="btn primary wide" data-act="start">Empezar</button>
     <button class="btn ghost wide wcat" data-act="catalog">Ver todos los celulares</button>
+    ${(()=>{const n=ofertasHoy().length;return `<button class="btn ghost wide wcat" data-act="ofertas">Ofertas de hoy${n?` <span class="obadge">${n}</span>`:''}</button>`})()}
     ${S.saved?'<button class="btn link wide2" data-act="resume">Ver mi último resultado</button>':''}
     ${(()=>{const w=getW(),ids=Object.keys(w).filter(id=>PHONES.find(p=>p.id===id));if(!ids.length)return '';
       return `<section class="saved"><h3>Siguiendo precio</h3>${ids.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p);
@@ -2544,7 +2583,7 @@ function nosrc(t){
 `;
 }
 /* Animación de entrada solo cuando cambia de pantalla (no en cada toque), con dirección: adelante entra desde la derecha. */
-const VO={login:-1,intro:0,quiz:1,results:2,catalog:2,detail:2.5,compare:3};
+const VO={login:-1,intro:0,quiz:1,results:2,catalog:2,ofertas:2,detail:2.5,compare:3};
 let _last=null;
 
 /* Bienvenida: marca, tres razones para confiar y los botones abajo, al alcance del pulgar. */
@@ -2615,7 +2654,7 @@ function detail(){
   const fs=(p.src||[]).concat((f&&f.fuentes)||[]).concat(GSM[p.id]?[{n:GSM[p.id].n||'GSMArena',u:GSM[p.id].u}]:[]).filter((x,i,arr)=>arr.findIndex(y=>y.u===x.u)===i);
   const fu=fs.length?'Fuentes: '+fs.map(x=>`<a href="${x.u}" target="_blank" rel="noopener">${x.n}</a>`).join(', ')+'.':'Sin reseñas todavía: puntajes estimados.';
   const picked=S.picks.includes(p.id), n=S.picks.length;
-  return `${topbar(`<button class="btn link" data-act="backresults">‹ Volver a ${S.from==='catalog'?'todos los celulares':'resultados'}</button>`)}
+  return `${topbar(`<button class="btn link" data-act="backresults">‹ Volver a ${S.from==='catalog'?'todos los celulares':S.from==='ofertas'?'ofertas':'resultados'}</button>`)}
   <section class="dh">
     <div class="dph">${thumb(p)}</div>
     <div class="dinfo">
@@ -2641,7 +2680,7 @@ function detail(){
   <button class="btn primary" data-act="detpick" data-v="${p.id}">${picked?'Quitar de comparar':'Agregar a comparar'}</button></div></div>`;
 }
 function render(){
-  app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='detail'?detail():compare();
+  app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='ofertas'?ofertas():S.view==='detail'?detail():compare();
   document.body.classList.toggle('onlogin',S.view==='login');
   if(S.menu&&S.view!=='login')app.insertAdjacentHTML('beforeend',menuHtml());
   const key=S.view+':'+(S.view==='quiz'?S.step:'');
@@ -2674,7 +2713,7 @@ app.addEventListener('click',e=>{
     saveF();const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='vibtoggle'){window.__novib=window.__novib?0:1;try{localStorage.setItem('celujusto.vib',window.__novib?'0':'1')}catch(x){}render();if(!window.__novib)vib();return}
   if(act==='exp'){S.exp=S.exp||{};S.exp[v]=!S.exp[v];const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
-  if(act==='detail'){if(e.target.closest('a'))return;if(S.view==='results'||S.view==='catalog')S.from=S.view;S.det=v;S.view='detail';render();const pp=PHONES.find(x=>x.id===v);if(pp){livePrice(pp);render()}return}
+  if(act==='detail'){if(e.target.closest('a'))return;if(S.view==='results'||S.view==='catalog'||S.view==='ofertas')S.from=S.view;S.det=v;S.view='detail';render();const pp=PHONES.find(x=>x.id===v);if(pp){livePrice(pp);render()}return}
   if(act==='detpick'){const i=S.picks.indexOf(v);if(i>=0)S.picks.splice(i,1);else if(S.picks.length<3)S.picks.push(v);else{S.picks.shift();S.picks.push(v)}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(act==='google'){setUser({type:'google',name:'Usuario de Google'});S.view=S.after||'intro';S.after='intro';render();return}
@@ -2706,8 +2745,9 @@ app.addEventListener('click',e=>{
     if(i>=0)arr.splice(i,1);else arr.push(v);render();
   }
   else if(act==='gocompare'){if(S.picks.length>=2){if(S.view==='results'||S.view==='catalog')S.from=S.view;S.view='compare';render()}}
-  else if(act==='backresults'){S.view=S.from==='catalog'?'catalog':'results';render()}
+  else if(act==='backresults'){S.view=S.from==='catalog'||S.from==='ofertas'?S.from:'results';render()}
   else if(act==='catalog'){S.view='catalog';S.from='catalog';render()}
+  else if(act==='ofertas'){S.view='ofertas';S.from='ofertas';render()}
   else if(act==='home'){S.view='intro';render()}
   else if(act==='csort'){S.sort=v;render()}
 });
