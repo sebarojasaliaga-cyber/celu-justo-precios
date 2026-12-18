@@ -958,6 +958,29 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .hr em.ok{color:#1f9d55} .hr em.warn{color:var(--warn)} .hr em.plain{color:var(--muted)}
 :root[data-theme="dark"] .hr em.ok{color:#4ade80}
 .hfoot{margin:18px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+
+/* v8.9: marca, línea de tienda, botón avisar, detalles de interfaz */
+.brand{gap:10px!important;font-size:20px!important}
+.brand .lg{display:grid;filter:drop-shadow(0 4px 8px rgba(60,80,255,.35))}
+.brand .lg svg{display:block;width:30px;height:30px}
+.brand .bw{font-weight:800;letter-spacing:-.03em;color:var(--fg)}
+.brand .bw em{font-style:normal;margin-left:3px;background:linear-gradient(90deg,#0A84FF,#6B3BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tline{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;color:var(--muted)!important;text-decoration:none!important}
+.tline b{color:var(--fg);font-weight:700}
+.tline i{font-style:normal;color:var(--accent);font-size:16px;line-height:1;margin-left:4px}
+.tline .tdot{display:inline-block;vertical-align:middle;margin:-2px 6px 0 0;width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5}
+.tline.vivo .tdot{background:#1FA34A;opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,#1FA34A 22%,transparent)}
+.wbtn{white-space:nowrap;gap:7px!important;padding:9px 16px 9px 13px!important;font-size:14px!important;line-height:1!important;margin-top:4px}
+.wbtn svg{flex:none;display:block;width:16px;height:16px}
+.wbtn span{display:block;line-height:16px}
+.wchg{display:block;margin-top:4px;font-size:12.5px!important;font-weight:700;background:none!important;padding:0!important}
+.wchg.ok{color:#1f9d55} .wchg.warn{color:var(--warn)}
+:root[data-theme="dark"] .wchg.ok{color:#4ade80}
+.subnav{margin:-4px 0 14px!important}
+.subnav .btn.link{display:inline-flex;align-items:center;gap:2px;text-decoration:none!important;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px 7px 10px!important;font-size:14.5px;font-weight:600;color:var(--fg)!important}
+.dock .btn{white-space:nowrap}
+.dock .sub{min-width:0;font-size:13.5px;line-height:1.3}
+.statusbg{position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top,0px),var(--sat,0px));background:var(--bg);z-index:60;pointer-events:none}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1153,6 +1176,9 @@ const PHONES=[
  {id:'i16e',name:'iPhone 16e',year:2025,price:436991,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.1,ip:'IP68',upd:6,bat:6.8,rend:8.3,cam:6.6,pan:5.9,spec:'ficha',
    src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/iphone-16e-review_id6994'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/Apple-s-new-budget-wonder-weapon-against-die-competition-Apple-iPhone-16e-review.1009234.0.html'},{n:'Laptop Mag',u:'https://www.laptopmag.com/phones/iphone/iphone-16e-vs-iphone-16-pro-battery-performance-camera'}],
    notes:{bat:'Resultados mixtos: PhoneArena le da 6,1 en batería (bajo el promedio de su precio), pero Notebookcheck y Laptop Mag la ven algo mejor que la del iPhone 16.',rendt:'Estimado: chip A18; Geekbench 6: 8.224.',cam:'PhoneArena: 118 puntos de cámara; buena cámara principal pero sin ultra gran angular.',pan:'Estimado: 6,1" OLED 60 Hz, 799 nits medidos.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
+ {id:'i17e',name:'iPhone 17e',year:2026,price:699990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-12-17',size:6.1,ip:'IP68',upd:7,bat:7.0,rend:8.6,cam:6.3,pan:6.0,spec:'ficha',
+   src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/apple-iphone-17e-review_id7908'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/A-big-seller-despite-many-cut-corners-Apple-iPhone-17e-smartphone-review.1260530.0.html'},{n:'91mobiles',u:'https://www.91mobiles.com/reviews/apple-iphone-17e-review/'}],
+   notes:{bat:'Opiniones divididas: Notebookcheck habla de batería larga, PhoneArena le da 6,8 (algo bajo el promedio de su precio) y 91mobiles dice que no es su punto fuerte. 4.005 mAh.',rendt:'Chip A19 de 6 núcleos: rinde casi igual que el iPhone 17 (Geekbench 6 multinúcleo ~9.300).',cam:'Una sola cámara de 48 MP con estabilizador. Buena de día; PhoneArena la pone bajo el promedio en fotos y video y no tiene gran angular.',pan:'6,1" OLED de 60 Hz, con notch: brillante y fiel en color, pero sin la fluidez de 120 Hz.',act:'Apple suele dar 6 a 7 años de iOS.'}},
  {id:'i15',name:'iPhone 15',year:2023,price:579990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/iphone',date:'2026-11-23',size:6.1,ip:'IP68',upd:6,bat:5.5,rend:7.2,cam:7.5,pan:7.8,spec:'ficha',est:true,
    src:[],
    notes:{bat:'Estimado: 3.349 mAh (GSMArena no trae autonomía en su formato actual): se estima por capacidad.',rendt:'Estimado: chip A16 Bionic; Geekbench 6: 6.526.',cam:'Estimado: 48 MP principal con OIS + 12 MP ultra gran angular. Sin reseña de calidad de foto todavía.',pan:'Estimado: 6,1" OLED 60 Hz, 1.643 nits medidos.',act:'Apple no promete años; se estima unos 6 de iOS.'}},
@@ -1648,6 +1674,9 @@ FICHAS.i16={pan:'6,1" OLED 60 Hz, 1.708 nits medidos',peso:'170 g',chip:'Apple A
 FICHAS.i16e={pan:'6,1" OLED 60 Hz, 799 nits medidos',peso:'167 g',chip:'Apple A18',gb:'sin dato / 8.224',bat:'4.005 mAh',carga:'sin dato',
   mas:['Chip A18: rinde como un gama alta','Buena batería (41 h) y precio bajo para ser iPhone','Resiste agua y polvo (IP68)'],
   menos:['Una sola cámara','Pantalla de 60 Hz y brillo medio','Sin MagSafe']};
+FICHAS.i17e={pan:'6,1" OLED 60 Hz',peso:'169 g',chip:'Apple A19',gb:'— / 9.296',bat:'4.005 mAh',carga:'MagSafe 15 W',
+  mas:['Chip A19: rinde como el iPhone 17','256 GB desde el modelo base','Ahora con MagSafe y resiste agua (IP68)'],
+  menos:['Una sola cámara, sin gran angular','Pantalla de 60 Hz con notch','Batería correcta, no destacada']};
 FICHAS.i15={pan:'6,1" OLED 60 Hz, 1.643 nits medidos',peso:'171 g',chip:'Apple A16 Bionic',gb:'sin dato / 6.526',bat:'3.349 mAh',carga:'15 W',
   mas:['Pantalla brillante (1.643 nits medidos)','Cámara principal de 48 MP','Precio más bajo que la serie 16'],
   menos:['Pantalla de 60 Hz','Batería justa','Chip A16, ya de dos generaciones atrás']};
@@ -2072,6 +2101,7 @@ Object.assign(GSM,{
  i17:{u:'https://www.gsmarena.com/res.php3?sSearch=iPhone+17',n:'GSMArena',grosor:'8,0 mm',mem:'8 GB RAM',cam:'48 + 48 MP',sel:'18 MP',os:'iOS 26'},
  iair:{u:'https://www.gsmarena.com/res.php3?sSearch=iPhone+Air',n:'GSMArena',grosor:'5,6 mm',mem:'12 GB RAM',cam:'48 MP',sel:'18 MP',os:'iOS 26'},
  i16:{u:'https://www.gsmarena.com/res.php3?sSearch=iPhone+16',n:'GSMArena',grosor:'7,8 mm',mem:'8 GB RAM',cam:'48 + 12 MP',sel:'12 MP',os:'iOS 18'},
+ i17e:{u:'https://www.gsmarena.com/apple_iphone_17e-review-2945.php',n:'GSMArena',grosor:'7,8 mm',mem:'8 GB RAM',cam:'48 MP con OIS',sel:'12 MP',os:'iOS 26'},
  i16e:{u:'https://www.gsmarena.com/res.php3?sSearch=iPhone+16e',n:'GSMArena',grosor:'7,8 mm',mem:'8 GB RAM',cam:'48 MP',sel:'12 MP',os:'iOS 18'},
  i15:{u:'https://www.gsmarena.com/res.php3?sSearch=iPhone+15',n:'GSMArena',grosor:'7,8 mm',mem:'6 GB RAM',cam:'48 + 12 MP',sel:'12 MP',os:'iOS 17'},
  s26p:{u:'https://www.gsmarena.com/samsung_galaxy_s26+_5g-14457.php',n:'GSMArena',grosor:'7,3 mm',mem:'12 GB RAM',cam:'50 + 10 + 12 MP',sel:'12 MP',os:'Android 16'},
@@ -2387,8 +2417,9 @@ function syncRunner(pedir){
 }
 function cambioW(p){const w=getW()[p.id];if(!w)return null;const d=p.price-w.price;
   return d<0?{k:'ok',t:'Bajó '+fmt(-d)}:d>0?{k:'warn',t:'Subió '+fmt(d)}:{k:'plain',t:'Mismo precio'}}
-const BELL='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
-const wBtn=p=>{const on=!!getW()[p.id];return `<button class="wbtn${on?' on':''}" data-act="watch" data-v="${p.id}" aria-pressed="${on}">${BELL}<span>${on?(IS_APP?'Te avisamos si baja':'Siguiendo precio'):'Avísame si baja'}</span></button>`};
+const BELL='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
+const BELL_ON='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6 6 0 0 0-6 6c0 5.2-1.6 7.6-2.4 8.5a.8.8 0 0 0 .6 1.3h15.6a.8.8 0 0 0 .6-1.3C19.6 16.1 18 13.7 18 8.5a6 6 0 0 0-6-6z" fill="currentColor"/><path d="M9.8 20.6a2.4 2.4 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const wBtn=p=>{const on=!!getW()[p.id];return `<button class="wbtn${on?' on':''}" data-act="watch" data-v="${p.id}" aria-pressed="${on}">${on?BELL_ON:BELL}<span>${on?'Siguiendo precio':'Avísame si baja'}</span></button>`};
 /* Compartir por WhatsApp con el link a la web. */
 const WEB_URL='https://sebarojasaliaga-cyber.github.io/celu-justo-precios/';
 function shareHref(p){
@@ -2455,7 +2486,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='8.8';
+const VERSION='8.9';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2751,6 +2782,14 @@ function livePrice(p){
     if(S.view==='detail'&&S.det===p.id){const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}}
   }).catch(()=>{LIVE[p.id]={busy:false,at:Date.now(),ok:false}});
 }
+/* Dónde está el mejor precio: una línea limpia en vez de "Tienda · fecha". */
+function tline(p){
+  const o=(p.offers&&p.offers[0])||null, st=ss(o&&o.store?o.store:p.store).replace(/\s*·\s*desde$/,'');
+  const L=LIVE[p.id], vivo=L&&L.ok&&L.n;
+  const d=(o&&o.date)||p.date, n=d?daysAgo(d):0;
+  const edad=n>=2?` · hace ${n} días`:'';
+  return `<a class="tline${vivo?' vivo':''}" href="${linkOf(o,p)||p.url}" target="_blank" rel="noopener"><span class="tdot"></span>Mejor precio en <b>${esc(st)}</b>${edad}<i aria-hidden="true">›</i></a>`;
+}
 function liveNote(p){
   const L=LIVE[p.id];if(!p.stIds||p.imp)return '';
   if(L&&L.busy)return '<p class="live">Consultando precio actual…</p>';
@@ -2800,8 +2839,10 @@ function loadPrices(){
 
 /* ---------- Vistas ---------- */
 const app=document.getElementById('app');
+try{const sb=document.createElement('div');sb.className='statusbg';document.body.appendChild(sb)}catch(e){}
 const GEAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
-const topbar=(extra)=>`<div class="top"><div class="brand"><i></i>Celu Justo</div><button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${extra?`<div class="subnav">${extra}</div>`:''}`;
+const LOGO='<span class="lg" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A84FF"/><stop offset="1" stop-color="#6B3BFF"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgG)"/><rect x="10" y="6" width="12" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="m12.6 16.2 2.3 2.3 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const topbar=(extra)=>`<div class="top"><div class="brand">${LOGO}<span class="bw">Celu<em>Justo</em></span></div><button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${extra?`<div class="subnav">${extra}</div>`:''}`;
 function menuHtml(){
   const g=S.user&&S.user.type!=='guest', nm=!S.user?'':(g?S.user.name:'Invitado');
   return `<div class="sheetbg" data-act="menuclose"><div class="sheet" role="dialog" aria-label="Ajustes">
@@ -2940,8 +2981,8 @@ function results(){
         ${i===0?'<span class="best">★ La mejor para ti</span>':''}
         ${bl?`<div class="br">${bl}</div>`:''}
         <div class="name">${shortName(r.p.name)}</div>
-        <div class="price">${r.p.desde?'<small class="dsd">desde</small>':''}${fmt(r.p.price)}</div>${pjHtml(r.p)}${(()=>{const c=cambioW(r.p);return c?`<span class="chip ${c.k} wchg">${c.t} desde que lo guardaste</span>`:''})()}
-        <div class="sub"><a href="${linkOf(r.p.offers[0],r.p)||r.p.url}" target="_blank" rel="noopener">${ss(r.p.store)} · ${dm(r.p.date)}</a></div>
+        <div class="price">${r.p.desde?'<small class="dsd">desde</small>':''}${fmt(r.p.price)}</div>${pjHtml(r.p)}${(()=>{const c=cambioW(r.p);return c&&c.k!=='plain'?`<span class="wchg ${c.k}">${c.k==='ok'?'↓':'↑'} ${c.t} desde que lo guardaste</span>`:''})()}
+        ${tline(r.p)}
         <div class="hwatch">${wBtn(r.p)}</div>
       </div>${ring(r.pct)}</div>
       <div class="ics">${chipsOf(r.p)}</div>
@@ -3181,7 +3222,7 @@ function detail(){
   }).join('');
   const sm=specMap(p);
   const GR=[['Diseño y pantalla',['Pantalla','Peso','Grosor']],['Rendimiento',['Procesador','AnTuTu 12 (total)','Geekbench 6 (1 núcleo / varios)','Memoria']],['Cámara',['Cámaras traseras','Cámara frontal']],['Batería',['Batería','Carga rápida']],['Software y resistencia',['Sistema','Resistencia','Actualizaciones']]];
-  const specs=GR.map(([g,ks])=>{const rr=ks.filter(k=>sm[k]).map(k=>`<div class="drow"><span>${k.replace(/ \(.*\)/,'')}</span><b>${sm[k]}</b></div>`).join('');return rr?`<div class="grp">${g}</div>${rr}`:''}).join('');
+  const specs=GR.map(([g,ks])=>{const rr=ks.filter(k=>sm[k]&&!/^\s*sin dato\s*$/i.test(sm[k])).map(k=>`<div class="drow"><span>${k.replace(/ \(.*\)/,'')}</span><b>${String(sm[k]).replace(/^sin dato\s*\/\s*/i,'— / ')}</b></div>`).join('');return rr?`<div class="grp">${g}</div>${rr}`:''}).join('');
   const fs=(p.src||[]).concat((f&&f.fuentes)||[]).concat(GSM[p.id]?[{n:GSM[p.id].n||'GSMArena',u:GSM[p.id].u}]:[]).filter((x,i,arr)=>arr.findIndex(y=>y.u===x.u)===i);
   const fu=fs.length?'Fuentes: '+fs.map(x=>`<a href="${x.u}" target="_blank" rel="noopener">${x.n}</a>`).join(', ')+'.':'Sin reseñas todavía: puntajes estimados.';
   const picked=S.picks.includes(p.id), n=S.picks.length;
@@ -3191,8 +3232,8 @@ function detail(){
     <div class="dinfo">
       ${bl?`<div class="dbr">${bl}</div>`:''}
       <h1>${shortName(p.name)}</h1>
-      <div class="dpr">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</div>${liveNote(p)}${pjHtml(p)}
-      <div class="dst"><a href="${linkOf(p.offers[0],p)||p.url}" target="_blank" rel="noopener">${ss(p.store)} · ${dm(p.date)}</a></div>
+      <div class="dpr">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</div>${(()=>{const L=LIVE[p.id];return L&&L.ok&&!L.n?liveNote(p):''})()}${pjHtml(p)}
+      ${tline(p)}
       <div class="dwatch">${wBtn(p)}${(()=>{const c=cambioW(p);return c&&!/^Mismo/.test(c.t)?`<span class="chip ${c.k}">${c.t} desde que lo guardaste</span>`:''})()}</div>
     </div>
     <div class="dbadge" style="--c:${col}" aria-label="${r.pct}% de compatibilidad contigo"><b>${r.pct}</b><span>% compatible</span></div>

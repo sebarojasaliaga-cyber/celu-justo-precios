@@ -56,6 +56,7 @@ MODELOS = {
     "i17":   {"manual": True, "q": "iPhone 17", "debe": ["iphone 17"], "no": ["pro", "air", "17e"], "ref": 881991, "desde": True},
     "iair":  {"q": "iPhone Air", "debe": ["iphone air"], "ref": 799990, "desde": True},
     "i16":   {"q": "iPhone 16", "debe": ["iphone 16"], "no": ["pro", "plus", "16e"], "ref": 664991, "desde": True},
+    "i17e":  {"q": "iPhone 17e", "debe": ["17e"], "ref": 699990, "desde": True},
     "i16e":  {"q": "iPhone 16e", "debe": ["16e"], "ref": 436991, "desde": True},
     "i15":   {"q": "iPhone 15", "debe": ["iphone 15"], "no": ["pro", "plus"], "ref": 579990, "desde": True},
     "s26p":  {"manual": True, "q": "Samsung Galaxy S26+", "debe": ["s26+"], "no": ["ultra", "fe"], "ref": 859990, "desde": True},
