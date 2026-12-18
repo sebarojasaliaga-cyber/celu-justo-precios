@@ -4698,7 +4698,7 @@
     }
    ],
    "desde": true,
-   "img": "img/gmax.png?v=5"
+   "img": "img/gmax.png?v=8"
   },
   "g17": {
    "colores": [
@@ -4756,7 +4756,7 @@
     }
    ],
    "desde": true,
-   "img": "img/g17.png"
+   "img": "img/g17.png?v=8"
   },
   "msig": {
    "colores": [
@@ -4834,7 +4834,7 @@
     }
    ],
    "desde": true,
-   "img": "img/msig.png"
+   "img": "img/msig.png?v=8"
   },
   "rzf": {
    "colores": [
@@ -4964,7 +4964,7 @@
     }
    ],
    "desde": true,
-   "img": "img/e15.png"
+   "img": "img/e15.png?v=8"
   },
   "e14": {
    "colores": [
@@ -6204,6 +6204,15 @@
    ],
    "desde": true,
    "img": "img/i17e.png?v=5"
+  },
+  "x18p": {
+   "img": "img/x18p.png?v=8"
+  },
+  "x18pm": {
+   "img": "img/x18pm.png?v=8"
+  },
+  "ms27": {
+   "img": "img/ms27.png?v=8"
   }
  },
  "actualizado": "2026-12-18",

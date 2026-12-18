@@ -76,8 +76,8 @@ MODELOS = {
     "g35":   {"q": "Motorola Moto G35 5G", "debe": ["g35"], "ref": 124990, "desde": True},
     "g06":   {"q": "Motorola Moto G06", "debe": ["g06"], "no": ["power"], "ref": 104990, "desde": True},
     "a07":   {"q": "Samsung Galaxy A07 5G", "debe": ["a07"], "no": ["lte", "4g"], "ref": 167992, "desde": True},
-    "i18pm": {"manual": True, "q": "iPhone 18 Pro Max", "no": ["note"], "debe": ["18 pro max"], "ref": 1599990, "desde": True},
-    "i18p":  {"manual": True, "q": "iPhone 18 Pro", "debe": ["18 pro"], "no": ["note", "max"], "ref": 1439990, "desde": True},
+    "i18pm": {"manual": True, "q": "iPhone 18 Pro Max", "no": ["note", "xiaomi"], "debe": ["18 pro max"], "ref": 1599990, "desde": True},
+    "i18p":  {"manual": True, "q": "iPhone 18 Pro", "debe": ["18 pro"], "no": ["note", "max", "xiaomi"], "ref": 1439990, "desde": True},
     "hm80p": {"manual": True, "st": "mate 80 pro", "q": "Huawei Mate 80 Pro", "debe": ["mate 80 pro"], "no": ["max", "rs", "porsche"], "ref": 999990, "desde": True},
     "hp80p": {"manual": True, "st": "pura 80 pro", "q": "Huawei Pura 80 Pro", "debe": ["pura 80 pro"], "no": ["+", "plus", "ultra"], "ref": 749990, "desde": True},
     "s26fe": {"manual": True, "q": "Samsung Galaxy S26 FE", "debe": ["s26 fe"], "ref": 499990, "desde": True},
@@ -151,7 +151,10 @@ MODELOS = {
     "x15u": {"q": "Xiaomi 15 Ultra", "debe": ["15 ultra"], "ref": 1099990, "desde": True},
     "gmax": {"q": "Motorola Moto G Max", "debe": ["g max"], "ref": 249990, "desde": True},
     "g17": {"q": "Motorola Moto G17", "debe": ["g17"], "no": ["power"], "ref": 119990, "desde": True},
-    "msig": {"q": "Motorola Signature", "debe": ["signature"], "ref": 999990, "desde": True},
+    "msig": {"q": "Motorola Signature", "debe": ["signature"], "no": ["27"], "ref": 999990, "desde": True},
+    "ms27": {"q": "Motorola Signature 27", "debe": ["signature 27"], "ref": 1799990, "desde": True},
+    "x18p": {"q": "Xiaomi 18 Pro", "debe": ["18 pro"], "no": ["max", "iphone"], "ref": 1449990, "desde": True},
+    "x18pm": {"q": "Xiaomi 18 Pro Max", "debe": ["18 pro max"], "no": ["iphone"], "ref": 1649990, "desde": True},
     "rzf": {"q": "Motorola Razr Fold", "debe": ["razr fold"], "ref": 1999990, "desde": True, "plegable": True},
     "rz70u": {"q": "Motorola Razr 70 Ultra", "debe": ["razr 70 ultra"], "ref": 1299990, "desde": True, "plegable": True},
     "rz50": {"q": "Motorola Razr 50", "debe": ["razr 50"], "no": ["ultra", "plus", "+"], "ref": 599990, "desde": True, "plegable": True},
@@ -437,7 +440,8 @@ FOTOS_A_MANO = {"g06", "s25u", "iair", "pm8p", "rn15", "a07", "g35", "s22p", "rm
                "hn15m", "hn14p", "hn13", "vv80l", "vv70fe", "vv70", "vv50l", "vv50", "vy19s", "vy04", "oa6x", "oa6p",
                "x8p", "nn3gt", "zv80m", "is10", "in50s", "ih60pp", "tpc2", "tc50u", "ts50",
                "px8pm",
-               "h600s", "rn17p", "s24u"}
+               "h600s", "rn17p", "s24u",
+               "x18p", "x18pm", "ms27", "msig", "g17", "e15"}
 
 
 # Fotos desde MSF Sale (importadora): para los modelos que no están en SoloTodo
