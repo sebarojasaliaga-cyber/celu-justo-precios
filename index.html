@@ -2492,7 +2492,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='9.0';
+const VERSION='9.1';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2593,7 +2593,7 @@ function cutout(src,cb,wide){
     const thr=Math.max(2,bh*.02),gmin=Math.max(3,bw*.05),runs=[];let s0=-1;
     for(let X=minx;X<=maxx+1;X++){const on=X<=maxx&&colc[X]>thr;if(on&&s0<0)s0=X;if(!on&&s0>=0){const l=runs[runs.length-1];if(l&&s0-l[1]<gmin)l[1]=X-1;else runs.push([s0,X-1]);s0=-1}}
     const units=runs.filter(r=>r[1]-r[0]+1>=bw*.12).length;
-    const own=/\/img\/[^\/?#]+\.png/.test(src);/* fotos propias (carpeta img): ya revisadas o puestas a mano, se aceptan aunque muestren frente y espalda */
+    const own=/(^|\/)img\/[^\/?#]+\.(png|webp)/.test(src);/* fotos propias (carpeta img): ya revisadas o puestas a mano, se aceptan aunque muestren frente y espalda */
     if(own?op<N*.12:(op<N*.08||frac>.82||ratio>(wide?1.9:.9)||ratio<.3||(units>1&&!wide)))return cb(CUT.set(src,own?{fail:true}:{bad:true}).get(src));
     x.putImageData(id,0,0);
     const o=document.createElement('canvas');o.width=bw;o.height=bh;o.getContext('2d').drawImage(c,minx,miny,bw,bh,0,0,bw,bh);
@@ -2619,10 +2619,10 @@ function cutAll(){
     img.dataset.cut='1';const src=img.getAttribute('src');
     const p0=PHONES.find(x=>x.id===img.dataset.id);const plegable=!!(p0&&/Fold|Flip|Duo/i.test(p0.name));
     const redo=()=>{if(!p0||!img.parentNode)return;const th=img.parentNode;CUT.set(src,{bad:true});th.innerHTML=thumbIn(p0);cutAll()};
-    const chk=()=>{const r=img.naturalWidth/img.naturalHeight;if(!/\/img\/[^\/?#]+\.png/.test(src)&&(r>(plegable?2.1:1.35)||r<.4))redo()};
+    const chk=()=>{const r=img.naturalWidth/img.naturalHeight;if(!/(^|\/)img\/[^\/?#]+\.(png|webp)/.test(src)&&(r>(plegable?2.1:1.35)||r<.4))redo()};
     if(img.complete&&img.naturalWidth)chk();else img.addEventListener('load',chk,{once:true});
     /* Fotos propias (carpeta img del repositorio): ya vienen sin fondo, no hace falta recortarlas. */
-    if(/\/img\/[^\/?#]+\.png/.test(src)){img.classList.add('cut');return}
+    if(/(^|\/)img\/[^\/?#]+\.(png|webp)/.test(src)){img.classList.add('cut');return}
     cutout(src,r=>{
       if(!img.isConnected)return;
       if(r.url){img.src=r.url;img.classList.add('cut')}
