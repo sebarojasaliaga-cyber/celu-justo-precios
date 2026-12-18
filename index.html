@@ -908,6 +908,56 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .oahorro{align-self:flex-start;display:inline-block;margin-top:4px;font-size:12.5px;font-weight:800;color:#0a7a3d;background:color-mix(in srgb,#0a7a3d 14%,transparent);padding:2px 8px;border-radius:99px}
 :root[data-theme="dark"] .oahorro{color:#4ade80}
 .saved{margin:12px 0 6px}
+
+/* v8.8: inicio rediseñado */
+.top{margin-bottom:12px!important}
+.home{padding:0 0 28px}
+.home .hhi{margin:0;font-size:14px;font-weight:600;color:var(--muted)}
+.home h1.hti{font-size:clamp(26px,7.4vw,32px)!important;line-height:1.1!important;letter-spacing:-.035em!important;margin:4px 0 16px!important;font-weight:800}
+.hcta{position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;display:flex;gap:8px;align-items:stretch;
+  background:linear-gradient(135deg,#0A84FF 0%,#3B5BFF 55%,#6B3BFF 100%);color:#fff;box-shadow:0 16px 34px -16px rgba(40,80,255,.7)}
+.hcta::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 80% at 100% 0%,rgba(255,255,255,.25),transparent 60%);pointer-events:none}
+.hctx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
+.hctx b{font-size:18px;font-weight:800;line-height:1.2}
+.hctx span{font-size:13.5px;opacity:.9;line-height:1.35}
+.hgo{align-self:flex-start;margin-top:10px;border:0;border-radius:99px;background:#fff;color:#1b3fd6;font:inherit;font-size:16px;font-weight:800;padding:12px 22px;min-height:0;cursor:pointer;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
+.hgo i{font-style:normal;margin-left:4px}
+.hph{flex:none;width:104px;position:relative;z-index:1}
+.hph span{position:absolute;width:62px;height:96px;display:block}
+.hph span:nth-child(1){right:34px;top:14px;transform:rotate(-10deg)}
+.hph span:nth-child(2){right:0;top:0;transform:rotate(6deg)}
+.hph span:nth-child(3){right:18px;top:62px;transform:rotate(-2deg)}
+.hph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,30,.45))!important;mix-blend-mode:normal!important}
+.hph svg{width:100%;height:100%;color:#fff}
+.home .ocard{margin-top:12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hgrid.uno{grid-template-columns:1fr}
+.htile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;font:inherit;color:var(--fg);cursor:pointer;min-height:0}
+.hgrid.uno .htile{flex-direction:row;align-items:center;gap:12px}
+.hgrid.uno .htile small{margin-left:auto}
+.htile .hic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:6px}
+.hgrid.uno .htile .hic{margin:0}
+.htile b{font-size:15px;font-weight:700}
+.htile small{font-size:12.5px;color:var(--muted)}
+.hsec{margin-top:22px}
+.hsh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.hsh h3{margin:0;font-size:17px;font-weight:800}
+.hsh .btn.link{text-decoration:none;font-weight:600;padding:4px}
+.hlist{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.hrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;font:inherit;color:var(--fg);min-height:0;cursor:pointer}
+.hrow:last-child{border-bottom:0}
+.hth{flex:none;width:36px;height:48px;display:grid;place-items:center}
+.hth img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal!important}
+.hth svg{width:80%;height:80%}
+.hn{flex:1;min-width:0}
+.hn b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn small{color:var(--muted);font-size:12.5px}
+.hr{text-align:right;flex:none}
+.hr b{display:block;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.hr em{font-style:normal;font-size:12.5px;font-weight:700}
+.hr em.ok{color:#1f9d55} .hr em.warn{color:var(--warn)} .hr em.plain{color:var(--muted)}
+:root[data-theme="dark"] .hr em.ok{color:#4ade80}
+.hfoot{margin:18px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -2405,7 +2455,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='8.7';
+const VERSION='8.8';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2776,26 +2826,40 @@ function ofertaCard(){
   </button>`;
 }
 function intro(){
-  const g=S.user&&S.user.type!=='guest';
-  return `${topbar()}<div class="hero2">
-    <p class="eyebrow">${g?'Hola, '+esc(S.user.name.split(' ')[0]):'Bienvenido'}</p>
-    <h1>Encuentra el celular justo para ti.</h1>
-    <p class="lead">${QUESTIONS.length} preguntas. Menos de un minuto.</p>
-    ${(()=>{const w=getW(),ids=Object.keys(w).filter(id=>PHONES.find(p=>p.id===id));if(!ids.length)return '';
-      return `<section class="saved"><h3>Siguiendo precio</h3>${ids.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p);
-        return `<button class="srow2" data-act="detail" data-v="${id}"><span><b>${shortName(p.name)}</b><small>Guardado a ${fmt(w[id].price)}</small></span><span class="r"><b>${fmt(p.price)}</b>${ok?`<em class="${c.k}">${c.t}</em>`:'<em class="warn">Sin stock hoy</em>'}</span></button>`}).join('')}</section>`})()}
-    <ol class="how">
-      <li><span>1</span><div><b>Cuéntanos cómo lo usas</b><small>Presupuesto, batería, juegos, fotos.</small></div></li>
-      <li><span>2</span><div><b>Comparamos ${PHONES.length} modelos</b><small>Con notas sacadas de reseñas reales.</small></div></li>
-      <li><span>3</span><div><b>Te mostramos dónde comprarlo</b><small>Precios de hoy en ${nTiendas()} tiendas chilenas.</small></div></li>
-    </ol>
-    <button class="btn primary wide" data-act="start">Empezar</button>
+  const g=S.user&&S.user.type!=='guest', h=new Date().getHours();
+  const saludo=h<6?'Buenas noches':h<13?'Buenos días':h<20?'Buenas tardes':'Buenas noches';
+  const w=getW(), ids=Object.keys(w).filter(id=>PHONES.some(p=>p.id===id));
+  const muestra=S.verW?ids:ids.slice(0,3);
+  const fotos=['s26u','i17p','zfl8'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
+  const seg=ids.length?`<section class="hsec">
+    <div class="hsh"><h3>Siguiendo precio</h3>${ids.length>3?`<button class="btn link" data-act="verw">${S.verW?'Ver menos':'Ver los '+ids.length}</button>`:''}</div>
+    <div class="hlist">${muestra.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p);
+      return `<button class="hrow" data-act="detail" data-v="${id}"><span class="hth">${thumbIn(p)}</span>
+        <span class="hn"><b>${esc(shortName(p.name))}</b><small>Guardado a ${fmt(w[id].price)}</small></span>
+        <span class="hr"><b>${fmt(p.price)}</b>${ok?`<em class="${c.k}">${c.k==='plain'?'Sin cambios':c.t}</em>`:'<em class="warn">Sin stock</em>'}</span></button>`}).join('')}</div>
+  </section>`:'';
+  return `${topbar()}<div class="home">
+    <p class="hhi">${g?saludo+', '+esc(S.user.name.split(' ')[0]):saludo}</p>
+    <h1 class="hti">Encuentra el celular justo para ti</h1>
+    <section class="hcta">
+      <div class="hctx">
+        <b>${QUESTIONS.length} preguntas, menos de un minuto</b>
+        <span>Comparamos ${PHONES.length} modelos con reseñas reales y precios de hoy en ${nTiendas()} tiendas.</span>
+        <button class="hgo" data-act="start">Empezar <i aria-hidden="true">→</i></button>
+      </div>
+      <div class="hph" aria-hidden="true">${fotos.map(p=>`<span>${thumbIn(p)}</span>`).join('')}</div>
+    </section>
     ${ofertaCard()}
-    <button class="btn ghost wide wcat" data-act="catalog">Ver todos los celulares</button>
-    ${S.saved?'<button class="btn link wide2" data-act="resume">Ver mi último resultado</button>':''}
-
+    <div class="hgrid${S.saved?'':' uno'}">
+      <button class="htile" data-act="catalog"><span class="hic">${ICO_GRID}</span><b>Todos los celulares</b><small>${PHONES.filter(disponible).length} a la venta hoy</small></button>
+      ${S.saved?`<button class="htile" data-act="resume"><span class="hic">${ICO_STAR}</span><b>Mi último resultado</b><small>Tu recomendación</small></button>`:''}
+    </div>
+    ${seg}
+    ${S.pricesDate?`<p class="hfoot">Precios actualizados el ${dm(S.pricesDate)}</p>`:''}
   </div>`;
 }
+const ICO_GRID='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>';
+const ICO_STAR='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
 function quiz(){
   const qs=activeQ(), q=qs[S.step], a=S.ans, total=qs.length;
   let body='';
@@ -3200,6 +3264,7 @@ app.addEventListener('click',e=>{
   if(act==='menuclose'){if(el.classList&&el.classList.contains('sheetbg')&&e.target!==el)return;S.menu=false;render();return}
   if(act==='start'){S.ans=blank();S.fine=false;S.step=0;S.view='quiz';S.picks=[];render()}
   else if(act==='resume'){S.view='results';S.picks=[];render()}
+  else if(act==='verw'){S.verW=!S.verW;render()}
   else if(act==='edit'){S.view='quiz';S.step=0;render()}
   else if(act==='fine'){S.fine=true;S.step++;render()}
   else if(act==='back'){if(S.step>0){S.step--;render()}else{S.view='intro';render()}}
