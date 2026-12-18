@@ -37,6 +37,7 @@ MODELOS = {
     "rn17p": {"st": "redmi note 17 pro", "q": "Xiaomi Redmi Note 17 Pro 5G 256GB", "debe": ["note 17 pro"], "gb": "256", "ref": 379990, "no": ["pro+", "pro 4g", "max"]},
     "x7p":   {"st": "poco x7 pro", "q": "POCO X7 Pro 256GB", "debe": ["x7 pro"], "gb": "256", "ref": 409990},
     "s25fe": {"st": "galaxy s25 fe", "q": "Samsung Galaxy S25 FE 5G 256GB", "debe": ["s25 fe"], "gb": "256", "ref": 448800},
+    "px8pm": {"manual": True, "st": "poco x8 pro max", "q": "POCO X8 Pro Max 512GB", "debe": ["x8 pro max"], "gb": "512", "ref": 519990},
     "x8p":   {"manual": True, "st": "poco x8 pro", "q": "POCO X8 Pro 256GB", "debe": ["x8 pro"], "no": ["max"], "gb": "256", "ref": 449990},
     "a57":   {"manual": True, "st": "galaxy a57", "q": "Samsung Galaxy A57 5G 256GB", "debe": ["a57"], "gb": "256", "ref": 479990},
     "s25u":  {"manual": True, "st": "galaxy s25 ultra", "q": "Samsung Galaxy S25 Ultra 256GB", "debe": ["s25", "ultra"], "gb": "256", "ref": 769990},
@@ -430,7 +431,8 @@ FOTOS_A_MANO = {"g06", "s25u", "iair", "pm8p", "rn15", "a07", "g35", "s22p", "rm
                "hx6d", "hx5cp", "hx5c", "hm8l", "hm7l", "hm7p", "h600e", "h600p", "h600", "h4s", "h4l", "h400", "rzf", "rz70u", "rz50", "e50f", "g04", "e14", "gmax",
                "oa5", "or14f", "or13f", "np3al", "np3a", "np3ap", "np3", "hx8c", "hx8b", "hx7e", "hx7c",
                "hn15m", "hn14p", "hn13", "vv80l", "vv70fe", "vv70", "vv50l", "vv50", "vy19s", "vy04", "oa6x", "oa6p",
-               "x8p", "nn3gt", "zv80m", "is10", "in50s", "ih60pp", "tpc2", "tc50u", "ts50"}
+               "x8p", "nn3gt", "zv80m", "is10", "in50s", "ih60pp", "tpc2", "tc50u", "ts50",
+               "px8pm"}
 
 
 # Fotos desde MSF Sale (importadora): para los modelos que no están en SoloTodo
