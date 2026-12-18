@@ -3272,7 +3272,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/h4s.png?v=5"
   },
   "h4l": {
    "colores": [
@@ -3299,7 +3300,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/h4l.png?v=5"
   },
   "h400": {
    "colores": [
@@ -3320,7 +3322,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/h400.png?v=5"
   },
   "h600": {
    "colores": [
@@ -3394,7 +3397,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/h600.png?v=5"
   },
   "h600p": {
    "colores": [
@@ -3425,7 +3429,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/h600p.png?v=5"
   },
   "hm7p": {
    "colores": [
@@ -3444,7 +3449,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/hm7p.png?v=5"
   },
   "hm8p": {
    "st_ids": [
@@ -4719,7 +4725,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/gmax.png?v=5"
   },
   "g17": {
    "colores": [
@@ -4881,7 +4888,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/rzf.png?v=5"
   },
   "rz70u": {
    "colores": [
@@ -4921,7 +4929,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/rz70u.png?v=5"
   },
   "rz50": {
    "colores": [
@@ -4940,7 +4949,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/rz50.png?v=5"
   },
   "e50f": {
    "colores": [
@@ -4961,7 +4971,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/e50f.png?v=5"
   },
   "e15": {
    "colores": [
@@ -5002,7 +5013,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/e14.png?v=5"
   },
   "g04": {
    "colores": [
@@ -5021,7 +5033,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/g04.png?v=5"
   },
   "g15": {
    "st_ids": [
@@ -5206,7 +5219,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/hx6d.png?v=5"
   },
   "hx5c": {
    "colores": [
@@ -5231,7 +5245,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/hx5c.png?v=5"
   },
   "hx5cp": {
    "colores": [
@@ -5258,7 +5273,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/hx5cp.png?v=5"
   },
   "hm8l": {
    "colores": [
@@ -5292,7 +5308,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/hm8l.png?v=5"
   },
   "hm7l": {
    "colores": [
@@ -5311,7 +5328,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/hm7l.png?v=5"
   },
   "h600el": {
    "colores": [
@@ -5450,7 +5468,8 @@
      "date": "2026-12-17"
     }
    ],
-   "desde": true
+   "desde": true,
+   "img": "img/h600e.png?v=5"
   },
   "or13f": {
    "colores": [
