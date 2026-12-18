@@ -261,15 +261,15 @@
      "date": "2026-12-17"
     },
     {
-     "store": "MercadoLibre",
-     "price": 961360,
-     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
-     "date": "2026-12-17"
-    },
-    {
      "store": "Samsung (Mercado Libre)",
      "price": 961360,
      "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3A462",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 961360,
+     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
      "date": "2026-12-17"
     },
     {
@@ -611,15 +611,15 @@
      "date": "2026-12-17"
     },
     {
-     "store": "Falabella",
-     "price": 1499990,
-     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
-     "date": "2026-12-17"
-    },
-    {
      "store": "Ripley",
      "price": 1499990,
      "url": "https://simple.ripley.cl/iphone-17-pro-max-256gb-48mp-69-2000408331759",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "Falabella",
+     "price": 1499990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
      "date": "2026-12-17"
     },
     {
@@ -942,15 +942,15 @@
      "date": "2026-12-17"
     },
     {
-     "store": "Ripley",
-     "price": 799990,
-     "url": "https://simple.ripley.cl/iphone-15-128-gb-12mp-61-2000398327893p",
-     "date": "2026-12-17"
-    },
-    {
      "store": "Paris",
      "price": 799990,
      "url": "https://www.paris.cl/iphone-15-128gb-negro-549926999.html",
+     "date": "2026-12-17"
+    },
+    {
+     "store": "Ripley",
+     "price": 799990,
+     "url": "https://simple.ripley.cl/iphone-15-128-gb-12mp-61-2000398327893p",
      "date": "2026-12-17"
     },
     {
