@@ -428,7 +428,9 @@ def sin_fondo(im):
 FOTOS_A_MANO = {"g06", "s25u", "iair", "pm8p", "rn15", "a07", "g35", "s22p", "rma7", "ef70", "a17l", "zfl8", "a07l",
                "pf9u", "pf9p", "pf8u", "pf8p", "x15u", "x14t", "rn17", "rn14pp", "rn14", "ra7p", "r17", "r17l", "r15c", "r14c", "i17e", "i16pm", "a55", "a16", "a08", "a06",
                "hx6d", "hx5cp", "hx5c", "hm8l", "hm7l", "hm7p", "h600e", "h600p", "h600", "h4s", "h4l", "h400", "rzf", "rz70u", "rz50", "e50f", "g04", "e14", "gmax",
-               "oa5", "or14f", "or13f", "np3al", "np3a", "np3ap", "np3", "hx8c", "hx8b", "hx7e", "hx7c"}
+               "oa5", "or14f", "or13f", "np3al", "np3a", "np3ap", "np3", "hx8c", "hx8b", "hx7e", "hx7c",
+               "hn15m", "hn14p", "hn13", "vv80l", "vv70fe", "vv70", "vv50l", "vv50", "vy19s", "vy04", "oa6x", "oa6p",
+               "x8p", "nn3gt", "zv80m", "is10", "in50s", "ih60pp", "tpc2", "tc50u", "ts50"}
 
 
 # Fotos desde MSF Sale (importadora): para los modelos que no están en SoloTodo
