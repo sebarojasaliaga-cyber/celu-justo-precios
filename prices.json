@@ -234,7 +234,7 @@
      "date": "2026-12-18"
     }
    ],
-   "img": "img/rn17p.png?v=3",
+   "img": "img/rn17p.png?v=7",
    "st_ids": [
     404098,
     404101
@@ -3685,7 +3685,7 @@
    ],
    "stock": false,
    "revisado": "2026-12-18",
-   "img": "img/s24u.png",
+   "img": "img/s24u.png?v=7",
    "offers": [
     {
      "store": "MercadoLibre",
@@ -5363,7 +5363,7 @@
     }
    ],
    "desde": true,
-   "img": "img/h600s.png"
+   "img": "img/h600s.png?v=7"
   },
   "h600e": {
    "colores": [

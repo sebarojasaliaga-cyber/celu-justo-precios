@@ -436,7 +436,8 @@ FOTOS_A_MANO = {"g06", "s25u", "iair", "pm8p", "rn15", "a07", "g35", "s22p", "rm
                "oa5", "or14f", "or13f", "np3al", "np3a", "np3ap", "np3", "hx8c", "hx8b", "hx7e", "hx7c",
                "hn15m", "hn14p", "hn13", "vv80l", "vv70fe", "vv70", "vv50l", "vv50", "vy19s", "vy04", "oa6x", "oa6p",
                "x8p", "nn3gt", "zv80m", "is10", "in50s", "ih60pp", "tpc2", "tc50u", "ts50",
-               "px8pm"}
+               "px8pm",
+               "h600s", "rn17p", "s24u"}
 
 
 # Fotos desde MSF Sale (importadora): para los modelos que no están en SoloTodo
