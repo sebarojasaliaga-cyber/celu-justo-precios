@@ -355,6 +355,8 @@ def limpiar(im):
 def mejor_img(data, m, pid=None):
     """Elige la mejor foto entre los resultados. Con Pillow la descarga, la revisa y la guarda en img/<id>.png
     (así la app la sirve desde el mismo sitio y puede quitarle el fondo). Devuelve la ruta o None."""
+    if pid and os.path.exists(f"img/{pid}.png"):  # nunca se pisa una foto que ya existe
+        return f"img/{pid}.png"
     cands = candidatas(data, m)
     if not cands:
         return None
@@ -375,12 +377,14 @@ def mejor_img(data, m, pid=None):
         print(f"    {pid}: ninguna foto limpia entre {len(cands)}")
         return None
     os.makedirs("img", exist_ok=True)
-    limpiar(mejor).save(f"img/{pid}.png", optimize=True)
+    sin_fondo(limpiar(mejor)).save(f"img/{pid}.png", optimize=True)
     return f"img/{pid}.png"
 
 
 def foto_local(url, pid):
     """Baja la foto de SoloTodo, la revisa (un solo celular, fondo blanco) y la guarda en img/<id>.png. None si no sirve."""
+    if os.path.exists(f"img/{pid}.png"):  # nunca se pisa una foto que ya existe
+        return f"img/{pid}.png"
     if Image is None:
         return None
     try:
@@ -707,9 +711,11 @@ def main():
         if ruta.startswith("https://media.solotodo.com"):  # sin revisar: se vuelve a evaluar más abajo
             ent.pop("img", None)
             continue
-        if MODELOS.get(pid, {}).get("manual") or pid in FOTOS_A_MANO:  # foto puesta a mano: no se revisa ni se reemplaza
+        # Regla fija: una foto que ya está guardada en img/ NUNCA se revisa, borra ni reemplaza.
+        # El script solo busca fotos para los modelos que no tienen ninguna.
+        if ruta.startswith("img/") and os.path.exists(ruta.split("?")[0]):
             continue
-        if Image is not None and ruta.startswith("img/") and os.path.exists(ruta):
+        if False:
             try:
                 with Image.open(ruta) as im0:
                     im0.load()
@@ -825,7 +831,8 @@ def main():
                     continue
                 try:
                     lista = ofertas_de(data, m, hoy.isoformat())
-                    img = mejor_img(data, m, pid)
+                    ya = str(salida["phones"].get(pid, {}).get("img") or "")
+                    img = None if (ya.startswith("img/") and os.path.exists(ya.split("?")[0])) else mejor_img(data, m, pid)
                 except Exception as e:
                     print(f"  {pid}: error al leer SerpApi ({e})")
                     continue
@@ -838,8 +845,8 @@ def main():
 
         # Fotos que faltan o que no se guardaron limpias en img/ (2 intentos por modelo, dentro del mismo tope diario)
         def sin_buena(p):
-            im = salida["phones"].get(p, {}).get("img")
-            return not im or not str(im).startswith("img/")
+            im = str(salida["phones"].get(p, {}).get("img") or "")
+            return not (im.startswith("img/") and os.path.exists(im.split("?")[0]))
         faltan = [p for p in MODELOS if sin_buena(p) and intentos.get(p, 0) < 2 and not MODELOS[p].get("sin_foto")]
         faltan.sort(key=lambda p: bool(salida["phones"].get(p, {}).get("img")))  # primero los que no tienen ninguna
         for pid in faltan[:max(0, POR_DIA - gastadas)]:

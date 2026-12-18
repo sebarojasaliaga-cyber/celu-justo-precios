@@ -913,7 +913,7 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .top{margin-bottom:12px!important}
 .home{padding:0 0 28px}
 .home .hhi{margin:0;font-size:14px;font-weight:600;color:var(--muted)}
-.home h1.hti{font-size:clamp(26px,7.4vw,32px)!important;line-height:1.1!important;letter-spacing:-.035em!important;margin:4px 0 16px!important;font-weight:800}
+.home h1.hti{font-size:clamp(26px,7.4vw,32px)!important;line-height:1.1!important;letter-spacing:-.035em!important;margin:2px 0 16px!important;font-weight:800}
 .hcta{position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;display:flex;gap:8px;align-items:stretch;
   background:linear-gradient(135deg,#0A84FF 0%,#3B5BFF 55%,#6B3BFF 100%);color:#fff;box-shadow:0 16px 34px -16px rgba(40,80,255,.7)}
 .hcta::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 80% at 100% 0%,rgba(255,255,255,.25),transparent 60%);pointer-events:none}
@@ -2492,7 +2492,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='8.9';
+const VERSION='9.0';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2559,7 +2559,9 @@ function thumbIn(p){
 const thumb=p=>`<div class="thumb" data-id="${p.id}" data-b="${tint(p.name)}">${thumbIn(p)}</div>`;
 document.addEventListener('error',e=>{
   const t=e.target;
-  if(t&&t.tagName==='IMG'&&t.dataset&&t.dataset.id){const p=PHONES.find(x=>x.id===t.dataset.id);if(p&&t.parentNode)t.parentNode.innerHTML=silhouette(p)}
+  if(t&&t.tagName==='IMG'&&t.dataset&&t.dataset.id){const p=PHONES.find(x=>x.id===t.dataset.id);
+    if(p&&p.imgLoc&&!t.dataset.loc){t.dataset.loc='1';t.removeAttribute('data-cut');t.classList.remove('cut');t.src=p.imgLoc;return}
+    if(p&&t.parentNode)t.parentNode.innerHTML=silhouette(p)}
 },true);
 
 /* Fotos: se quita el fondo blanco (si el navegador lo permite) para que el celular quede sobre el fondo de la app.
@@ -2734,6 +2736,10 @@ function ofertas(){
 const pjHtml=p=>{const j=precioJusto(p);return j?`<div class="pj ${j.k}"><b>${j.t}</b> · ${j.d}</div>`:''};
 /* Fotos de tienda que traen letras o gráficos de especificaciones: se muestra el contorno limpio en su lugar. */
 const IMG_SKIP=new Set(['rn14p','rn17p','x8p','fx10','x500','x17']);
+/* Fotos dentro de la app: al compilar el APK se copian a www/img/<id>.webp y esta lista dice cuáles van y de qué versión.
+   Así se ven sin internet. Si en internet hay una versión más nueva, se usa esa (y si falla, la de adentro). */
+const LOCAL_IMG=/*LOCAL_IMG*/{};
+PHONES.forEach(p=>{if(LOCAL_IMG[p.id]!==undefined){p.imgLoc='img/'+p.id+'.webp';if(!p.img)p.img=p.imgLoc}});
 const resolveImg=u=>{try{return new URL(u,PRICES_URL||location.href).href}catch(e){return u}};
 function applyPrices(data){
   if(!data||typeof data!=='object'||!data.phones)return false;
@@ -2749,7 +2755,10 @@ function applyPrices(data){
       const ok=d.offers.filter(o=>o&&o.store&&+o.price>0).map(o=>({store:String(o.store),price:+o.price,url:o.url||'',date:o.date||data.actualizado||p.date}));
       if(ok.length)p.offers=ok;
     }
-    if(d.img&&(!IMG_SKIP.has(p.id)||/^img\//.test(d.img)))p.img=resolveImg(d.img);
+    if(d.img&&(!IMG_SKIP.has(p.id)||/^img\//.test(d.img))){
+      const v=(String(d.img).match(/[?&]v=(\w+)/)||[])[1]||'0';
+      p.img=p.imgLoc&&/^img\//.test(d.img)&&LOCAL_IMG[p.id]===v?p.imgLoc:resolveImg(d.img);
+    }
   });
   refreshBest();return true;
 }
@@ -2873,8 +2882,6 @@ function ofertaCard(){
   </button>`;
 }
 function intro(){
-  const g=S.user&&S.user.type!=='guest', h=new Date().getHours();
-  const saludo=h<6?'Buenas noches':h<13?'Buenos días':h<20?'Buenas tardes':'Buenas noches';
   const w=getW(), ids=Object.keys(w).filter(id=>PHONES.some(p=>p.id===id));
   const muestra=S.verW?ids:ids.slice(0,3);
   const fotos=['s26u','i17p','zfl8'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
@@ -2886,7 +2893,6 @@ function intro(){
         <span class="hr"><b>${fmt(p.price)}</b>${ok?`<em class="${c.k}">${c.k==='plain'?'Sin cambios':c.t}</em>`:'<em class="warn">Sin stock</em>'}</span></button>`}).join('')}</div>
   </section>`:'';
   return `${topbar()}<div class="home">
-    <p class="hhi">${g?saludo+', '+esc(S.user.name.split(' ')[0]):saludo}</p>
     <h1 class="hti">Encuentra el celular justo para ti</h1>
     <section class="hcta">
       <div class="hctx">

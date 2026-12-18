@@ -911,7 +911,7 @@
    ]
   },
   "i15": {
-   "img": "img/i15.png?v=3",
+   "img": "img/i15.png?v=6",
    "st_ids": [
     221868,
     221870,
@@ -1242,7 +1242,7 @@
    ]
   },
   "pm8": {
-   "img": "img/pm8.png",
+   "img": "img/pm8.png?v=6",
    "stock": false,
    "revisado": "2026-12-18",
    "offers": [
@@ -1907,7 +1907,7 @@
    ]
   },
   "e60": {
-   "img": "img/e60.png",
+   "img": "img/e60.png?v=6",
    "st_ids": [
     273118
    ],
@@ -1929,7 +1929,7 @@
    ]
   },
   "e50p": {
-   "img": "img/e50p.png",
+   "img": "img/e50p.png?v=6",
    "st_ids": [
     241001,
     241771
@@ -2120,7 +2120,7 @@
    ]
   },
   "s24fe": {
-   "img": "img/s24fe.png",
+   "img": "img/s24fe.png?v=6",
    "st_ids": [
     255751,
     255754,
@@ -2172,7 +2172,7 @@
    ]
   },
   "nf2": {
-   "img": "img/nf2.png?v=3",
+   "img": "img/nf2.png?v=6",
    "st_ids": [
     290003,
     355060
@@ -2235,7 +2235,7 @@
    ]
   },
   "hx6b": {
-   "img": "img/hx6b.png",
+   "img": "img/hx6b.png?v=6",
    "st_ids": [
     257960
    ],
@@ -2807,7 +2807,7 @@
    ]
   },
   "r15": {
-   "img": "img/r15.png",
+   "img": "img/r15.png?v=6",
    "st_ids": [
     353826
    ],
@@ -2843,7 +2843,7 @@
    "revisado": "2026-12-17"
   },
   "ih60i": {
-   "img": "img/ih60i.png",
+   "img": "img/ih60i.png?v=6",
    "stock": false,
    "revisado": "2026-12-18",
    "offers": [
@@ -3022,7 +3022,7 @@
      "date": "2026-12-16"
     }
    ],
-   "img": "img/s23u.png"
+   "img": "img/s23u.png?v=6"
   },
   "s22u": {
    "st_ids": [
@@ -3038,7 +3038,7 @@
      "date": "2026-12-16"
     }
    ],
-   "img": "img/s22u.png"
+   "img": "img/s22u.png?v=6"
   },
   "s22p": {
    "st_ids": [
@@ -3550,7 +3550,7 @@
      "date": "2026-12-17"
     }
    ],
-   "img": "img/a16l.png"
+   "img": "img/a16l.png?v=6"
   },
   "a16": {
    "colores": [
@@ -3720,7 +3720,7 @@
    ],
    "stock": false,
    "revisado": "2026-12-18",
-   "img": "img/s24p.png",
+   "img": "img/s24p.png?v=6",
    "offers": [
     {
      "store": "Lider",
@@ -3871,7 +3871,7 @@
     }
    ],
    "desde": true,
-   "img": "img/pc81p.png"
+   "img": "img/pc81p.png?v=6"
   },
   "r15c": {
    "colores": [
@@ -4136,7 +4136,7 @@
     }
    ],
    "desde": true,
-   "img": "img/ra3x.png"
+   "img": "img/ra3x.png?v=6"
   },
   "ra7p": {
    "colores": [
