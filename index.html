@@ -873,6 +873,41 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .cprice{font-weight:600; font-size:17px; margin-top:2px}
 .cfoot{display:flex; justify-content:space-between; align-items:center; margin-top:4px}
 .cfoot .btn.link{padding:4px 0; font-size:14px}
+
+/* v8.7: tema automático, ofertas destacadas, avisos arriba */
+.seg{display:inline-flex;background:var(--line);border-radius:10px;padding:2px;gap:2px}
+.seg button{border:0;background:none;color:var(--fg);font:inherit;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;min-height:0}
+.seg button.on{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.wbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--accent);color:var(--accent);background:transparent;border-radius:99px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:700;min-height:0;cursor:pointer}
+.wbtn.wbtn.on{background:var(--accent)!important;color:var(--accent-ink)!important;border-color:var(--accent)!important}
+.wbtn.wbtn{color:var(--accent)!important}
+.dwatch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.hwatch{margin-top:8px}
+.ocard{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 14px;border:0;border-radius:20px;text-align:left;cursor:pointer;color:#fff;font:inherit;
+  background:linear-gradient(120deg,#FF5A1F 0%,#FF2D55 55%,#C2185B 100%);box-shadow:0 12px 28px -12px rgba(255,45,85,.65);position:relative;overflow:hidden}
+.ocard::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 90% 0%,rgba(255,255,255,.28),transparent 60%);pointer-events:none}
+.ocard.cero{background:var(--surface);color:var(--fg);box-shadow:none;border:1px solid var(--line)}
+.ocard.cero .oic{background:var(--accent-soft);color:var(--accent)}
+.ocard .oic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.22)}
+.ocard .otx{flex:1;min-width:0;display:flex;flex-direction:column}
+.ocard .otx b{font-size:17px;font-weight:800}
+.ocard .otx small{font-size:13px;opacity:.92;margin-top:2px}
+.ocard .oths{display:flex;flex:none}
+.ocard .oth{width:34px;height:44px;margin-left:-10px;border-radius:10px;background:rgba(255,255,255,.92);display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.ocard .oth:first-child{margin-left:0}
+.ocard .oth img{width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box;mix-blend-mode:normal!important;filter:none!important}
+.ocard .oth svg{width:70%;height:70%}
+.ocard .ochev{font-size:26px;line-height:1;opacity:.85;flex:none}
+.ohero{margin:4px 0 8px}
+.ohero p{margin:2px 0 0;color:#FF2D55;font-weight:700}
+.orow{position:relative;overflow:hidden}
+.orow .opct{position:absolute;top:0;right:0;background:linear-gradient(120deg,#FF5A1F,#FF2D55);color:#fff;font-weight:800;font-size:15px;padding:6px 12px;border-bottom-left-radius:14px}
+.orow.otop{border:2px solid #FF2D55}
+.orow .oprice b{font-size:20px;color:#E0245E}
+:root[data-theme="dark"] .orow .oprice b{color:#FF5C85}
+.oahorro{align-self:flex-start;display:inline-block;margin-top:4px;font-size:12.5px;font-weight:800;color:#0a7a3d;background:color-mix(in srgb,#0a7a3d 14%,transparent);padding:2px 8px;border-radius:99px}
+:root[data-theme="dark"] .oahorro{color:#4ade80}
+.saved{margin:12px 0 6px}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1221,7 +1256,7 @@ const PHONES=[
  {id:'hpu80',name:'Huawei Pura 80 Ultra',year:2025,price:1399990,store:'Huawei Shop',url:'https://www.solotodo.cl/products/298262-huawei-pura-80-ultra-512-gb-16-gb-golden-black',date:'2026-12-14',size:6.8,ip:'IP68',upd:3,bat:7.3,rend:7.2,pan:9.3,spec:'ficha',nogms:true,
    camx:{princ:9.6,zoom:9.8,noche:9.5,video:9.0},
    src:[{n:'GSMArena',u:'https://m.gsmarena.com/huawei_pura_80_ultra-review-2863p6.php'},{n:'PhoneArena',u:'https://www.phonearena.com/reviews/huawei-pura-80-ultra-review_id7544'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/Huawei-Pura-80-Ultra-Smartphone-Review-Camera-monster-with-compromises.1209229.0.html'}],
-   notes:{cam:'Notebookcheck lo llama un monstruo de la cámara: sensor principal de 1 pulgada y tele doble intercambiable (3,7x y 9,4x).',bat:'Opiniones divididas: PhoneArena le da buena nota en batería y carga; GSMArena la ve poco competitiva. Carga de 100 W.',rendt:'Estimado: Kirin 9020. GSMArena dice que no compite en rendimiento con otros equipos de su precio.',pan:'Estimado: 6,8" LTPO OLED a 120 Hz.',act:'Huawei no promete años de actualizaciones; se estiman unos 3 de HarmonyOS.'}},,
+   notes:{cam:'Notebookcheck lo llama un monstruo de la cámara: sensor principal de 1 pulgada y tele doble intercambiable (3,7x y 9,4x).',bat:'Opiniones divididas: PhoneArena le da buena nota en batería y carga; GSMArena la ve poco competitiva. Carga de 100 W.',rendt:'Estimado: Kirin 9020. GSMArena dice que no compite en rendimiento con otros equipos de su precio.',pan:'Estimado: 6,8" LTPO OLED a 120 Hz.',act:'Huawei no promete años de actualizaciones; se estiman unos 3 de HarmonyOS.'}},
  {id:'g37',name:'Motorola Moto G37',year:2026,price:299990,store:'Motorola Chile (lanzamiento)',url:'https://www.motorola.cl',date:'2026-12-16',size:6.67,ip:'IP64',upd:2,bat:7.8,rend:3.4,cam:4.0,pan:5.4,spec:'ficha',
    src:[{n:'Notebookcheck',u:'https://www.notebookcheck.net/The-predecessor-might-actually-be-the-better-choice-Motorola-Moto-G37-Smartphone-Review.1355595.0.html'},{n:'Tech Advisor',u:'https://www.techadvisor.com/article/3166568/motorola-moto-g37-review.html'}],
    notes:{bat:'Tech Advisor y Notebookcheck: batería sólida. 5.200 mAh con carga de 20 W.',rendt:'Dimensity 6300 con 4 GB de RAM (versión global): rendimiento básico. Notebookcheck cree que el modelo anterior puede ser mejor compra.',cam:'Tech Advisor: cámaras correctas, nada más.',pan:'6,67" LCD HD+ a 120 Hz, hasta 1.050 nits (cifra del fabricante).',act:'Tech Advisor critica el poco soporte de software: se estiman 2 versiones de Android.'}},
@@ -2302,7 +2337,8 @@ function syncRunner(pedir){
 }
 function cambioW(p){const w=getW()[p.id];if(!w)return null;const d=p.price-w.price;
   return d<0?{k:'ok',t:'Bajó '+fmt(-d)}:d>0?{k:'warn',t:'Subió '+fmt(d)}:{k:'plain',t:'Mismo precio'}}
-const wBtn=p=>{const on=!!getW()[p.id];return `<button class="btn link wbtn${on?' on':''}" data-act="watch" data-v="${p.id}" aria-pressed="${on}">${on?(IS_APP?'★ Te avisamos si baja':'★ Siguiendo precio'):'☆ Avísame si baja'}</button>`};
+const BELL='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
+const wBtn=p=>{const on=!!getW()[p.id];return `<button class="wbtn${on?' on':''}" data-act="watch" data-v="${p.id}" aria-pressed="${on}">${BELL}<span>${on?(IS_APP?'Te avisamos si baja':'Siguiendo precio'):'Avísame si baja'}</span></button>`};
 /* Compartir por WhatsApp con el link a la web. */
 const WEB_URL='https://sebarojasaliaga-cyber.github.io/celu-justo-precios/';
 function shareHref(p){
@@ -2369,7 +2405,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='8.6';
+const VERSION='8.7';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2377,8 +2413,24 @@ try{if(localStorage.getItem('celujusto.vib')==='0')window.__novib=1}catch(e){}
 function vib(){if(window.__novib)return;try{window.CJTick&&CJTick.tick()}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button,[data-act],summary,label,a,input'))vib()},true);
 function bars(t){try{window.CJBars&&CJBars.setDark(t==='dark')}catch(e){}}
-function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('celujusto.theme',t)}catch(e){}bars(t)}
-(function(){let t='light';try{t=localStorage.getItem('celujusto.theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t);bars(t)})();
+/* Tema: 'auto' sigue el modo del celular (claro u oscuro) y cambia solo; también se puede fijar claro u oscuro. */
+const TKEY='celujusto.tema';
+function temaPref(){try{const t=localStorage.getItem(TKEY);return t==='light'||t==='dark'?t:'auto'}catch(e){return 'auto'}}
+function sysDark(){
+  try{if(window.CJBars&&CJBars.isNight)return !!CJBars.isNight()}catch(e){}
+  try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}
+}
+function applyTheme(){
+  const pf=temaPref(), t=pf==='auto'?(sysDark()?'dark':'light'):pf;
+  const was=document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme',t);bars(t);
+  return was!==t;
+}
+function setTheme(t){try{localStorage.setItem(TKEY,t)}catch(e){}applyTheme()}
+window.cjSys=()=>{if(applyTheme()){try{render()}catch(e){}}};
+applyTheme();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',window.cjSys)}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)window.cjSys()});
 const isDark=()=>document.documentElement.getAttribute('data-theme')==='dark';
 const S={f:loadF(),fopen:false,fine:false,view:'intro',step:0,ans:blank(),picks:[],saved:false,imp:true,user:null,after:'intro',lerr:'',draft:{},openRv:{}};
 /* La pregunta del monto máximo solo aparece si elige "Tengo un tope". */
@@ -2579,15 +2631,15 @@ function ofertasHoy(){
 function diasHist(){let n=0;if(S.hist)Object.values(S.hist).forEach(h=>{n=Math.max(n,Object.keys(h).length)});return n}
 function ofertas(){
   const l=ofertasHoy(), n=diasHist();
-  const rows=l.map(({p,o})=>`<div class="crow orow">
+  const rows=l.map(({p,o},k)=>`<div class="crow orow${k===0?' otop':''}"><span class="opct">−${Math.round(o.pct*100)}%</span>
     <button class="cimg" data-act="detail" data-v="${p.id}" aria-label="Ver ficha de ${esc(p.name)}">${thumb(p)}</button>
     <div class="cinfo"><span class="cbrand">${marca(p.name)}</span><b>${esc(shortName(p.name))}</b>
-      <span class="oprice"><s>${fmt(o.antes)}</s> <b>${fmt(o.hoy)}</b> <em class="odesc">−${Math.round(o.pct*100)}%</em></span>
-      <small class="osub">Baja de ${fmt(o.baja)} · ${esc(o.store)}${o.minimo?` · <b>${o.dias>=14?'el más bajo del mes':'el más bajo registrado'}</b>`:''}</small>
+      <span class="oprice"><b>${fmt(o.hoy)}</b> <s>${fmt(o.antes)}</s></span><span class="oahorro">Ahorras ${fmt(o.baja)}</span>
+      <small class="osub">En ${esc(o.store)}${o.minimo?` · <b>${o.dias>=14?'el más bajo del mes':'el más bajo registrado'}</b>`:''}</small>
       <div class="cfoot">${o.url?`<a class="btn link" href="${o.url}" target="_blank" rel="noopener">Ir a la tienda ›</a>`:'<span></span>'}<button class="btn link" data-act="detail" data-v="${p.id}">Ver ficha ›</button></div>
     </div></div>`).join('');
   return `${topbar('<button class="btn link" data-act="home">‹ Inicio</button>')}
-  <h1 class="ctitle">Ofertas de hoy</h1>
+  <div class="ohero"><h1 class="ctitle">Ofertas de hoy</h1><p>${l.length?`${l.length} ${l.length>1?'bajas reales':'baja real'} de precio`:'Sin bajas hoy'}</p></div>
   <p class="note">Celulares que hoy están más baratos que su precio habitual de los últimos ${Math.min(30,Math.max(n-1,1))} días. Comparamos contra lo que realmente costaron, no contra un "precio normal" inventado.</p>
   ${filtHtml()}
   <div class="clist">${rows||`<p class="note">Hoy no hay bajas reales de precio${n<8?' (el historial de precios recién empieza y se llena solo cada día)':''}. Vuelve mañana o activa “Avísame si baja” en el celular que te interese.</p>`}</div>`;
@@ -2704,7 +2756,7 @@ function menuHtml(){
   const g=S.user&&S.user.type!=='guest', nm=!S.user?'':(g?S.user.name:'Invitado');
   return `<div class="sheetbg" data-act="menuclose"><div class="sheet" role="dialog" aria-label="Ajustes">
     <div class="shh"><b>Ajustes</b><button class="btn link" data-act="menuclose">Listo</button></div>
-    <div class="shrow"><span>Tema oscuro</span><button class="sw${isDark()?' on':''}" data-act="theme" role="switch" aria-checked="${isDark()}" aria-label="Tema oscuro"><i></i></button></div>
+    <div class="shrow"><span>Tema<small>${temaPref()==='auto'?'Igual que tu celular':temaPref()==='dark'?'Siempre oscuro':'Siempre claro'}</small></span><div class="seg">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button class="${temaPref()===k?'on':''}" data-act="theme" data-v="${k}" aria-pressed="${temaPref()===k}">${t}</button>`).join('')}</div></div>
     ${IS_APP?`<div class="shrow"><span>Vibración al tocar</span><button class="sw${window.__novib?'':' on'}" data-act="vibtoggle" role="switch" aria-checked="${!window.__novib}" aria-label="Vibración al tocar"><i></i></button></div>`:''}
     ${SHOW_LOGIN?`<div class="shrow"><span>Cuenta<small>${esc(nm)}</small></span><button class="btn link" data-act="logout">${g?'Cerrar sesión':'Iniciar sesión'}</button></div>`:''}
     <div class="shrow"><span>Precios y stock<small>Datos de SoloTodo.cl</small></span><a class="btn link" href="https://www.solotodo.cl" target="_blank" rel="noopener">Ver</a></div>
@@ -2713,24 +2765,35 @@ function menuHtml(){
   </div></div>`;
 }
 
+function ofertaCard(){
+  const l=ofertasHoy(), n=l.length;
+  const top=l.slice(0,3).map(({p})=>`<span class="oth">${thumbIn(p)}</span>`).join('');
+  const max=n?Math.round(l[0].o.pct*100):0;
+  return `<button class="ocard${n?'':' cero'}" data-act="ofertas">
+    <span class="oic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg></span>
+    <span class="otx"><b>Ofertas de hoy</b><small>${n?`${n} ${n>1?'celulares bajaron':'celular bajó'} de precio${max?` · hasta −${max}%`:''}`:'Hoy sin bajas reales · se revisa cada día'}</small></span>
+    ${top?`<span class="oths">${top}</span>`:''}<span class="ochev" aria-hidden="true">›</span>
+  </button>`;
+}
 function intro(){
   const g=S.user&&S.user.type!=='guest';
   return `${topbar()}<div class="hero2">
     <p class="eyebrow">${g?'Hola, '+esc(S.user.name.split(' ')[0]):'Bienvenido'}</p>
     <h1>Encuentra el celular justo para ti.</h1>
     <p class="lead">${QUESTIONS.length} preguntas. Menos de un minuto.</p>
+    ${(()=>{const w=getW(),ids=Object.keys(w).filter(id=>PHONES.find(p=>p.id===id));if(!ids.length)return '';
+      return `<section class="saved"><h3>Siguiendo precio</h3>${ids.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p);
+        return `<button class="srow2" data-act="detail" data-v="${id}"><span><b>${shortName(p.name)}</b><small>Guardado a ${fmt(w[id].price)}</small></span><span class="r"><b>${fmt(p.price)}</b>${ok?`<em class="${c.k}">${c.t}</em>`:'<em class="warn">Sin stock hoy</em>'}</span></button>`}).join('')}</section>`})()}
     <ol class="how">
       <li><span>1</span><div><b>Cuéntanos cómo lo usas</b><small>Presupuesto, batería, juegos, fotos.</small></div></li>
       <li><span>2</span><div><b>Comparamos ${PHONES.length} modelos</b><small>Con notas sacadas de reseñas reales.</small></div></li>
       <li><span>3</span><div><b>Te mostramos dónde comprarlo</b><small>Precios de hoy en ${nTiendas()} tiendas chilenas.</small></div></li>
     </ol>
     <button class="btn primary wide" data-act="start">Empezar</button>
+    ${ofertaCard()}
     <button class="btn ghost wide wcat" data-act="catalog">Ver todos los celulares</button>
-    ${(()=>{const n=ofertasHoy().length;return `<button class="btn ghost wide wcat" data-act="ofertas">Ofertas de hoy${n?` <span class="obadge">${n}</span>`:''}</button>`})()}
     ${S.saved?'<button class="btn link wide2" data-act="resume">Ver mi último resultado</button>':''}
-    ${(()=>{const w=getW(),ids=Object.keys(w).filter(id=>PHONES.find(p=>p.id===id));if(!ids.length)return '';
-      return `<section class="saved"><h3>Siguiendo precio</h3>${ids.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p);
-        return `<button class="srow2" data-act="detail" data-v="${id}"><span><b>${shortName(p.name)}</b><small>Guardado a ${fmt(w[id].price)}</small></span><span class="r"><b>${fmt(p.price)}</b>${ok?`<em class="${c.k}">${c.t}</em>`:'<em class="warn">Sin stock hoy</em>'}</span></button>`}).join('')}</section>`})()}
+
   </div>`;
 }
 function quiz(){
@@ -2815,6 +2878,7 @@ function results(){
         <div class="name">${shortName(r.p.name)}</div>
         <div class="price">${r.p.desde?'<small class="dsd">desde</small>':''}${fmt(r.p.price)}</div>${pjHtml(r.p)}${(()=>{const c=cambioW(r.p);return c?`<span class="chip ${c.k} wchg">${c.t} desde que lo guardaste</span>`:''})()}
         <div class="sub"><a href="${linkOf(r.p.offers[0],r.p)||r.p.url}" target="_blank" rel="noopener">${ss(r.p.store)} · ${dm(r.p.date)}</a></div>
+        <div class="hwatch">${wBtn(r.p)}</div>
       </div>${ring(r.pct)}</div>
       <div class="ics">${chipsOf(r.p)}</div>
       ${warn?`<div class="meta">${warn}</div>`:''}
@@ -2824,7 +2888,7 @@ function results(){
       <ul class="good">${rs.good.slice(0,2).map(t=>`<li>${t}</li>`).join('')}</ul>
       ${rs.ojo?`<div class="ojo">Ojo: ${rs.ojo.charAt(0).toLowerCase()+rs.ojo.slice(1)}</div>`:''}
       ${i===0?`<div class="shr">${shareBtn(r.p)}</div>`:''}
-      <div class="cact">${wBtn(r.p)}<label class="cmp"><input type="checkbox" data-act="cmp" data-v="${r.p.id}" ${picked?'checked':''}>Comparar</label><button class="btn link" data-act="detail" data-v="${r.p.id}">Ver ficha ›</button></div>
+      <div class="cact"><label class="cmp"><input type="checkbox" data-act="cmp" data-v="${r.p.id}" ${picked?'checked':''}>Comparar</label><button class="btn link" data-act="detail" data-v="${r.p.id}">Ver ficha ›</button></div>
     </article>`;
   }).join('');
   const n=S.picks.length;
@@ -3065,6 +3129,7 @@ function detail(){
       <h1>${shortName(p.name)}</h1>
       <div class="dpr">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</div>${liveNote(p)}${pjHtml(p)}
       <div class="dst"><a href="${linkOf(p.offers[0],p)||p.url}" target="_blank" rel="noopener">${ss(p.store)} · ${dm(p.date)}</a></div>
+      <div class="dwatch">${wBtn(p)}${(()=>{const c=cambioW(p);return c&&!/^Mismo/.test(c.t)?`<span class="chip ${c.k}">${c.t} desde que lo guardaste</span>`:''})()}</div>
     </div>
     <div class="dbadge" style="--c:${col}" aria-label="${r.pct}% de compatibilidad contigo"><b>${r.pct}</b><span>% compatible</span></div>
   </section>
@@ -3074,7 +3139,6 @@ function detail(){
   <section class="dc"><h3>Lo bueno y lo malo</h3>
     <div class="pc"><div class="up"><h4>Lo bueno</h4><ul>${good.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>${bad.length?`<div class="down"><h4>Lo malo</h4><ul>${bad.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></section>
   <section class="dc"><h3>Puntajes</h3>${rows}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ${p.est?'Este modelo es estimado por su ficha técnica.':''}</p></section>
-  <div class="dwatch">${wBtn(p)}${(()=>{const c=cambioW(p);return c?`<span class="chip ${c.k}">${c.t} desde que lo guardaste</span>`:''})()}</div>
   ${offersHtml(p).replace('<details class="offers pr">','<details class="offers pr" open>')}
   ${reviewsHtml(p)}
   <details class="more"><summary>Especificaciones completas</summary>${specs}</details>
@@ -3131,7 +3195,7 @@ app.addEventListener('click',e=>{
     if(!d.bat||!d.cam||!d.rend){d.err='Califica batería, cámara y rendimiento con estrellas.';S.openRv[v]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
     putRv(v,{u:S.user.type==='guest'?'Invitado':S.user.name,bat:d.bat,cam:d.cam,rend:d.rend,txt:(d.txt||'').trim(),t:Date.now()});
     delete S.draft[v];S.openRv[v]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
-  if(act==='theme'){setTheme(isDark()?'light':'dark');render();return}
+  if(act==='theme'){setTheme(v||'auto');render();return}
   if(act==='menu'){S.menu=true;render();return}
   if(act==='menuclose'){if(el.classList&&el.classList.contains('sheetbg')&&e.target!==el)return;S.menu=false;render();return}
   if(act==='start'){S.ans=blank();S.fine=false;S.step=0;S.view='quiz';S.picks=[];render()}
