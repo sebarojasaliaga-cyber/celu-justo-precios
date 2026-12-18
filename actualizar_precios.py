@@ -544,6 +544,10 @@ TIENDAS_SOLOTODO = {
     223: "Samsung", 225: "Samsung (Mercado Libre)", 6365: "Apple", 8411: "Xiaomi",
     281: "Huawei", 3362: "Motorola",
 }
+# Nombre del precio "oferta" de cada tienda en SoloTodo: casi siempre es pagando con la tarjeta de la tienda.
+TARJETA = {"Falabella": "CMR Falabella", "Lider": "Tarjeta Lider BCI", "Tottus": "CMR Falabella", "Sodimac": "CMR Falabella",
+           "Paris": "Tarjeta Cencosud", "Ripley": "Tarjeta Ripley", "Hites": "Tarjeta Hites", "La Polar": "Tarjeta La Polar",
+           "ABC": "Tarjeta ABC"}
 NUEVO = "https://schema.org/NewCondition"
 PAUSA = 1.0  # segundos entre consultas, para no cargar el servidor de SoloTodo
 
@@ -667,8 +671,16 @@ def ofertas_solotodo(m, hoy):
                 if c:
                     colores.setdefault(c.lower(), c)
                 if tienda not in por_tienda or precio < por_tienda[tienda]["price"]:
-                    por_tienda[tienda] = {"store": tienda, "price": precio,
-                                          "url": e.get("external_url") or "", "date": hoy}
+                    o = {"store": tienda, "price": precio, "url": e.get("external_url") or "", "date": hoy}
+                    # Precio con la tarjeta de la tienda (o pagando por transferencia), si es más bajo que el normal
+                    try:
+                        oferta = int(round(float(reg.get("offer_price") or 0)))
+                    except (TypeError, ValueError):
+                        oferta = 0
+                    if oferta and oferta <= precio * 0.99 and oferta >= precio * 0.5:
+                        o["card"] = oferta
+                        o["cardName"] = TARJETA.get(tienda, "transferencia")
+                    por_tienda[tienda] = o
     ids = sorted(p["id"] for p in productos)
     return sorted(por_tienda.values(), key=lambda o: o["price"]), foto, ids, sorted(colores.values())
 
