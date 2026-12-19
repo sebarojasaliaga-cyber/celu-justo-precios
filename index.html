@@ -1109,6 +1109,21 @@ html body.azul .statusbg{background:transparent}
 .l3ph span:nth-child(1){left:-2%;top:6%}
 .l3ph span:nth-child(2){left:28%;top:0}
 .l3ph span:nth-child(3){left:58%;top:7%}
+
+/* v9.9: especificaciones comparadas lado a lado */
+.cmphead{display:grid;gap:10px;background:var(--surface);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.cmphead>div{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;min-width:0;line-height:1.2}
+.cdot{flex:none;width:9px;height:9px;border-radius:50%;display:inline-block}
+.cdot.c0{background:#fff;box-shadow:0 0 0 1.5px var(--muted)} .cdot.c1{background:#0A84FF} .cdot.c2{background:#F59E0B}
+:root:not([data-theme="dark"]) .cdot.c0{background:#1d1d1f;box-shadow:none}
+.cmpg{font-size:15px;font-weight:800;margin:18px 0 8px}
+.cmpbox{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.cmprow{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cmprow:last-child{border-bottom:0}
+.cmpl{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.03em}
+.cmpv{display:grid;gap:10px;align-items:start}
+.cmpv>div{font-size:14.5px;font-weight:600;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.cmpv>div.nd{color:var(--muted);font-weight:500}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -2404,7 +2419,7 @@ function fichaHtml(p){
     :'<p class="sub">Todavía sin reseñas: faltan los puntos a favor y en contra.</p>';
   const fs=(p.src||[]).concat((f&&f.fuentes)||[]).concat(GSM[p.id]?[{n:GSM[p.id].n||'GSMArena',u:GSM[p.id].u}]:[]).filter((x,i,a)=>a.findIndex(y=>y.u===x.u)===i);
   const fu=fs.length?'Fuentes: '+fs.map(x=>`<a href="${x.u}" target="_blank" rel="noopener">${x.n}</a>`).join(', ')+'. ':'';
-  return reviewsHtml(p)+`<details class="offers"><summary>Ficha y puntos clave</summary>${specBoard(p)}${pc}<p class="sub">${fu}<a href="https://www.antutu.com/web/ranking" target="_blank" rel="noopener">AnTuTu 12</a> y Geekbench 6 vienen de rankings y reseñas. Los datos pueden variar en la versión chilena.</p></details>`;
+  return reviewsHtml(p)+`<details class="offers"><summary>Ficha y puntos clave</summary>${specBoard(p)}${pc}</details>`;
 }
 function tablaFicha(picks){
   const ms=picks.map(r=>specMap(r.p)), n=picks.length, cols=`style="grid-template-columns:repeat(${n},minmax(0,1fr))"`;
@@ -2638,7 +2653,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='9.8';
+const VERSION='9.9';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3382,7 +3397,10 @@ function nosrc(t){
   const matchPill=r=>`<span class="pill" style="--p:${r.pct>=80?'#1FA34A':r.pct>=65?'#D97706':'#8A94A6'}">${r.pct}% compatible</span>`;
   const hero=`<div class="bigs" ${cols}>${picks.map((r,i)=>`<div class="hc">${r===best?'<span class="crown">★</span>':''}${thumb(r.p)}<b class="pp">${fmt(r.p.price)}</b>${matchPill(r)}</div>`).join('')}</div>`;
   const GR=[['Diseño y pantalla',['Pantalla','Peso','Grosor']],['Rendimiento',['Procesador','AnTuTu 12 (total)','Geekbench 6 (1 núcleo / varios)','Memoria']],['Cámara',['Cámaras traseras','Cámara frontal']],['Batería',['Batería','Carga rápida']],['Software y resistencia',['Sistema','Resistencia','Actualizaciones']]];
-  const specs=GR.map(([g,ks])=>{const rs=ks.filter(k=>sm.some(m=>m[k])).map(k=>`<div class="crow"><div class="cl">${k.replace(/ \(.*\)/,'')}</div><div class="cvals" ${cols}>${sm.map(m=>`<div>${m[k]||'<span class="sub">sin dato</span>'}</div>`).join('')}</div></div>`).join('');return rs?`<div class="grp">${g}</div>${rs}`:''}).join('');
+  const vacio=v=>!v||/^\s*sin dato\s*$/i.test(v);
+  const limpio=v=>String(v).replace(/^sin dato\s*\/\s*/i,'— / ').replace(/\s*\(cifra del fabricante\)/i,'');
+  const cabeza=`<div class="cmphead" ${cols}>${picks.map((r,i)=>`<div><i class="cdot c${i}"></i>${esc(shortName(r.p.name))}</div>`).join('')}</div>`;
+  const specs=cabeza+GR.map(([g,ks])=>{const rs=ks.filter(k=>sm.some(m=>!vacio(m[k]))).map(k=>`<div class="cmprow"><div class="cmpl">${k.replace(/ \(.*\)/,'')}</div><div class="cmpv" ${cols}>${sm.map((m,i)=>`<div class="${vacio(m[k])?'nd':''}">${vacio(m[k])?'—':limpio(m[k])}</div>`).join('')}</div></div>`).join('');return rs?`<div class="cmpg">${g}</div><div class="cmpbox">${rs}</div>`:''}).join('');
   return `${topbar('<button class="btn link" data-act="backresults">Volver</button>')}
     ${hero}
     ${head}
@@ -3504,7 +3522,6 @@ function detail(){
   ${offersHtml(p).replace('<details class="offers pr">','<details class="offers pr" open>')}
   ${reviewsHtml(p)}
   <details class="more"><summary>Especificaciones completas</summary>${specs}</details>
-  <p class="note">${fu}</p>
   <div class="dock"><div class="in"><span class="sub">${n<1?'Compáralo con otros':n+' en comparación'}</span>
   <button class="btn primary" data-act="detpick" data-v="${p.id}">${picked?'Quitar de comparar':'Agregar a comparar'}</button></div></div>`;
 }
