@@ -1276,6 +1276,13 @@ html.web .hsteps li p{margin:0;color:var(--muted);font-size:15px;line-height:1.4
 html.web .hfoot{grid-column:1/-1}
 html.web .lg3>.l3mid .l3ph.art{margin-left:-20px!important}
 }
+
+.card .meta.e,.card .why.e,.card .ojo.e,.dshare{display:none}
+@media (min-width:1024px){
+html.web body[data-view=results] .card .meta.e,html.web body[data-view=results] .card .why.e,html.web body[data-view=results] .card .ojo.e{display:block;margin:0;padding:0;border:0!important}
+html.web body[data-view=results] .card .shr{display:none}
+html.web body[data-view=results] .card .dshare{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#25D366;background:color-mix(in srgb,#25D366 14%,transparent);margin-left:auto;margin-right:10px}
+}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1757,7 +1764,7 @@ const PHONES=[
  {id:'g17',name:'Motorola Moto G17',year:2026,price:119990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares',date:'2026-12-16',size:6.72,ip:'IP64',upd:2,bat:8.2,rend:2.8,cam:3.8,pan:5.0,spec:'ficha',parcial:true,
    src:[{n:'Notebookcheck',u:'https://www.notebookcheck.net/Motorola-Moto-G17.1306243.0.html'},{n:'Expert Reviews',u:'https://www.expertreviews.co.uk/technology/phones/motorola-moto-g17-review'}],
    notes:{bat:'Notebookcheck: batería excelente, lo mejor del equipo.',rendt:'Estimado: MediaTek Helio G81 Extreme.',cam:'Estimado: 50 MP. Sin reseña de calidad de foto todavía.',pan:'Expert Reviews: solo 60 Hz y colores poco fieles.',act:'Notebookcheck: Motorola no promete actualizaciones de Android.'}},
- {id:'x18pm',name:'Xiaomi 18 Pro Max',year:2026,price:1649990,store:'Xiaomi',url:'https://www.mi.com/cl/xiaomi-18-pro-max/',date:'2026-12-18',size:6.9,ip:'IP68',upd:4,bat:8.6,rend:9.8,cam:9.3,pan:9.4,spec:'ficha',parcial:true,
+ {id:'x18pm',name:'Xiaomi 18 Pro Max',year:2026,price:1649990,store:'Xiaomi',url:'https://www.mi.com/cl/xiaomi-18-pro-max/',date:'2026-12-18',size:6.9,ip:'IP68',upd:4,bat:9.2,rend:9.8,cam:9.5,pan:9.4,spec:'ficha',parcial:true,
    src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/xiaomi-18-pro-max-review_id8085'},{n:'Android Headlines',u:'https://www.androidheadlines.com/?p=1323949'},{n:'Xiaomi',u:'https://www.mi.com/global/product/xiaomi-18-pro-max/specs/'}],
    notes:{bat:'La versión global trae 7.050 mAh (en China, 8.500). Android Headlines dice que en batería el OPPO Find X10 Pro Max le gana.',rendt:'Snapdragon 8 Elite Extreme Gen 6, el primer chip de celular que llega a 5 GHz: de lo más rápido que existe.',cam:'Dos cámaras Leica de 200 MP (principal y teleobjetivo) + gran angular de 50 MP. La pantalla trasera sirve de visor para selfies con la cámara principal.',pan:'6,9" LTPO de 1 a 120 Hz, hasta 4.000 nits, con modo de privacidad. Además tiene una pantalla pequeña atrás.',act:'4 años de actualizaciones de Android, menos que Samsung o Google.'}},
  {id:'x18p',name:'Xiaomi 18 Pro',year:2026,price:1449990,store:'Xiaomi',url:'https://www.mi.com/cl/xiaomi-18-pro/',date:'2026-12-18',size:6.4,ip:'IP68',upd:4,bat:9.2,rend:9.6,cam:9.2,pan:9.2,spec:'ficha',parcial:true,
@@ -2982,7 +2989,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.15';
+const VERSION='10.16';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3586,14 +3593,14 @@ function results(){
         <div class="hwatch">${wBtn(r.p)}</div>
       </div>${ring(r.pct)}</div>
       <div class="ics">${chipsOf(r.p)}</div>
-      ${warn?`<div class="meta">${warn}</div>`:''}
-      ${(()=>{const t=porQue(shown,i,w);return t?`<p class="why${i===0?' top':''}"><b>${i===0?'Por qué te lo recomendamos':'Por qué no es el primero'}</b>${t}</p>`:''})()}
+      ${warn?`<div class="meta">${warn}</div>`:'<div class="meta e"></div>'}
+      ${(()=>{const t=porQue(shown,i,w);return t?`<p class="why${i===0?' top':''}"><b>${i===0?'Por qué te lo recomendamos':'Por qué no es el primero'}</b>${t}</p>`:'<p class="why e"></p>'})()}
       ${offersHtml(r.p)}
       ${fichaHtml(r.p)}
       <ul class="good">${rs.good.slice(0,2).map(t=>`<li>${t}</li>`).join('')}</ul>
-      ${rs.ojo?`<div class="ojo">Ojo: ${rs.ojo.charAt(0).toLowerCase()+rs.ojo.slice(1)}</div>`:''}
+      ${rs.ojo?`<div class="ojo">Ojo: ${rs.ojo.charAt(0).toLowerCase()+rs.ojo.slice(1)}</div>`:'<div class="ojo e"></div>'}
       ${i===0?`<div class="shr">${shareBtn(r.p)}</div>`:''}
-      <div class="cact"><label class="cmp"><input type="checkbox" data-act="cmp" data-v="${r.p.id}" ${picked?'checked':''}>Comparar</label><button class="btn link" data-act="detail" data-v="${r.p.id}">Ver ficha ›</button></div>
+      <div class="cact"><label class="cmp"><input type="checkbox" data-act="cmp" data-v="${r.p.id}" ${picked?'checked':''}>Comparar</label>${i===0?`<a class="dshare" href="${shareHref(r.p)}" target="_blank" rel="noopener" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.9 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>`:''}<button class="btn link" data-act="detail" data-v="${r.p.id}">Ver ficha ›</button></div>
     </article>`;
   }).join('');
   const n=S.picks.length;
@@ -3833,7 +3840,7 @@ const L3CHK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke=
 /* Escritorio: en cada fila de tarjetas iguala la altura de cada bloque para que todo quede alineado */
 function eqCards(){
   const cs=[...document.querySelectorAll('.cards>.card')];if(!cs.length)return;
-  const K=['.hd','.ics','.meta','.why'];
+  const K=['.hd','.ics','.meta','.why','details.pr','details.rv','details.offers:not(.pr):not(.rv)','.good','.ojo'];
   cs.forEach(c=>K.forEach(k=>{const e=c.querySelector(':scope>'+k);if(e)e.style.minHeight=''}));
   if(!(document.documentElement.classList.contains('web')&&innerWidth>=1024))return;
   const rows={};cs.forEach(c=>{const t=Math.round(c.offsetTop);(rows[t]=rows[t]||[]).push(c)});
