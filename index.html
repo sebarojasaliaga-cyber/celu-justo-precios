@@ -1227,6 +1227,7 @@ html.web body[data-view=results] .cards{display:grid;grid-template-columns:repea
 html.web body[data-view=results] .cards{align-items:stretch!important}
 html.web body[data-view=results] .cards .card{margin:0;display:flex;flex-direction:column}
 html.web body[data-view=results] .cards .card>.cact{margin-top:auto}
+html.web body[data-view=results] .cards .card>.ics{align-content:flex-start;align-items:flex-start}
 
 /* Ficha: foto y precio fijos a la izquierda, detalles a la derecha */
 html.web body[data-view=detail] .wrap{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:36px;align-items:start}
@@ -1282,6 +1283,11 @@ html.web .lg3>.l3mid .l3ph.art{margin-left:-20px!important}
 html.web body[data-view=results] .card .meta.e,html.web body[data-view=results] .card .why.e,html.web body[data-view=results] .card .ojo.e{display:block;margin:0;padding:0;border:0!important}
 html.web body[data-view=results] .card .shr{display:none}
 html.web body[data-view=results] .card .dshare{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#25D366;background:color-mix(in srgb,#25D366 14%,transparent);margin-left:auto;margin-right:10px}
+}
+
+@media (min-width:1024px){
+html.web .sheetbg{align-items:flex-start;justify-content:flex-end;background:rgba(0,0,0,.35);padding:84px max(40px,calc((100vw - 1240px)/2 + 40px)) 24px}
+html.web .sheet{max-width:420px;border-radius:22px!important;max-height:calc(100vh - 110px);overflow:auto;box-shadow:0 24px 60px -12px rgba(0,0,0,.45);padding:18px 22px 22px}
 }
 </style>
 
@@ -2989,7 +2995,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.16';
+const VERSION='10.17';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
