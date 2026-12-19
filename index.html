@@ -2449,7 +2449,7 @@ FICHAS.hp80p={peso:'219 g',pan:'6,8" LTPO OLED 120 Hz, 3.000 nits',chip:'Kirin 9
 GSM.hm80p={u:'https://www.gsmarena.com/huawei_mate_80_pro_5g-14311.php',n:'GSMArena',peso:'219 g',grosor:'7,95 mm',mem:'12 o 16 GB RAM · 256 GB a 1 TB',cam:'50 + 48 + 40 MP',sel:'13 MP',os:'HarmonyOS 6'};
 GSM.hp80p={u:'https://m.gsmarena.com/huawei_pura_80_pro_5g-13946.php',n:'GSMArena',peso:'219 g',grosor:'8,3 mm',mem:'12 GB RAM · 512 GB',cam:'50 + 48 + 40 MP',sel:'13 MP',os:'HarmonyOS 5'};
 /* v10.11: tanda 1 de fichas completadas (NanoReview, dic 2026). AnTuTu de esta tanda es versión 11. */
-const ANTUTU11={};
+const ANTUTU11={},ANTUTU10={};
 (function(){const NR='https://nanoreview.net/en/phone/',add=(id,a,gb,x,slug)=>{if(a)ANTUTU11[id]=a;const g=GSM[id]||(GSM[id]={u:NR+slug,n:'NanoReview'});if(gb&&!g.gb)g.gb=gb;Object.keys(x).forEach(k=>{if(!g[k])g[k]=x[k]})};
 add('a27',849080,"1.002 / 2.993",{},'samsung-galaxy-a27-5g');
 add('s26fe',2289696,"2.217 / 7.699",{},'samsung-galaxy-s26-fe');
@@ -2562,13 +2562,34 @@ add('or13f',0,null,{"peso": "192 g", "grosor": "7,76 mm", "cam": "50 + 8 + 2 MP"
 add('rz50',773565,"1.044 / 2.900",{"peso": "188 g", "grosor": "7,25 mm", "cam": "50 + 13 MP"},'motorola-razr-2024');
 add('p11p',1933536,"2.888 / 7.641",{},'google-pixel-11-pro-xl');
 })();
+/* v10.13: tanda 3 de fichas (Kimovil, dic 2026; AnTuTu con su versión) */
+(function(){const KM='https://www.kimovil.com/en/where-to-buy-',add=(id,a,v,x,slug)=>{if(a&&!ANTUTU[id]&&!ANTUTU11[id]){if(v===11)ANTUTU11[id]=a;else ANTUTU10[id]=a}const g=GSM[id]||(GSM[id]={u:KM+slug,n:'Kimovil'});Object.keys(x).forEach(k=>{if(!g[k])g[k]=x[k]})};
+add('vy19s',222000,10,{"peso": "198 g", "grosor": "8,1 mm", "cam": "50 MP + auxiliar", "sel": "5 MP"},'vivo-y19s');
+add('vy04',252597,10,{"peso": "199 g", "grosor": "8,2 mm", "cam": "13 MP + auxiliar", "sel": "5 MP"},'vivo-y04');
+add('hx5cp',245076,10,{"peso": "186 g", "grosor": "7,9 mm", "cam": "50 MP + auxiliar", "sel": "5 MP"},'honor-x5c-plus');
+add('hx6d',409464,10,{"peso": "186 g", "grosor": "7,9 mm", "cam": "50 MP + auxiliar", "sel": "5 MP"},'honor-x6d-5g');
+add('hx7ep',570353,11,{"peso": "216 g", "grosor": "8,3 mm", "cam": "50 + 2 MP", "sel": "5 MP"},'honor-x7e-plus');
+add('e15',250000,10,{"peso": "189 g", "grosor": "8,2 mm", "cam": "32 + 2 MP", "sel": "8 MP"},'motorola-moto-e15');
+add('e14',220000,10,{"peso": "179 g", "grosor": "8 mm", "cam": "13 MP", "sel": "5 MP"},'motorola-moto-e14');
+add('rma7',308681,10,{"peso": "193 g", "grosor": "8,3 mm", "cam": "13 MP", "sel": "8 MP"},'xiaomi-redmi-a7');
+add('ra3x',239000,10,{"peso": "199 g", "grosor": "8,3 mm", "cam": "8 MP + auxiliar", "sel": "5 MP"},'xiaomi-redmi-a3x');
+add('tpc2',810000,11,{"peso": "195 g", "grosor": "7,4 mm", "cam": "50 MP + auxiliar", "sel": "13 MP"},'tecno-pova-curve-2');
+add('zv80m',308681,10,{"peso": "191 g", "grosor": "8,3 mm", "cam": "50 + 2 + 2 MP", "sel": "16 MP"},'zte-blade-v80-max');
+add('oa5',405000,10,{"cam": "50 + 2 MP", "sel": "8 MP"},'oppo-a5-5g');
+add('oa6x',409000,10,{"peso": "212 g", "grosor": "8,6 mm", "cam": "50 + 2 MP", "sel": "5 MP"},'oppo-a6x-5g');
+add('ih60i',445000,10,{},'infinix-hot-60i-5g');
+add('rzf',3083181,11,{"peso": "249 g", "grosor": "10,1 mm", "cam": "50 + 50 + 50 MP", "sel": "32 MP"},'motorola-razr-fold');
+add('vv50l',409000,10,{"peso": "196 g", "grosor": "7,8 mm", "cam": "50 + 8 MP", "sel": "32 MP"},'vivo-v50-lite-5g');
+add('oa6p',529000,11,{"peso": "185 g", "grosor": "8 mm", "cam": "50 + 2 MP", "sel": "16 MP"},'oppo-a6-pro');
+add('ts50',235000,10,{"peso": "210 g", "grosor": "8,2 mm", "cam": "50 MP + auxiliar", "sel": "8 MP"},'tecno-spark-50-4g');
+})();
 const SPECK=['Pantalla','Peso','Grosor','Procesador','AnTuTu (total)','Geekbench 6 (1 núcleo / varios)','Memoria','Cámaras traseras','Cámara frontal','Batería','Carga rápida','Sistema','Resistencia','Actualizaciones'];
-const AT=p=>ANTUTU[p.id]?{v:ANTUTU[p.id],n:12}:ANTUTU11[p.id]?{v:ANTUTU11[p.id],n:11}:null;
+const AT=p=>ANTUTU[p.id]?{v:ANTUTU[p.id],n:12}:ANTUTU11[p.id]?{v:ANTUTU11[p.id],n:11}:ANTUTU10[p.id]?{v:ANTUTU10[p.id],n:10}:null;
 const GBof=(f,g)=>(f.gb&&/\d/.test(f.gb))?f.gb:(g.gb||null);
 function specMap(p){
   const f=FICHAS[p.id]||{}, g=GSM[p.id]||{};
   return {'Pantalla':f.pan||g.pan||(p.size.toString().replace('.',',')+'"'),'Peso':f.peso||g.peso,'Grosor':g.grosor,'Procesador':f.chip||g.chip,
-    'AnTuTu (total)':AT(p)?dots(AT(p).v)+(AT(p).n===11?' (v11)':''):null,
+    'AnTuTu (total)':AT(p)?dots(AT(p).v)+(AT(p).n<12?' (v'+AT(p).n+')':''):null,
     'Geekbench 6 (1 núcleo / varios)':GBof(f,g),'Memoria':g.mem,'Cámaras traseras':g.cam,'Cámara frontal':g.sel,
     'Batería':f.bat||g.bat,'Carga rápida':f.carga||g.carga,'Sistema':g.os,'Resistencia':p.ip,'Actualizaciones':'hasta '+(p.year+p.upd)};
 }
@@ -2863,7 +2884,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.12';
+const VERSION='10.13';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3568,7 +3589,7 @@ function compare(){
   }).join('');
   const keyBars=[
     barBlock('Precio (menos es mejor)',picks.map(r=>r.p.price),fmt,'min'),
-    (()=>{const a=picks.map(r=>AT(r.p)),v11=a.every(x=>x&&x.n===11);return barBlock('AnTuTu '+(v11?'11':'12')+': fuerza bruta del procesador',a.map(x=>x&&(v11||x.n===12)?x.v:null),dots,'max')})(),
+    (()=>{const a=picks.map(r=>AT(r.p)),n=a.every(x=>x&&x.n===a[0].n)?a[0].n:12;return barBlock('AnTuTu '+n+': fuerza bruta del procesador',a.map(x=>x&&x.n===n?x.v:null),dots,'max')})(),
     barBlock('Batería (mAh)',sm.map(m=>numOf(m['Batería'],/(\d[\d.]*)\s*mAh/)),dots,'max','Los mAh no lo dicen todo: ver las horas reales en el detalle de batería.'),
     barBlock('Peso (menos es mejor)',sm.map(m=>numOf(m['Peso'],/(\d[\d.,]*)\s*g\b/)),v=>String(v).replace('.',',')+' g','min'),
     barBlock('Tamaño de pantalla',picks.map(r=>r.p.size),v=>String(v).replace('.',',')+'"',null)
