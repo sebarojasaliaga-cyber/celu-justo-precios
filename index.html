@@ -1289,6 +1289,40 @@ html.web body[data-view=results] .card .dshare{display:inline-grid;place-items:c
 html.web .sheetbg{align-items:flex-start;justify-content:flex-end;background:rgba(0,0,0,.35);padding:84px max(40px,calc((100vw - 1240px)/2 + 40px)) 24px}
 html.web .sheet{max-width:420px;border-radius:22px!important;max-height:calc(100vh - 110px);overflow:auto;box-shadow:0 24px 60px -12px rgba(0,0,0,.45);padding:18px 22px 22px}
 }
+
+.dhero{display:none}
+@media (min-width:1024px){
+html.web body[data-view=intro] .home .hti,html.web body[data-view=intro] .home .hcta{display:none!important}
+html.web body[data-view=intro] .home{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+html.web .dhero{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:24px;position:relative;overflow:hidden;border-radius:36px;padding:56px 56px 52px;color:#fff;
+  background:#070B1F;background-image:radial-gradient(70% 90% at 78% 40%,rgba(47,107,255,.55) 0%,rgba(47,107,255,0) 60%),radial-gradient(60% 80% at 100% 100%,rgba(139,107,255,.45) 0%,rgba(139,107,255,0) 60%),radial-gradient(50% 60% at 0% 0%,rgba(10,132,255,.25) 0%,rgba(10,132,255,0) 70%);
+  box-shadow:0 30px 80px -30px rgba(47,107,255,.55);border:1px solid rgba(255,255,255,.08)}
+html.web .dhero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000 60%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+html.web .dhx{position:relative;z-index:1}
+html.web .dkick{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13.5px;font-weight:600;color:rgba(235,240,255,.9)}
+html.web .dkick i{width:8px;height:8px;border-radius:50%;background:#34C759;box-shadow:0 0 0 4px rgba(52,199,89,.2)}
+html.web .dhero h1{font-size:clamp(48px,5vw,76px);line-height:.98;letter-spacing:-.05em;font-weight:800;margin:22px 0 18px;color:#fff}
+html.web .dhero h1 em{font-style:normal;background:linear-gradient(90deg,#4FA8FF,#8B6BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.web .dhero p{font-size:18px;line-height:1.5;color:rgba(235,240,255,.72);max-width:44ch;margin:0 0 30px}
+html.web .dbtns{display:flex;gap:12px;flex-wrap:wrap}
+html.web .dgo,html.web .dsec{font:inherit;font-size:16px;font-weight:700;border-radius:999px;padding:15px 26px;cursor:pointer;min-height:0;border:0;transition:transform .15s,box-shadow .15s}
+html.web .dgo{background:#fff;color:#0B1230;box-shadow:0 14px 30px -10px rgba(79,168,255,.7)}
+html.web .dgo i{font-style:normal;margin-left:6px}
+html.web .dgo:hover,html.web .dsec:hover{transform:translateY(-2px)}
+html.web .dsec{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
+html.web .dstats{list-style:none;margin:40px 0 0;padding:26px 0 0;display:flex;gap:44px;border-top:1px solid rgba(255,255,255,.1)}
+html.web .dstats b{display:block;font-size:28px;letter-spacing:-.03em;font-weight:800}
+html.web .dstats span{font-size:13.5px;color:rgba(235,240,255,.6)}
+html.web .dart{position:relative;z-index:1;height:420px;display:flex;align-items:center;justify-content:center}
+html.web .dart svg{width:100%;max-width:520px;height:100%;overflow:visible}
+/* fila de accesos */
+html.web body[data-view=intro] .home .ocard{grid-column:auto;grid-row:auto;min-height:210px}
+html.web body[data-view=intro] .home .hgrid{display:contents}
+html.web body[data-view=intro] .home .hgrid .htile{grid-column:auto;min-height:210px}
+html.web body[data-view=intro] .home .ocard:has(+ .hgrid.uno){grid-column:span 2}
+html.web body[data-view=intro] .home .hsec{grid-column:1/-1}
+html.web .hsteps{margin-top:24px}
+}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -2995,7 +3029,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.17';
+const VERSION='10.18';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3488,7 +3522,18 @@ function intro(){
         <span class="hn"><b>${esc(shortName(p.name))}</b><small>Guardado a ${fmt(w[id].price)}</small></span>
         <span class="hr"><b>${fmt(p.price)}</b>${ok?`<em class="${c.k}">${c.k==='plain'?'Sin cambios':c.t}</em>`:'<em class="warn">Sin stock</em>'}</span></button>`}).join('')}</div>
   </section>`:'';
+  const nDisp=PHONES.filter(disponible).length;
   return `${topbar()}<div class="home">
+    <section class="dhero">
+      <div class="dhx">
+        <span class="dkick"><i></i>Precios de hoy en ${nTiendas()} tiendas chilenas</span>
+        <h1>El celular <em>justo</em><br>para ti</h1>
+        <p>Responde ${QUESTIONS.length} preguntas y te decimos cuál comprar, con reseñas reales y el mejor precio de Chile.</p>
+        <div class="dbtns"><button class="dgo" data-act="start">Encontrar mi celular <i aria-hidden="true">→</i></button><button class="dsec" data-act="catalog">Ver los ${nDisp} modelos</button></div>
+        <ul class="dstats"><li><b>${PHONES.length}</b><span>modelos comparados</span></li><li><b>${nTiendas()}</b><span>tiendas revisadas</span></li><li><b>Cada 3 h</b><span>se actualizan los precios</span></li></ul>
+      </div>
+      <div class="dart" aria-hidden="true">${L3ART}</div>
+    </section>
     <h1 class="hti">Encuentra el celular justo para ti</h1>
     <section class="hcta">
       <div class="hctx">
