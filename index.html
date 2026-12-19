@@ -2979,7 +2979,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.14';
+const VERSION='10.15';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3317,7 +3317,8 @@ const IMG_SKIP=new Set(['rn14p','rn17p','x8p','fx10','x500','x17']);
 /* Fotos dentro de la app: al compilar el APK se copian a www/img/<id>.webp y esta lista dice cuáles van y de qué versión.
    Así se ven sin internet. Si en internet hay una versión más nueva, se usa esa (y si falla, la de adentro). */
 const LOCAL_IMG=/*LOCAL_IMG*/{"a26":"3","ef60":"3","rn14p":"3","rn17p":"7","x7p":"3","s25fe":"3","x8p":"5","a57":"3","s25u":"4","s26u":"3","x17u":"3","x17":"3","p11p":"3","fold8":"3","fx10":"3","x500":"3","i17pm":"3","i17p":"3","i17":"3","iair":"4","i16":"3","i16e":"3","i17e":"5","i15":"6","s26p":"3","s26":"3","s25":"3","s24fe":"6","a36":"3","a17":"3","e70":"3","g86p":"3","g56":"3","e60":"6","e50p":"6","e50":"3","g86":"3","g35":"4","g06":"4","a07":"4","i18pm":"3","i18p":"3","s26fe":"3","a37":"3","x17tp":"3","x17t":"3","x15tp":"3","x15t":"3","rn15pp":"3","rn15p":"3","rn15":"4","r15":"6","pm8p":"4","pm8":"6","hx6b":"6","za76":"3","nair":"3","nf2":"6","nn5":"3","ih60i":"6","a27":"3","a17l":"4","a07l":"4","s23u":"6","s22u":"6","zfl7fe":"3","zf7":"3","idu":"3","hm80p":"3","hp80p":"3","ef70":"4","rma7":"4","zfl8":"4","hpu80":"3","g37":"0","h4s":"5","h4l":"5","h400":"5","h600":"5","h600p":"5","hm7p":"5","np3":"5","np3ap":"5","np3a":"5","np3al":"5","a16l":"6","a16":"5","a06":"5","a08":"5","a55":"5","s24u":"7","s24p":"6","zf8u":"0","i16pm":"5","pc85":"0","pc81p":"6","r15c":"5","r14c":"5","r17c":"0","r17":"5","r17l":"5","ra3x":"6","ra7p":"5","rn14":"5","rn14pp":"5","rn17":"5","rn17pm":"0","pf8p":"5","pf8u":"5","px8pm":"5","pf9p":"5","pf9u":"5","x14t":"5","x15":"0","x15u":"5","gmax":"8","g17":"8","msig":"8","rzf":"5","rz70u":"5","rz50":"5","e50f":"8","e15":"8","e14":"5","g04":"5","hx8c":"5","hx8b":"5","hx7c":"5","hx7e":"5","hx7ep":"0","hx6d":"5","hx5c":"5","hx5cp":"5","hm8l":"5","hm7l":"5","h600el":"0","h600s":"7","h600e":"5","or13f":"5","or14f":"5","oa5":"5","oa6p":"5","oa6x":"5","vy04":"5","vy19s":"5","vv50":"5","vv50l":"5","vv70":"5","vv70fe":"5","vv80l":"5","hn13":"5","hn14p":"5","hn15m":"5","ts50":"5","tc50u":"5","tpc2":"5","ih60pp":"5","in50s":"5","is10":"5","zv80m":"5","nn3gt":"5","x18p":"8","x18pm":"8","ms27":"8"};
-PHONES.forEach(p=>{if(LOCAL_IMG[p.id]!==undefined){p.imgLoc='img/'+p.id+'.webp';if(!p.img)p.img=p.imgLoc}});
+/* En la web (GitHub Pages) las fotos están como .png; dentro del APK se copian como .webp */
+PHONES.forEach(p=>{if(LOCAL_IMG[p.id]!==undefined){p.imgLoc='img/'+p.id+(IS_APP?'.webp':'.png');if(!p.img)p.img=p.imgLoc}});
 const resolveImg=u=>{try{return new URL(u,PRICES_URL||location.href).href}catch(e){return u}};
 function applyPrices(data){
   if(!data||typeof data!=='object'||!data.phones)return false;
