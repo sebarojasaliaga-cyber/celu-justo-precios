@@ -1028,6 +1028,32 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .lmrow .btn.link{font-size:14px;text-decoration:none;font-weight:600;padding:4px 2px}
 .lok{margin:0;font-size:13px;color:#1f9d55;line-height:1.4}
 :root[data-theme="dark"] .lok{color:#4ade80}
+
+/* v9.6: bienvenida, aviso de cuenta, estrellas y switch azul */
+.wlc{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);opacity:0;transition:opacity .35s ease}
+.wlc.on{opacity:1}.wlc.out{opacity:0;transition:opacity .6s ease}
+.wlcin{text-align:center;transform:translateY(12px) scale(.96);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.wlc.on .wlcin{transform:none}
+.wlcok{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0A84FF,#6B3BFF);box-shadow:0 16px 34px -14px rgba(60,80,255,.7)}
+.wlcok svg{width:52px;height:52px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wlcok circle{stroke:rgba(255,255,255,.35);stroke-width:2}
+.wlcok path{stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .55s .25s ease}
+.wlc.on .wlcok path{stroke-dashoffset:0}
+.wlc h2{margin:0 0 6px;font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--fg)}
+.wlc p{margin:0;color:var(--muted);font-size:15px;padding:0 30px}
+#app.entrar{animation:cjEntrar .6s ease both}
+@keyframes cjEntrar{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lg2 .lgbrand{position:relative}
+.lgx{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:16px;cursor:pointer;min-height:0}
+.lgmsg{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:16px;background:var(--accent-soft);color:var(--fg);font-size:14px;line-height:1.4}
+.lgmsg svg{flex:none;color:var(--accent);margin-top:1px}
+.rv .stars button{color:color-mix(in srgb,var(--muted) 45%,transparent)!important}
+.rv .stars button.on{color:#f5a300!important}
+:root[data-theme="dark"] .rv .stars button{color:rgba(255,255,255,.28)!important}
+:root[data-theme="dark"] .rv .stars button.on{color:#ffc233!important}
+.sw.on{background:var(--accent)!important}
+.rv>div:not(.avg){padding:0 14px 6px}
+.rv>p.sub{padding:0 14px}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -2557,7 +2583,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='9.5';
+const VERSION='9.6';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3028,7 +3054,7 @@ function ofertaCard(){
   </button>`;
 }
 function intro(){
-  const w=getW(), ids=Object.keys(w).filter(id=>PHONES.some(p=>p.id===id));
+  const w=esCuenta(S.user)?getW():{}, ids=Object.keys(w).filter(id=>PHONES.some(p=>p.id===id));
   const muestra=S.verW?ids:ids.slice(0,3);
   const fotos=['s26u','i17p','zfl8'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
   const seg=ids.length?`<section class="hsec">
@@ -3318,18 +3344,34 @@ let _last=null;
 
 /* Bienvenida: marca, tres razones para confiar y los botones abajo, al alcance del pulgar. */
 const nTiendas=()=>new Set(PHONES.flatMap(p=>(p.offers||[]).map(o=>o.store.replace(/\s*\(.*\)/,'')))).size;
+/* Bienvenida al entrar con cuenta: un momento con saludo y luego el inicio, con desvanecido. */
+function bienvenida(u){
+  const n=String(u&&u.name||'').split(' ')[0];
+  const d=document.createElement('div');d.className='wlc';
+  d.innerHTML=`<div class="wlcin"><div class="wlcok"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-16"/></svg></div><h2>¡Hola${n?', '+esc(n):''}!</h2><p>${S.pendW?'Listo, ya sigues ese celular.':'Tus celulares seguidos quedan guardados en tu cuenta.'}</p></div>`;
+  document.body.appendChild(d);
+  requestAnimationFrame(()=>d.classList.add('on'));
+  setTimeout(()=>{d.classList.add('out');document.getElementById('app').classList.add('entrar');setTimeout(()=>{d.remove();document.getElementById('app').classList.remove('entrar')},700)},1500);
+}
+function trasEntrar(u){
+  setUser(u);S.loginMsg='';
+  if(S.pendW){const o=getW();if(!o[S.pendW]){toggleW(S.pendW)}}
+  bienvenida(u);
+  setTimeout(()=>{S.pendW=null;S.view=S.after||'intro';S.after='intro';render();try{window.scrollTo(0,0)}catch(x){}nubeSync()},1450);
+}
 function loginView(){
   const ok=googleListo(), fotos=['s26u','i17p','zfl8'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
   return `<div class="lg2">
     <div class="lgtop">
-      <div class="lgbrand">${LOGO}<span class="bw">Celu<em>Justo</em></span></div>
+      <div class="lgbrand">${LOGO}<span class="bw">Celu<em>Justo</em></span>${S.after&&S.after!=='intro'||S.loginMsg?'<button class="lgx" data-act="loginback" aria-label="Volver">✕</button>':''}</div>
+      ${S.loginMsg?`<div class="lgmsg">${BELL}<span>${esc(S.loginMsg)}</span></div>`:''}
       <div class="lgph" aria-hidden="true">${fotos.map(p=>`<span>${thumbIn(p)}</span>`).join('')}</div>
       <h1>Encuentra el celular justo para ti</h1>
       <p class="lgl">${PHONES.length} modelos con reseñas reales y precios de hoy en tiendas chilenas.</p>
       <ul class="lgpts">
         <li>${ICO_STAR}<span><b>Recomendación a tu medida</b> en ${QUESTIONS.length} preguntas</span></li>
         <li>${BELL}<span><b>Te avisamos si baja</b> el precio del que te gusta</span></li>
-        <li>${ICO_CARD}<span><b>Precio con tarjeta</b> de cada tienda</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg><span><b>Ofertas de verdad:</b> comparamos con el precio del último mes</span></li>
       </ul>
     </div>
     <div class="lgbot">
@@ -3344,7 +3386,7 @@ function loginView(){
         ${S.lok?`<p class="lok">${esc(S.lok)}</p>`:''}
       </div>`:`<button class="lgo" data-act="mailopen"${ok?'':' disabled'}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>Entrar con correo</span></button>`}
       <button class="lgi" data-act="guest">Entrar sin cuenta</button>
-      <p class="lnote">Con tu cuenta, los celulares que sigues se guardan y los ves en cualquier teléfono.</p>
+      <p class="lnote">Sin cuenta puedes buscar y comparar. Para seguir precios y recibir avisos necesitas iniciar sesión.</p>
     </div>
   </div>`;
 }
@@ -3439,6 +3481,7 @@ app.addEventListener('click',e=>{
   if(!el)return;
   const act=el.dataset.act, v=el.dataset.v;
   if(act==='cmp')return;
+  if(act==='watch'&&!esCuenta(S.user)){S.pendW=v;S.loginMsg='Para seguir precios y recibir avisos cuando bajen, inicia sesión. Así no pierdes tus celulares si cambias de teléfono.';S.menu=false;S.lmail=false;S.after=S.view;S.view='login';render();try{window.scrollTo(0,0)}catch(x){}return}
   if(act==='watch'){toggleW(v);const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='fopen'){e.preventDefault();S.fopen=!S.fopen;const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='fbrand'||act==='fg5'||act==='fcl'||act==='fclear'){
@@ -3452,6 +3495,7 @@ app.addEventListener('click',e=>{
   if(act==='detail'){if(e.target.closest('a'))return;if(S.view==='results'||S.view==='catalog'||S.view==='ofertas')S.from=S.view;S.det=v;S.view='detail';render();const pp=PHONES.find(x=>x.id===v);if(pp){livePrice(pp);render()}return}
   if(act==='detpick'){const i=S.picks.indexOf(v);if(i>=0)S.picks.splice(i,1);else if(S.picks.length<3)S.picks.push(v);else{S.picks.shift();S.picks.push(v)}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(act==='loginback'){S.pendW=null;S.loginMsg='';S.lmail=false;S.lerr='';S.view=S.user?(S.after||'intro'):'intro';if(!S.user)setUser({type:'guest',name:'Invitado'});S.after='intro';render();return}
   if(act==='mailopen'){S.lmail=true;S.lerr='';S.lok='';render();setTimeout(()=>{const e=document.getElementById('lmail');if(e)e.focus()},50);return}
   if(act==='mailmodo'){S.lmailv=(document.getElementById('lmail')||{}).value||'';S.lcrear=!S.lcrear;S.lerr='';S.lok='';render();return}
   if(act==='mailreset'){const m=((document.getElementById('lmail')||{}).value||'').trim();S.lmailv=m;S.lok='';
@@ -3463,16 +3507,16 @@ app.addEventListener('click',e=>{
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){S.lerr='Ese correo no parece válido. Revísalo.';render();return}
     if(pw.length<6){S.lerr='La contraseña debe tener al menos 6 caracteres.';render();return}
     S.lbusy=true;S.lerr='';render();
-    correoEntrar(m,pw,!!S.lcrear).then(u=>{S.lbusy=false;S.lmail=false;S.lcrear=false;setUser(u);S.view=S.after||'intro';S.after='intro';render();nubeSync()})
+    correoEntrar(m,pw,!!S.lcrear).then(u=>{S.lbusy=false;S.lmail=false;S.lcrear=false;trasEntrar(u)})
       .catch(e=>{S.lbusy=false;S.lerr=errCorreo(e);render()});return}
   if(act==='google'){if(S.lbusy)return;S.lbusy=true;S.lerr='';render();
-    googleLogin().then(u=>{S.lbusy=false;setUser(u);S.view=S.after||'intro';S.after='intro';render();nubeSync()})
+    googleLogin().then(u=>{S.lbusy=false;trasEntrar(u)})
       .catch(e=>{S.lbusy=false;const m=String(e&&(e.message||e.code)||'');S.lerr=/cancel|closed|12501|popup-closed/i.test(m)?'':'No se pudo iniciar sesión con Google. Revisa tu conexión e inténtalo de nuevo.';render()});return}
   if(act==='emaillogin'){const m=(document.getElementById('lmail')||{}).value||'';
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.trim())){S.lerr='Escribe un correo válido.';render();return}
     S.lerr='';setUser({type:'email',name:m.trim().split('@')[0]});S.view=S.after||'intro';S.after='intro';render();return}
-  if(act==='guest'){S.lerr='';setUser({type:'guest',name:'Invitado'});S.view=S.after||'intro';S.after='intro';render();return}
-  if(act==='logout'||act==='gologin'){S.menu=false;S.after=S.view==='intro'?'intro':S.view;if(act==='logout'){googleLogout();setUser(null);S.nube=null}S.view='login';render();return}
+  if(act==='guest'){S.lerr='';S.pendW=null;S.loginMsg='';setUser({type:'guest',name:'Invitado'});S.view=S.after||'intro';S.after='intro';render();return}
+  if(act==='logout'||act==='gologin'){S.menu=false;S.loginMsg='';S.after=S.view==='intro'?'intro':S.view;if(act==='logout'){googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false)}S.view='login';render();return}
   if(act==='star'){const [id,k,n]=v.split('|');const d=S.draft[id]=S.draft[id]||{};
     const ta=el.closest('details').querySelector('[data-rvtxt]');if(ta)d.txt=ta.value;d[k]=+n;d.err='';S.openRv[id]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(act==='rvsend'){const d=S.draft[v]=S.draft[v]||{};const ta=el.closest('details').querySelector('[data-rvtxt]');if(ta)d.txt=ta.value;
