@@ -1330,6 +1330,34 @@ html.web body[data-view=intro] .home .ocard:has(+ .hgrid.uno){grid-column:span 2
 html.web body[data-view=intro] .home .hsec{grid-column:1/-1}
 html.web .hsteps{margin-top:24px}
 }
+
+/* v10.20: pulido del inicio de escritorio */
+@media (min-width:1024px){
+html.web body{overflow-x:clip}
+html.web .top{margin-inline:calc(50% - 50vw)!important;padding-inline:max(40px,calc(50vw - 580px))!important;background:color-mix(in srgb,var(--bg) 92%,transparent)!important;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important}
+html.web body[data-view=intro] .home{margin-top:28px}
+/* accesos: icono arriba, texto abajo, igual en las tres */
+html.web body[data-view=intro] .home .ocard,html.web body[data-view=intro] .home .hgrid .htile{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:6px!important;position:relative;min-height:220px;padding:26px!important;border-radius:28px!important;text-align:left}
+html.web body[data-view=intro] .home .ocard .oic,html.web body[data-view=intro] .home .htile .hic{margin-bottom:auto;width:48px;height:48px;border-radius:15px}
+html.web body[data-view=intro] .home .ocard .otx{flex:none}
+html.web body[data-view=intro] .home .ocard .otx b,html.web body[data-view=intro] .home .htile b{font-size:24px;letter-spacing:-.025em;line-height:1.15}
+html.web body[data-view=intro] .home .ocard .otx small,html.web body[data-view=intro] .home .htile small{font-size:14px;opacity:.8;margin:0}
+html.web body[data-view=intro] .home .ocard .oths{position:absolute;top:26px;right:64px}
+html.web body[data-view=intro] .home .ocard .oth{width:44px;height:58px;border-radius:12px}
+html.web body[data-view=intro] .home .ocard .ochev{position:absolute;top:30px;right:26px}
+html.web body[data-view=intro] .home .htile::after{content:"›";position:absolute;top:26px;right:26px;font-size:26px;line-height:1;color:var(--muted)}
+html.web body[data-view=intro] .home .htile{transition:transform .15s,box-shadow .15s}
+html.web body[data-view=intro] .home .htile:hover,html.web body[data-view=intro] .home .ocard:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+/* Cómo funciona: un solo panel con tres pasos */
+html.web .hsteps{margin-top:36px;padding:34px 36px;border-radius:32px;background:var(--surface);border:1px solid var(--line)}
+html.web .hsteps h2{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+html.web .hsteps ol{gap:0}
+html.web .hsteps li{background:none;border:0;border-radius:0;padding:0 32px;border-left:1px solid var(--line)}
+html.web .hsteps li:first-child{padding-left:0;border-left:0}
+html.web .hsteps li b{width:auto;height:auto;background:linear-gradient(90deg,#4FA8FF,#8B6BFF);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:44px;letter-spacing:-.04em;line-height:1;border-radius:0}
+html.web .hsteps li h3{font-size:20px;margin:14px 0 8px}
+html.web .hfoot{text-align:left!important;margin:18px 0 0!important;font-size:13px;color:var(--muted)}
+}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3036,7 +3064,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.19';
+const VERSION='10.20';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3559,9 +3587,9 @@ function intro(){
     </div>
     ${seg}
     <section class="hsteps"><h2>Cómo funciona</h2><ol>
-      <li><b>1</b><h3>Cuéntanos qué buscas</h3><p>Presupuesto, batería, cámara, juegos: 6 preguntas simples.</p></li>
-      <li><b>2</b><h3>Comparamos por ti</h3><p>${PHONES.length} modelos con reseñas reales y precios de hoy en las tiendas chilenas.</p></li>
-      <li><b>3</b><h3>Compra al mejor precio</h3><p>Te mostramos dónde está más barato y te avisamos si baja.</p></li>
+      <li><b>01</b><h3>Cuéntanos qué buscas</h3><p>Presupuesto, batería, cámara, juegos: 6 preguntas simples.</p></li>
+      <li><b>02</b><h3>Comparamos por ti</h3><p>${PHONES.length} modelos con reseñas reales y precios de hoy en las tiendas chilenas.</p></li>
+      <li><b>03</b><h3>Compra al mejor precio</h3><p>Te mostramos dónde está más barato y te avisamos si baja.</p></li>
     </ol></section>
     ${S.pricesDate?`<p class="hfoot">Precios actualizados el ${dm(S.pricesDate)}</p>`:''}
   </div>`;
