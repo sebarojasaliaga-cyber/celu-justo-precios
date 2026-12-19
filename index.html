@@ -1178,6 +1178,101 @@ html body.onlogin.azul{background:#05081A!important;background-image:radial-grad
 .l3ph.art{height:min(36vh,300px);max-width:360px}
 .l3ph.art svg{position:relative;z-index:1;width:100%;height:100%;display:block;overflow:visible}
 .l3ph.art::after{bottom:0}
+
+/* ===== v10.14: versión de escritorio (solo web, pantallas de 1024 px o más) ===== */
+.dnav{display:none}
+@media (min-width:1024px){
+html.web .wrap{max-width:1240px;padding-inline:40px}
+html.web .top{position:sticky;top:0;z-index:30;margin-inline:-40px;padding:14px 40px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line);gap:24px}
+html.web .dnav{display:flex;gap:4px;margin-left:auto;margin-right:8px}
+html.web .dnav button{font:inherit;font-size:15px;font-weight:600;color:var(--muted);background:none;border:0;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:0}
+html.web .dnav button:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 6%,transparent)}
+html.web .dnav button.on{color:var(--fg);background:color-mix(in srgb,var(--fg) 8%,transparent)}
+html.web .dnav button[data-act=start]{color:#fff;background:linear-gradient(90deg,#0A84FF,#6B3BFF)}
+html.web .subnav{margin-top:14px}
+html.web .dock{left:50%;right:auto;transform:translateX(-50%);width:min(1160px,calc(100% - 80px));bottom:16px;border-radius:20px;border:1px solid var(--line)}
+
+/* Inicio: héroe a dos columnas */
+html.web body[data-view=intro] .home{display:grid;grid-template-columns:1.35fr 1fr;gap:20px 24px;align-items:stretch;margin-top:28px}
+html.web body[data-view=intro] .home .hti{grid-column:1/-1;font-size:clamp(40px,4.2vw,60px)!important;letter-spacing:-.045em;line-height:1.02;margin:12px 0 12px;max-width:16ch}
+html.web body[data-view=intro] .home .hcta{grid-column:1;grid-row:2/span 2;min-height:360px;padding:40px 36px;border-radius:32px;align-items:center}
+html.web body[data-view=intro] .home .hcta .hctx b{font-size:30px;line-height:1.15;letter-spacing:-.02em}
+html.web body[data-view=intro] .home .hcta .hctx span{font-size:17px;margin:12px 0 26px;display:block;max-width:34ch}
+html.web body[data-view=intro] .home .hcta .hgo{font-size:17px;padding:14px 26px}
+html.web body[data-view=intro] .home .hph{width:260px;align-self:stretch}
+html.web body[data-view=intro] .home .ocard,html.web body[data-view=intro] .home .hgrid{grid-column:2;margin:0}
+html.web body[data-view=intro] .home .ocard{min-height:170px;border-radius:28px;padding:24px}
+html.web body[data-view=intro] .home .hgrid .htile{min-height:170px;border-radius:28px;padding:24px}
+
+/* Listas (todos los celulares, ofertas): barra lateral + grilla */
+html.web body[data-view=catalog] .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:36px;align-items:start}
+html.web body[data-view=catalog] .wrap>.top,html.web body[data-view=catalog] .wrap>.subnav,html.web body[data-view=catalog] .wrap>.ctitle{grid-column:1/-1}
+html.web body[data-view=catalog] .wrap>.csearch{grid-column:1;grid-row:4}
+html.web body[data-view=catalog] .wrap>.csort{grid-column:1;grid-row:5;flex-wrap:wrap}
+html.web body[data-view=catalog] .wrap>.filt{grid-column:1;grid-row:6}
+html.web body[data-view=catalog] .wrap>.clist{grid-column:2;grid-row:4/span 30;margin-top:0}
+html.web body[data-view=catalog] .wrap>.dock{grid-column:auto}
+html.web .clist{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+html.web .clist>.note{grid-column:1/-1}
+html.web .clist .crow{flex-direction:column;align-items:stretch;text-align:left;padding:16px;border-radius:22px;transition:box-shadow .15s,transform .15s}
+html.web .clist .crow:hover{box-shadow:0 12px 30px -14px rgba(10,27,51,.28);transform:translateY(-2px)}
+html.web .clist .crow .cimg{width:100%;display:flex;justify-content:center}
+html.web .clist .crow .cimg .thumb{width:150px;height:190px}
+html.web .clist .crow .cinfo{width:100%}
+html.web body[data-view=ofertas] .ohero,html.web body[data-view=ofertas] .note{max-width:70ch}
+
+/* Resultados: tarjetas en dos columnas */
+html.web body[data-view=results] .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+html.web body[data-view=results] .cards .card{margin:0}
+
+/* Ficha: foto y precio fijos a la izquierda, detalles a la derecha */
+html.web body[data-view=detail] .wrap{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:36px;align-items:start}
+html.web body[data-view=detail] .wrap>*{grid-column:2}
+html.web body[data-view=detail] .wrap>.top,html.web body[data-view=detail] .wrap>.subnav{grid-column:1/-1}
+html.web body[data-view=detail] .wrap>.dh{grid-column:1;grid-row:3/span 40;position:sticky;top:90px;flex-direction:column;align-items:stretch}
+html.web body[data-view=detail] .wrap>.dh .dph{width:100%;display:flex;justify-content:center}
+html.web body[data-view=detail] .wrap>.dh .dph .thumb{width:240px;height:320px}
+html.web body[data-view=detail] .wrap>.dh .dinfo{width:100%}
+html.web body[data-view=detail] .sb{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Cuestionario y comparación: columna más ancha, centrada */
+html.web body[data-view=quiz] .wrap>:not(.top){max-width:760px;margin-inline:auto}
+html.web body[data-view=compare] .wrap{max-width:1240px}
+
+/* Inicio de sesión: pantalla dividida */
+html.web .lg3{display:grid!important;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr;column-gap:64px;padding:32px 64px 40px!important;align-items:center}
+html.web .lg3>*{max-width:none!important;margin:0!important}
+html.web .lg3>.l3top{grid-column:1/-1;align-self:start}
+html.web .lg3>.l3mid{grid-column:1;text-align:left;justify-content:center}
+html.web .lg3 .l3ph.art{height:min(44vh,420px);max-width:520px;margin:0 0 24px!important}
+html.web .lg3 h1{font-size:clamp(44px,4.6vw,68px)!important}
+html.web .lg3 .l3pts{justify-content:flex-start}
+html.web .lg3>.l3bot{grid-column:2;max-width:420px!important;width:100%;justify-self:center;padding:36px;border-radius:28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+}
+@media (min-width:1400px){html.web body[data-view=results] .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.hsteps{display:none}
+@media (min-width:1024px){
+html.web .card .why{position:static!important;margin-inline:0!important}
+html.web .dock .in{max-width:none!important;padding-inline:12px}
+html.web .clist .crow .cimg .thumb{width:100%!important;height:220px!important;background:color-mix(in srgb,var(--fg) 3%,transparent)}
+html.web .clist .crow .thumb img{padding:14px!important;object-fit:contain}
+html.web body[data-view=intro] .home .ocard,html.web body[data-view=intro] .home .htile{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:14px;position:relative}
+html.web body[data-view=intro] .home .ocard .otx b,html.web body[data-view=intro] .home .htile b{font-size:22px}
+html.web body[data-view=intro] .home .ocard .ochev{position:absolute;top:24px;right:24px}
+html.web body[data-view=intro] .home .htile{display:flex}
+html.web body[data-view=intro] .home .htile small{margin:0}
+html.web body[data-view=intro] .home .hgrid{display:grid}
+html.web .hsteps{display:block;grid-column:1/-1;margin-top:40px}
+html.web .hsteps h2{font-size:28px;letter-spacing:-.03em;margin:0 0 18px}
+html.web .hsteps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+html.web .hsteps li{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px}
+html.web .hsteps li b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#0A84FF,#6B3BFF);color:#fff;font-weight:800}
+html.web .hsteps li h3{font-size:19px;margin:16px 0 6px;letter-spacing:-.02em}
+html.web .hsteps li p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+html.web .hfoot{grid-column:1/-1}
+html.web .lg3>.l3mid .l3ph.art{margin-left:-20px!important}
+}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -2884,7 +2979,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.13';
+const VERSION='10.14';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2921,6 +3016,7 @@ const UKEY='celujusto.user', RKEY='celujusto.reviews';
 try{const u=JSON.parse(localStorage.getItem(UKEY)||'null');if(u&&u.type)S.user=u}catch(e){}
 /* En la web (fuera de la app de Android) no hay inicio de sesión: se entra directo. */
 const IS_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+if(!IS_APP)document.documentElement.classList.add('web');
 /* Inicio de sesión con Google (cuentas reales con Firebase). La pantalla sale solo la primera vez;
    después se entra directo, como invitado o con la cuenta guardada. */
 const SHOW_LOGIN=true;
@@ -3340,7 +3436,7 @@ const app=document.getElementById('app');
 try{const sb=document.createElement('div');sb.className='statusbg';document.body.appendChild(sb)}catch(e){}
 const GEAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const LOGO='<span class="lg" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A84FF"/><stop offset="1" stop-color="#6B3BFF"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgG)"/><rect x="10" y="6" width="12" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="m12.6 16.2 2.3 2.3 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-const topbar=(extra)=>`<div class="top"><div class="brand">${LOGO}<span class="bw">Celu<em>Justo</em></span></div><button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${extra?`<div class="subnav">${extra}</div>`:''}`;
+const topbar=(extra)=>`<div class="top"><div class="brand">${LOGO}<span class="bw">Celu<em>Justo</em></span></div><nav class="dnav"><button data-act="home"${S.view==='intro'?' class="on"':''}>Inicio</button><button data-act="start">Encontrar mi celular</button><button data-act="ofertas"${S.view==='ofertas'?' class="on"':''}>Ofertas</button><button data-act="catalog"${S.view==='catalog'?' class="on"':''}>Todos los celulares</button></nav><button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${extra?`<div class="subnav">${extra}</div>`:''}`;
 function menuHtml(){
   const g=esCuenta(S.user), nm=!S.user?'':(g?S.user.name:'Invitado');
   return `<div class="sheetbg" data-act="menuclose"><div class="sheet" role="dialog" aria-label="Ajustes">
@@ -3391,6 +3487,11 @@ function intro(){
       ${S.saved?`<button class="htile" data-act="resume"><span class="hic">${ICO_STAR}</span><b>Mi último resultado</b><small>Tu recomendación</small></button>`:''}
     </div>
     ${seg}
+    <section class="hsteps"><h2>Cómo funciona</h2><ol>
+      <li><b>1</b><h3>Cuéntanos qué buscas</h3><p>Presupuesto, batería, cámara, juegos: 6 preguntas simples.</p></li>
+      <li><b>2</b><h3>Comparamos por ti</h3><p>${PHONES.length} modelos con reseñas reales y precios de hoy en las tiendas chilenas.</p></li>
+      <li><b>3</b><h3>Compra al mejor precio</h3><p>Te mostramos dónde está más barato y te avisamos si baja.</p></li>
+    </ol></section>
     ${S.pricesDate?`<p class="hfoot">Precios actualizados el ${dm(S.pricesDate)}</p>`:''}
   </div>`;
 }
@@ -3820,6 +3921,7 @@ function detail(){
   <button class="btn primary" data-act="detpick" data-v="${p.id}">${picked?'Quitar de comparar':'Agregar a comparar'}</button></div></div>`;
 }
 function render(){
+  document.body.dataset.view=S.view;
   app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='ofertas'?ofertas():S.view==='detail'?detail():compare();
   document.body.classList.toggle('onlogin',S.view==='login');document.body.classList.toggle('azul',S.view==='login');bars(S.view==='login'?'dark':document.documentElement.getAttribute('data-theme'));
   if(S.menu&&S.view!=='login')app.insertAdjacentHTML('beforeend',menuHtml());
