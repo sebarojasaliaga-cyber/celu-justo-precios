@@ -1089,6 +1089,26 @@ html body.azul .statusbg{background:transparent}
 .l3mail input:focus{outline:2px solid #fff;outline-offset:0}
 .l3row{display:flex;justify-content:space-between;gap:8px}
 .l3row button{background:none;border:0;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:6px 2px;cursor:pointer;min-height:0}
+
+/* v9.8: inicio a pantalla completa, sin deslizar */
+.lg3{position:fixed;inset:0;z-index:5;min-height:0;max-width:none;margin:0;box-sizing:border-box;
+  padding:calc(max(env(safe-area-inset-top,0px),var(--sat,0px)) + 14px) 22px calc(env(safe-area-inset-bottom,0px) + 14px);
+  display:flex;flex-direction:column;justify-content:flex-start;gap:0;overflow-y:auto;background:linear-gradient(165deg,#1E8BFF 0%,#2F5BFF 50%,#5A35F0 100%)}
+.lg3>*{width:100%;max-width:420px;margin-left:auto;margin-right:auto}
+.l3mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 0 14px;min-height:0}
+.l3ph{height:min(36vh,300px);max-width:360px;margin:0 auto 14px;width:100%}
+.l3ph span{width:31%;height:78%}
+.l3ph span:nth-child(1){left:4%;top:12%}
+.l3ph span:nth-child(2){left:34.5%;top:2%}
+.l3ph span:nth-child(3){left:65%;top:13%}
+.lg3 h1{font-size:clamp(30px,9vw,40px)!important;margin:0 0 8px!important}
+.l3bot{gap:10px}
+.l3guest{padding:8px}
+.l3ph{height:min(34vh,290px)}
+.l3ph span{width:44%;height:92%}
+.l3ph span:nth-child(1){left:-2%;top:6%}
+.l3ph span:nth-child(2){left:28%;top:0}
+.l3ph span:nth-child(3){left:58%;top:7%}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -2618,7 +2638,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='9.7';
+const VERSION='9.8';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
