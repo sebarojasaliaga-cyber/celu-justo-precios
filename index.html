@@ -2705,7 +2705,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.4';
+const VERSION='10.5';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3186,7 +3186,7 @@ function ofertaCard(){
 function intro(){
   const w=esCuenta(S.user)?getW():{}, ids=Object.keys(w).filter(id=>PHONES.some(p=>p.id===id));
   const muestra=S.verW?ids:ids.slice(0,3);
-  const fotos=['i17pm','s26u','msig'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
+  const fotos=['s26u','i17pm','x15u'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
   const seg=ids.length?`<section class="hsec">
     <div class="hsh"><h3>Siguiendo precio</h3>${ids.length>3?`<button class="btn link" data-act="verw">${S.verW?'Ver menos':'Ver los '+ids.length}</button>`:''}</div>
     <div class="hlist">${muestra.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p);
@@ -3493,7 +3493,7 @@ function trasEntrar(u){
   setTimeout(()=>{S.pendW=null;S.view=S.after||'intro';S.after='intro';render();try{window.scrollTo(0,0)}catch(x){}nubeSync()},900);
 }
 function loginView(){
-  const ok=googleListo(), fotos=['i17pm','s26u','msig'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
+  const ok=googleListo(), fotos=['s26u','i17pm','x15u'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
   const volver=(S.after&&S.after!=='intro')||S.loginMsg;
   return `<div class="lg3">
     <div class="l3top">
@@ -3501,7 +3501,7 @@ function loginView(){
       ${S.loginMsg?`<p class="l3msg">${BELL}<span>Inicia sesión para seguir precios y recibir avisos.</span></p>`:''}
     </div>
     <div class="l3mid">
-      <div class="l3ph uno" aria-hidden="true">${fotos.map(p=>`<span>${thumbIn(p)}</span>`).join('')}</div>
+      <div class="l3ph abanico" aria-hidden="true">${fotos.map(p=>`<span>${thumbIn(p)}</span>`).join('')}</div>
       <h1>El celular justo para ti</h1>
       <p>${QUESTIONS.length} preguntas y te decimos cuál comprar.</p>
     </div>
