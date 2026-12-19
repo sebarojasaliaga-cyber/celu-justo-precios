@@ -960,6 +960,13 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .hlist{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .hrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;font:inherit;color:var(--fg);min-height:0;cursor:pointer}
 .hrow:last-child{border-bottom:0}
+.hwrap{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.hwrap:last-child{border-bottom:0}
+.hwrap .hrow{border-bottom:0;flex:1;min-width:0;padding-right:6px}
+.hdel{flex:none;width:36px;height:36px;margin-right:10px;border-radius:50%;border:0;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--muted);display:grid;place-items:center;cursor:pointer;min-height:0;padding:0}
+.hdel:hover{background:color-mix(in srgb,#FF3B30 16%,transparent);color:#FF3B30}
+.hundo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:14px;color:var(--muted)}
+.hundo .btn{min-height:0;padding:4px 0}
 .hth{flex:none;width:36px;height:48px;display:grid;place-items:center}
 .hth img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal!important}
 .hth svg{width:80%;height:80%}
@@ -3029,7 +3036,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.18';
+const VERSION='10.19';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3515,12 +3522,14 @@ function intro(){
   const w=esCuenta(S.user)?getW():{}, ids=Object.keys(w).filter(id=>PHONES.some(p=>p.id===id));
   const muestra=S.verW?ids:ids.slice(0,3);
   const fotos=['s26u','i17pm','x15u'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
-  const seg=ids.length?`<section class="hsec">
+  const und=S.undoW&&PHONES.find(x=>x.id===S.undoW.id);
+  const seg=(ids.length||und)?`<section class="hsec">
     <div class="hsh"><h3>Siguiendo precio</h3>${ids.length>3?`<button class="btn link" data-act="verw">${S.verW?'Ver menos':'Ver los '+ids.length}</button>`:''}</div>
+    ${und?`<div class="hundo"><span>Dejaste de seguir el ${esc(shortName(und.name))}</span><button class="btn link" data-act="undow">Deshacer</button></div>`:''}
     <div class="hlist">${muestra.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p);
-      return `<button class="hrow" data-act="detail" data-v="${id}"><span class="hth">${thumbIn(p)}</span>
+      return `<div class="hwrap"><button class="hrow" data-act="detail" data-v="${id}"><span class="hth">${thumbIn(p)}</span>
         <span class="hn"><b>${esc(shortName(p.name))}</b><small>Guardado a ${fmt(w[id].price)}</small></span>
-        <span class="hr"><b>${fmt(p.price)}</b>${ok?`<em class="${c.k}">${c.k==='plain'?'Sin cambios':c.t}</em>`:'<em class="warn">Sin stock</em>'}</span></button>`}).join('')}</div>
+        <span class="hr"><b>${fmt(p.price)}</b>${ok?`<em class="${c.k}">${c.k==='plain'?'Sin cambios':c.t}</em>`:'<em class="warn">Sin stock</em>'}</span></button><button class="hdel" data-act="unwatch" data-v="${id}" aria-label="Dejar de seguir ${esc(shortName(p.name))}" title="Dejar de seguir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}).join('')}</div>
   </section>`:'';
   const nDisp=PHONES.filter(disponible).length;
   return `${topbar()}<div class="home">
@@ -3994,6 +4003,7 @@ function detail(){
 }
 function render(){
   document.body.dataset.view=S.view;
+  if(S.view!=='intro')S.undoW=null;
   requestAnimationFrame(()=>requestAnimationFrame(eqCards));
   app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='ofertas'?ofertas():S.view==='detail'?detail():compare();
   document.body.classList.toggle('onlogin',S.view==='login');document.body.classList.toggle('azul',S.view==='login');bars(S.view==='login'?'dark':document.documentElement.getAttribute('data-theme'));
@@ -4019,6 +4029,8 @@ app.addEventListener('click',e=>{
   const act=el.dataset.act, v=el.dataset.v;
   if(act==='cmp')return;
   if(act==='watch'&&!esCuenta(S.user)){S.pendW=v;S.loginMsg='Para seguir precios y recibir avisos cuando bajen, inicia sesión. Así no pierdes tus celulares si cambias de teléfono.';S.menu=false;S.lmail=false;S.after=S.view;S.view='login';render();try{window.scrollTo(0,0)}catch(x){}return}
+  if(act==='unwatch'){const o=getW();if(o[v]){S.undoW={id:v,data:o[v]};delete o[v];putW(o);syncRunner(false)}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
+  if(act==='undow'){if(S.undoW){const o=getW();o[S.undoW.id]=S.undoW.data;putW(o);syncRunner(false);S.undoW=null}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='watch'){toggleW(v);const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='fopen'){e.preventDefault();S.fopen=!S.fopen;const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='fbrand'||act==='fg5'||act==='fcl'||act==='fclear'){
