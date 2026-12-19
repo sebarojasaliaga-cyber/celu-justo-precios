@@ -16,16 +16,16 @@
   "a26": {
    "offers": [
     {
-     "store": "MercadoLibre",
-     "price": 212042,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=productid:12198712595781835779,headlineOfferDocid:12198712595781835779,imageDocid:5255983939079319314,rds:PC_9800894503606511347|PROD_PC_9800894503606511347,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-14"
+     "store": "Entel",
+     "price": 289990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2510050",
+     "date": "2026-12-19"
     },
     {
-     "store": "Entel",
-     "price": 219990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy A26 5G 128GB&prds=catalogid:1469725689961519857,productid:7793634314900860678,headlineOfferDocid:11567197193642625429,imageDocid:208625739413321138,rds:PC_1720436587522476372|PROD_PC_1720436587522476372,gpcid:17525312830161686849,mid:576462819951395787,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-14"
+     "store": "Lider",
+     "price": 319990,
+     "url": "https://www.lider.cl/ip/Smartphone-A26-5G-128GB-Blanco/00880609711001",
+     "date": "2026-12-19"
     }
    ],
    "img": "img/a26.png?v=3",
@@ -33,8 +33,12 @@
     274274,
     274275
    ],
-   "stock": false,
-   "revisado": "2026-12-19"
+   "stock": true,
+   "revisado": "2026-12-19",
+   "colores": [
+    "Blanco",
+    "Negro"
+   ]
   },
   "a57": {
    "offers": [
@@ -102,9 +106,13 @@
      "store": "Entel",
      "price": 599990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710094",
-     "date": "2026-12-19",
-     "card": 469990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
+    },
+    {
+     "store": "Samsung",
+     "price": 749990,
+     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfltl/",
+     "date": "2026-12-19"
     }
    ],
    "img": "img/a57.png?v=3",
@@ -249,9 +257,7 @@
      "store": "Entel",
      "price": 504990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780048",
-     "date": "2026-12-19",
-     "card": 399990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "img": "img/rn17p.png?v=7",
@@ -305,6 +311,26 @@
      "price": 1099990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-s25-ultra-5g-256-gb-69-titanium-black/28325657.html",
      "date": "2026-12-19"
+    },
+    {
+     "store": "Ripley",
+     "price": 1149990,
+     "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-s25ultra-256-gb-2000404810876",
+     "date": "2026-12-19",
+     "card": 1049990,
+     "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Entel",
+     "price": 1469990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2480055",
+     "date": "2026-12-19"
+    },
+    {
+     "store": "Samsung",
+     "price": 1469990,
+     "url": "https://www.samsung.com/cl/smartphones/galaxy-s25-ultra/",
+     "date": "2026-12-19"
     }
    ],
    "img": "img/s25u.png?v=4",
@@ -319,8 +345,11 @@
    "stock": true,
    "revisado": "2026-12-19",
    "colores": [
+    "Azul",
     "Black",
-    "Negro"
+    "Gris",
+    "Negro",
+    "Titanium"
    ]
   },
   "s25fe": {
@@ -353,6 +382,12 @@
      "store": "Movistar",
      "price": 599990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-s25-fe-5g-256gb-navy",
+     "date": "2026-12-19"
+    },
+    {
+     "store": "Entel",
+     "price": 804990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2640055",
      "date": "2026-12-19"
     }
    ],
@@ -388,15 +423,15 @@
    "img": "img/s26u.png?v=3",
    "offers": [
     {
-     "store": "MercadoLibre",
-     "price": 1359990,
-     "url": "https://www.mercadolibre.cl/p/MLC65503970?pdp_filters=official_store%3Aall",
-     "date": "2026-12-19"
-    },
-    {
      "store": "Samsung (Mercado Libre)",
      "price": 1359990,
      "url": "https://www.mercadolibre.cl/p/MLC65503970?pdp_filters=official_store%3A462",
+     "date": "2026-12-19"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 1359990,
+     "url": "https://www.mercadolibre.cl/p/MLC65503970?pdp_filters=official_store%3Aall",
      "date": "2026-12-19"
     },
     {
@@ -423,9 +458,7 @@
      "store": "Entel",
      "price": 1799990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710046",
-     "date": "2026-12-19",
-     "card": 1449990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     },
     {
      "store": "Samsung",
@@ -506,9 +539,7 @@
      "store": "Entel",
      "price": 1749990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710092",
-     "date": "2026-12-19",
-     "card": 1329990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "st_ids": [
@@ -583,9 +614,7 @@
      "store": "Entel",
      "price": 1199990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710090",
-     "date": "2026-12-19",
-     "card": 829990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "img": "img/x17.png?v=3",
@@ -685,9 +714,7 @@
      "store": "Entel",
      "price": 1579990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630051",
-     "date": "2026-12-19",
-     "card": 1469990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "st_ids": [
@@ -796,9 +823,7 @@
      "store": "Entel",
      "price": 1199990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630049",
-     "date": "2026-12-19",
-     "card": 1059990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -857,9 +882,7 @@
      "store": "Entel",
      "price": 1329990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630052",
-     "date": "2026-12-19",
-     "card": 1099990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     },
     {
      "store": "Apple",
@@ -952,9 +975,7 @@
      "store": "Entel",
      "price": 1069090,
      "url": "https://miportal.entel.cl/personas/producto/prod2430067",
-     "date": "2026-12-19",
-     "card": 899990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -1008,9 +1029,7 @@
      "store": "Entel",
      "price": 779990,
      "url": "https://miportal.entel.cl/personas/producto/prod2500058",
-     "date": "2026-12-19",
-     "card": 699990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -1084,9 +1103,7 @@
      "store": "Entel",
      "price": 1019990,
      "url": "https://miportal.entel.cl/personas/producto/prod2190071",
-     "date": "2026-12-19",
-     "card": 799990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -1176,9 +1193,7 @@
      "store": "Entel",
      "price": 1109990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710044",
-     "date": "2026-12-19",
-     "card": 769990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     },
     {
      "store": "Samsung",
@@ -1297,10 +1312,17 @@
      "price": 190000,
      "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Naranjo/00084002326638",
      "date": "2026-12-19"
+    },
+    {
+     "store": "Hites",
+     "price": 499990,
+     "url": "https://www.hites.com/smartphone-motorola-edge-50-5g-256-gb-peach-fuzz-liberado-949418001.html",
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
    "colores": [
+    "Gray",
     "Jungle Green",
     "Peach Fuzz"
    ]
@@ -1474,9 +1496,7 @@
      "store": "Entel",
      "price": 349990,
      "url": "https://miportal.entel.cl/personas/producto/prod2760044",
-     "date": "2026-12-19",
-     "card": 309990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     },
     {
      "store": "PC Factory",
@@ -1576,9 +1596,7 @@
      "store": "Entel",
      "price": 1869990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780063",
-     "date": "2026-12-19",
-     "card": 1699990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "st_ids": [
@@ -1679,9 +1697,7 @@
      "store": "Entel",
      "price": 1699990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780062",
-     "date": "2026-12-19",
-     "card": 1549990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "st_ids": [
@@ -1759,9 +1775,7 @@
      "store": "Entel",
      "price": 2999990,
      "url": "https://miportal.entel.cl/personas/producto/prod2790058",
-     "date": "2026-12-19",
-     "card": 2499990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "st_ids": [
@@ -1791,9 +1805,7 @@
      "store": "Entel",
      "price": 409990,
      "url": "https://miportal.entel.cl/personas/producto/prod2510048",
-     "date": "2026-12-19",
-     "card": 299990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -1855,9 +1867,7 @@
      "store": "Entel",
      "price": 269990,
      "url": "https://miportal.entel.cl/personas/producto/prod2640057",
-     "date": "2026-12-19",
-     "card": 209990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     },
     {
      "store": "Samsung",
@@ -1872,6 +1882,18 @@
      "date": "2026-12-19",
      "card": 279990,
      "cardName": "CMR Falabella"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 429990,
+     "url": "https://www.mercadolibre.cl/p/MLC56511856?pdp_filters=official_store%3Aall",
+     "date": "2026-12-19"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 429990,
+     "url": "https://www.mercadolibre.cl/p/MLC56511856?pdp_filters=official_store%3A462",
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -1939,9 +1961,7 @@
      "store": "Entel",
      "price": 839990,
      "url": "https://miportal.entel.cl/personas/producto/prod2680100",
-     "date": "2026-12-19",
-     "card": 439990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -2023,9 +2043,7 @@
      "store": "Entel",
      "price": 319990,
      "url": "https://miportal.entel.cl/personas/producto/prod2680066",
-     "date": "2026-12-19",
-     "card": 259990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "colores": [
@@ -2089,9 +2107,7 @@
      "store": "Entel",
      "price": 1719990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630050",
-     "date": "2026-12-19",
-     "card": 1499990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "img": "img/i17p.png?v=3",
@@ -2184,9 +2200,7 @@
      "store": "Entel",
      "price": 199990,
      "url": "https://miportal.entel.cl/personas/producto/prod2750064",
-     "date": "2026-12-19",
-     "card": 189990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     },
     {
      "store": "ABC",
@@ -2323,9 +2337,7 @@
      "store": "Entel",
      "price": 1349990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710045",
-     "date": "2026-12-19",
-     "card": 979990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     },
     {
      "store": "MercadoLibre",
@@ -2359,16 +2371,26 @@
     255751,
     255754
    ],
-   "stock": false,
+   "stock": true,
    "revisado": "2026-12-19",
    "offers": [
     {
      "store": "MercadoLibre",
-     "price": 326300,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S24 FE&prds=catalogid:17814919607226484162,productid:15899907553026928393,headlineOfferDocid:7289821042838557740,imageDocid:11200800821107867866,rds:PC_8888297900980422915|PROD_PC_8888297900980422915,gpcid:8888297900980422915,mid:576462796158738728,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-15"
+     "price": 698626,
+     "url": "https://www.mercadolibre.cl/p/MLC41987224?pdp_filters=official_store%3Aall",
+     "date": "2026-12-19"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 698626,
+     "url": "https://www.mercadolibre.cl/p/MLC41987224?pdp_filters=official_store%3A462",
+     "date": "2026-12-19"
     }
-   ]
+   ],
+   "colores": [
+    "Blue"
+   ],
+   "desde": true
   },
   "nn5": {
    "img": "img/nn5.png?v=3",
@@ -2411,7 +2433,8 @@
    ],
    "desde": true,
    "colores": [
-    "Black"
+    "Black",
+    "Gray"
    ]
   },
   "nf2": {
@@ -2434,7 +2457,8 @@
    ],
    "desde": true,
    "colores": [
-    "Obsidian Black"
+    "Obsidian Black",
+    "Sunrise White"
    ]
   },
   "nair": {
@@ -2442,20 +2466,22 @@
    "st_ids": [
     361157
    ],
-   "stock": false,
+   "stock": true,
    "revisado": "2026-12-19",
    "offers": [
     {
      "store": "MercadoLibre",
-     "price": 100000,
-     "url": "https://www.google.cl/search?ibp=oshop&q=ZTE nubia Air&prds=catalogid:3754804831816800679,productid:17616771147134080911,headlineOfferDocid:18416113231066229450,imageDocid:2684382165325044472,rds:PC_6381692721492449647|PROD_PC_6381692721492449647,gpcid:6381692721492449647,mid:576462912492696807,pvt:hg&hl=es&gl=cl&udm=28",
+     "price": 293990,
+     "url": "https://www.mercadolibre.cl/p/MLC65499096?pdp_filters=official_store%3Aall",
      "date": "2026-12-19"
     },
     {
-     "store": "Claro",
-     "price": 194900,
-     "url": "https://www.google.cl/search?ibp=oshop&q=ZTE nubia Air&prds=productid:4518652719153200108,headlineOfferDocid:4518652719153200108,imageDocid:12510238263962429870,rds:PC_6381692721492449647|PROD_PC_6381692721492449647,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-19"
+     "store": "Falabella",
+     "price": 319990,
+     "url": "https://www.falabella.com/falabella-cl/product/17671052/celular-nubia-air-8256gb-negro-zte/17671052",
+     "date": "2026-12-19",
+     "card": 299990,
+     "cardName": "CMR Falabella"
     }
    ],
    "desde": true,
@@ -2553,9 +2579,7 @@
      "store": "Entel",
      "price": 959990,
      "url": "https://miportal.entel.cl/personas/producto/prod2620064",
-     "date": "2026-12-19",
-     "card": 739990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     },
     {
      "store": "Samsung",
@@ -2665,9 +2689,13 @@
      "store": "Entel",
      "price": 459990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710095",
-     "date": "2026-12-19",
-     "card": 309990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
+    },
+    {
+     "store": "Samsung",
+     "price": 559990,
+     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376bzajltl/",
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -2676,7 +2704,8 @@
     "Gray",
     "Gris",
     "Lavender",
-    "Verde"
+    "Verde",
+    "White"
    ]
   },
   "s26fe": {
@@ -2763,9 +2792,7 @@
      "store": "Entel",
      "price": 789990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780056",
-     "date": "2026-12-19",
-     "card": 709990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     },
     {
      "store": "Samsung",
@@ -2837,9 +2864,7 @@
      "store": "Entel",
      "price": 459990,
      "url": "https://miportal.entel.cl/personas/producto/prod2680069",
-     "date": "2026-12-19",
-     "card": 349990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -2880,9 +2905,7 @@
      "store": "Entel",
      "price": 569990,
      "url": "https://miportal.entel.cl/personas/producto/prod2680071",
-     "date": "2026-12-19",
-     "card": 399990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -2910,9 +2933,7 @@
      "store": "Entel",
      "price": 574990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630067",
-     "date": "2026-12-19",
-     "card": 429990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -2934,9 +2955,7 @@
      "store": "Entel",
      "price": 834990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630069",
-     "date": "2026-12-19",
-     "card": 589990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -3019,9 +3038,7 @@
      "store": "Entel",
      "price": 749990,
      "url": "https://miportal.entel.cl/personas/producto/prod2740044",
-     "date": "2026-12-19",
-     "card": 619990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     },
     {
      "store": "Hites",
@@ -3102,9 +3119,7 @@
      "store": "Entel",
      "price": 999990,
      "url": "https://miportal.entel.cl/personas/producto/prod2740049",
-     "date": "2026-12-19",
-     "card": 749990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -3300,9 +3315,7 @@
      "store": "Entel",
      "price": 189990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710065",
-     "date": "2026-12-19",
-     "card": 159990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     },
     {
      "store": "ABC",
@@ -3330,29 +3343,21 @@
    "st_ids": [
     175938
    ],
-   "stock": false,
+   "stock": true,
    "revisado": "2026-12-19",
    "offers": [
     {
-     "store": "MercadoLibre",
-     "price": 658778,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S23 Ultra&prds=catalogid:12128030081046539728,productid:10819416759721466137,headlineOfferDocid:7567515034679505054,imageDocid:132126365443327353,rds:PC_10006281944175733777|PROD_PC_10006281944175733777,gpcid:10006281944175733777,mid:576462917839851224,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-19"
-    },
-    {
-     "store": "Paris",
-     "price": 659990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S23 Ultra&prds=catalogid:7761353020999114101,productid:15602804269609374617,headlineOfferDocid:14790644049380006840,imageDocid:1397618633927217320,rds:PC_10923672216308918264|PROD_PC_10923672216308918264,gpcid:10923672216308918264,mid:576462916522987348,pvt:hg&hl=es&gl=cl&udm=28",
-     "date": "2026-12-19"
-    },
-    {
-     "store": "Falabella",
-     "price": 679990,
-     "url": "https://www.google.cl/search?ibp=oshop&q=Samsung Galaxy S23 Ultra&prds=catalogid:7761353020999114101,productid:15602804269609374617,headlineOfferDocid:18212205526368063650,imageDocid:1397618633927217320,rds:PC_10923672216308918264|PROD_PC_10923672216308918264,gpcid:10923672216308918264,mid:576462916522987348,pvt:hg&hl=es&gl=cl&udm=28",
+     "store": "Lider",
+     "price": 1479990,
+     "url": "https://www.lider.cl/ip/Smartphone-Galaxy-S23-Ultra-5G-512GB-Verde/00880609470288",
      "date": "2026-12-19"
     }
    ],
-   "img": "img/s23u.png?v=6"
+   "img": "img/s23u.png?v=6",
+   "colores": [
+    "Green"
+   ],
+   "desde": true
   },
   "s22u": {
    "st_ids": [
@@ -3452,6 +3457,12 @@
      "date": "2026-12-19",
      "card": 499990,
      "cardName": "transferencia"
+    },
+    {
+     "store": "Entel",
+     "price": 599990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2710070",
+     "date": "2026-12-19"
     }
    ],
    "colores": [
@@ -3582,9 +3593,7 @@
      "store": "Entel",
      "price": 279990,
      "url": "https://miportal.entel.cl/personas/producto/prod2720044",
-     "date": "2026-12-19",
-     "card": 229990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -3612,9 +3621,7 @@
      "store": "Entel",
      "price": 389990,
      "url": "https://miportal.entel.cl/personas/producto/prod2530045",
-     "date": "2026-12-19",
-     "card": 249990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -3635,9 +3642,7 @@
      "store": "Entel",
      "price": 579990,
      "url": "https://miportal.entel.cl/personas/producto/prod2590047",
-     "date": "2026-12-19",
-     "card": 349990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -3722,9 +3727,7 @@
      "store": "Entel",
      "price": 1019990,
      "url": "https://miportal.entel.cl/personas/producto/prod2750057",
-     "date": "2026-12-19",
-     "card": 699990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -3750,9 +3753,7 @@
      "store": "Entel",
      "price": 1459990,
      "url": "https://miportal.entel.cl/personas/producto/prod2750059",
-     "date": "2026-12-19",
-     "card": 829990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -4019,6 +4020,18 @@
      "price": 239990,
      "url": "https://www.abc.cl/celular-samsung-a08-5g-128-gb-67-azul-oscuro/29740291.html",
      "date": "2026-12-19"
+    },
+    {
+     "store": "Samsung",
+     "price": 259990,
+     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a08-dark-blue-128gb-sm-a085mdbgltl/",
+     "date": "2026-12-19"
+    },
+    {
+     "store": "Entel",
+     "price": 299990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2800051",
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -4274,9 +4287,7 @@
      "store": "Entel",
      "price": 189990,
      "url": "https://miportal.entel.cl/personas/producto/prod2650044",
-     "date": "2026-12-19",
-     "card": 119990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -4391,9 +4402,7 @@
      "store": "Entel",
      "price": 249990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780045",
-     "date": "2026-12-19",
-     "card": 234990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -4467,9 +4476,7 @@
      "store": "Entel",
      "price": 289990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780044",
-     "date": "2026-12-19",
-     "card": 244990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -4608,9 +4615,7 @@
      "store": "Entel",
      "price": 189990,
      "url": "https://miportal.entel.cl/personas/producto/prod2720045",
-     "date": "2026-12-19",
-     "card": 129990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -4750,9 +4755,7 @@
      "store": "Entel",
      "price": 349990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780047",
-     "date": "2026-12-19",
-     "card": 329990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -4838,9 +4841,7 @@
      "store": "Entel",
      "price": 624990,
      "url": "https://miportal.entel.cl/personas/producto/prod2780055",
-     "date": "2026-12-19",
-     "card": 529990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -5055,9 +5056,7 @@
      "store": "Entel",
      "price": 1539990,
      "url": "https://miportal.entel.cl/personas/producto/prod2500085",
-     "date": "2026-12-19",
-     "card": 1179990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -5607,9 +5606,7 @@
      "store": "Entel",
      "price": 239990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710096",
-     "date": "2026-12-19",
-     "card": 229990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -5635,9 +5632,7 @@
      "store": "Entel",
      "price": 174990,
      "url": "https://miportal.entel.cl/personas/producto/prod2750065",
-     "date": "2026-12-19",
-     "card": 139990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -5703,9 +5698,7 @@
      "store": "Entel",
      "price": 519990,
      "url": "https://miportal.entel.cl/personas/producto/prod2680061",
-     "date": "2026-12-19",
-     "card": 409990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -5756,6 +5749,42 @@
      "price": 389990,
      "url": "https://www.abc.cl/celular-honor-h600-elite-5g-256-gb-68-negro/29592683.html",
      "date": "2026-12-19"
+    },
+    {
+     "store": "Hites",
+     "price": 399990,
+     "url": "https://www.hites.com/smartphone-honor-600-elite-5g-256-gb-negro-liberado-earbuds-clip-2-980597001.html",
+     "date": "2026-12-19"
+    },
+    {
+     "store": "Falabella",
+     "price": 429990,
+     "url": "https://www.falabella.com/falabella-cl/product/17767585/celular-honor-600-elite-8256gb-clip-2-pro/17767585",
+     "date": "2026-12-19",
+     "card": 399990,
+     "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Ripley",
+     "price": 429990,
+     "url": "https://simple.ripley.cl/smartphone-honor-600-elite-256gb-8gb-ram-108mp-68-2000412709797",
+     "date": "2026-12-19",
+     "card": 419990,
+     "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Movistar",
+     "price": 429990,
+     "url": "https://catalogo.movistar.cl/tienda/honor-600-elite-5g-256gb-negro-earbuds-clip2-pro",
+     "date": "2026-12-19"
+    },
+    {
+     "store": "Paris",
+     "price": 439990,
+     "url": "https://www.paris.cl/smartphone-honor-600-elite-5g-256gb-68-negro-liberado-585542999.html",
+     "date": "2026-12-19",
+     "card": 409990,
+     "cardName": "Tarjeta Cencosud"
     }
    ],
    "desde": true,
@@ -5792,6 +5821,42 @@
      "price": 349990,
      "url": "https://www.lider.cl/ip/Smartphone-600-Smart-Plata-Meteoro-6-256GB/00694278510458",
      "date": "2026-12-19"
+    },
+    {
+     "store": "Hites",
+     "price": 359990,
+     "url": "https://www.hites.com/smartphone-honor-600-smart-5g-256-gb-plata-liberado-980595001.html",
+     "date": "2026-12-19"
+    },
+    {
+     "store": "Movistar",
+     "price": 359990,
+     "url": "https://catalogo.movistar.cl/tienda/honor-600-smart-5g-256gb-plata",
+     "date": "2026-12-19"
+    },
+    {
+     "store": "Falabella",
+     "price": 369990,
+     "url": "https://www.falabella.com/falabella-cl/product/17767580/celular-honor-600-smart-6-256gb/17767580",
+     "date": "2026-12-19",
+     "card": 349990,
+     "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Paris",
+     "price": 369990,
+     "url": "https://www.paris.cl/smartphone-honor-600-smart-5g-256gb-68-gris-liberado-585524999.html",
+     "date": "2026-12-19",
+     "card": 349990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "Ripley",
+     "price": 369990,
+     "url": "https://simple.ripley.cl/smartphone-honor-600-smart-256gb-6gb-ram-50mp-68-2000412709735",
+     "date": "2026-12-19",
+     "card": 349990,
+     "cardName": "Tarjeta Ripley"
     }
    ],
    "desde": true,
@@ -5877,9 +5942,7 @@
      "store": "Entel",
      "price": 729990,
      "url": "https://miportal.entel.cl/personas/producto/prod2750060",
-     "date": "2026-12-19",
-     "card": 459990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -6263,6 +6326,12 @@
      "date": "2026-12-19",
      "card": 599990,
      "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Paris",
+     "price": 699990,
+     "url": "https://www.paris.cl/smartphone-vivo-v80-lite-5g-256gb-683-negro-liberado-parlante-660217999.html",
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -6666,9 +6735,7 @@
      "store": "Entel",
      "price": 949990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710072",
-     "date": "2026-12-19",
-     "card": 809990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true,
@@ -6733,9 +6800,7 @@
      "store": "Entel",
      "price": 1599990,
      "url": "https://miportal.entel.cl/personas/producto/prod2810065",
-     "date": "2026-12-19",
-     "card": 1399990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true
@@ -6799,9 +6864,7 @@
      "store": "Entel",
      "price": 1799990,
      "url": "https://miportal.entel.cl/personas/producto/prod2810067",
-     "date": "2026-12-19",
-     "card": 1599990,
-     "cardName": "transferencia"
+     "date": "2026-12-19"
     }
    ],
    "desde": true
