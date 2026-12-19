@@ -1145,6 +1145,39 @@ html body.azul .statusbg{background:transparent}
 .cmpv{display:grid;gap:10px;align-items:start}
 .cmpv>div{font-size:14.5px;font-weight:600;line-height:1.3;min-width:0;overflow-wrap:anywhere}
 .cmpv>div.nd{color:var(--muted);font-weight:500}
+
+/* ===== v10.8: inicio más elegante (fondo noche, escenario para los celulares, puntos clave) ===== */
+html body.onlogin.azul{background:#05081A!important;background-image:radial-gradient(120% 60% at 50% 34%,rgba(47,107,255,.55) 0%,rgba(47,107,255,.12) 45%,rgba(5,8,26,0) 72%),radial-gradient(90% 50% at 85% 100%,rgba(107,59,255,.35) 0%,rgba(5,8,26,0) 70%)!important;background-attachment:fixed!important}
+.lg3{color:#fff;background:#05081A;background-image:radial-gradient(120% 55% at 50% 30%,rgba(47,107,255,.5) 0%,rgba(47,107,255,.1) 48%,rgba(5,8,26,0) 72%),radial-gradient(90% 45% at 90% 100%,rgba(107,59,255,.32) 0%,rgba(5,8,26,0) 70%)}
+.l3brand{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.l3brand span em,.lg3 h1 em{font-style:normal;background:linear-gradient(90deg,#4FA8FF,#8B6BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.l3brand .lg rect:first-child{fill:url(#lgG)}
+.l3brand .lg svg{width:30px;height:30px;filter:drop-shadow(0 6px 16px rgba(47,107,255,.55))}
+.l3ph::before{width:92%;background:radial-gradient(circle,rgba(90,150,255,.35) 0%,rgba(90,150,255,.08) 45%,rgba(90,150,255,0) 70%)}
+.l3ph::after{content:"";position:absolute;left:14%;right:14%;bottom:4%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,0));z-index:0;pointer-events:none}
+.l3ph.abanico span:nth-child(1){left:3%;top:15%;transform:rotate(-11deg);opacity:.92}
+.l3ph.abanico span:nth-child(3){left:57%;top:15%;transform:rotate(11deg);opacity:.92}
+.l3ph.abanico span:nth-child(2) img{filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))!important}
+.l3ph.abanico span:not(:nth-child(2)) img{filter:drop-shadow(0 16px 20px rgba(0,0,0,.55)) brightness(.88)!important}
+.lg3 h1{font-size:clamp(34px,10vw,44px)!important;line-height:1.02!important;letter-spacing:-.045em!important;margin:4px 0 10px!important}
+.l3mid p{color:rgba(235,240,255,.66);font-size:15.5px;line-height:1.35}
+.l3pts{list-style:none;margin:16px 0 0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.l3pts li{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:600;color:rgba(235,240,255,.88);white-space:nowrap}
+.l3pts svg{color:#5BE07F;flex:none}
+.l3b{min-height:54px;border-radius:999px;font-size:16px;font-weight:650;letter-spacing:-.01em}
+.l3b.blanco{background:#fff;color:#0B1230;box-shadow:0 12px 30px -10px rgba(47,107,255,.55)}
+.l3b.vidrio{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.l3guest{text-decoration:none;color:rgba(235,240,255,.7);font-size:15px;font-weight:600;padding:10px}
+.l3guest span{margin-left:4px}
+.l3mail input{border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07)}
+.l3mail input:focus{outline:2px solid #4FA8FF}
+.l3msg{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.l3x{background:rgba(255,255,255,.1)}
+
+/* v10.9: ilustración propia en vez de fotos */
+.l3ph.art{height:min(36vh,300px);max-width:360px}
+.l3ph.art svg{position:relative;z-index:1;width:100%;height:100%;display:block;overflow:visible}
+.l3ph.art::after{bottom:0}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -2255,10 +2288,10 @@ FICHAS.x18pm={pan:'6,9" LTPO 1-120 Hz, 4.000 nits + pantalla trasera',peso:'229 
 FICHAS.x18p={pan:'6,4" + pantalla trasera',chip:'Snapdragon 8 Elite Gen 6',bat:'6.000 mAh',carga:'90 W (50 W inalámbrica)',
   mas:['Cámaras de gama alta en tamaño compacto','Rendimiento tope','Pantalla trasera para selfies'],
   menos:['Muy caro para su tamaño','Solo 4 años de actualizaciones','Notas estimadas: aún sin reseña completa']};
-FICHAS.ms27={pan:'6,8" Tandem OLED, hasta 12.000 nits',peso:'191 g',chip:'Snapdragon 8 Elite Extreme Gen 6',bat:'7.000 mAh',carga:'100 W (50 W inalámbrica)',
+FICHAS.ms27={pan:'6,8" Tandem OLED, hasta 12.000 nits',peso:'191 g',chip:'Snapdragon 8 Elite Extreme Gen 6',gb:'4.320 / 12.703',bat:'7.000 mAh',carga:'100 W (50 W inalámbrica)',
   mas:['La mejor cámara de 2026 según DXOMARK','Batería récord: dura dos días','Pantalla más brillante del mercado'],
   menos:['El Motorola más caro: $1.799.990','Se calienta bajo carga pesada','Sin imán Qi2 para accesorios']};
-const ANTUTU={s26u:3722911,x17u:3827789,x17:3433492,s25u:3034642,s25fe:2331611,x8p:2092143,x7p:2076441,a57:1510056};
+const ANTUTU={ms27:5574521,s26u:3722911,x17u:3827789,x17:3433492,s25u:3034642,s25fe:2331611,x8p:2092143,x7p:2076441,a57:1510056};
 const dots=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 /* GSMArena (lectura de su ficha técnica; solo se usan los campos que la página entrega). Lo que ya viene de reseñas
    (FICHAS) tiene prioridad. Modelos sin dato aquí: GSMArena no permitió leer su página. Confirma la versión chilena. */
@@ -2408,18 +2441,135 @@ FICHAS.zfl8={pan:'6,9" plegable AMOLED 120 Hz + pantalla exterior',chip:'Exynos 
 FICHAS.hpu80={pan:'6,8" LTPO OLED 120 Hz',chip:'Kirin 9020',bat:'5.170 mAh',
   mas:['La cámara mejor evaluada por DXOMARK','Tele doble: 3,7x y 9,4x','Carga de 100 W'],
   menos:['Sin Google: no trae Play Store, YouTube ni Gmail','Chip flojo para su precio','Autonomía justa']};
+GSM.ms27={u:'https://nanoreview.net/en/phone/motorola-signature-27',n:'NanoReview',grosor:'7,2 mm',mem:'12 o 16 GB RAM · 256 o 512 GB',cam:'50 MP + 200 MP (zoom 5x) + 50 MP',sel:'50 MP',os:'Android 17, hasta 7 actualizaciones'};
 GSM.hpu80={u:'https://www.gsmarena.com/huawei_pura_80_ultra-13915.php',n:'GSMArena',peso:'233,5 g',grosor:'8,3 mm',mem:'16 GB RAM · 512 GB',cam:'50 + 50 + 12,5 + 40 MP',sel:'13 MP',os:'HarmonyOS 5'};
 FICHAS.hp80p={peso:'219 g',pan:'6,8" LTPO OLED 120 Hz, 3.000 nits',chip:'Kirin 9020',bat:'5.170 mAh',
   mas:['Cámara con sensor de 1 pulgada y apertura variable','Pantalla OLED muy buena','Construcción premium'],
   menos:['Sin Google: no trae Play Store, YouTube ni Gmail','Autonomía bajo el promedio','Chip flojo para su precio']};
 GSM.hm80p={u:'https://www.gsmarena.com/huawei_mate_80_pro_5g-14311.php',n:'GSMArena',peso:'219 g',grosor:'7,95 mm',mem:'12 o 16 GB RAM · 256 GB a 1 TB',cam:'50 + 48 + 40 MP',sel:'13 MP',os:'HarmonyOS 6'};
 GSM.hp80p={u:'https://m.gsmarena.com/huawei_pura_80_pro_5g-13946.php',n:'GSMArena',peso:'219 g',grosor:'8,3 mm',mem:'12 GB RAM · 512 GB',cam:'50 + 48 + 40 MP',sel:'13 MP',os:'HarmonyOS 5'};
-const SPECK=['Pantalla','Peso','Grosor','Procesador','AnTuTu 12 (total)','Geekbench 6 (1 núcleo / varios)','Memoria','Cámaras traseras','Cámara frontal','Batería','Carga rápida','Sistema','Resistencia','Actualizaciones'];
+/* v10.11: tanda 1 de fichas completadas (NanoReview, dic 2026). AnTuTu de esta tanda es versión 11. */
+const ANTUTU11={};
+(function(){const NR='https://nanoreview.net/en/phone/',add=(id,a,gb,x,slug)=>{if(a)ANTUTU11[id]=a;const g=GSM[id]||(GSM[id]={u:NR+slug,n:'NanoReview'});if(gb&&!g.gb)g.gb=gb;Object.keys(x).forEach(k=>{if(!g[k])g[k]=x[k]})};
+add('a27',849080,"1.002 / 2.993",{},'samsung-galaxy-a27-5g');
+add('s26fe',2289696,"2.217 / 7.699",{},'samsung-galaxy-s26-fe');
+add('rn17p',876983,"1.011 / 2.924",{},'xiaomi-redmi-note-17-pro');
+add('a37',1064079,"1.153 / 3.457",{},'samsung-galaxy-a37-5g');
+add('rn17',593849,"900 / 2.178",{"peso": "225 g", "grosor": "8,26 mm", "cam": "50 MP"},'xiaomi-redmi-note-17');
+add('r17c',531619,"729 / 1.692",{"peso": "211 g", "grosor": "8,05 mm", "cam": "50 MP + auxiliar"},'xiaomi-redmi-17c-5g');
+add('i18pm',3504165,"4.725 / 12.575",{},'apple-iphone-18-pro-max');
+add('i18p',2937698,"4.719 / 12.677",{},'apple-iphone-18-pro');
+add('h600e',0,null,{"peso": "180 g", "grosor": "7,3 mm", "cam": "108 + 5 MP", "sel": "16 MP"},'honor-600e');
+add('a57',0,null,{"peso": "179 g"},'samsung-galaxy-a57-5g');
+add('rn17pm',1007140,"1.099 / 3.481",{},'xiaomi-redmi-note-17-pro-max');
+add('h600',1426281,"1.329 / 4.105",{"peso": "190 g", "grosor": "7,8 mm", "cam": "200 + 12 MP", "sel": "50 MP"},'honor-600');
+add('ef70',1149292,"1.263 / 3.421",{"cam": "50 + 13 MP", "sel": "32 MP"},'motorola-edge-70-fusion');
+add('r17',619773,"973 / 2.241",{"peso": "232 g", "grosor": "8,8 mm"},'xiaomi-redmi-17-5g');
+add('ra7p',341105,"433 / 1.422",{},'xiaomi-redmi-a7-pro');
+add('x17tp',3445505,"3.099 / 9.438",{},'xiaomi-17t-pro');
+add('a17l',545157,"729 / 2.052",{},'samsung-galaxy-a17-4g');
+add('idu',3061434,"4.731 / 13.202",{},'apple-iphone-duo');
+add('x18pm',5001234,"3.762 / 11.459",{"cam": "200 + 200 + 50 MP"},'xiaomi-18-pro-max');
+add('x18p',4888150,null,{"peso": "203 g", "cam": "200 + 200 + 50 + 50 MP"},'xiaomi-18-pro');
+add('e70',1426596,"1.329 / 4.219",{},'motorola-edge-70');
+add('hx7e',280245,"399 / 1.386",{"peso": "200 g", "grosor": "8,3 mm", "cam": "50 + 5 MP"},'honor-x7e');
+add('g17',335081,"401 / 1.298",{"peso": "190 g", "grosor": "8,2 mm"},'motorola-moto-g17');
+add('msig',3140269,"2.854 / 9.411",{"peso": "186 g", "grosor": "7 mm", "cam": "50 + 50 + 50 MP", "sel": "50 MP"},'motorola-razr');
+})();
+/* v10.12: tanda 2 de fichas (NanoReview, dic 2026). p11p usa el rendimiento del Pixel 11 Pro XL (mismo Tensor G6); rz50 = Razr 2024 en NanoReview. */
+(function(){const NR='https://nanoreview.net/en/phone/',add=(id,a,gb,x,slug)=>{if(a&&!ANTUTU[id])ANTUTU11[id]=a;const g=GSM[id]||(GSM[id]={u:NR+slug,n:'NanoReview'});if(gb&&!g.gb)g.gb=gb;Object.keys(x).forEach(k=>{if(!g[k])g[k]=x[k]})};
+add('a26',768287,"1.015 / 2.899",{"peso": "200 g", "grosor": "7,7 mm", "cam": "50 + 8 + 2 MP", "sel": "13 MP"},'samsung-galaxy-a26-5g');
+add('x8p',2085754,"1.707 / 6.611",{"peso": "201,5 g", "grosor": "8,38 mm", "cam": "50 + 8 MP", "sel": "20 MP"},'xiaomi-poco-x8-pro');
+add('fold8',3382020,"3.645 / 11.102",{"peso": "201 g", "grosor": "4,5 mm", "cam": "50 + 50 MP", "sel": "10 MP"},'samsung-galaxy-z-fold-8');
+add('fx10',4706878,"4.000 / 12.073",{"peso": "233 g", "grosor": "8,4 mm", "cam": "200 + 200 + 200 MP", "sel": "50 MP"},'oppo-find-x10-pro-max');
+add('x500',4838033,"3.847 / 11.041",{"peso": "224 g", "grosor": "7,95 mm", "cam": "50 + 200 + 50 MP", "sel": "50 MP"},'vivo-x500-pro-max');
+add('iair',2568709,"4.044 / 11.101",{"peso": "165 g", "grosor": "5,6 mm", "cam": "48 MP", "sel": "18 MP"},'apple-iphone-air');
+add('g86p',867154,"1.049 / 2.939",{"peso": "198 g", "grosor": "8,65 mm", "cam": "50 + 8 MP", "sel": "32 MP"},'motorola-moto-g86-power');
+add('g35',628581,"735 / 2.318",{"peso": "188 g", "grosor": "7,79 mm", "cam": "50 + 8 MP", "sel": "16 MP"},'motorola-moto-g35');
+add('g06',353291,"408 / 1.391",{"peso": "194 g", "grosor": "8,31 mm"},'motorola-moto-g06');
+add('a07',509611,"780 / 2.029",{"peso": "199 g", "grosor": "8,2 mm", "cam": "50 + 2 MP", "sel": "8 MP"},'samsung-galaxy-a07-5g');
+add('rn15pp',1024234,"1.222 / 3.251",{"peso": "207 g", "grosor": "7,91 mm", "cam": "200 + 8 MP", "sel": "32 MP"},'xiaomi-redmi-note-15-pro-plus-5g');
+add('rn15p',927175,"1.042 / 2.950",{"peso": "210 g", "grosor": "7,96 mm", "cam": "200 + 8 MP", "sel": "20 MP"},'xiaomi-redmi-note-15-pro-5g');
+add('rn15',830765,"991 / 2.972",{"peso": "178 g", "grosor": "7,35 mm", "cam": "108 + 8 MP", "sel": "20 MP"},'xiaomi-redmi-note-15-5g');
+add('g56',693978,"1.037 / 2.386",{"peso": "200 g", "grosor": "8,35 mm", "cam": "50 + 8 MP", "sel": "32 MP"},'motorola-moto-g56-5g');
+add('g86',885764,"1.031 / 3.042",{"peso": "185 g", "grosor": "7,87 mm", "cam": "50 + 8 MP", "sel": "32 MP"},'motorola-moto-g86-5g');
+add('pm8',857355,"1.015 / 2.981",{"peso": "178 g", "grosor": "7,35 mm", "cam": "50 MP + auxiliar", "sel": "20 MP"},'xiaomi-poco-m8-5g');
+add('nair',668320,"866 / 2.042",{"peso": "172 g", "grosor": "6,7 mm", "cam": "50 + 2 MP", "sel": "20 MP"},'zte-nubia-air');
+add('s23u',1762339,"2.010 / 5.245",{"peso": "233 g", "grosor": "8,9 mm", "cam": "200 + 10 + 10 + 12 MP", "sel": "12 MP"},'samsung-galaxy-s23-ultra');
+add('hm80p',1725229,"1.362 / 5.169",{"peso": "219 g", "grosor": "7,95 mm", "cam": "50 + 48 + 40 MP", "sel": "13 MP"},'huawei-mate-80-pro');
+add('hp80p',1383793,"1.370 / 4.446",{"peso": "219 g", "grosor": "8,3 mm", "cam": "50 + 48 + 40 MP", "sel": "13 MP"},'huawei-pura-80-pro');
+add('hpu80',1395526,"1.248 / 4.151",{"peso": "233,5 g", "grosor": "8,3 mm", "cam": "50 + 50 + 12,5 + 40 MP", "sel": "13 MP"},'huawei-pura-80-ultra');
+add('zfl8',3187668,"3.235 / 10.904",{"peso": "180 g", "grosor": "6,1 mm", "cam": "50 + 12 MP", "sel": "10 MP"},'samsung-galaxy-z-flip-8');
+add('g37',596993,"791 / 1.307",{"peso": "191 g", "grosor": "7,8 mm", "cam": "50 MP", "sel": "8 MP"},'motorola-moto-g37');
+add('h4l',635368,"956 / 2.303",{"peso": "161 g", "grosor": "7,3 mm", "cam": "108 + 5 MP", "sel": "16 MP"},'honor-400-lite');
+add('h400',1087525,"1.136 / 3.107",{"peso": "184 g", "grosor": "7,3 mm", "cam": "200 + 12 MP", "sel": "50 MP"},'honor-400');
+add('h600p',3038473,"3.058 / 9.377",{"peso": "200 g", "grosor": "7,8 mm", "cam": "200 + 50 + 12 MP", "sel": "50 MP"},'honor-600-pro');
+add('hm7p',3014433,"3.051 / 8.977",{"peso": "223 g", "grosor": "8,8 mm", "cam": "50 + 200 + 50 MP", "sel": "50 MP"},'honor-magic-7-pro');
+add('np3',2371693,"2.117 / 6.798",{"peso": "218 g", "grosor": "8,99 mm", "cam": "50 + 50 + 50 MP", "sel": "50 MP"},'nothing-phone-3');
+add('np3ap',1063102,"1.182 / 3.357",{"peso": "211 g", "grosor": "8,39 mm", "cam": "50 + 50 + 8 MP", "sel": "50 MP"},'nothing-phone-3a-pro');
+add('np3a',1050601,"1.158 / 3.276",{"peso": "201 g", "grosor": "8,35 mm", "cam": "50 + 50 + 8 MP", "sel": "32 MP"},'nothing-phone-3a');
+add('np3al',884207,"1.015 / 2.922",{"peso": "199 g", "grosor": "8,3 mm", "cam": "50 + 8 + 2 MP", "sel": "16 MP"},'nothing-phone-3a-lite');
+add('a16l',524833,"714 / 1.700",{"peso": "200 g", "grosor": "7,9 mm", "cam": "50 + 5 + 2 MP", "sel": "13 MP"},'samsung-galaxy-a16-4g');
+add('a16',576249,"960 / 1.826",{"peso": "200 g", "grosor": "7,9 mm", "cam": "50 + 5 + 2 MP", "sel": "13 MP"},'samsung-galaxy-a16-5g');
+add('a06',338136,"405 / 1.349",{"peso": "189 g", "grosor": "8 mm", "cam": "50 + 2 MP", "sel": "8 MP"},'samsung-galaxy-a06');
+add('a08',503026,"730 / 2.070",{"peso": "197 g", "grosor": "8 mm", "cam": "50 + 2 MP", "sel": "8 MP"},'samsung-galaxy-a08-4g');
+add('a55',1021736,"1.137 / 3.437",{"peso": "213 g", "grosor": "8,2 mm", "cam": "50 + 12 + 5 MP", "sel": "32 MP"},'samsung-galaxy-a55');
+add('s24p',0,null,{"peso": "196 g", "grosor": "7,7 mm", "cam": "50 + 10 + 12 MP", "sel": "12 MP"},'samsung-galaxy-s24-plus');
+add('zf8u',3453998,"3.681 / 10.934",{"peso": "215 g", "grosor": "4,1 mm", "cam": "200 + 10 + 50 MP", "sel": "10 MP"},'samsung-galaxy-z-fold-8-ultra');
+add('i16pm',1750331,"3.507 / 8.789",{"peso": "227 g", "grosor": "8,25 mm", "cam": "48 + 12 + 48 MP", "sel": "12 MP"},'apple-iphone-16-pro-max');
+add('pc85',378978,"408 / 1.375",{"peso": "205 g", "grosor": "7,99 mm", "cam": "50 + 8 MP"},'xiaomi-poco-c85');
+add('pc81p',401382,"436 / 1.457",{"peso": "208 g", "grosor": "8,15 mm", "cam": "13 MP", "sel": "8 MP"},'xiaomi-poco-c81-pro');
+add('r14c',362983,"432 / 1.416",{"peso": "211 g", "grosor": "8,22 mm", "cam": "50 MP + auxiliar", "sel": "13 MP"},'xiaomi-redmi-14c');
+add('r17l',365150,"402 / 1.399",{"peso": "232 g", "grosor": "8,8 mm", "cam": "50 MP", "sel": "8 MP"},'xiaomi-redmi-17-4g');
+add('r17',0,null,{"cam": "50 MP", "sel": "8 MP"},'xiaomi-redmi-17-5g');
+add('ra7p',0,null,{"peso": "208 g", "grosor": "8,2 mm", "cam": "13 MP + auxiliar", "sel": "8 MP"},'xiaomi-redmi-a7-pro');
+add('pf8p',3124552,"3.013 / 9.287",{"peso": "199 g", "grosor": "8 mm", "cam": "50 + 50 + 8 MP", "sel": "20 MP"},'xiaomi-poco-f8-pro');
+add('pf8u',3862914,"3.604 / 10.752",{"peso": "218 g", "grosor": "7,9 mm", "cam": "50 + 50 + 50 MP", "sel": "32 MP"},'xiaomi-poco-f8-ultra');
+add('px8pm',3032039,"2.725 / 8.932",{"peso": "218 g", "grosor": "8,2 mm", "cam": "50 + 8 MP", "sel": "20 MP"},'xiaomi-poco-x8-pro-max');
+add('pf9p',3228426,"3.377 / 10.344",{"peso": "206 g", "grosor": "8,79 mm", "cam": "200 + 50 + 8 MP", "sel": "32 MP"},'xiaomi-poco-f9-pro');
+add('pf9u',4165108,"3.629 / 11.080",{"peso": "235 g", "grosor": "7,94 mm", "cam": "200 + 50 + 50 MP", "sel": "32 MP"},'xiaomi-poco-f9-ultra');
+add('x14t',1598339,"1.335 / 4.107",{"peso": "195 g", "grosor": "7,8 mm", "cam": "50 + 50 + 12 MP", "sel": "32 MP"},'xiaomi-14t');
+add('x15',3076179,"2.940 / 9.243",{"peso": "191 g", "grosor": "8,08 mm", "cam": "50 + 50 + 50 MP", "sel": "32 MP"},'xiaomi-15');
+add('x15u',3030376,"3.106 / 9.710",{"peso": "226 g", "grosor": "9,35 mm", "cam": "50 + 200 + 50 + 50 MP", "sel": "32 MP"},'xiaomi-15-ultra');
+add('gmax',805947,"818 / 2.154",{"peso": "213 g", "grosor": "8,6 mm", "cam": "50 + 8 MP", "sel": "32 MP"},'motorola-moto-g-max');
+add('e50f',813138,"1.014 / 2.922",{"peso": "175 g", "grosor": "7,9 mm", "cam": "50 + 13 MP", "sel": "32 MP"},'motorola-edge-50-fusion');
+add('g04',317518,"375 / 1.397",{"peso": "180 g", "grosor": "8 mm", "cam": "16 MP", "sel": "5 MP"},'motorola-moto-g04');
+add('hx8c',466230,"470 / 1.543",{"peso": "174 g", "grosor": "7,12 mm", "cam": "108 + 5 MP", "sel": "50 MP"},'honor-x8c');
+add('hx8b',396111,"412 / 1.475",{"peso": "166 g", "grosor": "6,78 mm", "cam": "108 + 5 + 2 MP", "sel": "50 MP"},'honor-x8b');
+add('hx7c',483206,"463 / 1.463",{"peso": "201 g", "grosor": "8,24 mm", "cam": "108 + 2 MP", "sel": "8 MP"},'honor-x7c');
+add('hm7l',666287,"939 / 2.774",{"peso": "189 g", "grosor": "7,98 mm", "cam": "108 + 5 MP", "sel": "16 MP"},'honor-magic-7-lite');
+add('h600s',570353,"927 / 2.205",{"peso": "209 g", "grosor": "8,3 mm", "cam": "50 MP"},'honor-600-smart');
+add('vv50',1008194,"1.137 / 3.136",{"peso": "199 g", "grosor": "7,39 mm", "cam": "50 + 50 MP", "sel": "50 MP"},'vivo-v50');
+add('vv70',1410609,"1.279 / 4.114",{"peso": "187 g", "grosor": "7,59 mm", "cam": "50 + 50 + 8 MP", "sel": "50 MP"},'vivo-v70');
+add('hn13',829838,"937 / 2.598",{"peso": "195 g", "grosor": "6,98 mm", "cam": "50 + 8 MP"},'huawei-nova-13');
+add('hn14p',1021894,"1.350 / 3.570",{"peso": "207 g", "grosor": "7,68 mm", "cam": "50 + 12 + 8 MP", "sel": "50 MP"},'huawei-nova-14-pro');
+add('or14f',776077,"920 / 2.671",{"peso": "180 g", "grosor": "7,7 mm", "cam": "50 + 8 + 2 MP", "sel": "32 MP"},'oppo-reno-14-f-5g');
+add('vv70fe',1183301,"1.025 / 2.882",{"peso": "202 g", "grosor": "7,59 mm", "cam": "200 + 8 MP", "sel": "32 MP"},'vivo-v70-fe');
+add('hn15m',768256,"909 / 2.399",{"peso": "232 g", "grosor": "7,98 mm", "cam": "50 MP", "sel": "8 MP"},'huawei-nova-15-max');
+add('rn14',570767,"725 / 1.926",{"peso": "196,5 g", "grosor": "8,16 mm", "cam": "108 + 2 + 2 MP", "sel": "20 MP"},'xiaomi-redmi-note-14-4g');
+add('rn14pp',1008350,"1.174 / 3.157",{"peso": "205 g", "grosor": "8,8 mm", "cam": "200 + 8 + 2 MP", "sel": "20 MP"},'xiaomi-redmi-note-14-pro-plus-5g');
+add('r15c',361928,"403 / 1.384",{"peso": "205 g", "grosor": "7,99 mm", "cam": "50 MP + auxiliar", "sel": "8 MP"},'xiaomi-redmi-15c-4g');
+add('h4s',635093,"941 / 2.125",{"peso": "189 g", "grosor": "8,4 mm", "cam": "50 + 2 MP"},'honor-400-smart');
+add('in50s',891192,"912 / 2.949",{"peso": "180 g", "grosor": "7,6 mm", "cam": "64 + 2 MP", "sel": "13 MP"},'infinix-note-50s-5g');
+add('ih60pp',613238,"734 / 2.008",{"peso": "155 g", "grosor": "5,95 mm", "cam": "50 MP + auxiliar", "sel": "13 MP"},'infinix-hot-60-pro-plus');
+add('is10',358483,"441 / 1.480",{"peso": "187 g", "grosor": "8,25 mm", "cam": "8 MP", "sel": "8 MP"},'infinix-smart-10');
+add('s22u',1277041,"1.733 / 4.097",{"peso": "228 g", "grosor": "8,9 mm", "cam": "108 + 10 + 10 + 12 MP", "sel": "40 MP"},'samsung-galaxy-s22-ultra-snapdragon');
+add('vv80l',778328,"1.006 / 2.806",{"peso": "224 g", "grosor": "8,59 mm", "cam": "50 MP + auxiliar", "sel": "32 MP"},'vivo-v80-lite-5g');
+add('s24u',2341394,"2.259 / 7.330",{},'samsung-galaxy-s24-ultra');
+add('rz70u',0,null,{"peso": "199 g", "grosor": "7,2 mm"},'motorola-razr-70-ultra');
+add('hm8l',994655,"1.092 / 3.106",{},'honor-magic-8-lite-5g');
+add('or13f',0,null,{"peso": "192 g", "grosor": "7,76 mm", "cam": "50 + 8 + 2 MP", "sel": "32 MP"},'oppo-reno-13f');
+add('rz50',773565,"1.044 / 2.900",{"peso": "188 g", "grosor": "7,25 mm", "cam": "50 + 13 MP"},'motorola-razr-2024');
+add('p11p',1933536,"2.888 / 7.641",{},'google-pixel-11-pro-xl');
+})();
+const SPECK=['Pantalla','Peso','Grosor','Procesador','AnTuTu (total)','Geekbench 6 (1 núcleo / varios)','Memoria','Cámaras traseras','Cámara frontal','Batería','Carga rápida','Sistema','Resistencia','Actualizaciones'];
+const AT=p=>ANTUTU[p.id]?{v:ANTUTU[p.id],n:12}:ANTUTU11[p.id]?{v:ANTUTU11[p.id],n:11}:null;
+const GBof=(f,g)=>(f.gb&&/\d/.test(f.gb))?f.gb:(g.gb||null);
 function specMap(p){
   const f=FICHAS[p.id]||{}, g=GSM[p.id]||{};
   return {'Pantalla':f.pan||g.pan||(p.size.toString().replace('.',',')+'"'),'Peso':f.peso||g.peso,'Grosor':g.grosor,'Procesador':f.chip||g.chip,
-    'AnTuTu 12 (total)':ANTUTU[p.id]?dots(ANTUTU[p.id]):null,
-    'Geekbench 6 (1 núcleo / varios)':f.gb,'Memoria':g.mem,'Cámaras traseras':g.cam,'Cámara frontal':g.sel,
+    'AnTuTu (total)':AT(p)?dots(AT(p).v)+(AT(p).n===11?' (v11)':''):null,
+    'Geekbench 6 (1 núcleo / varios)':GBof(f,g),'Memoria':g.mem,'Cámaras traseras':g.cam,'Cámara frontal':g.sel,
     'Batería':f.bat||g.bat,'Carga rápida':f.carga||g.carga,'Sistema':g.os,'Resistencia':p.ip,'Actualizaciones':'hasta '+(p.year+p.upd)};
 }
 
@@ -2461,8 +2611,9 @@ function specBoard(p){
   add('#0A84FF','pan','Pantalla',pm?pm[1]+'"':p.size.toString().replace('.',',')+'"',pm?pm[2].replace(/\s*\(.*$/,''):'');
   add('#AF52DE','peso','Peso',f.peso||g.peso,g.grosor?g.grosor+' de grosor':'');
   add('#FF9F0A','chip','Procesador',f.chip||g.chip,g.mem);
-  const gm=(f.gb||'').split('/').pop().trim(), gv=/\d/.test(gm)?gm:'';
-  if(ANTUTU[p.id])add('#FF453A','rend','Rendimiento',dots(ANTUTU[p.id]),'AnTuTu 12'+(gv?' · Geekbench 6: '+gv:''));
+  const gm=(GBof(f,g)||'').split('/').pop().trim(), gv=/\d/.test(gm)?gm:'';
+  const at=AT(p);
+  if(at)add('#FF453A','rend','Rendimiento',dots(at.v),'AnTuTu '+at.n+(gv?' · Geekbench 6: '+gv:''));
   else add('#FF453A','rend','Rendimiento',gv,'Geekbench 6');
   const bm=/[\d.]+\s*mAh/.exec(f.bat||g.bat||'');
   add('#30D158','bat','Batería',bm?bm[0]:(f.bat||g.bat),(f.carga||g.carga)?'Carga de '+(f.carga||g.carga):'');
@@ -2712,7 +2863,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.7';
+const VERSION='10.12';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3417,7 +3568,7 @@ function compare(){
   }).join('');
   const keyBars=[
     barBlock('Precio (menos es mejor)',picks.map(r=>r.p.price),fmt,'min'),
-    barBlock('AnTuTu 12: fuerza bruta del procesador',picks.map(r=>ANTUTU[r.p.id]||null),dots,'max'),
+    (()=>{const a=picks.map(r=>AT(r.p)),v11=a.every(x=>x&&x.n===11);return barBlock('AnTuTu '+(v11?'11':'12')+': fuerza bruta del procesador',a.map(x=>x&&(v11||x.n===12)?x.v:null),dots,'max')})(),
     barBlock('Batería (mAh)',sm.map(m=>numOf(m['Batería'],/(\d[\d.]*)\s*mAh/)),dots,'max','Los mAh no lo dicen todo: ver las horas reales en el detalle de batería.'),
     barBlock('Peso (menos es mejor)',sm.map(m=>numOf(m['Peso'],/(\d[\d.,]*)\s*g\b/)),v=>String(v).replace('.',',')+' g','min'),
     barBlock('Tamaño de pantalla',picks.map(r=>r.p.size),v=>String(v).replace('.',',')+'"',null)
@@ -3465,7 +3616,7 @@ function nosrc(t){
   const rowsMain=grow('price','Precio',picks.map(r=>r.p.price),fmt,'min')+order.map(k=>grow(k,CN[k],picks.map(r=>r.s[k]),sc,'max',10,w[k]>=2.5)).join('');
   const matchPill=r=>`<span class="pill" style="--p:${r.pct>=80?'#1FA34A':r.pct>=65?'#D97706':'#8A94A6'}">${r.pct}% compatible</span>`;
   const hero=`<div class="bigs" ${cols}>${picks.map((r,i)=>`<div class="hc">${r===best?'<span class="crown">★</span>':''}${thumb(r.p)}<b class="pp">${fmt(r.p.price)}</b>${matchPill(r)}</div>`).join('')}</div>`;
-  const GR=[['Diseño y pantalla',['Pantalla','Peso','Grosor']],['Rendimiento',['Procesador','AnTuTu 12 (total)','Geekbench 6 (1 núcleo / varios)','Memoria']],['Cámara',['Cámaras traseras','Cámara frontal']],['Batería',['Batería','Carga rápida']],['Software y resistencia',['Sistema','Resistencia','Actualizaciones']]];
+  const GR=[['Diseño y pantalla',['Pantalla','Peso','Grosor']],['Rendimiento',['Procesador','AnTuTu (total)','Geekbench 6 (1 núcleo / varios)','Memoria']],['Cámara',['Cámaras traseras','Cámara frontal']],['Batería',['Batería','Carga rápida']],['Software y resistencia',['Sistema','Resistencia','Actualizaciones']]];
   const vacio=v=>!v||/^\s*sin dato\s*$/i.test(v);
   const limpio=v=>String(v).replace(/^sin dato\s*\/\s*/i,'— / ').replace(/\s*\(cifra del fabricante\)/i,'');
   const cabeza=`<div class="cmphead" ${cols}>${picks.map((r,i)=>`<div><i class="cdot c${i}"></i>${esc(shortName(r.p.name))}</div>`).join('')}</div>`;
@@ -3501,18 +3652,71 @@ function trasEntrar(u){
   bienvenida(u);
   setTimeout(()=>{S.pendW=null;S.view=S.after||'intro';S.after='intro';render();try{window.scrollTo(0,0)}catch(x){}nubeSync()},900);
 }
+const L3ART=`<svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="a3w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5AC8FA"/><stop offset="1" stop-color="#0A60FF"/></linearGradient>
+ <linearGradient id="a3w2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BF5AF2"/><stop offset="1" stop-color="#FF6B9A"/></linearGradient>
+ <linearGradient id="a3ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FA8FF"/><stop offset="1" stop-color="#8B6BFF"/></linearGradient>
+ <linearGradient id="a3frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f4d"/><stop offset=".5" stop-color="#1b1e27"/><stop offset="1" stop-color="#2c303c"/></linearGradient>
+ <linearGradient id="a3gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <clipPath id="a3c1"><rect x="46" y="64" width="100" height="202" rx="21"/></clipPath>
+ <clipPath id="a3c2"><rect x="214" y="64" width="100" height="202" rx="21"/></clipPath>
+ <filter id="a3sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>
+<g filter="url(#a3sh)" transform="rotate(-11 95 160)" opacity=".9">
+ <rect x="40" y="58" width="112" height="214" rx="26" fill="url(#a3frame)"/>
+ <rect x="46" y="64" width="100" height="202" rx="21" fill="url(#a3w1)"/>
+ <g clip-path="url(#a3c1)"><circle cx="70" cy="110" r="42" fill="#fff" opacity=".16"/><circle cx="130" cy="220" r="54" fill="#fff" opacity=".1"/></g>
+ <rect x="80" y="72" width="32" height="9" rx="4.5" fill="#0b0d12"/>
+ <rect x="58" y="196" width="76" height="56" rx="14" fill="#fff" opacity=".22"/>
+ <rect x="66" y="206" width="40" height="6" rx="3" fill="#fff" opacity=".9"/><rect x="66" y="218" width="58" height="10" rx="5" fill="#fff"/><rect x="66" y="234" width="30" height="6" rx="3" fill="#fff" opacity=".7"/>
+</g>
+<g filter="url(#a3sh)" transform="rotate(11 265 160)" opacity=".9">
+ <rect x="208" y="58" width="112" height="214" rx="26" fill="url(#a3frame)"/>
+ <rect x="214" y="64" width="100" height="202" rx="21" fill="url(#a3w2)"/>
+ <g clip-path="url(#a3c2)"><circle cx="290" cy="112" r="46" fill="#fff" opacity=".14"/><circle cx="232" cy="230" r="40" fill="#fff" opacity=".12"/></g>
+ <rect x="248" y="72" width="32" height="9" rx="4.5" fill="#0b0d12"/>
+ <g transform="translate(226 196)"><rect width="76" height="56" rx="14" fill="#fff" opacity=".22"/>
+ <path d="M14 40 L28 28 L40 34 L62 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+<g filter="url(#a3sh)">
+ <rect x="113" y="22" width="134" height="258" rx="30" fill="url(#a3frame)"/>
+ <rect x="120" y="29" width="120" height="244" rx="24" fill="#F5F7FB"/>
+ <rect x="162" y="37" width="36" height="10" rx="5" fill="#0b0d12"/>
+ <circle cx="180" cy="106" r="34" fill="none" stroke="#E3E8F2" stroke-width="9"/>
+ <circle cx="180" cy="106" r="34" fill="none" stroke="url(#a3ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="196 214" transform="rotate(-90 180 106)"/>
+ <text x="180" y="113" text-anchor="middle" font-family="Inter,-apple-system,system-ui,sans-serif" font-weight="800" font-size="21" fill="#0B1230" letter-spacing="-.5">92%</text>
+ <rect x="140" y="152" width="80" height="8" rx="4" fill="#0B1230"/>
+ <rect x="152" y="166" width="56" height="6" rx="3" fill="#A9B2C6"/>
+ <g font-family="Inter,-apple-system,system-ui,sans-serif">
+ <rect x="134" y="184" width="92" height="7" rx="3.5" fill="#E3E8F2"/><rect x="134" y="184" width="82" height="7" rx="3.5" fill="#34C759"/>
+ <rect x="134" y="198" width="92" height="7" rx="3.5" fill="#E3E8F2"/><rect x="134" y="198" width="74" height="7" rx="3.5" fill="#FF2D55"/>
+ <rect x="134" y="212" width="92" height="7" rx="3.5" fill="#E3E8F2"/><rect x="134" y="212" width="86" height="7" rx="3.5" fill="#0A84FF"/>
+ <rect x="134" y="232" width="92" height="26" rx="13" fill="#0B1230"/>
+ <text x="180" y="249" text-anchor="middle" font-weight="700" font-size="11" fill="#fff">$499.990</text></g>
+ <rect x="113" y="22" width="134" height="258" rx="30" fill="url(#a3gl)"/>
+</g>
+<g font-family="Inter,-apple-system,system-ui,sans-serif" font-weight="800">
+ <rect x="234" y="34" width="76" height="30" rx="15" fill="#fff" style="filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))"/>
+ <path d="M247 49.5l4 4 8-8.5" fill="none" stroke="#34C759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="264" y="54" font-size="12.5" fill="#0B1230">Justo</text>
+ <rect x="56" y="236" width="62" height="30" rx="15" fill="#34C759" style="filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))"/>
+ <text x="87" y="256" text-anchor="middle" font-size="13" fill="#fff">−12%</text>
+</g></svg>`;
+const L3CHK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 function loginView(){
   const ok=googleListo(), fotos=['s26u','i17pm','x15u'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
   const volver=(S.after&&S.after!=='intro')||S.loginMsg;
   return `<div class="lg3">
     <div class="l3top">
-      <div class="l3brand">${LOGO}<span>Celu Justo</span>${volver?'<button class="l3x" data-act="loginback" aria-label="Volver">✕</button>':''}</div>
+      <div class="l3brand">${LOGO}<span>Celu <em>Justo</em></span>${volver?'<button class="l3x" data-act="loginback" aria-label="Volver">✕</button>':''}</div>
       ${S.loginMsg?`<p class="l3msg">${BELL}<span>Inicia sesión para seguir precios y recibir avisos.</span></p>`:''}
     </div>
     <div class="l3mid">
-      <div class="l3ph abanico" aria-hidden="true">${fotos.map(p=>`<span>${thumbIn(p)}</span>`).join('')}</div>
-      <h1>El celular justo para ti</h1>
+      <div class="l3ph art" aria-hidden="true">${L3ART}</div>
+      <h1>El celular <em>justo</em><br>para ti</h1>
       <p>${QUESTIONS.length} preguntas y te decimos cuál comprar.</p>
+      <ul class="l3pts"><li>${L3CHK}Todo el retail</li><li>${L3CHK}Reseñas reales</li><li>${L3CHK}Gratis</li></ul>
     </div>
     <div class="l3bot">
       ${S.lmail?`<div class="l3mail">
@@ -3524,7 +3728,7 @@ function loginView(){
       <button class="l3b vidrio" data-act="mailopen"${ok?'':' disabled'}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>Continuar con correo</span></button>`}
       ${S.lerr?`<p class="l3err">${esc(S.lerr)}</p>`:''}
       ${S.lok?`<p class="l3ok">${esc(S.lok)}</p>`:''}
-      <button class="l3guest" data-act="${S.lmail?'mailclose':'guest'}">${S.lmail?'Volver':'Entrar sin cuenta'}</button>
+      <button class="l3guest" data-act="${S.lmail?'mailclose':'guest'}">${S.lmail?'Volver':'Entrar sin cuenta <span aria-hidden="true">→</span>'}</button>
     </div>
   </div>`;
 }
@@ -3565,7 +3769,7 @@ function detail(){
     return `<div class="srow"><div class="sl"><span class="ic" style="--a:${ACOL[k]}">${icn(k)}</span><b>${CN[k]}</b>${w[k]>=2.5?'<span class="imp">Te importa</span>':''}<span class="sv" style="--a:${ACOL[k]}">${v.toFixed(1).replace('.',',')}<small>/10</small></span></div><div class="meter"><i style="width:${v*10}%;background:${ACOL[k]}"></i></div><p class="sub">${text(k,p,a)}</p></div>`;
   }).join('');
   const sm=specMap(p);
-  const GR=[['Diseño y pantalla',['Pantalla','Peso','Grosor']],['Rendimiento',['Procesador','AnTuTu 12 (total)','Geekbench 6 (1 núcleo / varios)','Memoria']],['Cámara',['Cámaras traseras','Cámara frontal']],['Batería',['Batería','Carga rápida']],['Software y resistencia',['Sistema','Resistencia','Actualizaciones']]];
+  const GR=[['Diseño y pantalla',['Pantalla','Peso','Grosor']],['Rendimiento',['Procesador','AnTuTu (total)','Geekbench 6 (1 núcleo / varios)','Memoria']],['Cámara',['Cámaras traseras','Cámara frontal']],['Batería',['Batería','Carga rápida']],['Software y resistencia',['Sistema','Resistencia','Actualizaciones']]];
   const specs=GR.map(([g,ks])=>{const rr=ks.filter(k=>sm[k]&&!/^\s*sin dato\s*$/i.test(sm[k])).map(k=>`<div class="drow"><span>${k.replace(/ \(.*\)/,'')}</span><b>${String(sm[k]).replace(/^sin dato\s*\/\s*/i,'— / ')}</b></div>`).join('');return rr?`<div class="grp">${g}</div>${rr}`:''}).join('');
   const fs=(p.src||[]).concat((f&&f.fuentes)||[]).concat(GSM[p.id]?[{n:GSM[p.id].n||'GSMArena',u:GSM[p.id].u}]:[]).filter((x,i,arr)=>arr.findIndex(y=>y.u===x.u)===i);
   const fu=fs.length?'Fuentes: '+fs.map(x=>`<a href="${x.u}" target="_blank" rel="noopener">${x.n}</a>`).join(', ')+'.':'Sin reseñas todavía: puntajes estimados.';
@@ -3725,7 +3929,9 @@ try{
       else if(S.view==='detail'||S.view==='compare'){S.view=['catalog','ofertas','results'].includes(S.from)?S.from:'results';render()}
       else if(S.view==='results'||S.view==='catalog'||S.view==='ofertas'){S.view='intro';render();top()}
       else if(S.view==='quiz'){if(S.step>0){S.step--;render()}else{S.view='intro';render()}}
-      else if(S.view==='login'&&S.user){S.view=S.after&&S.after!=='login'?S.after:'intro';S.after='intro';render()}
+      else if(S.view==='intro'&&!esCuenta(S.user)){S.menu=false;S.loginMsg='';S.lmail=false;S.lerr='';S.after='intro';S.view='login';render()}
+      else if(S.view==='login'&&S.lmail){S.lmail=false;S.lerr='';render()}
+      else if(S.view==='login'&&S.user&&S.after&&!['intro','login'].includes(S.after)){S.pendW=null;S.loginMsg='';S.view=S.after;S.after='intro';render()}
       else if(A.exitApp){A.exitApp()}
     });
   }
