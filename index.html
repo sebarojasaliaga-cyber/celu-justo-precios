@@ -11,6 +11,7 @@
 .l3ph.uno span:nth-child(2){animation-delay:4s}.l3ph.uno span:nth-child(3){animation-delay:8s}
 @keyframes l3fade{0%{opacity:0;transform:translateY(8px) scale(.97)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.l3ph.uno span{animation:none}.l3ph.uno span:first-child{opacity:1}}
+.btn.link.peligro{color:#FF3B30!important}
 </style></head><body>
 <style>
 /* Inter (licencia OFL) incluida en la app: funciona sin internet y se ve igual en todos los celulares. */
@@ -2704,7 +2705,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.3';
+const VERSION='10.4';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2796,6 +2797,14 @@ function errCorreo(e){
   return 'No se pudo entrar. Inténtalo de nuevo.';
 }
 async function googleLogout(){try{if(NA())await NA().signOut();else if(FBW)await FBW.A.signOut(FBW.auth)}catch(e){}}
+async function borrarCuenta(){
+  const u=S.user;if(!esCuenta(u))return;
+  if(NA()){try{await NF().deleteDocument({reference:'usuarios/'+u.uid})}catch(e){}await NA().deleteUser();return}
+  const w=await fbWeb();try{await w.auth.authStateReady()}catch(e){}
+  const cu=w.auth.currentUser;if(!cu)throw {code:'auth/requires-recent-login'};
+  try{await w.F.deleteDoc(w.F.doc(w.db,'usuarios',u.uid))}catch(e){}
+  await w.A.deleteUser(cu);
+}
 async function nubeLeer(uid){
   if(NF()){const r=await NF().getDocument({reference:'usuarios/'+uid});return (r&&r.snapshot&&r.snapshot.data)||null}
   const w=await fbWeb();const d=await w.F.getDoc(w.F.doc(w.db,'usuarios',uid));return d.exists()?d.data():null;
@@ -3157,7 +3166,7 @@ function menuHtml(){
     <div class="shh"><b>Ajustes</b><button class="btn link" data-act="menuclose">Listo</button></div>
     <div class="shrow"><span>Tema<small>${temaPref()==='auto'?'Igual que tu celular':temaPref()==='dark'?'Siempre oscuro':'Siempre claro'}</small></span><div class="seg">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button class="${temaPref()===k?'on':''}" data-act="theme" data-v="${k}" aria-pressed="${temaPref()===k}">${t}</button>`).join('')}</div></div>
     ${IS_APP?`<div class="shrow"><span>Vibración al tocar</span><button class="sw${window.__novib?'':' on'}" data-act="vibtoggle" role="switch" aria-checked="${!window.__novib}" aria-label="Vibración al tocar"><i></i></button></div>`:''}
-    ${SHOW_LOGIN?`<div class="shrow"><span>Cuenta<small>${g?esc(S.user.email||nm)+(S.nube==='ok'?' · seguidos guardados':S.nube==='error'?' · sin conexión con la nube':''):'Sin cuenta: lo que sigues queda solo en este teléfono'}</small></span><button class="btn link" data-act="logout">${g?'Cerrar sesión':'Iniciar sesión'}</button></div>`:''}
+    ${SHOW_LOGIN?`<div class="shrow"><span>Cuenta<small>${g?esc(S.user.email||nm)+(S.nube==='ok'?' · seguidos guardados':S.nube==='error'?' · sin conexión con la nube':''):'Sin cuenta: lo que sigues queda solo en este teléfono'}</small></span><button class="btn link" data-act="logout">${g?'Cerrar sesión':'Iniciar sesión'}</button></div>${g?`<div class="shrow"><span>Eliminar mi cuenta<small>${S.delMsg?esc(S.delMsg):'Borra tu cuenta y los celulares guardados en la nube'}</small></span><button class="btn link peligro" data-act="borrarcuenta">Eliminar</button></div>`:''}`:''}
     <div class="shrow"><span>Precios y stock<small>Datos de SoloTodo.cl</small></span><a class="btn link" href="https://www.solotodo.cl" target="_blank" rel="noopener">Ver</a></div>
     <div class="shrow"><span>Política de privacidad</span><a class="btn link" href="${PRIV_URL}" target="_blank" rel="noopener">Ver</a></div>
     <div class="shrow"><span>Versión</span><span class="sub">${VERSION}</span></div>
@@ -3636,6 +3645,12 @@ app.addEventListener('click',e=>{
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.trim())){S.lerr='Escribe un correo válido.';render();return}
     S.lerr='';setUser({type:'email',name:m.trim().split('@')[0]});S.view=S.after||'intro';S.after='intro';render();return}
   if(act==='guest'){S.lerr='';S.pendW=null;S.loginMsg='';setUser({type:'guest',name:'Invitado'});S.view=S.after||'intro';S.after='intro';render();return}
+  if(act==='borrarcuenta'){
+    if(!confirm('¿Eliminar tu cuenta de Celu Justo? Se borran tu cuenta y los celulares que sigues. No se puede deshacer.'))return;
+    S.delMsg='Eliminando…';render();
+    borrarCuenta().then(()=>{S.delMsg='';googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false);S.menu=false;S.loginMsg='';S.after='intro';S.lok='Tu cuenta fue eliminada.';S.view='login';render()})
+      .catch(e=>{const m=String(e&&(e.code||'')+' '+(e.message||'')).toLowerCase();S.delMsg=/recent|reauth|credential/.test(m)?'Por seguridad: cierra sesión, vuelve a entrar y repite.':'No se pudo eliminar. Revisa tu conexión e inténtalo de nuevo.';render()});
+    return}
   if(act==='logout'||act==='gologin'){S.menu=false;S.loginMsg='';S.after=S.view==='intro'?'intro':S.view;if(act==='logout'){googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false)}S.view='login';render();return}
   if(act==='star'){const [id,k,n]=v.split('|');const d=S.draft[id]=S.draft[id]||{};
     const ta=el.closest('details').querySelector('[data-rvtxt]');if(ta)d.txt=ta.value;d[k]=+n;d.err='';S.openRv[id]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
