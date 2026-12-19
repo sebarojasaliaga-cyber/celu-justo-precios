@@ -1224,7 +1224,9 @@ html.web body[data-view=ofertas] .ohero,html.web body[data-view=ofertas] .note{m
 
 /* Resultados: tarjetas en dos columnas */
 html.web body[data-view=results] .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-html.web body[data-view=results] .cards .card{margin:0}
+html.web body[data-view=results] .cards{align-items:stretch!important}
+html.web body[data-view=results] .cards .card{margin:0;display:flex;flex-direction:column}
+html.web body[data-view=results] .cards .card>.cact{margin-top:auto}
 
 /* Ficha: foto y precio fijos a la izquierda, detalles a la derecha */
 html.web body[data-view=detail] .wrap{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:36px;align-items:start}
@@ -3828,6 +3830,16 @@ const L3ART=`<svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
  <text x="87" y="256" text-anchor="middle" font-size="13" fill="#fff">−12%</text>
 </g></svg>`;
 const L3CHK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+/* Escritorio: en cada fila de tarjetas iguala la altura de cada bloque para que todo quede alineado */
+function eqCards(){
+  const cs=[...document.querySelectorAll('.cards>.card')];if(!cs.length)return;
+  const K=['.hd','.ics','.meta','.why'];
+  cs.forEach(c=>K.forEach(k=>{const e=c.querySelector(':scope>'+k);if(e)e.style.minHeight=''}));
+  if(!(document.documentElement.classList.contains('web')&&innerWidth>=1024))return;
+  const rows={};cs.forEach(c=>{const t=Math.round(c.offsetTop);(rows[t]=rows[t]||[]).push(c)});
+  Object.values(rows).forEach(row=>{if(row.length<2)return;K.forEach(k=>{const es=row.map(c=>c.querySelector(':scope>'+k)).filter(Boolean);const h=Math.max(...es.map(e=>e.getBoundingClientRect().height));es.forEach(e=>e.style.minHeight=h+'px')})});
+}
+addEventListener('resize',()=>{clearTimeout(eqCards.t);eqCards.t=setTimeout(eqCards,150)});
 function loginView(){
   const ok=googleListo(), fotos=['s26u','i17pm','x15u'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
   const volver=(S.after&&S.after!=='intro')||S.loginMsg;
@@ -3924,6 +3936,7 @@ function detail(){
 }
 function render(){
   document.body.dataset.view=S.view;
+  requestAnimationFrame(()=>requestAnimationFrame(eqCards));
   app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='ofertas'?ofertas():S.view==='detail'?detail():compare();
   document.body.classList.toggle('onlogin',S.view==='login');document.body.classList.toggle('azul',S.view==='login');bars(S.view==='login'?'dark':document.documentElement.getAttribute('data-theme'));
   if(S.menu&&S.view!=='login')app.insertAdjacentHTML('beforeend',menuHtml());
