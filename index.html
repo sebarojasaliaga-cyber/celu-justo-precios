@@ -1054,6 +1054,41 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .sw.on{background:var(--accent)!important}
 .rv>div:not(.avg){padding:0 14px 6px}
 .rv>p.sub{padding:0 14px}
+
+/* v9.7: inicio azul y simple */
+html body.onlogin.azul{background:linear-gradient(165deg,#1E8BFF 0%,#2F5BFF 50%,#5A35F0 100%)!important;background-attachment:fixed!important;min-height:100dvh}
+html body.azul .statusbg{background:transparent}
+.lg3{min-height:calc(100dvh - 40px);display:flex;flex-direction:column;justify-content:space-between;max-width:420px;margin:0 auto;color:#fff;padding-bottom:6px}
+.l3brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.l3brand .lg svg{width:32px;height:32px;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,40,.35))}
+.l3brand .lg rect:first-child{fill:rgba(255,255,255,.18)}
+.l3x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:16px;cursor:pointer;min-height:0}
+.l3msg{display:flex;gap:10px;align-items:center;margin:16px 0 0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.16);font-size:14.5px;line-height:1.35}
+.l3msg svg{flex:none;color:#fff}
+.l3mid{text-align:center;padding:10px 0}
+.l3ph{position:relative;height:210px;max-width:320px;margin:0 auto 18px}
+.l3ph span{position:absolute;width:104px;height:165px;display:block}
+.l3ph span:nth-child(1){left:calc(50% - 140px);top:30px;transform:rotate(-12deg)}
+.l3ph span:nth-child(2){left:calc(50% - 52px);top:8px;transform:rotate(1deg)}
+.l3ph span:nth-child(3){left:calc(50% + 40px);top:32px;transform:rotate(12deg)}
+.l3ph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,40,.45))!important;mix-blend-mode:normal!important}
+.l3ph svg{width:100%;height:100%;color:rgba(255,255,255,.85)}
+.lg3 h1{color:#fff!important;font-size:clamp(30px,9vw,38px)!important;line-height:1.05!important;letter-spacing:-.04em!important;font-weight:800!important;margin:0 0 10px!important}
+.l3mid p{margin:0;color:rgba(255,255,255,.85);font-size:16px}
+.l3bot{display:flex;flex-direction:column;gap:10px}
+.l3b{width:100%;min-height:54px;border-radius:16px;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;border:0}
+.l3b.blanco{background:#fff;color:#1b2a5c;box-shadow:0 10px 24px -12px rgba(0,0,40,.6)}
+.l3b.vidrio{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.l3b[disabled]{opacity:.55;cursor:default}
+.l3guest{background:none;border:0;color:rgba(255,255,255,.9);font:inherit;font-size:15px;font-weight:600;padding:12px;cursor:pointer;min-height:0;text-decoration:underline;text-underline-offset:3px}
+.l3err{margin:0;text-align:center;font-size:13.5px;color:#fff;background:rgba(220,40,60,.35);padding:8px 12px;border-radius:12px}
+.l3ok{margin:0;text-align:center;font-size:13.5px;color:#fff;background:rgba(30,160,90,.35);padding:8px 12px;border-radius:12px}
+.l3mail{display:flex;flex-direction:column;gap:8px}
+.l3mail input{width:100%;box-sizing:border-box;min-height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:16px;padding:0 14px}
+.l3mail input::placeholder{color:rgba(255,255,255,.7)}
+.l3mail input:focus{outline:2px solid #fff;outline-offset:0}
+.l3row{display:flex;justify-content:space-between;gap:8px}
+.l3row button{background:none;border:0;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:6px 2px;cursor:pointer;min-height:0}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -2583,7 +2618,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='9.6';
+const VERSION='9.7';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3351,42 +3386,38 @@ function bienvenida(u){
   d.innerHTML=`<div class="wlcin"><div class="wlcok"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-16"/></svg></div><h2>¡Hola${n?', '+esc(n):''}!</h2><p>${S.pendW?'Listo, ya sigues ese celular.':'Tus celulares seguidos quedan guardados en tu cuenta.'}</p></div>`;
   document.body.appendChild(d);
   requestAnimationFrame(()=>d.classList.add('on'));
-  setTimeout(()=>{d.classList.add('out');document.getElementById('app').classList.add('entrar');setTimeout(()=>{d.remove();document.getElementById('app').classList.remove('entrar')},700)},1500);
+  setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),650)},1600);
 }
 function trasEntrar(u){
   setUser(u);S.loginMsg='';
   if(S.pendW){const o=getW();if(!o[S.pendW]){toggleW(S.pendW)}}
   bienvenida(u);
-  setTimeout(()=>{S.pendW=null;S.view=S.after||'intro';S.after='intro';render();try{window.scrollTo(0,0)}catch(x){}nubeSync()},1450);
+  setTimeout(()=>{S.pendW=null;S.view=S.after||'intro';S.after='intro';render();try{window.scrollTo(0,0)}catch(x){}nubeSync()},900);
 }
 function loginView(){
   const ok=googleListo(), fotos=['s26u','i17p','zfl8'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
-  return `<div class="lg2">
-    <div class="lgtop">
-      <div class="lgbrand">${LOGO}<span class="bw">Celu<em>Justo</em></span>${S.after&&S.after!=='intro'||S.loginMsg?'<button class="lgx" data-act="loginback" aria-label="Volver">✕</button>':''}</div>
-      ${S.loginMsg?`<div class="lgmsg">${BELL}<span>${esc(S.loginMsg)}</span></div>`:''}
-      <div class="lgph" aria-hidden="true">${fotos.map(p=>`<span>${thumbIn(p)}</span>`).join('')}</div>
-      <h1>Encuentra el celular justo para ti</h1>
-      <p class="lgl">${PHONES.length} modelos con reseñas reales y precios de hoy en tiendas chilenas.</p>
-      <ul class="lgpts">
-        <li>${ICO_STAR}<span><b>Recomendación a tu medida</b> en ${QUESTIONS.length} preguntas</span></li>
-        <li>${BELL}<span><b>Te avisamos si baja</b> el precio del que te gusta</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg><span><b>Ofertas de verdad:</b> comparamos con el precio del último mes</span></li>
-      </ul>
+  const volver=(S.after&&S.after!=='intro')||S.loginMsg;
+  return `<div class="lg3">
+    <div class="l3top">
+      <div class="l3brand">${LOGO}<span>Celu Justo</span>${volver?'<button class="l3x" data-act="loginback" aria-label="Volver">✕</button>':''}</div>
+      ${S.loginMsg?`<p class="l3msg">${BELL}<span>Inicia sesión para seguir precios y recibir avisos.</span></p>`:''}
     </div>
-    <div class="lgbot">
-      <button class="lgg" data-act="google"${ok&&!S.lbusy?'':' disabled'}><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.7l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>${S.lbusy?'Conectando…':'Continuar con Google'}</span></button>
-      ${S.lerr?`<p class="lerr">${esc(S.lerr)}</p>`:''}
-      ${ok?'':'<p class="lnote">Inicio con Google disponible pronto.</p>'}
-      ${S.lmail?`<div class="lmail2">
+    <div class="l3mid">
+      <div class="l3ph" aria-hidden="true">${fotos.map(p=>`<span>${thumbIn(p)}</span>`).join('')}</div>
+      <h1>El celular justo para ti</h1>
+      <p>${QUESTIONS.length} preguntas y te decimos cuál comprar.</p>
+    </div>
+    <div class="l3bot">
+      ${S.lmail?`<div class="l3mail">
         <input type="email" id="lmail" placeholder="tu@correo.cl" autocomplete="email" inputmode="email" value="${esc(S.lmailv||'')}">
         <input type="password" id="lpass" placeholder="${S.lcrear?'Crea una contraseña (6+ caracteres)':'Contraseña'}" autocomplete="${S.lcrear?'new-password':'current-password'}">
-        <button class="lgm" data-act="mailgo"${S.lbusy?' disabled':''}>${S.lbusy?'Un momento…':S.lcrear?'Crear cuenta':'Entrar'}</button>
-        <div class="lmrow"><button class="btn link" data-act="mailmodo">${S.lcrear?'Ya tengo cuenta':'Crear cuenta'}</button>${S.lcrear?'':'<button class="btn link" data-act="mailreset">¿Olvidaste tu contraseña?</button>'}</div>
-        ${S.lok?`<p class="lok">${esc(S.lok)}</p>`:''}
-      </div>`:`<button class="lgo" data-act="mailopen"${ok?'':' disabled'}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>Entrar con correo</span></button>`}
-      <button class="lgi" data-act="guest">Entrar sin cuenta</button>
-      <p class="lnote">Sin cuenta puedes buscar y comparar. Para seguir precios y recibir avisos necesitas iniciar sesión.</p>
+        <button class="l3b blanco" data-act="mailgo"${S.lbusy?' disabled':''}>${S.lbusy?'Un momento…':S.lcrear?'Crear cuenta':'Entrar'}</button>
+        <div class="l3row"><button data-act="mailmodo">${S.lcrear?'Ya tengo cuenta':'Crear cuenta'}</button>${S.lcrear?'':'<button data-act="mailreset">¿Olvidaste tu contraseña?</button>'}</div>
+      </div>`:`<button class="l3b blanco" data-act="google"${ok&&!S.lbusy?'':' disabled'}><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.7l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>${S.lbusy?'Conectando…':'Continuar con Google'}</span></button>
+      <button class="l3b vidrio" data-act="mailopen"${ok?'':' disabled'}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>Continuar con correo</span></button>`}
+      ${S.lerr?`<p class="l3err">${esc(S.lerr)}</p>`:''}
+      ${S.lok?`<p class="l3ok">${esc(S.lok)}</p>`:''}
+      <button class="l3guest" data-act="${S.lmail?'mailclose':'guest'}">${S.lmail?'Volver':'Entrar sin cuenta'}</button>
     </div>
   </div>`;
 }
@@ -3459,7 +3490,7 @@ function detail(){
 }
 function render(){
   app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='ofertas'?ofertas():S.view==='detail'?detail():compare();
-  document.body.classList.toggle('onlogin',S.view==='login');
+  document.body.classList.toggle('onlogin',S.view==='login');document.body.classList.toggle('azul',S.view==='login');bars(S.view==='login'?'dark':document.documentElement.getAttribute('data-theme'));
   if(S.menu&&S.view!=='login')app.insertAdjacentHTML('beforeend',menuHtml());
   const key=S.view+':'+(S.view==='quiz'?S.step:'');
   if(_last&&_last.key!==key){
@@ -3496,6 +3527,7 @@ app.addEventListener('click',e=>{
   if(act==='detpick'){const i=S.picks.indexOf(v);if(i>=0)S.picks.splice(i,1);else if(S.picks.length<3)S.picks.push(v);else{S.picks.shift();S.picks.push(v)}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(act==='loginback'){S.pendW=null;S.loginMsg='';S.lmail=false;S.lerr='';S.view=S.user?(S.after||'intro'):'intro';if(!S.user)setUser({type:'guest',name:'Invitado'});S.after='intro';render();return}
+  if(act==='mailclose'){S.lmail=false;S.lcrear=false;S.lerr='';S.lok='';render();return}
   if(act==='mailopen'){S.lmail=true;S.lerr='';S.lok='';render();setTimeout(()=>{const e=document.getElementById('lmail');if(e)e.focus()},50);return}
   if(act==='mailmodo'){S.lmailv=(document.getElementById('lmail')||{}).value||'';S.lcrear=!S.lcrear;S.lerr='';S.lok='';render();return}
   if(act==='mailreset'){const m=((document.getElementById('lmail')||{}).value||'').trim();S.lmailv=m;S.lok='';
