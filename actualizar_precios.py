@@ -252,7 +252,8 @@ def rango_ok(precio, m):
     ref = m.get("ref")
     if not ref:
         return True
-    lo, hi = (0.5, 2.0) if m.get("desde") else (0.55, 1.45)
+    # Arriba el margen es amplio: se quieren todas las tiendas, aunque vendan más caro (v10.6).
+    lo, hi = (0.5, 2.5) if m.get("desde") else (0.55, 2.0)
     return lo * ref <= precio <= hi * ref
 
 
@@ -552,6 +553,8 @@ TIENDAS_SOLOTODO = {
 TARJETA = {"Falabella": "CMR Falabella", "Lider": "Tarjeta Lider BCI", "Tottus": "CMR Falabella", "Sodimac": "CMR Falabella",
            "Paris": "Tarjeta Cencosud", "Ripley": "Tarjeta Ripley", "Hites": "Tarjeta Hites", "La Polar": "Tarjeta La Polar",
            "ABC": "Tarjeta ABC"}
+# En las operadoras el precio "oferta" suele ser con portabilidad o plan, no pagando por transferencia: no se usa.
+SIN_OFERTA = {"Entel", "Movistar", "Claro", "WOM"}
 NUEVO = "https://schema.org/NewCondition"
 PAUSA = 1.0  # segundos entre consultas, para no cargar el servidor de SoloTodo
 
@@ -681,7 +684,7 @@ def ofertas_solotodo(m, hoy):
                         oferta = int(round(float(reg.get("offer_price") or 0)))
                     except (TypeError, ValueError):
                         oferta = 0
-                    if oferta and oferta <= precio * 0.99 and oferta >= precio * 0.5:
+                    if tienda not in SIN_OFERTA and oferta and precio * 0.75 <= oferta <= precio * 0.99:
                         o["card"] = oferta
                         o["cardName"] = TARJETA.get(tienda, "transferencia")
                     por_tienda[tienda] = o

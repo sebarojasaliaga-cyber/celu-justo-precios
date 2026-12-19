@@ -997,10 +997,17 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 .statusbg{position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top,0px),var(--sat,0px));background:var(--bg);z-index:60;pointer-events:none}
 
 /* v9.2: precio con tarjeta de tienda */
-.tcard{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13.5px;color:var(--muted);line-height:1.3}
-.tcard svg{flex:none;color:#7c4dff}
-.tcard b{color:var(--fg);font-weight:800}
-.offers .price small.ocard2{display:block;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tcard{margin-top:8px;line-height:1.25}
+.tcard .tcr{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.tcard .tcp{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#F1ECFF;color:#5B2EE6;white-space:nowrap}
+.tcard .tcp svg{flex:none}
+.tcard .tcp b{font-weight:800;font-size:15px;letter-spacing:-.01em}
+.tcard .tcr em{font-style:normal;padding:3px 7px;border-radius:999px;background:#E6F6EA;color:#1E8E3E;font-weight:800;font-size:12px;white-space:nowrap}
+.tcard .tct{margin-top:4px;font-size:12.5px;color:var(--muted);font-weight:500}
+[data-theme="dark"] .tcard .tcp{background:rgba(124,77,255,.22);color:#C9B6FF}
+[data-theme="dark"] .tcard .tcr em{background:rgba(52,199,89,.18);color:#5BE07F}
+[data-theme="dark"] .offers .price small.ocard2{color:#C9B6FF}
+.offers .price small.ocard2{display:block;font-size:11.5px;font-weight:700;color:#5B2EE6;white-space:nowrap}
 
 /* v9.4: pantalla de inicio de sesión */
 .lg2{min-height:calc(100dvh - 48px);display:flex;flex-direction:column;justify-content:space-between;gap:22px;max-width:420px;margin:0 auto;padding:4px 0 8px}
@@ -2443,7 +2450,7 @@ function chipsOf(p){
 }
 function ipTxt(ip){
   const m=/^IP(\d)(\d)$/.exec(ip||'');if(!m)return 'No resiste agua';
-  const w={8:'Sumergible',7:'Sumergible',6:'Chorros de agua',5:'Chorros de agua',4:'Salpicaduras',2:'Gotas',1:'Gotas'}[m[2]]||'Sin dato';
+  const w={9:'Sumergible y chorros a presión',8:'Sumergible',7:'Sumergible',6:'Chorros de agua',5:'Chorros de agua',4:'Salpicaduras',2:'Gotas',1:'Gotas'}[m[2]]||'Sin dato';
   const d={6:'polvo sellado',5:'polvo protegido',4:'sin sello de polvo'}[m[1]]||'';
   return d?w+' · '+d:w;
 }
@@ -2513,7 +2520,7 @@ const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','di
 const dm=d=>{const[a,m,x]=d.split('-');return (+x)+' '+MES[+m-1]+' '+a};
 const fmtB=n=>+n>=BMAX?'Sin límite':fmt(n);
 const fmt=n=>'$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-const ipScore=ip=>({'IP68':9,'IP67':8,'IP66':7,'IP65':6,'IP64':5.5,'IP54':5,'IP52':4,'IP48':4}[ip]||2);
+const ipScore=ip=>({'IP69':9.5,'IP68':9,'IP67':8,'IP66':7,'IP65':6,'IP64':5.5,'IP54':5,'IP52':4,'IP48':4}[ip]||2);
 /* Actualizaciones: se mide contra los años que la persona piensa usar el celular (3 si no lo dijo).
    Si el soporte que le queda cubre ese plazo, saca 10; tener más años de los que vas a usar no suma.
    Así un equipo con 4 años de soporte no pierde contra uno con 7 si lo vas a usar 3. */
@@ -2705,7 +2712,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.5';
+const VERSION='10.7';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -2953,13 +2960,15 @@ const ss=t=>String(t||'').replace(/\s*\(precio\s*«desde»\)/i,' · desde');
 const TARJETA={'Falabella':'CMR Falabella','Lider':'Tarjeta Lider BCI','Tottus':'CMR Falabella','Sodimac':'CMR Falabella','Paris':'Tarjeta Cencosud','Ripley':'Tarjeta Ripley','Hites':'Tarjeta Hites','La Polar':'Tarjeta La Polar','ABC':'Tarjeta ABC'};
 const conTarjeta=n=>n==='transferencia'?'pagando con transferencia':'con '+n;
 const ICO_CARD='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>';
-function mejorTarjeta(p){let b=null;(p.offers||[]).forEach(o=>{if(o.card&&o.card<p.price&&(!b||o.card<b.card))b=o});return b}
-function tarjetaLine(p){const o=mejorTarjeta(p);return o?`<div class="tcard">${ICO_CARD}<span><b>${fmt(o.card)}</b> ${conTarjeta(o.cardName)} en ${esc(ss(o.store))}</span></div>`:''}
+const SIN_OFERTA=new Set(['Entel','Movistar','Claro','WOM']);
+const cardOk=o=>o&&o.card&&!SIN_OFERTA.has(o.store)&&o.card>=o.price*0.75;
+function mejorTarjeta(p){let b=null;(p.offers||[]).forEach(o=>{if(cardOk(o)&&o.card<p.price&&(!b||o.card<b.card))b=o});return b}
+function tarjetaLine(p){const o=mejorTarjeta(p);if(!o)return '';const pc=Math.round((1-o.card/p.price)*100);return `<div class="tcard"><div class="tcr"><span class="tcp">${ICO_CARD}<b>${fmt(o.card)}</b></span>${pc>=1?`<em>−${pc}%</em>`:''}</div><div class="tct">${conTarjeta(o.cardName)} en ${esc(ss(o.store))}</div></div>`}
 function offersHtml(p){
   const n=p.offers.length;
   const rows=p.offers.map((o,i)=>{
     const old=daysAgo(o.date)>3;
-    return `<li><span>${linkOf(o,p)?`<a href="${linkOf(o,p)}" target="_blank" rel="noopener">${ss(o.store)}</a>`:ss(o.store)}${i===0&&n>1?' <span class="chip ok">Más barato</span>':''}</span><span class="price">${fmt(o.price)}${o.card?`<small class="ocard2">${fmt(o.card)} ${conTarjeta(o.cardName)}</small>`:''}</span><span class="sub">${dm(o.date)}${old?' · hace '+daysAgo(o.date)+' días: confirma en la tienda':''}</span></li>`;
+    return `<li><span>${linkOf(o,p)?`<a href="${linkOf(o,p)}" target="_blank" rel="noopener">${ss(o.store)}</a>`:ss(o.store)}${i===0&&n>1?' <span class="chip ok">Más barato</span>':''}</span><span class="price">${fmt(o.price)}${cardOk(o)?`<small class="ocard2">${fmt(o.card)} ${conTarjeta(o.cardName)}</small>`:''}</span><span class="sub">${dm(o.date)}${old?' · hace '+daysAgo(o.date)+' días: confirma en la tienda':''}</span></li>`;
   }).join('');
   return `<details class="offers pr"><summary>${n>1?'Dónde comprar · '+n+' tiendas':'Dónde comprar'}</summary><ul>${rows}</ul></details>`;
 }
@@ -3039,7 +3048,7 @@ const pjHtml=p=>{const j=precioJusto(p);return j?`<div class="pj ${j.k}"><b>${j.
 const IMG_SKIP=new Set(['rn14p','rn17p','x8p','fx10','x500','x17']);
 /* Fotos dentro de la app: al compilar el APK se copian a www/img/<id>.webp y esta lista dice cuáles van y de qué versión.
    Así se ven sin internet. Si en internet hay una versión más nueva, se usa esa (y si falla, la de adentro). */
-const LOCAL_IMG=/*LOCAL_IMG*/{};
+const LOCAL_IMG=/*LOCAL_IMG*/{"a26":"3","ef60":"3","rn14p":"3","rn17p":"7","x7p":"3","s25fe":"3","x8p":"5","a57":"3","s25u":"4","s26u":"3","x17u":"3","x17":"3","p11p":"3","fold8":"3","fx10":"3","x500":"3","i17pm":"3","i17p":"3","i17":"3","iair":"4","i16":"3","i16e":"3","i17e":"5","i15":"6","s26p":"3","s26":"3","s25":"3","s24fe":"6","a36":"3","a17":"3","e70":"3","g86p":"3","g56":"3","e60":"6","e50p":"6","e50":"3","g86":"3","g35":"4","g06":"4","a07":"4","i18pm":"3","i18p":"3","s26fe":"3","a37":"3","x17tp":"3","x17t":"3","x15tp":"3","x15t":"3","rn15pp":"3","rn15p":"3","rn15":"4","r15":"6","pm8p":"4","pm8":"6","hx6b":"6","za76":"3","nair":"3","nf2":"6","nn5":"3","ih60i":"6","a27":"3","a17l":"4","a07l":"4","s23u":"6","s22u":"6","zfl7fe":"3","zf7":"3","idu":"3","hm80p":"3","hp80p":"3","ef70":"4","rma7":"4","zfl8":"4","hpu80":"3","g37":"0","h4s":"5","h4l":"5","h400":"5","h600":"5","h600p":"5","hm7p":"5","np3":"5","np3ap":"5","np3a":"5","np3al":"5","a16l":"6","a16":"5","a06":"5","a08":"5","a55":"5","s24u":"7","s24p":"6","zf8u":"0","i16pm":"5","pc85":"0","pc81p":"6","r15c":"5","r14c":"5","r17c":"0","r17":"5","r17l":"5","ra3x":"6","ra7p":"5","rn14":"5","rn14pp":"5","rn17":"5","rn17pm":"0","pf8p":"5","pf8u":"5","px8pm":"5","pf9p":"5","pf9u":"5","x14t":"5","x15":"0","x15u":"5","gmax":"8","g17":"8","msig":"8","rzf":"5","rz70u":"5","rz50":"5","e50f":"8","e15":"8","e14":"5","g04":"5","hx8c":"5","hx8b":"5","hx7c":"5","hx7e":"5","hx7ep":"0","hx6d":"5","hx5c":"5","hx5cp":"5","hm8l":"5","hm7l":"5","h600el":"0","h600s":"7","h600e":"5","or13f":"5","or14f":"5","oa5":"5","oa6p":"5","oa6x":"5","vy04":"5","vy19s":"5","vv50":"5","vv50l":"5","vv70":"5","vv70fe":"5","vv80l":"5","hn13":"5","hn14p":"5","hn15m":"5","ts50":"5","tc50u":"5","tpc2":"5","ih60pp":"5","in50s":"5","is10":"5","zv80m":"5","nn3gt":"5","x18p":"8","x18pm":"8","ms27":"8"};
 PHONES.forEach(p=>{if(LOCAL_IMG[p.id]!==undefined){p.imgLoc='img/'+p.id+'.webp';if(!p.img)p.img=p.imgLoc}});
 const resolveImg=u=>{try{return new URL(u,PRICES_URL||location.href).href}catch(e){return u}};
 function applyPrices(data){
@@ -3140,7 +3149,7 @@ const colHex=n=>{for(const [re,h] of COLMAP)if(re.test(n))return h;return '#c7c7
 function coloresHtml(p){
   if(!p.colores||!p.colores.length)return '';
   const cs=[...new Map(p.colores.map(c=>[colorES(c).toLowerCase(),c])).values()];
-  return `<section class="dc"><h3>Colores disponibles</h3><div class="cols">${cs.map(c=>`<span class="col"><i style="background:${colHex(c)}"></i>${esc(colorES(c))}</span>`).join('')}</div><p class="sub cap">Colores a la venta hoy en tiendas chilenas, según SoloTodo. Confirma en la tienda.</p></section>`;
+  return `<section class="dc"><h3>Colores disponibles</h3><div class="cols">${cs.map(c=>`<span class="col"><i style="background:${colHex(c)}"></i>${esc(colorES(c))}</span>`).join('')}</div></section>`;
 }
 function loadPrices(){
   loadHist();
@@ -3711,10 +3720,12 @@ try{
   const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
   if(A&&A.addListener){
     A.addListener('backButton',()=>{
-      if(S.view==='detail'){S.view='results';render()}
-      else if(S.view==='compare'){S.view='results';render()}
-      else if(S.view==='results'){S.view='intro';render()}
+      const top=()=>{try{window.scrollTo(0,0)}catch(x){}};
+      if(S.menu){S.menu=false;render()}
+      else if(S.view==='detail'||S.view==='compare'){S.view=['catalog','ofertas','results'].includes(S.from)?S.from:'results';render()}
+      else if(S.view==='results'||S.view==='catalog'||S.view==='ofertas'){S.view='intro';render();top()}
       else if(S.view==='quiz'){if(S.step>0){S.step--;render()}else{S.view='intro';render()}}
+      else if(S.view==='login'&&S.user){S.view=S.after&&S.after!=='login'?S.after:'intro';S.after='intro';render()}
       else if(A.exitApp){A.exitApp()}
     });
   }
