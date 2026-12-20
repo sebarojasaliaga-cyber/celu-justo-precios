@@ -409,7 +409,24 @@ def foto_local(url, pid):
         return None
     os.makedirs("img", exist_ok=True)
     sin_fondo(limpiar(im)).save(f"img/{pid}.png")
+    webp_de(f"img/{pid}.png")
     return f"img/{pid}.png"
+
+
+def webp_de(png):
+    """Copia liviana en WebP (la web y la app usan esta; la PNG queda de respaldo)."""
+    if Image is None:
+        return
+    destino = png[:-4] + ".webp"
+    try:
+        with Image.open(png) as im:
+            im.load()
+            if max(im.size) > 800:
+                r = 800 / max(im.size)
+                im = im.resize((round(im.size[0] * r), round(im.size[1] * r)), Image.LANCZOS)
+            im.save(destino, "WEBP", quality=82, method=6)
+    except Exception as e:
+        print(f"    no se pudo crear {destino} ({e})")
 
 
 def sin_fondo(im):
@@ -864,6 +881,12 @@ def main():
                 os.remove(ruta)
                 ent.pop("img", None)
                 intentos[pid] = 0
+
+    # Toda foto PNG de img/ debe tener su copia WebP (más liviana)
+    if os.path.isdir("img"):
+        for f in sorted(os.listdir("img")):
+            if f.endswith(".png") and not os.path.exists("img/" + f[:-4] + ".webp"):
+                webp_de("img/" + f)
 
     # 1) SoloTodo: todos los modelos, todos los días.
     #    "stock" dice si hoy hay al menos una tienda con el equipo nuevo y disponible; la app oculta los que no.
