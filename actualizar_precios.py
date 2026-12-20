@@ -409,8 +409,44 @@ def foto_local(url, pid):
         return None
     os.makedirs("img", exist_ok=True)
     sin_fondo(limpiar(im)).save(f"img/{pid}.png")
+    bordes_suaves(f"img/{pid}.png")
     webp_de(f"img/{pid}.png")
     return f"img/{pid}.png"
+
+
+def bordes_suaves(png):
+    """Borde del celular con transparencia gradual y sin el halo blanco del fondo,
+    para que en modo oscuro no se vea dentado. Necesita numpy y scipy; si no están, no hace nada."""
+    try:
+        import numpy as np
+        from scipy import ndimage as ndi
+        from PIL import ImageFilter
+    except Exception:
+        return
+    try:
+        im = Image.open(png).convert("RGBA")
+        a = np.asarray(im).astype(np.float32)
+        rgb, al = a[..., :3], a[..., 3]
+        obj = al > 8
+        if obj.sum() < 100:
+            return
+        core = ndi.binary_erosion(obj, iterations=3)
+        band = obj & ~core
+        w = ndi.gaussian_filter(core.astype(np.float32), 4.0)
+        F = np.stack([ndi.gaussian_filter(rgb[..., c] * core, 4.0) for c in range(3)], -1) / np.maximum(w, 1e-4)[..., None]
+        F = np.where(w[..., None] > 1e-3, F, rgb)
+        den = np.maximum(255.0 - F, 1.0)
+        est = np.clip((255.0 - rgb) / den, 0, 1)
+        peso = (den > 25).astype(np.float32)
+        alfa_b = np.where(peso.sum(-1) > 0, (est * peso).sum(-1) / np.maximum(peso.sum(-1), 1), 1.0)
+        nueva = np.where(band, alfa_b, obj.astype(np.float32))
+        aa = np.maximum(nueva, 1e-3)[..., None]
+        lim = np.clip((rgb - (1 - aa) * 255.0) / aa, 0, 255)
+        rgb2 = np.where(band[..., None] & (nueva[..., None] > 0.02), lim, rgb)
+        alfa = Image.fromarray((np.clip(nueva, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7))
+        Image.fromarray(np.dstack([rgb2.astype(np.uint8), np.asarray(alfa)]), "RGBA").save(png)
+    except Exception as e:
+        print(f"    no se pudieron suavizar los bordes de {png} ({e})")
 
 
 def webp_de(png):

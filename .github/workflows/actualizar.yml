@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar Pillow (para revisar las fotos)
-        run: pip install pillow
+        run: pip install pillow numpy scipy
       - name: Consultar precios
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
