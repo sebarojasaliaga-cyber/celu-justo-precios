@@ -1539,6 +1539,9 @@ html.web body[data-view=detail] .dxpr{font-size:32px}
 html.web body[data-view=detail] .dxact{grid-template-columns:1fr 1fr;margin-top:14px}
 html.web body[data-view=detail] .wrap{padding-bottom:110px}
 }
+
+/* 11.5: etiqueta de prioridad más limpia */
+html body .imp{display:inline-flex!important;align-items:center;gap:3px;margin-left:8px;padding:3px 9px!important;border:0!important;border-radius:999px!important;font-size:11px!important;font-weight:700!important;letter-spacing:.02em;line-height:1.3;white-space:nowrap;vertical-align:middle;color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3245,7 +3248,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='11.4';
+const VERSION='11.5';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4026,7 +4029,7 @@ function nosrc(t){
     const top=bestOf==='min'?Math.min(...have):Math.max(...have), mx=scale||Math.max(...have,1);
     const win=have.length>1&&have.filter(v=>v===top).length===1;
     const op=!!(S.exp&&S.exp[ic]);
-    return `<div class="gr${op?' open':''}"><div class="lab" data-act="exp" data-v="${ic}"><span class="ic" style="--a:${ACOL[ic]}">${icn(ic)}</span>${label}${tag?'<span class="imp">Te importa</span>':''}<span class="chev" aria-hidden="true">${op?'▴':'▾'}</span></div><div class="cells" data-act="exp" data-v="${ic}" ${cols}>${vals.map((v,i)=>v==null?`<div class="cl2 na"><div class="n">—</div></div>`:`<div class="cl2${win&&v===top?' w':''}" style="--sc:${SER[i].c}"><div class="n${fmv===fmt?' sm':''}">${fmv(v)}${scale===10?'<span class="o10">/10</span>':''}${win&&v===top?'<span class="wm" aria-label="el mejor">✓</span>':''}</div><div class="bar"><i style="width:${Math.max(6,v/mx*100).toFixed(0)}%"></i></div></div>`).join('')}</div>${op?expl(ic):''}</div>`;
+    return `<div class="gr${op?' open':''}"><div class="lab" data-act="exp" data-v="${ic}"><span class="ic" style="--a:${ACOL[ic]}">${icn(ic)}</span>${label}${tag?'<span class="imp" title="Es de lo que más te importa según tus respuestas">★ Prioridad</span>':''}<span class="chev" aria-hidden="true">${op?'▴':'▾'}</span></div><div class="cells" data-act="exp" data-v="${ic}" ${cols}>${vals.map((v,i)=>v==null?`<div class="cl2 na"><div class="n">—</div></div>`:`<div class="cl2${win&&v===top?' w':''}" style="--sc:${SER[i].c}"><div class="n${fmv===fmt?' sm':''}">${fmv(v)}${scale===10?'<span class="o10">/10</span>':''}${win&&v===top?'<span class="wm" aria-label="el mejor">✓</span>':''}</div><div class="bar"><i style="width:${Math.max(6,v/mx*100).toFixed(0)}%"></i></div></div>`).join('')}</div>${op?expl(ic):''}</div>`;
   };
   const rowsMain=grow('price','Precio',picks.map(r=>r.p.price),fmt,'min')+order.map(k=>grow(k,CN[k],picks.map(r=>r.s[k]),sc,'max',10,w[k]>=2.5)).join('');
   const matchPill=r=>`<span class="pill" style="--p:${r.pct>=80?'#1FA34A':r.pct>=65?'#D97706':'#8A94A6'}">${r.pct}% compatible</span>`;
@@ -4191,7 +4194,7 @@ function detail(){
   const warn=(r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+(p.est?'<span class="chip plain" title="Las notas salen de la ficha técnica, no de una reseña completa">Notas estimadas</span>':'')+staleChip(p);
   const rows=order.map(k=>{
     const v=+r.s[k];
-    return `<div class="srow"><div class="sl"><span class="ic" style="--a:${ACOL[k]}">${icn(k)}</span><b>${CN[k]}</b>${w[k]>=2.5?'<span class="imp">Te importa</span>':''}<span class="sv" style="--a:${ACOL[k]}">${v.toFixed(1).replace('.',',')}<small>/10</small></span></div><div class="meter"><i style="width:${v*10}%;background:${ACOL[k]}"></i></div><p class="sub">${text(k,p,a)}</p></div>`;
+    return `<div class="srow"><div class="sl"><span class="ic" style="--a:${ACOL[k]}">${icn(k)}</span><b>${CN[k]}</b>${w[k]>=2.5?'<span class="imp" title="Es de lo que más te importa según tus respuestas">★ Prioridad</span>':''}<span class="sv" style="--a:${ACOL[k]}">${v.toFixed(1).replace('.',',')}<small>/10</small></span></div><div class="meter"><i style="width:${v*10}%;background:${ACOL[k]}"></i></div><p class="sub">${text(k,p,a)}</p></div>`;
   }).join('');
   const sm=specMap(p);
   const GR=[['Diseño y pantalla',['Pantalla','Peso','Grosor']],['Rendimiento',['Procesador','AnTuTu (total)','Geekbench 6 (1 núcleo / varios)','Memoria']],['Cámara',['Cámaras traseras','Cámara frontal']],['Batería',['Batería','Carga rápida']],['Software y resistencia',['Sistema','Resistencia','Actualizaciones']]];
