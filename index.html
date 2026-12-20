@@ -1462,6 +1462,30 @@ html.web body[data-view=intro] .home .htile.tcat::after,html.web body[data-view=
 .home .ocard.cero{background:linear-gradient(120deg,#FF8A3D 0%,#FF4F6B 60%,#D6336C 100%);color:#fff;border:0;box-shadow:0 12px 28px -12px rgba(255,79,107,.55)}
 .home .ocard.cero .oic{background:rgba(255,255,255,.22);color:#fff}
 html.web body[data-view=intro] .home .ocard .ochev{color:rgba(255,255,255,.85)}
+
+/* 11.3: paginador y ventana de inicio de sesión en la web */
+.pager{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:6px;margin:26px 0 8px;flex-wrap:wrap}
+.pgn{min-width:42px;height:42px;padding:0 12px;border-radius:21px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:15px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,transform .15s}
+.pgn:hover:not([disabled]):not(.on){background:color-mix(in srgb,var(--fg) 6%,var(--surface))}
+.pgn.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pgn.pga{font-size:20px;line-height:1}
+.pgn[disabled]{opacity:.35;cursor:default}
+.pgdots{color:var(--muted);padding:0 2px}
+@media (max-width:1023px){.pager{margin-bottom:90px}}
+.lgmod{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(5,8,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:lgfade .2s ease}
+.lgcard{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 40px);overflow:auto;padding:34px 32px 22px;border-radius:30px;color:#fff;background:radial-gradient(120% 80% at 80% 0%,#1F3A8A 0%,transparent 60%),linear-gradient(170deg,#101A3F,#0A0F26);box-shadow:0 40px 90px -30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08);animation:lgpop .22s cubic-bezier(.2,.9,.3,1.2)}
+.lgx{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.lgx:hover{background:rgba(255,255,255,.18)}
+.lgh{text-align:center;margin-bottom:22px}
+.lglogo{display:inline-grid;margin-bottom:12px}
+.lglogo svg{width:52px;height:52px}
+.lgh h2{font-size:24px;letter-spacing:-.02em;margin:0 0 8px;color:#fff}
+.lgh p{margin:0;font-size:15px;line-height:1.45;color:rgba(235,240,255,.75)}
+.lgcard .l3bot{max-width:none!important;padding:0!important;background:none!important;border:0!important}
+.lgcard .l3guest{text-decoration:none;color:rgba(235,240,255,.7)}
+body.lgopen{overflow:hidden}
+@keyframes lgfade{from{opacity:0}}
+@keyframes lgpop{from{opacity:0;transform:translateY(14px) scale(.97)}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3168,7 +3192,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='11.2';
+const VERSION='11.3';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3209,7 +3233,7 @@ if(!IS_APP)document.documentElement.classList.add('web');
 /* Inicio de sesión con Google (cuentas reales con Firebase). La pantalla sale solo la primera vez;
    después se entra directo, como invitado o con la cuenta guardada. */
 const SHOW_LOGIN=true;
-if(!S.user){S.view='login';S.after='intro'}
+if(!S.user){if(IS_APP){S.view='login';S.after='intro'}else{setUser({type:'guest',name:'Invitado'});S.view='intro'}}
 setTimeout(()=>syncRunner(false),1500);
 /* ---------- Firebase: cuenta de Google y celulares seguidos en la nube ----------
    App Android: plugins nativos (FirebaseAuthentication y FirebaseFirestore) con google-services.json.
@@ -3749,15 +3773,26 @@ function catList(){
   l.sort(o==='precio'?(a,b)=>a.price-b.price:o==='precio-d'?(a,b)=>b.price-a.price:(a,b)=>a.name.localeCompare(b.name));
   return l;
 }
+const POR_PAG=()=>window.innerWidth>=1024?24:20;
+function pagHtml(tot){
+  if(IS_APP)return '';
+  const n=Math.ceil(tot/POR_PAG());if(n<2)return '';
+  const c=Math.min(S.cpag||1,n), set=new Set([1,n,c-1,c,c+1].filter(x=>x>=1&&x<=n)), arr=[...set].sort((a,b)=>a-b);
+  let h='',prev=0;
+  arr.forEach(x=>{if(x-prev>1)h+='<span class="pgdots">…</span>';h+=`<button class="pgn${x===c?' on':''}" data-act="cpag" data-v="${x}"${x===c?' aria-current="page"':''}>${x}</button>`;prev=x});
+  return `<nav class="pager" aria-label="Páginas"><button class="pgn pga" data-act="cpag" data-v="${c-1}"${c<=1?' disabled':''} aria-label="Página anterior">‹</button>${h}<button class="pgn pga" data-act="cpag" data-v="${c+1}"${c>=n?' disabled':''} aria-label="Página siguiente">›</button></nav>`;
+}
 function catRows(){
-  const l=catList();
+  let l=catList();
   if(!l.length)return '<p class="note">No encontramos celulares con esa búsqueda.</p>';
+  let pg='';
+  if(!IS_APP){const per=POR_PAG(),n=Math.ceil(l.length/per);S.cpag=Math.min(Math.max(1,S.cpag||1),n);pg=pagHtml(l.length);l=l.slice((S.cpag-1)*per,S.cpag*per)}
   return l.map(p=>{const picked=S.picks.includes(p.id);return `<div class="crow">
     <button class="cimg" data-act="detail" data-v="${p.id}" aria-label="Ver ficha de ${esc(p.name)}">${thumb(p)}</button>
     <div class="cinfo"><span class="cbrand">${marca(p.name)}</span><b>${esc(shortName(p.name))}</b>
       <span class="cprice">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</span>
       <div class="cfoot"><label class="cmp"><input type="checkbox" data-act="cmp" data-v="${p.id}" ${picked?'checked':''}>Comparar</label><button class="btn link" data-act="detail" data-v="${p.id}">Ver ficha ›</button></div>
-    </div></div>`}).join('');
+    </div></div>`}).join('')+pg;
 }
 function catalog(){
   const n=S.picks.length, tot=catList().length;
@@ -4135,19 +4170,38 @@ function detail(){
   <div class="dock"><div class="in"><span class="sub">${n<1?'Compáralo con otros':n+' en comparación'}</span>
   <button class="btn primary" data-act="detpick" data-v="${p.id}">${picked?'Quitar de comparar':'Agregar a comparar'}</button></div></div>`;
 }
+
+/* Web: inicio de sesión como ventana sobre la página (en la app sigue siendo pantalla completa). */
+function loginModal(){
+  const h=loginView(), i=h.indexOf('<div class="l3bot">');
+  let bot=h.slice(i,h.lastIndexOf('</div>'));
+  bot=bot.replace(/Entrar sin cuenta <span aria-hidden="true">→<\/span>/,'Ahora no');
+  return `<div class="lgmod" role="dialog" aria-modal="true" aria-label="Iniciar sesión"><div class="lgcard">
+    <button class="lgx" data-act="loginback" aria-label="Cerrar">✕</button>
+    <div class="lgh"><span class="lglogo">${LOGO}</span><h2>${S.loginMsg?'Inicia sesión para seguir precios':'Inicia sesión en Celu Justo'}</h2>
+    <p>${S.loginMsg?'Te avisamos cuando bajen y tus celulares quedan guardados en tu cuenta.':'Guarda los celulares que sigues y recibe avisos cuando bajen de precio.'}</p></div>
+    ${bot}</div></div>`;
+}
+function cerrarLoginModal(){S.pendW=null;S.loginMsg='';S.lmail=false;S.lerr='';S.view=S.after||'intro';S.after='intro';render()}
+document.addEventListener('click',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('lgmod'))cerrarLoginModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('lgopen'))cerrarLoginModal()});
 function render(){
-  document.body.dataset.view=S.view;if(window.__upchk)setTimeout(window.__upchk,0);
+  const LGM=!IS_APP&&S.view==='login', VW=LGM?((S.after&&S.after!=='login')?S.after:'intro'):S.view;
+  document.body.dataset.view=VW;if(window.__upchk)setTimeout(window.__upchk,0);
   if(S.view!=='intro')S.undoW=null;
   requestAnimationFrame(()=>requestAnimationFrame(eqCards));
+  const _sv=S.view;if(LGM)S.view=VW;
   app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='ofertas'?ofertas():S.view==='detail'?detail():compare();
-  document.body.classList.toggle('onlogin',S.view==='login');document.body.classList.toggle('azul',S.view==='login');bars(S.view==='login'?'dark':document.documentElement.getAttribute('data-theme'));
+  S.view=_sv;if(LGM)app.insertAdjacentHTML('beforeend',loginModal());
+  document.body.classList.toggle('lgopen',LGM);
+  document.body.classList.toggle('onlogin',S.view==='login'&&!LGM);document.body.classList.toggle('azul',S.view==='login'&&!LGM);bars(S.view==='login'&&!LGM?'dark':document.documentElement.getAttribute('data-theme'));
   if(S.menu&&S.view!=='login')app.insertAdjacentHTML('beforeend',menuHtml());
-  const key=S.view+':'+(S.view==='quiz'?S.step:'');
+  const key=VW+':'+(S.view==='quiz'?S.step:'');
   if(_last&&_last.key!==key){
-    const fwd=VO[S.view]>VO[_last.v]||(S.view===_last.v&&S.step>_last.s);
+    const fwd=VO[VW]>VO[_last.v]||(VW===_last.v&&S.step>_last.s);
     app.classList.remove('vt-fwd','vt-back');void app.offsetWidth;app.classList.add(fwd?'vt-fwd':'vt-back');
   }
-  _last={key,v:S.view,s:S.step};
+  _last={key,v:VW,s:S.step};
   try{cutAll()}catch(e){}
   if(typeof window!=='undefined'&&window.scrollTo)try{window.scrollTo(0,0)}catch(e){}
 }
@@ -4162,6 +4216,8 @@ app.addEventListener('click',e=>{
   if(!el)return;
   const act=el.dataset.act, v=el.dataset.v;
   if(act==='cmp')return;
+  if(['csort','fbrand','f5g','fimp','fclear','fnogms'].includes(act)||/^f[a-z]+$/.test(act)&&act!=='fopen')S.cpag=1;
+  if(act==='cpag'){const n=+v;if(!n)return;S.cpag=n;const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}const top=document.querySelector('.top'),y=l.getBoundingClientRect().top+window.scrollY-(top&&getComputedStyle(top).position==='sticky'?top.offsetHeight:0)-16;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}return}
   if(act==='watch'&&!esCuenta(S.user)){S.pendW=v;S.loginMsg='Para seguir precios y recibir avisos cuando bajen, inicia sesión. Así no pierdes tus celulares si cambias de teléfono.';S.menu=false;S.lmail=false;S.after=S.view;S.view='login';render();try{window.scrollTo(0,0)}catch(x){}return}
   if(act==='unwatch'){const o=getW();if(o[v]){S.undoW={id:v,data:o[v]};delete o[v];putW(o);syncRunner(false)}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='undow'){if(S.undoW){const o=getW();o[S.undoW.id]=S.undoW.data;putW(o);syncRunner(false);S.undoW=null}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
@@ -4255,7 +4311,7 @@ app.addEventListener('change',e=>{
   }
 });
 app.addEventListener('input',e=>{
-  if(e.target.id==='q'){S.q=e.target.value;const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}if(l){const bar=document.querySelector('.cbar'),h=bar?bar.offsetHeight:0,y=l.getBoundingClientRect().top+window.scrollY-h-8;if(window.scrollY>y)window.scrollTo(0,y)}const c=document.getElementById('ccount');if(c)c.textContent=catList().length+' modelos';return}
+  if(e.target.id==='q'){S.q=e.target.value;S.cpag=1;const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}if(l){const bar=document.querySelector('.cbar'),h=bar?bar.offsetHeight:0,y=l.getBoundingClientRect().top+window.scrollY-h-8;if(window.scrollY>y)window.scrollTo(0,y)}const c=document.getElementById('ccount');if(c)c.textContent=catList().length+' modelos';return}
   if(e.target.id==='budget'){
     S.ans.budget=+e.target.value;
     const o=document.getElementById('budgetOut');if(o)o.textContent=fmtB(S.ans.budget);
