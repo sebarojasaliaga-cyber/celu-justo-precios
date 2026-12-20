@@ -3427,7 +3427,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='12.1';
+const VERSION='12.2';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3904,7 +3904,7 @@ function menuHtml(){
     <div class="shh"><b>Ajustes</b><button class="btn link" data-act="menuclose">Listo</button></div>
     ${cuenta}
     <div class="stg"><div class="stgt">Apariencia</div><div class="stbox">
-      <div class="strow"><span class="sti" style="--a:#5E5CE6">${I.moon}</span><span class="stx">Tema<small>${temaPref()==='auto'?'Igual que tu '+(IS_APP?'celular':'equipo'):temaPref()==='dark'?'Siempre oscuro':'Siempre claro'}</small></span><div class="seg">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button class="${temaPref()===k?'on':''}" data-act="theme" data-v="${k}" aria-pressed="${temaPref()===k}">${t}</button>`).join('')}</div></div>
+      <div class="strow"><span class="sti" style="--a:#5E5CE6">${I.moon}</span><span class="stx">Tema</span><div class="seg">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button class="${temaPref()===k?'on':''}" data-act="theme" data-v="${k}" aria-pressed="${temaPref()===k}">${t}</button>`).join('')}</div></div>
       ${IS_APP?`<div class="strow"><span class="sti" style="--a:#FF9F0A">${I.vib}</span><span class="stx">Vibración al tocar</span><button class="sw${window.__novib?'':' on'}" data-act="vibtoggle" role="switch" aria-checked="${!window.__novib}" aria-label="Vibración al tocar"><i></i></button></div>`:''}
     </div></div>
     <div class="stg"><div class="stgt">Información</div><div class="stbox">
