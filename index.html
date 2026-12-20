@@ -1401,6 +1401,30 @@ html.web body[data-view=compare] .cmpx .xp{grid-column:1/-1;margin:12px 0 4px}
 html.web body[data-view=compare] .cmpx .cap{padding:12px 26px 8px;margin:0;border-top:1px solid var(--line);text-align:left}
 html.web body[data-view=compare] .more{margin-top:22px;border-radius:24px}
 }
+
+/* v10.23: comparar en celular */
+@media (max-width:1023px){
+body[data-view=compare] .chead{display:none!important}
+body[data-view=compare] .bigs{gap:10px;margin:14px 0 16px}
+body[data-view=compare] .bigs .hc{padding:22px 10px 14px;border-radius:24px;background:var(--surface);border:1px solid var(--line);gap:5px!important}
+body[data-view=compare] .bigs .hc.rec{border:2px solid var(--accent);box-shadow:0 14px 34px -20px color-mix(in srgb,var(--accent) 80%,transparent)}
+body[data-view=compare] .bigs .hc .thumb{max-width:96px!important;margin-bottom:6px}
+body[data-view=compare] .bigs .hn{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14px;line-height:1.2;text-align:center;min-height:34px}
+body[data-view=compare] .bigs .hn .mk{width:10px;height:10px;flex:none}
+body[data-view=compare] .bigs .pp{font-size:19px}
+body[data-view=compare] .bigs .pill{font-size:12px}
+body[data-view=compare] .bigs .crown{top:-12px;left:50%;right:auto;transform:translateX(-50%);width:auto;height:24px;padding:0 10px;border-radius:12px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;white-space:nowrap}
+body[data-view=compare] .bigs .crown em{display:inline;font-style:normal}
+body[data-view=compare] .cmpx{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:4px 14px 8px;margin-top:4px}
+body[data-view=compare] .cmph{display:block;padding:14px 2px 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body[data-view=compare] .cmpx .gr{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+body[data-view=compare] .cmpx .gr:first-of-type{border-top:0}
+body[data-view=compare] .cmpx .lab{margin-bottom:8px}
+body[data-view=compare] .cl2{padding:8px 8px 9px!important;border-radius:12px}
+body[data-view=compare] .cl2 .n{font-size:19px}
+body[data-view=compare] .cl2 .bar{height:5px;margin-top:6px!important}
+body[data-view=compare] .cmpx .cap{margin:6px 0 0;text-align:left}
+}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3107,7 +3131,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.22';
+const VERSION='10.23';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
