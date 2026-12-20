@@ -1215,9 +1215,9 @@ html.web body[data-view=intro] .home .hgrid .htile{min-height:170px;border-radiu
 /* Listas (todos los celulares, ofertas): barra lateral + grilla */
 html.web body[data-view=catalog] .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:36px;align-items:start}
 html.web body[data-view=catalog] .wrap>.top,html.web body[data-view=catalog] .wrap>.subnav,html.web body[data-view=catalog] .wrap>.ctitle{grid-column:1/-1}
-html.web body[data-view=catalog] .wrap>.csearch{grid-column:1;grid-row:4}
-html.web body[data-view=catalog] .wrap>.csort{grid-column:1;grid-row:5;flex-wrap:wrap}
-html.web body[data-view=catalog] .wrap>.filt{grid-column:1;grid-row:6}
+html.web body[data-view=catalog] .wrap>.cside{grid-column:1;grid-row:4;position:sticky;top:100px;max-height:calc(100vh - 120px);overflow:auto;padding-bottom:20px;scrollbar-width:thin}
+html.web body[data-view=catalog] .cbar .csort{flex-wrap:wrap}
+
 html.web body[data-view=catalog] .wrap>.clist{grid-column:2;grid-row:4/span 30;margin-top:0}
 html.web body[data-view=catalog] .wrap>.dock{grid-column:auto}
 html.web .clist{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
@@ -1425,6 +1425,20 @@ body[data-view=compare] .cl2 .n{font-size:19px}
 body[data-view=compare] .cl2 .bar{height:5px;margin-top:6px!important}
 body[data-view=compare] .cmpx .cap{margin:6px 0 0;text-align:left}
 }
+
+/* v10.24: buscador fijo y botón para subir */
+.cbar{display:grid;gap:10px}
+@media (max-width:1023px){.cside{display:contents}}
+.cbar .csort{margin:0}
+@media (max-width:1023px){
+body[data-view=catalog] .cbar{position:sticky;top:0;z-index:30;margin:0 -16px 12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);transition:box-shadow .2s}
+body[data-view=catalog] .cbar.stuck{box-shadow:0 8px 20px -14px rgba(0,0,0,.45);border-bottom:.5px solid var(--line)}
+body[data-view=catalog] .cbar .csearch{padding:12px 16px}
+}
+.upbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--surface);color:var(--fg);box-shadow:0 10px 28px -8px rgba(0,0,0,.4),inset 0 0 0 1px var(--line);cursor:pointer;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+.upbtn.on{opacity:1;transform:none;pointer-events:auto}
+.upbtn:active{transform:scale(.92)}
+@media (min-width:1024px){.upbtn{right:32px;bottom:110px;width:52px;height:52px}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3131,7 +3145,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='10.23';
+const VERSION='10.24';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3724,9 +3738,9 @@ function catalog(){
   const n=S.picks.length, tot=catList().length;
   return `${topbar('<button class="btn link" data-act="home">‹ Inicio</button>')}
   <h1 class="ctitle">Todos los celulares</h1>
-  <input id="q" class="csearch" type="search" placeholder="Buscar: iPhone, Galaxy S26, POCO…" value="${esc(S.q||'')}" autocomplete="off">
-  <div class="csort">${[['precio','Más baratos'],['precio-d','Más caros'],['nombre','A–Z']].map(([k,t])=>`<button class="fc${(S.sort||'precio')===k?' on':''}" data-act="csort" data-v="${k}">${t}</button>`).join('')}<span class="ccount" id="ccount">${tot} modelos</span></div>
-  ${filtHtml()}
+  <div class="cside"><div class="cbar"><input id="q" class="csearch" type="search" placeholder="Buscar: iPhone, Galaxy S26, POCO…" value="${esc(S.q||'')}" autocomplete="off">
+  <div class="csort">${[['precio','Más baratos'],['precio-d','Más caros'],['nombre','A–Z']].map(([k,t])=>`<button class="fc${(S.sort||'precio')===k?' on':''}" data-act="csort" data-v="${k}">${t}</button>`).join('')}<span class="ccount" id="ccount">${tot} modelos</span></div></div>
+  ${filtHtml()}</div>
   <div id="clist" class="clist">${catRows()}</div>
   <div class="dock"><div class="in"><span class="sub">${n<2?'Elige 2 o 3 modelos':n+' elegidos'}</span>
   <button class="btn primary" data-act="gocompare" ${n<2?'disabled':''}>Comparar</button></div></div>`;
@@ -4097,7 +4111,7 @@ function detail(){
   <button class="btn primary" data-act="detpick" data-v="${p.id}">${picked?'Quitar de comparar':'Agregar a comparar'}</button></div></div>`;
 }
 function render(){
-  document.body.dataset.view=S.view;
+  document.body.dataset.view=S.view;if(window.__upchk)setTimeout(window.__upchk,0);
   if(S.view!=='intro')S.undoW=null;
   requestAnimationFrame(()=>requestAnimationFrame(eqCards));
   app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='ofertas'?ofertas():S.view==='detail'?detail():compare();
@@ -4216,7 +4230,7 @@ app.addEventListener('change',e=>{
   }
 });
 app.addEventListener('input',e=>{
-  if(e.target.id==='q'){S.q=e.target.value;const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}const c=document.getElementById('ccount');if(c)c.textContent=catList().length+' modelos';return}
+  if(e.target.id==='q'){S.q=e.target.value;const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}if(l){const bar=document.querySelector('.cbar'),h=bar?bar.offsetHeight:0,y=l.getBoundingClientRect().top+window.scrollY-h-8;if(window.scrollY>y)window.scrollTo(0,y)}const c=document.getElementById('ccount');if(c)c.textContent=catList().length+' modelos';return}
   if(e.target.id==='budget'){
     S.ans.budget=+e.target.value;
     const o=document.getElementById('budgetOut');if(o)o.textContent=fmtB(S.ans.budget);
@@ -4242,6 +4256,20 @@ try{
 refreshBest();
 loadPrices();
 render();
+
+/* v10.24: botón para volver arriba en listas largas y buscador fijo */
+(function(){
+  const b=document.createElement('button');b.className='upbtn';b.type='button';b.setAttribute('aria-label','Volver arriba');
+  b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  b.addEventListener('click',()=>{try{window.scrollTo({top:0,behavior:'smooth'})}catch(x){window.scrollTo(0,0)}});
+  const add=()=>{if(!b.isConnected)document.body.appendChild(b)};
+  if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+  let raf=0;const chk=()=>{raf=0;const v=document.body.dataset.view;
+    b.classList.toggle('on',['catalog','ofertas','results'].includes(v)&&window.scrollY>700);
+    const c=document.querySelector('.cbar');if(c)c.classList.toggle('stuck',c.getBoundingClientRect().top<=0.5&&window.scrollY>40)};
+  window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(chk)},{passive:true});
+  window.__upchk=chk;
+})();
 </script>
 
 </body></html>
