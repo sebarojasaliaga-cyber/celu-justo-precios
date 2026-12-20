@@ -1240,7 +1240,7 @@ html.web body[data-view=results] .cards .card>.ics{align-content:flex-start;alig
 html.web body[data-view=detail] .wrap{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:36px;align-items:start}
 html.web body[data-view=detail] .wrap>*{grid-column:2}
 html.web body[data-view=detail] .wrap>.top,html.web body[data-view=detail] .wrap>.subnav{grid-column:1/-1}
-html.web body[data-view=detail] .wrap>.dh{grid-column:1;grid-row:3/span 40;position:sticky;top:90px;flex-direction:column;align-items:stretch}
+html.web body[data-view=detail] .wrap>.dx{grid-column:1;grid-row:3/span 40;position:sticky;top:96px}
 html.web body[data-view=detail] .wrap>.dh .dph{width:100%;display:flex;justify-content:center}
 html.web body[data-view=detail] .wrap>.dh .dph .thumb{width:240px;height:320px}
 html.web body[data-view=detail] .wrap>.dh .dinfo{width:100%}
@@ -1486,6 +1486,59 @@ html.web body[data-view=intro] .home .ocard .ochev{color:rgba(255,255,255,.85)}
 body.lgopen{overflow:hidden}
 @keyframes lgfade{from{opacity:0}}
 @keyframes lgpop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+
+/* 11.4: ficha rediseñada */
+.dx{display:grid;gap:18px;padding:14px;border-radius:30px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(10,20,50,.35);margin-bottom:14px}
+.dxph{position:relative;height:290px;border-radius:24px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 60% at 50% 40%,color-mix(in srgb,var(--accent) 20%,var(--surface)) 0%,color-mix(in srgb,#7B5CFF 10%,var(--surface)) 55%,color-mix(in srgb,var(--fg) 4%,var(--surface)) 100%)}
+.dxph::after{content:"";position:absolute;left:50%;bottom:22px;width:46%;height:18px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);pointer-events:none}
+.dxph .thumb{position:relative;z-index:1;width:auto!important;height:250px!important;aspect-ratio:3/4!important;max-width:none!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.dxph .thumb img,.dxph .thumb svg{width:100%!important;height:100%!important;object-fit:contain!important;padding:0!important}
+.dxin{padding:0 6px 6px;min-width:0}
+.dxtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.dxbr{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dxpct{display:inline-flex;align-items:baseline;gap:5px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+.dxpct b{font-size:16px}
+.dx h1{font-family:var(--font-display);font-size:clamp(26px,7.4vw,34px);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px;color:var(--fg);text-wrap:balance}
+.dxpr{font-family:var(--font-display);font-size:clamp(28px,8vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--fg);font-variant-numeric:tabular-nums}
+.dxpr .dsd{font-size:13px;font-weight:600;color:var(--muted);margin-right:6px;letter-spacing:0}
+.dxin .tline,.dxin>p{margin-top:8px}
+.dxchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dxact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dxact .btn,.dxact .wbtn{width:100%;min-height:50px;margin:0!important;border-radius:16px!important;justify-content:center;font-size:15px;font-weight:700}
+.dxbuy{background:var(--fg)!important;color:var(--bg)!important;border:0!important}
+.dxchg{margin-top:10px;display:inline-flex}
+@media (max-width:360px){.dxact{grid-template-columns:1fr}}
+@media (min-width:1024px){
+html.web body[data-view=detail] .wrap{grid-template-columns:420px minmax(0,1fr)!important}
+html.web body[data-view=detail] .dx{padding:16px;margin:0}
+html.web body[data-view=detail] .dxph{height:300px}
+html.web body[data-view=detail] .dxph .thumb{height:260px!important}
+html.web body[data-view=detail] .dxact{grid-template-columns:1fr}
+html.web body[data-view=detail] .wrap>details.offers.pr{margin-top:0}
+}
+
+/* 11.4b: ajustes de la ficha */
+.dxpct{position:absolute;z-index:2;top:12px;left:12px;background:var(--surface)!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
+.dxpct::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);align-self:center}
+.dxbr{margin-bottom:4px}
+body[data-view=detail] details.offers.pr{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:26px!important;box-shadow:none!important;overflow:hidden;margin:0 0 14px}
+body[data-view=detail] details.offers.pr>summary{background:none!important;color:var(--fg)!important;box-shadow:none!important;border-radius:0!important;font-family:var(--font-display);font-size:21px;font-weight:700;letter-spacing:-.015em;padding:18px 18px 8px!important}
+body[data-view=detail] details.offers.pr>summary::after{color:var(--muted)!important}
+body[data-view=detail] details.offers.pr ul{margin:0 10px 10px!important;gap:6px}
+body[data-view=detail] details.offers.pr li{border:0!important;background:color-mix(in srgb,var(--fg) 4%,var(--surface));border-radius:16px;padding:12px 14px;align-items:center}
+body[data-view=detail] details.offers.pr li a{color:var(--fg);font-weight:700;text-decoration:none}
+body[data-view=detail] details.offers.pr li a::after{content:" ›";color:var(--accent)}
+body[data-view=detail] details.offers.pr li .price{font-family:var(--font-display);font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+body[data-view=detail] details.offers.pr li:first-child{background:color-mix(in srgb,#1FA34A 10%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#1FA34A 45%,transparent)}
+@media (min-width:1024px){
+html.web body[data-view=detail] .dxph{height:250px}
+html.web body[data-view=detail] .dxph .thumb{height:215px!important}
+html.web body[data-view=detail] .dx{gap:12px}
+html.web body[data-view=detail] .dx h1{font-size:30px}
+html.web body[data-view=detail] .dxpr{font-size:32px}
+html.web body[data-view=detail] .dxact{grid-template-columns:1fr 1fr;margin-top:14px}
+html.web body[data-view=detail] .wrap{padding-bottom:110px}
+}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3192,7 +3245,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='11.3';
+const VERSION='11.4';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4147,24 +4200,24 @@ function detail(){
   const fu=fs.length?'Fuentes: '+fs.map(x=>`<a href="${x.u}" target="_blank" rel="noopener">${x.n}</a>`).join(', ')+'.':'Sin reseñas todavía: puntajes estimados.';
   const picked=S.picks.includes(p.id), n=S.picks.length;
   return `${topbar(`<button class="btn link" data-act="backresults">‹ Volver a ${S.from==='catalog'?'todos los celulares':S.from==='ofertas'?'ofertas':'resultados'}</button>`)}
-  <section class="dh">
-    <div class="dph">${thumb(p)}</div>
-    <div class="dinfo">
-      ${bl?`<div class="dbr">${bl}</div>`:''}
+  <section class="dx">
+    <div class="dxph">${thumb(p)}<span class="dxpct" style="--c:${col}" aria-label="${r.pct}% de compatibilidad contigo"><b>${r.pct}%</b> compatible</span></div>
+    <div class="dxin">
+      ${bl?`<div class="dxbr">${bl}</div>`:''}
       <h1>${shortName(p.name)}</h1>
-      <div class="dpr">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</div>${tarjetaLine(p)}${(()=>{const L=LIVE[p.id];return L&&L.ok&&!L.n?liveNote(p):''})()}${pjHtml(p)}
+      <div class="dxpr">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</div>${tarjetaLine(p)}${(()=>{const L=LIVE[p.id];return L&&L.ok&&!L.n?liveNote(p):''})()}${pjHtml(p)}
       ${tline(p)}
-      <div class="dwatch">${wBtn(p)}${(()=>{const c=cambioW(p);return c&&!/^Mismo/.test(c.t)?`<span class="chip ${c.k}">${c.t} desde que lo guardaste</span>`:''})()}</div>
+      ${warn?`<div class="dxchips">${warn}</div>`:''}
+      <div class="dxact"><button class="btn primary dxbuy" data-act="gobuy">Ver precios</button>${wBtn(p)}</div>
+      ${(()=>{const c=cambioW(p);return c&&!/^Mismo/.test(c.t)?`<span class="chip ${c.k} dxchg">${c.t} desde que lo guardaste</span>`:''})()}
     </div>
-    <div class="dbadge" style="--c:${col}" aria-label="${r.pct}% de compatibilidad contigo"><b>${r.pct}</b><span>% compatible</span></div>
   </section>
-  ${warn?`<div class="meta" style="margin:10px 0 0">${warn}</div>`:''}
+  ${offersHtml(p).replace('<details class="offers pr">','<details class="offers pr" open>')}
   <section class="dc"><h3>Datos clave</h3>${specBoard(p)}</section>
   ${coloresHtml(p)}
   <section class="dc"><h3>Lo bueno y lo malo</h3>
     <div class="pc"><div class="up"><h4>Lo bueno</h4><ul>${good.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>${bad.length?`<div class="down"><h4>Lo malo</h4><ul>${bad.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></section>
   <section class="dc"><h3>Puntajes</h3>${rows}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ${p.est?'Este modelo es estimado por su ficha técnica.':''}</p></section>
-  ${offersHtml(p).replace('<details class="offers pr">','<details class="offers pr" open>')}
   ${reviewsHtml(p)}
   <details class="more"><summary>Especificaciones completas</summary>${specs}</details>
   <div class="dock"><div class="in"><span class="sub">${n<1?'Compáralo con otros':n+' en comparación'}</span>
@@ -4216,6 +4269,7 @@ app.addEventListener('click',e=>{
   if(!el)return;
   const act=el.dataset.act, v=el.dataset.v;
   if(act==='cmp')return;
+  if(act==='gobuy'){const d=document.querySelector('details.offers.pr');if(d){d.open=true;const t=document.querySelector('.top'),off=t&&getComputedStyle(t).position==='sticky'?t.offsetHeight:0;window.scrollTo({top:Math.max(0,d.getBoundingClientRect().top+window.scrollY-off-14),behavior:'smooth'})}return}
   if(['csort','fbrand','f5g','fimp','fclear','fnogms'].includes(act)||/^f[a-z]+$/.test(act)&&act!=='fopen')S.cpag=1;
   if(act==='cpag'){const n=+v;if(!n)return;S.cpag=n;const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}const top=document.querySelector('.top'),y=l.getBoundingClientRect().top+window.scrollY-(top&&getComputedStyle(top).position==='sticky'?top.offsetHeight:0)-16;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}return}
   if(act==='watch'&&!esCuenta(S.user)){S.pendW=v;S.loginMsg='Para seguir precios y recibir avisos cuando bajen, inicia sesión. Así no pierdes tus celulares si cambias de teléfono.';S.menu=false;S.lmail=false;S.after=S.view;S.view='login';render();try{window.scrollTo(0,0)}catch(x){}return}
