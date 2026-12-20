@@ -10,6 +10,8 @@ Fuente principal: la API pública de SoloTodo (publicapi.solotodo.com).
 - Cada modelo lleva "stock" (true/false): si hoy hay alguna tienda que lo venda nuevo. La app oculta los que no.
 - historial.json guarda el precio más bajo de cada día, para el aviso "Buen precio" / "Esperar".
 
+Mercado Libre: solo tiendas oficiales y equipos nuevos, si existen ML_CLIENT_ID y ML_CLIENT_SECRET.
+
 Respaldo: Google Shopping vía SerpApi, solo si existe SERPAPI_KEY (en GitHub: un "secret").
 - Se usa para los modelos que SoloTodo no trajo ese día, máximo POR_DIA búsquedas,
   para no pasar de las 250 búsquedas gratis al mes.
@@ -17,7 +19,7 @@ Respaldo: Google Shopping vía SerpApi, solo si existe SERPAPI_KEY (en GitHub: u
 Siempre conserva las ofertas anteriores de un modelo si ese día no salió nada útil
 (cada oferta lleva su fecha). Filtra almacenamiento correcto y precios fuera de rango.
 """
-import io, json, os, re, time, unicodedata, urllib.parse, urllib.request
+import io, json, os, re, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from datetime import date
 try:
     from PIL import Image
@@ -691,6 +693,122 @@ def ofertas_solotodo(m, hoy):
     return sorted(por_tienda.values(), key=lambda o: o["price"]), foto, ids, sorted(colores.values())
 
 
+
+# ---------------------------------------------------------------- Mercado Libre (solo tiendas oficiales)
+# Se activa solo si existen ML_CLIENT_ID y ML_CLIENT_SECRET (secrets de GitHub). Si no, se omite sin error.
+# Solo equipos nuevos vendidos por tiendas oficiales (Motorola, Samsung, Xiaomi, etc.), nunca vendedores comunes.
+# El precio guardado es el precio publicado; los cupones no se cuentan (son aparte, como los precios con tarjeta).
+ML_API = "https://api.mercadolibre.com"
+ML_TIENDA = "Mercado Libre"
+ML_PAUSA = 0.4
+ML_ESTADO = {"token": None, "ruta": "search", "errores": 0}
+
+
+def ml_token():
+    cid = os.environ.get("ML_CLIENT_ID", "").strip()
+    sec = os.environ.get("ML_CLIENT_SECRET", "").strip()
+    if not cid or not sec:
+        return None
+    datos = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": cid,
+                                    "client_secret": sec}).encode()
+    req = urllib.request.Request(f"{ML_API}/oauth/token", data=datos, method="POST",
+                                 headers={"Accept": "application/json",
+                                          "Content-Type": "application/x-www-form-urlencoded"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r).get("access_token")
+    except Exception as e:
+        print(f"Mercado Libre: no se pudo obtener el permiso ({e})")
+        return None
+
+
+def ml_get(ruta, params=None):
+    url = f"{ML_API}{ruta}" + ("?" + urllib.parse.urlencode(params) if params else "")
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {ML_ESTADO['token']}",
+                                               "Accept": "application/json",
+                                               "User-Agent": "CeluJusto-precios/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    finally:
+        time.sleep(ML_PAUSA)
+
+
+def ml_texto(m):
+    return re.sub(r"\b(5g|4g|lte)\b", " ", m.get("q", ""), flags=re.I).strip()
+
+
+def ml_oferta_valida(titulo, precio, oficial, condicion, m):
+    """Tienda oficial, nuevo, el modelo correcto (palabras y capacidad) y precio razonable."""
+    if not oficial or (condicion and condicion != "new"):
+        return False
+    if not precio or not nombre_ok(titulo or "", m):
+        return False
+    return rango_ok(precio, m)
+
+
+def ml_por_busqueda(m, hoy):
+    data = ml_get("/sites/MLC/search", {"q": ml_texto(m), "condition": "new",
+                                        "official_store": "all", "limit": 50})
+    mejor = None
+    for it in data.get("results", []):
+        try:
+            precio = int(round(float(it.get("price") or 0)))
+        except (TypeError, ValueError):
+            continue
+        if not ml_oferta_valida(it.get("title"), precio, it.get("official_store_id"), it.get("condition"), m):
+            continue
+        if mejor is None or precio < mejor["price"]:
+            mejor = {"store": ML_TIENDA, "price": precio, "url": it.get("permalink") or "", "date": hoy}
+    return mejor
+
+
+def ml_por_catalogo(m, hoy):
+    """Respaldo si la búsqueda general está cerrada: productos del catálogo y sus publicaciones."""
+    data = ml_get("/products/search", {"status": "active", "site_id": "MLC", "q": ml_texto(m)})
+    mejor = None
+    for prod in (data.get("results") or [])[:6]:
+        if not nombre_ok(prod.get("name", ""), m):
+            continue
+        try:
+            items = ml_get(f"/products/{prod['id']}/items")
+        except Exception:
+            continue
+        for it in items.get("results", []):
+            try:
+                precio = int(round(float(it.get("price") or 0)))
+            except (TypeError, ValueError):
+                continue
+            if not ml_oferta_valida(prod.get("name"), precio, it.get("official_store_id"), it.get("condition"), m):
+                continue
+            if mejor is None or precio < mejor["price"]:
+                mejor = {"store": ML_TIENDA, "price": precio,
+                         "url": f"https://www.mercadolibre.cl/p/{prod['id']}", "date": hoy}
+    return mejor
+
+
+def ofertas_ml(m, hoy):
+    """Lista con la oferta más barata de una tienda oficial en Mercado Libre (o vacía)."""
+    if not ML_ESTADO["token"] or m.get("solo_img") or ML_ESTADO["errores"] >= 8:
+        return []
+    for _ in range(2):
+        try:
+            o = ml_por_busqueda(m, hoy) if ML_ESTADO["ruta"] == "search" else ml_por_catalogo(m, hoy)
+            return [o] if o else []
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403) and ML_ESTADO["ruta"] == "search":
+                print(f"  Mercado Libre: la búsqueda general respondió {e.code}, se usa el catálogo")
+                ML_ESTADO["ruta"] = "catalogo"
+                continue
+            ML_ESTADO["errores"] += 1
+            print(f"  Mercado Libre: error {e.code}")
+            return []
+        except Exception as e:
+            ML_ESTADO["errores"] += 1
+            print(f"  Mercado Libre: error {e}")
+            return []
+    return []
+
 # ---------------------------------------------------------------- historial
 def guardar_historial(salida, hoy):
     """Anota el precio más bajo de hoy de cada modelo (solo ofertas con fecha de hoy) y borra lo de más de DIAS_HIST días.
@@ -752,6 +870,8 @@ def main():
     #    Si SoloTodo falla para un modelo, se deja el "stock" anterior (no se oculta por un error de red).
     sin_precio = []
     en_tiendas = {}  # ofertas de tiendas chilenas de los modelos que también vende MSF Sale
+    ML_ESTADO["token"] = ml_token()
+    print("Mercado Libre (tiendas oficiales): " + ("activado" if ML_ESTADO["token"] else "sin ML_CLIENT_ID/ML_CLIENT_SECRET, se omite"))
     print("SoloTodo:")
     for pid, m in MODELOS.items():
         if pid in MSF and pid not in MSF_Y_TIENDAS:  # importados: su precio y stock vienen de MSF Sale (paso 1b)
@@ -768,6 +888,11 @@ def main():
         except Exception as e:
             print(f"  {pid}: error {e}")
             lista, foto = [], []
+        ml = ofertas_ml(m, hoy.isoformat())
+        if ml:  # tienda oficial en Mercado Libre: se suma como una tienda más
+            lista = sorted([o for o in lista if o["store"] != ML_TIENDA] + ml, key=lambda o: o["price"])
+            entrada["stock"] = True
+            entrada["revisado"] = hoy.isoformat()
         if pid in MSF_Y_TIENDAS:  # se junta con el precio de MSF Sale en el paso 1b
             en_tiendas[pid] = lista
         if m.get("solo_img"):

@@ -24,6 +24,8 @@ jobs:
       - name: Consultar precios
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
         run: python actualizar_precios.py
       - name: Guardar cambios
         run: |
