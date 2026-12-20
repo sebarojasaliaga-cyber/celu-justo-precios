@@ -1691,6 +1691,36 @@ html.web body[data-view=intro] .vspi b{font-size:15px}
 .vshn span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 @media (max-width:420px){.vshd{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px}.vshn{font-size:12px;justify-content:center}.vshi{width:26px;height:34px}}
 @media (min-width:1024px){html.web body[data-view=compare] .vsspec .vshead{top:78px;margin:0 -26px 8px;padding:12px 26px}html.web body[data-view=compare] .vshn{font-size:15px}}
+
+/* 12: ajustes por grupos */
+.sheet.st2{display:flex;flex-direction:column;gap:14px;background:color-mix(in srgb,var(--fg) 3%,var(--bg))!important}
+.st2 .shh{margin:0}
+.stacc{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.stav{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:800;color:#fff;background:linear-gradient(135deg,#4FA8FF,#8B6BFF)}
+.stav.g{background:color-mix(in srgb,var(--fg) 8%,var(--surface));color:var(--muted)}
+.stai{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.stai b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stai small{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stsync{font-style:normal;font-size:12px;font-weight:600;margin-top:3px;display:flex;align-items:center;gap:5px;color:#1FA34A}
+.stsync::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stsync.err{color:#D97706}
+.stbtn{flex:none;min-height:38px!important;padding:0 14px!important;border-radius:12px!important;font-size:14px!important;font-weight:700}
+.stgt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 6px 6px}
+.stbox{border-radius:18px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.strow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:15.5px;text-align:left;text-decoration:none;min-height:0;box-sizing:border-box}
+.stbox>.strow:first-child{border-top:0}
+.stl{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stl:hover,.stl:active{background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.sti{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:var(--a)}
+.stx{flex:1;min-width:0;display:flex;flex-direction:column}
+.stx small{font-size:12.5px;color:var(--muted);margin-top:1px;line-height:1.35}
+.stch{font-style:normal;color:var(--muted);font-size:17px}
+.strow .seg{flex:none}
+.stl.peligro .stx{color:#FF3B30;font-weight:600}
+.stl.peligro .stx small{font-weight:400}
+.stver{margin:0;text-align:center;font-size:12.5px;color:var(--muted)}
+
+.stai small.stw{white-space:normal;line-height:1.35}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3397,7 +3427,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='11.9';
+const VERSION='12';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3863,15 +3893,28 @@ const GEAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="
 const LOGO='<span class="lg" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A84FF"/><stop offset="1" stop-color="#6B3BFF"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgG)"/><rect x="10" y="6" width="12" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="m12.6 16.2 2.3 2.3 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 const topbar=(extra)=>`<div class="top"><button class="brand" data-act="home" aria-label="Ir al inicio">${LOGO}<span class="bw">Celu<em>Justo</em></span></button><nav class="dnav"><button data-act="home"${S.view==='intro'?' class="on"':''}>Inicio</button><button data-act="start">Encontrar mi celular</button><button data-act="ofertas"${S.view==='ofertas'?' class="on"':''}>Ofertas</button><button data-act="catalog"${S.view==='catalog'?' class="on"':''}>Todos los celulares</button></nav>${S.view==="login"?"":esCuenta(S.user)?`<button class="tlog tav" data-act="menu" aria-label="Mi cuenta">${esc(String(S.user.name||S.user.email||"?").trim().charAt(0).toUpperCase())}</button>`:`<button class="tlog" data-act="gologin"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Iniciar sesión</button>`}<button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${extra?`<div class="subnav">${extra}</div>`:''}`;
 function menuHtml(){
-  const g=esCuenta(S.user), nm=!S.user?'':(g?S.user.name:'Invitado');
-  return `<div class="sheetbg" data-act="menuclose"><div class="sheet" role="dialog" aria-label="Ajustes">
+  const g=esCuenta(S.user), nm=g?(S.user.name||S.user.email||'Tu cuenta'):'';
+  const ic=d=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I={info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),tag:ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'),lock:ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>'),mail:ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>'),moon:ic('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),vib:ic('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9v6M21 9v6"/>'),trash:ic('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')};
+  const ext=`<i class="stch" aria-hidden="true">↗</i>`, chev=`<i class="stch" aria-hidden="true">›</i>`;
+  const cuenta=!SHOW_LOGIN?'':g
+    ?`<div class="stacc"><span class="stav">${esc(String(nm).trim().charAt(0).toUpperCase())}</span><span class="stai"><b>${esc(nm)}</b><small>${esc(S.user.email||'')}</small><em class="stsync ${S.nube==='error'?'err':'ok'}">${S.nube==='error'?'Sin conexión con la nube':'Seguidos guardados en tu cuenta'}</em></span><button class="btn ghost stbtn" data-act="logout">Cerrar sesión</button></div>`
+    :`<div class="stacc"><span class="stav g">${I.user}</span><span class="stai"><b>Sin cuenta</b><small class="stw">Lo que sigues queda solo en este ${IS_APP?'teléfono':'navegador'}</small></span><button class="btn primary stbtn" data-act="logout">Iniciar sesión</button></div>`;
+  return `<div class="sheetbg" data-act="menuclose"><div class="sheet st2" role="dialog" aria-label="Ajustes">
     <div class="shh"><b>Ajustes</b><button class="btn link" data-act="menuclose">Listo</button></div>
-    <div class="shrow"><span>Tema<small>${temaPref()==='auto'?'Igual que tu celular':temaPref()==='dark'?'Siempre oscuro':'Siempre claro'}</small></span><div class="seg">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button class="${temaPref()===k?'on':''}" data-act="theme" data-v="${k}" aria-pressed="${temaPref()===k}">${t}</button>`).join('')}</div></div>
-    ${IS_APP?`<div class="shrow"><span>Vibración al tocar</span><button class="sw${window.__novib?'':' on'}" data-act="vibtoggle" role="switch" aria-checked="${!window.__novib}" aria-label="Vibración al tocar"><i></i></button></div>`:''}
-    ${SHOW_LOGIN?`<div class="shrow"><span>Cuenta<small>${g?esc(S.user.email||nm)+(S.nube==='ok'?' · seguidos guardados':S.nube==='error'?' · sin conexión con la nube':''):'Sin cuenta: lo que sigues queda solo en este teléfono'}</small></span><button class="btn link" data-act="logout">${g?'Cerrar sesión':'Iniciar sesión'}</button></div>${g?`<div class="shrow"><span>Eliminar mi cuenta<small>${S.delMsg?esc(S.delMsg):'Borra tu cuenta y los celulares guardados en la nube'}</small></span><button class="btn link peligro" data-act="borrarcuenta">Eliminar</button></div>`:''}`:''}
-    <div class="shrow"><span>Precios y stock<small>Datos de SoloTodo.cl</small></span><a class="btn link" href="https://www.solotodo.cl" target="_blank" rel="noopener">Ver</a></div>
-    <div class="shrow"><span>Política de privacidad</span><a class="btn link" href="${PRIV_URL}" target="_blank" rel="noopener">Ver</a></div>
-    <div class="shrow"><span>Versión</span><span class="sub">${VERSION}</span></div>
+    ${cuenta}
+    <div class="stg"><div class="stgt">Apariencia</div><div class="stbox">
+      <div class="strow"><span class="sti" style="--a:#5E5CE6">${I.moon}</span><span class="stx">Tema<small>${temaPref()==='auto'?'Igual que tu '+(IS_APP?'celular':'equipo'):temaPref()==='dark'?'Siempre oscuro':'Siempre claro'}</small></span><div class="seg">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button class="${temaPref()===k?'on':''}" data-act="theme" data-v="${k}" aria-pressed="${temaPref()===k}">${t}</button>`).join('')}</div></div>
+      ${IS_APP?`<div class="strow"><span class="sti" style="--a:#FF9F0A">${I.vib}</span><span class="stx">Vibración al tocar</span><button class="sw${window.__novib?'':' on'}" data-act="vibtoggle" role="switch" aria-checked="${!window.__novib}" aria-label="Vibración al tocar"><i></i></button></div>`:''}
+    </div></div>
+    <div class="stg"><div class="stgt">Información</div><div class="stbox">
+      <button class="strow stl" data-act="info"><span class="sti" style="--a:#0A84FF">${I.info}</span><span class="stx">Cómo calculamos los puntajes</span>${chev}</button>
+      <a class="strow stl" href="https://www.solotodo.cl" target="_blank" rel="noopener"><span class="sti" style="--a:#30D158">${I.tag}</span><span class="stx">Precios y stock<small>Datos de SoloTodo.cl</small></span>${ext}</a>
+      <a class="strow stl" href="${PRIV_URL}" target="_blank" rel="noopener"><span class="sti" style="--a:#8E8E93">${I.lock}</span><span class="stx">Política de privacidad</span>${ext}</a>
+      <a class="strow stl" href="mailto:${CONTACTO}"><span class="sti" style="--a:#FF375F">${I.mail}</span><span class="stx">Contacto<small>${CONTACTO}</small></span>${ext}</a>
+    </div></div>
+    ${SHOW_LOGIN&&g?`<div class="stg"><div class="stbox"><button class="strow stl peligro" data-act="borrarcuenta"><span class="sti" style="--a:#FF3B30">${I.trash}</span><span class="stx">Eliminar mi cuenta<small>${S.delMsg?esc(S.delMsg):'Borra tu cuenta de Celu Justo y tus seguidos. Tu Google no se toca.'}</small></span></button></div></div>`:''}
+    <p class="stver">Celu Justo · versión ${VERSION}</p>
   </div></div>`;
 }
 
@@ -4523,7 +4566,7 @@ app.addEventListener('click',e=>{
   if(act==='cmp')return;
   if(act==='vs'){S.picks=String(v).split(',');S.from=['catalog','ofertas','results'].includes(S.view)?S.view:'intro';S.view='compare';render();return}
   if(act==='vscopy'){const done=()=>{const sp=el.querySelector('span');if(sp){sp.textContent='¡Link copiado!';setTimeout(()=>{sp.textContent='Copiar link'},2200)}};try{navigator.clipboard.writeText(v).then(done,()=>{prompt('Copia este link:',v)})}catch(x){prompt('Copia este link:',v)}return}
-  if(act==='info'){cerrarInfo();app.insertAdjacentHTML('beforeend',infoModal());document.body.classList.add('lgopen');return}
+  if(act==='info'){if(S.menu){S.menu=false;const sb=document.querySelector('.sheetbg');if(sb)sb.remove()}cerrarInfo();app.insertAdjacentHTML('beforeend',infoModal());document.body.classList.add('lgopen');return}
   if(act==='infoclose'){cerrarInfo();return}
   if(act==='gobuy'){const d=document.querySelector('details.offers.pr');if(d){d.open=true;const t=document.querySelector('.top'),off=t&&getComputedStyle(t).position==='sticky'?t.offsetHeight:0;window.scrollTo({top:Math.max(0,d.getBoundingClientRect().top+window.scrollY-off-14),behavior:'smooth'})}return}
   if(['csort','fbrand','f5g','fimp','fclear','fnogms'].includes(act)||/^f[a-z]+$/.test(act)&&act!=='fopen')S.cpag=1;
