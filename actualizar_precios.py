@@ -101,7 +101,6 @@ MODELOS = {
     "a27":   {"q": "Samsung Galaxy A27 5G", "debe": ["a27"], "ref": 259990, "desde": True},
     "a17l":  {"q": "Samsung Galaxy A17 4G LTE", "debe": ["a17"], "no": ["5g"], "ref": 189990, "desde": True},
     "a07l":  {"q": "Samsung Galaxy A07 4G LTE", "debe": ["a07"], "no": ["5g"], "ref": 199990, "desde": True},
-    "s23u":  {"q": "Samsung Galaxy S23 Ultra", "debe": ["s23", "ultra"], "ref": 679990, "desde": True},
     "s22u":  {"q": "Samsung Galaxy S22 Ultra", "debe": ["s22", "ultra"], "ref": 464990, "desde": True},
     "zfl7fe": {"manual": True, "q": "Samsung Galaxy Z Flip7 FE", "debe": ["flip", "fe"], "ref": 849990, "desde": True},
     "zf7":   {"manual": True, "q": "Samsung Galaxy Z Fold7", "debe": ["fold", "7"], "no": ["fold 8", "fold8"], "ref": 1979990, "desde": True},
