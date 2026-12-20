@@ -1439,6 +1439,29 @@ body[data-view=catalog] .cbar .csearch{padding:12px 16px}
 .upbtn.on{opacity:1;transform:none;pointer-events:auto}
 .upbtn:active{transform:scale(.92)}
 @media (min-width:1024px){.upbtn{right:32px;bottom:110px;width:52px;height:52px}}
+
+/* 11.2: iniciar sesión en la barra de la web */
+.tlog{display:none}
+html.web .tlog{display:inline-flex;align-items:center;gap:7px;margin-left:auto;flex:none;height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:transform .15s,opacity .15s}
+html.web .tlog:hover{opacity:.88}
+html.web .tlog:active{transform:scale(.96)}
+html.web .tlog.tav{width:44px;padding:0;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#4FA8FF,#8B6BFF);color:#fff;font-size:17px}
+html.web .tlog+.gearbtn{margin-left:10px!important}
+@media (max-width:420px){html.web .tlog:not(.tav){padding:0 14px;font-size:14px}}
+
+/* 11.2: tarjetas de color para Todos los celulares y Mi último resultado */
+.htile.tcat,.htile.tres{position:relative;overflow:hidden;border:0;color:#fff}
+.htile.tcat{background:linear-gradient(125deg,#12C7A0 0%,#0FA3B1 55%,#0A6FD6 100%);box-shadow:0 12px 28px -12px rgba(15,163,177,.6)}
+.htile.tres{background:linear-gradient(125deg,#A855F7 0%,#7C3AED 55%,#4F46E5 100%);box-shadow:0 12px 28px -12px rgba(124,58,237,.6)}
+.htile.tcat::before,.htile.tres::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 90% 0%,rgba(255,255,255,.28),transparent 60%);pointer-events:none}
+.htile.tcat>*,.htile.tres>*{position:relative}
+.htile.tcat .hic,.htile.tres .hic{background:rgba(255,255,255,.22);color:#fff}
+.htile.tcat small,.htile.tres small{color:rgba(255,255,255,.9)}
+html.web body[data-view=intro] .home .htile.tcat::after,html.web body[data-view=intro] .home .htile.tres::after{color:rgba(255,255,255,.85)}
+
+.home .ocard.cero{background:linear-gradient(120deg,#FF8A3D 0%,#FF4F6B 60%,#D6336C 100%);color:#fff;border:0;box-shadow:0 12px 28px -12px rgba(255,79,107,.55)}
+.home .ocard.cero .oic{background:rgba(255,255,255,.22);color:#fff}
+html.web body[data-view=intro] .home .ocard .ochev{color:rgba(255,255,255,.85)}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3145,7 +3168,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='11.1';
+const VERSION='11.2';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3605,7 +3628,7 @@ const app=document.getElementById('app');
 try{const sb=document.createElement('div');sb.className='statusbg';document.body.appendChild(sb)}catch(e){}
 const GEAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const LOGO='<span class="lg" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A84FF"/><stop offset="1" stop-color="#6B3BFF"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgG)"/><rect x="10" y="6" width="12" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="m12.6 16.2 2.3 2.3 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-const topbar=(extra)=>`<div class="top"><button class="brand" data-act="home" aria-label="Ir al inicio">${LOGO}<span class="bw">Celu<em>Justo</em></span></button><nav class="dnav"><button data-act="home"${S.view==='intro'?' class="on"':''}>Inicio</button><button data-act="start">Encontrar mi celular</button><button data-act="ofertas"${S.view==='ofertas'?' class="on"':''}>Ofertas</button><button data-act="catalog"${S.view==='catalog'?' class="on"':''}>Todos los celulares</button></nav><button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${extra?`<div class="subnav">${extra}</div>`:''}`;
+const topbar=(extra)=>`<div class="top"><button class="brand" data-act="home" aria-label="Ir al inicio">${LOGO}<span class="bw">Celu<em>Justo</em></span></button><nav class="dnav"><button data-act="home"${S.view==='intro'?' class="on"':''}>Inicio</button><button data-act="start">Encontrar mi celular</button><button data-act="ofertas"${S.view==='ofertas'?' class="on"':''}>Ofertas</button><button data-act="catalog"${S.view==='catalog'?' class="on"':''}>Todos los celulares</button></nav>${S.view==="login"?"":esCuenta(S.user)?`<button class="tlog tav" data-act="menu" aria-label="Mi cuenta">${esc(String(S.user.name||S.user.email||"?").trim().charAt(0).toUpperCase())}</button>`:`<button class="tlog" data-act="gologin"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Iniciar sesión</button>`}<button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${extra?`<div class="subnav">${extra}</div>`:''}`;
 function menuHtml(){
   const g=esCuenta(S.user), nm=!S.user?'':(g?S.user.name:'Invitado');
   return `<div class="sheetbg" data-act="menuclose"><div class="sheet" role="dialog" aria-label="Ajustes">
@@ -3665,8 +3688,8 @@ function intro(){
     </section>
     ${ofertaCard()}
     <div class="hgrid${S.saved?'':' uno'}">
-      <button class="htile" data-act="catalog"><span class="hic">${ICO_GRID}</span><b>Todos los celulares</b><small>${PHONES.filter(disponible).length} a la venta hoy</small></button>
-      ${S.saved?`<button class="htile" data-act="resume"><span class="hic">${ICO_STAR}</span><b>Mi último resultado</b><small>Tu recomendación</small></button>`:''}
+      <button class="htile tcat" data-act="catalog"><span class="hic">${ICO_GRID}</span><b>Todos los celulares</b><small>${PHONES.filter(disponible).length} a la venta hoy</small></button>
+      ${S.saved?`<button class="htile tres" data-act="resume"><span class="hic">${ICO_STAR}</span><b>Mi último resultado</b><small>Tu recomendación</small></button>`:''}
     </div>
     ${seg}
     <section class="hsteps"><h2>Cómo funciona</h2><ol>
