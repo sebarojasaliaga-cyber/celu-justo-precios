@@ -1582,6 +1582,97 @@ html.web .hfoot{display:none}
 .ifnote{margin:12px 0 0;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.5;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--fg)}
 
 body.lgopen .upbtn{display:none}
+
+/* 11.7: comparar estilo Versus */
+.vsh{display:grid;align-items:stretch;gap:10px;margin:10px 0 14px}
+.vsh.n2{grid-template-columns:1fr auto 1fr}
+.vsh.n3{grid-template-columns:1fr auto 1fr auto 1fr}
+.vsc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 10px 14px;border-radius:26px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.vsc.rec{border:2px solid var(--accent);box-shadow:0 16px 36px -22px color-mix(in srgb,var(--accent) 80%,transparent)}
+.vsbest{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 11px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800}
+.vsph{width:100%;height:150px;display:grid;place-items:center;border-radius:18px;background:radial-gradient(70% 60% at 50% 45%,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface))}
+.vsph .thumb{width:auto!important;height:130px!important;aspect-ratio:3/4!important;max-width:none!important;background:none!important;border:0!important;box-shadow:none!important}
+.vsph .thumb img,.vsph .thumb svg{width:100%!important;height:100%!important;object-fit:contain!important;padding:0!important}
+.vsn{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font-display);font-size:15.5px;font-weight:800;line-height:1.2;min-height:38px;letter-spacing:-.01em}
+.vsn .mk{width:10px;height:10px;flex:none}
+.vsnums{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+.vsnota{display:inline-flex;align-items:baseline;gap:1px;font-family:var(--font-display)}
+.vsnota b{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.vsnota small{font-size:13px;color:var(--muted);font-weight:700}
+.vspct{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+.vspr{font-size:14.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.vspr small{font-size:11px;font-weight:600}
+.vsx{align-self:center;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:14px;font-weight:900;color:#fff;background:linear-gradient(135deg,#2F7BFF,#8B5CF6);box-shadow:0 8px 20px -8px rgba(80,70,240,.7);margin:0 -16px;position:relative;z-index:2}
+.vsh.n3 .vsx{width:34px;height:34px;font-size:12px;margin:0 -14px}
+.vsshare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.vsshare .btn{width:100%;min-height:48px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:16px!important;font-weight:700}
+.vswhy{display:grid;gap:12px;margin:14px 0}
+.vsw{padding:18px;border-radius:24px;background:var(--surface);border:1px solid var(--line)}
+.vsw h3{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.vsw h3 .mk{width:11px;height:11px;flex:none;margin-top:5px}
+.vsw ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vsw li{display:flex;flex-direction:column;gap:1px;padding:11px 13px 11px 40px;border-radius:14px;position:relative;background:color-mix(in srgb,#1FA34A 8%,var(--surface))}
+.vsw li::before{content:"✓";position:absolute;left:12px;top:11px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;background:#1FA34A}
+.vsw li b{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.vsw li span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vsnone{margin:0}
+.vsq{margin:10px 0 0;font-size:14.5px}
+.vsq .btn.link{padding:0;font-weight:700}
+.vst{font-size:19px;letter-spacing:-.015em;margin:0 0 12px}
+.vsps,.vsspec{margin-top:16px;padding:18px;border-radius:24px;background:var(--surface);border:1px solid var(--line)}
+.vsp{display:grid;gap:12px}
+.vspc{min-width:0;display:flex;flex-direction:column;gap:6px}
+.vspc h4{display:flex;align-items:center;gap:6px;margin:0 0 2px;font-size:14.5px}
+.vspc h4 .mk{width:10px;height:10px;flex:none}
+.vspo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:13px;background:color-mix(in srgb,var(--fg) 4%,var(--surface));color:var(--fg);text-decoration:none;font-size:13.5px;min-width:0}
+.vspo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vspo b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vspo.vsbar{background:color-mix(in srgb,#1FA34A 10%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#1FA34A 45%,transparent)}
+a.vspo:hover{filter:brightness(.97)}
+.vsmore{align-self:flex-start;padding:4px 0!important;font-weight:700}
+.vsspec .cmpv>div.w{font-weight:700;color:var(--fg)}
+.vsspec .wck{display:inline-grid;place-items:center;width:17px;height:17px;margin-left:5px;border-radius:50%;background:#1FA34A;color:#fff;font-size:10px;font-weight:900;vertical-align:1px}
+/* Comparaciones populares (inicio) */
+.vspop{margin-top:22px}
+.vspoph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.vspop h2{font-size:20px;letter-spacing:-.02em;margin:0}
+.vspg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vspi{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px 12px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;text-align:center;transition:transform .15s,box-shadow .15s}
+.vspi:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(0,0,0,.4)}
+.vspts{display:flex;align-items:center;gap:2px}
+.vspt{width:44px;height:58px;display:grid;place-items:center}
+.vspt img,.vspt svg{width:100%;height:100%;object-fit:contain}
+.vspts i{font-style:normal;font-size:10px;font-weight:900;color:#fff;background:linear-gradient(135deg,#2F7BFF,#8B5CF6);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;margin:0 -4px;position:relative;z-index:1}
+.vspi b{font-size:13px;line-height:1.25;font-weight:700}
+.vspi em{font-style:normal;color:var(--muted);font-weight:600}
+@media (max-width:420px){.vsph{height:120px}.vsph .thumb{height:104px!important}.vsnota b{font-size:26px}.vsn{font-size:14px}.vsh.n3 .vsn{font-size:12.5px}.vsh.n3 .vsnota b{font-size:22px}.vsh.n3 .vsx{display:none}.vsh.n3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.vsh.n3 .vsc{padding:20px 6px 12px}.vsh.n3 .vsph{height:96px}.vsh.n3 .vsph .thumb{height:84px!important}}
+@media (min-width:1024px){
+html.web body[data-view=compare] .vsh{gap:0;margin:16px 0 18px}
+html.web body[data-view=compare] .vsc{padding:30px 20px 22px;gap:8px}
+html.web body[data-view=compare] .vsph{height:220px}
+html.web body[data-view=compare] .vsph .thumb{height:195px!important}
+html.web body[data-view=compare] .vsn{font-size:22px}
+html.web body[data-view=compare] .vsnota b{font-size:40px}
+html.web body[data-view=compare] .vspr{font-size:17px}
+html.web body[data-view=compare] .vsx{width:58px;height:58px;font-size:17px;margin:0 -20px}
+html.web body[data-view=compare] .vsshare{grid-template-columns:auto auto;justify-content:center;gap:12px}
+html.web body[data-view=compare] .vsshare .btn{padding:0 26px!important}
+html.web body[data-view=compare] .vswhy.n2{grid-template-columns:1fr 1fr}
+html.web body[data-view=compare] .vswhy.n3{grid-template-columns:1fr 1fr 1fr}
+html.web body[data-view=compare] .vsw{padding:24px;border-radius:28px}
+html.web body[data-view=compare] .vsw h3{font-size:19px}
+html.web body[data-view=compare] .vsps,html.web body[data-view=compare] .vsspec{padding:24px 26px;border-radius:28px;margin-top:22px}
+html.web body[data-view=compare] .vst{font-size:22px}
+html.web body[data-view=compare] .wrap{padding-bottom:40px}
+html.web body[data-view=intro] .vspop{grid-column:1/-1;margin-top:28px}
+html.web body[data-view=intro] .vspop h2{font-size:28px;letter-spacing:-.03em}
+html.web body[data-view=intro] .vspg{grid-template-columns:repeat(3,1fr);gap:16px}
+html.web body[data-view=intro] .vspi{flex-direction:row;justify-content:flex-start;gap:16px;padding:16px 20px;border-radius:24px;text-align:left}
+html.web body[data-view=intro] .vspt{width:52px;height:68px}
+html.web body[data-view=intro] .vspi b{font-size:15px}
+}
+
+@media (max-width:600px){.vspoph .sub{display:none}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3288,7 +3379,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='11.6';
+const VERSION='11.7';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3330,6 +3421,10 @@ if(!IS_APP)document.documentElement.classList.add('web');
    después se entra directo, como invitado o con la cuenta guardada. */
 const SHOW_LOGIN=true;
 if(!S.user){if(IS_APP){S.view='login';S.after='intro'}else{setUser({type:'guest',name:'Invitado'});S.view='intro'}}
+/* Web: un link #vs/a-b abre directo esa comparación */
+function vsDesdeHash(){if(IS_APP)return false;const mh=(location.hash||'').match(/^#vs\/([a-z0-9]+(?:-[a-z0-9]+){1,2})$/i);if(!mh)return false;const ids=mh[1].split('-').filter(id=>PHONES.some(p=>p.id===id));if(ids.length<2)return false;S.picks=ids;S.view='compare';S.from='intro';return true}
+vsDesdeHash();
+window.addEventListener('hashchange',()=>{if(vsDesdeHash())render()});
 setTimeout(()=>syncRunner(false),1500);
 /* ---------- Firebase: cuenta de Google y celulares seguidos en la nube ----------
    App Android: plugins nativos (FirebaseAuthentication y FirebaseFirestore) con google-services.json.
@@ -3812,6 +3907,7 @@ function intro(){
       ${S.saved?`<button class="htile tres" data-act="resume"><span class="hic">${ICO_STAR}</span><b>Mi último resultado</b><small>Tu recomendación</small></button>`:''}
     </div>
     ${seg}
+    ${populares()}
     <section class="hsteps"><h2>Cómo funciona</h2><ol>
       <li><b>01</b><h3>Cuéntanos qué buscas</h3><p>Presupuesto, batería, cámara, juegos: 6 preguntas simples.</p></li>
       <li><b>02</b><h3>Comparamos por ti</h3><p>${PHONES.length} modelos con reseñas reales y precios de hoy en las tiendas chilenas.</p></li>
@@ -3994,8 +4090,48 @@ function barBlock(title,vals,fm,best,note){
     :`<div class="brow">${mk(i)}<div class="btrack"><b style="width:${Math.max(4,v/mx*100).toFixed(1)}%;background:${SER[i].c}"></b></div><span class="bval${v===top&&have.length>1?' best':''}">${fm(v)}</span></div>`).join('');
   return `<div class="bblk"><h4>${title}</h4>${rows}${note?`<p class="cmpn">${note}</p>`:''}</div>`;
 }
+
+/* Versus: ventajas concretas de un celular frente a otros, sacadas de la ficha. */
+const vre=(s,re)=>{const m=String(s||'').match(re);return m?parseFloat(m[1].replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')):null};
+const d1=v=>String(Math.round(v*10)/10).replace('.',',');
+const nCL=v=>Number(v).toLocaleString('es-CL');
+function vsData(r){const p=r.p,m=specMap(p),at=AT(p),gb=String(m['Geekbench 6 (1 núcleo / varios)']||'').split('/')[1];
+  return {price:p.price,mah:vre(m['Batería'],/(\d[\d.]*)\s*mAh/i),w:vre(m['Carga rápida'],/(\d+)\s*W\b/),g:vre(m['Peso'],/(\d+(?:,\d+)?)\s*g\b/),mm:vre(m['Grosor'],/(\d+(?:,\d+)?)\s*mm/),
+    nits:vre(m['Pantalla'],/(\d[\d.]*)\s*nits/i),hz:vre(m['Pantalla'],/(\d+)\s*Hz/i),size:+p.size||vre(m['Pantalla'],/(\d+(?:,\d+)?)"/),
+    at:at?at.v:null,atn:at?at.n:null,gb:vre(gb,/(\d[\d.]*)/),mp:vre(m['Cámaras traseras'],/(\d+)/),zoom:vre(m['Cámaras traseras'],/zoom\s*(\d+(?:,\d+)?)\s*x/i),
+    ip:ipScore(p.ip),ipt:p.ip||'',upd:vre(m['Actualizaciones'],/(20\d\d)/),s:r.s}}
+function ventajas(r,others){
+  const a=vsData(r),B=others.map(vsData),out=[],add=(sc,t,sub)=>out.push([sc,t,sub]);
+  const top=(k,dir)=>{const v=B.map(b=>b[k]).filter(x=>x!=null&&!isNaN(x));if(a[k]==null||isNaN(a[k])||!v.length)return null;return dir==='min'?Math.min(...v):Math.max(...v)};
+  const maxS=k=>Math.max(...B.map(b=>+b.s[k]||0));
+  let b=top('price','min');if(b!=null&&b-a.price>=10000&&(b-a.price)/b>=0.025)add((b-a.price)/b*1.3,`${fmt(b-a.price)} más barato`,`${fmt(a.price)} vs ${fmt(b)} hoy`);
+  b=top('mah','max');if(b&&a.mah/b>=1.05)add(a.mah/b-1,`${Math.round((a.mah/b-1)*100)}% más batería`,`${nCL(a.mah)} vs ${nCL(b)} mAh`);
+  b=maxS('bat');if(a.s.bat-b>=0.6)add((a.s.bat-b)/10+0.05,'Dura más en pruebas reales',`Batería ${n1c(a.s.bat)} vs ${n1c(b)} según reseñas`);
+  b=top('w','max');if(b&&a.w/b>=1.2)add((a.w/b-1)*0.6,'Carga más rápida',`${a.w} W vs ${b} W`);
+  if(a.at&&B.every(x=>x.at&&x.atn===a.atn)){b=Math.max(...B.map(x=>x.at));if(a.at/b>=1.1)add(a.at/b-1,`${Math.round((a.at/b-1)*100)}% más potente`,`AnTuTu ${a.atn}: ${nCL(a.at)} vs ${nCL(b)}`)}
+  else{b=top('gb','max');if(b&&a.gb/b>=1.1)add(a.gb/b-1,`${Math.round((a.gb/b-1)*100)}% más potente`,`Geekbench 6 multinúcleo: ${nCL(a.gb)} vs ${nCL(b)}`)}
+  b=top('nits','max');if(b&&a.nits/b>=1.2){const x=a.nits/b;add(x-1,x>=1.95?`Pantalla ${d1(x)} veces más brillante`:`Pantalla ${Math.round((x-1)*100)}% más brillante`,`${nCL(a.nits)} vs ${nCL(b)} nits`)}
+  b=top('hz','max');if(b&&a.hz>b)add(0.35,'Pantalla más fluida',`${a.hz} Hz vs ${b} Hz`);
+  b=top('size','max');if(b&&a.size-b>=0.2)add(0.1,'Pantalla más grande',`${d1(a.size)}" vs ${d1(b)}"`);
+  b=top('g','min');if(b&&b-a.g>=10)add((b-a.g)/b,`${Math.round(b-a.g)} g más liviano`,`${nCL(a.g)} vs ${nCL(b)} g`);
+  b=top('mm','min');if(b&&b-a.mm>=0.4)add(0.12,'Más delgado',`${d1(a.mm)} vs ${d1(b)} mm`);
+  b=top('mp','max');if(b&&a.mp/b>=1.5)add(0.25,'Cámara principal con más resolución',`${a.mp} MP vs ${b} MP`);
+  b=Math.max(0,...B.map(x=>x.zoom||0));if(a.zoom&&a.zoom>=2&&a.zoom>b)add(0.3,b?'Más zoom óptico':'Tiene teleobjetivo',b?`${d1(a.zoom)}x vs ${d1(b)}x`:`Zoom óptico de ${d1(a.zoom)}x`);
+  b=maxS('cam');if(a.s.cam-b>=0.5)add((a.s.cam-b)/10+0.1,'Mejores fotos según reseñas',`Cámara ${n1c(a.s.cam)} vs ${n1c(b)}`);
+  b=maxS('pan');if(a.s.pan-b>=0.6)add((a.s.pan-b)/10+0.05,'Mejor pantalla según reseñas',`Pantalla ${n1c(a.s.pan)} vs ${n1c(b)}`);
+  b=Math.max(...B.map(x=>x.ip));if(a.ip>b){const o=B.find(x=>x.ip===b);add(0.2,'Más resistente al agua y polvo',`${a.ipt} vs ${o&&o.ipt?o.ipt:'sin certificación'}`)}
+  b=top('upd','max');if(b&&a.upd-b>=1)add((a.upd-b)*0.08,`${a.upd-b} año${a.upd-b>1?'s':''} más de actualizaciones`,`Hasta ${a.upd} vs ${b}`);
+  return out.sort((x,y)=>y[0]-x[0]).slice(0,6).map(x=>[x[1],x[2]]);
+}
+const nomVS=p=>{const t=shortName(p.name);return /^\d/.test(t)?marca(p.name)+' '+t:t};
+const VS_POP=[['i17','i16'],['s26u','i17pm'],['rn17p','a57'],['s26u','x17u'],['ms27','s26u'],['s25fe','i17e'],['x8p','rn17p'],['i17pm','x17u']];
+function populares(){
+  const L=VS_POP.map(([a,b])=>[PHONES.find(p=>p.id===a),PHONES.find(p=>p.id===b)]).filter(([a,b])=>a&&b&&disponible(a)&&disponible(b)).slice(0,6);
+  if(L.length<2)return '';
+  return `<section class="vspop"><div class="vspoph"><h2>Comparaciones populares</h2><span class="sub">Toca una para ver quién gana</span></div><div class="vspg">${L.map(([a,b])=>`<button class="vspi" data-act="vs" data-v="${a.id},${b.id}"><span class="vspts"><span class="vspt">${thumbIn(a)}</span><i>VS</i><span class="vspt">${thumbIn(b)}</span></span><b>${esc(nomVS(a))}<em> vs </em>${esc(nomVS(b))}</b></button>`).join('')}</div></section>`;
+}
 function compare(){
-  const a=(S.from==='catalog'&&!S.saved)?Object.assign(blank(),{budget:BMAX}):S.ans, ev=evaluate(a), w=ev.w;
+  const a=!S.saved?Object.assign(blank(),{budget:BMAX}):S.ans, ev=evaluate(a), w=ev.w;
   const picks=S.picks.filter(id=>PHONES.some(x=>x.id===id)).map(id=>{
     const found=ev.list.find(r=>r.p.id===id);
     if(found)return found;
@@ -4073,20 +4209,47 @@ function nosrc(t){
   };
   const rowsMain=grow('price','Precio',picks.map(r=>r.p.price),fmt,'min')+order.map(k=>grow(k,CN[k],picks.map(r=>r.s[k]),sc,'max',10,w[k]>=2.5)).join('');
   const matchPill=r=>`<span class="pill" style="--p:${r.pct>=80?'#1FA34A':r.pct>=65?'#D97706':'#8A94A6'}">${r.pct}% compatible</span>`;
-  const hero=`<div class="bigs" ${cols}>${picks.map((r,i)=>`<div class="hc${r===best?' rec':''}">${r===best?'<span class="crown"><i>★</i><em>Recomendado</em></span>':''}${thumb(r.p)}<span class="hn">${mk(i)}${esc(shortName(r.p.name))}</span><b class="pp">${fmt(r.p.price)}</b>${matchPill(r)}</div>`).join('')}</div>`;
   const GR=[['Diseño y pantalla',['Pantalla','Peso','Grosor']],['Rendimiento',['Procesador','AnTuTu (total)','Geekbench 6 (1 núcleo / varios)','Memoria']],['Cámara',['Cámaras traseras','Cámara frontal']],['Batería',['Batería','Carga rápida']],['Software y resistencia',['Sistema','Resistencia','Actualizaciones']]];
   const vacio=v=>!v||/^\s*sin dato\s*$/i.test(v);
   const limpio=v=>String(v).replace(/^sin dato\s*\/\s*/i,'— / ').replace(/\s*\(cifra del fabricante\)/i,'');
   const cabeza=`<div class="cmphead" ${cols}>${picks.map((r,i)=>`<div><i class="cdot c${i}"></i>${esc(shortName(r.p.name))}</div>`).join('')}</div>`;
-  const specs=cabeza+GR.map(([g,ks])=>{const rs=ks.filter(k=>sm.some(m=>!vacio(m[k]))).map(k=>`<div class="cmprow"><div class="cmpl">${k.replace(/ \(.*\)/,'')}</div><div class="cmpv" ${cols}>${sm.map((m,i)=>`<div class="${vacio(m[k])?'nd':''}">${vacio(m[k])?'—':limpio(m[k])}</div>`).join('')}</div></div>`).join('');return rs?`<div class="cmpg">${g}</div><div class="cmpbox">${rs}</div>`:''}).join('');
-  return `${topbar('<button class="btn link" data-act="backresults">Volver</button>')}
+  const pctCol=x=>x>=80?'#1FA34A':x>=65?'#D97706':'#8A94A6';
+  const nota=r=>CATS.reduce((t,c)=>t+(+r.s[c.k]||0),0)/CATS.length;
+  const sn=r=>esc(nomVS(r.p));
+  // Ganador de cada fila de especificaciones (solo filas con un número comparable)
+  const WIN={'Peso':[/(\d+(?:,\d+)?)\s*g\b/,'min'],'Grosor':[/(\d+(?:,\d+)?)\s*mm/,'min'],'Batería':[/(\d[\d.]*)\s*mAh/i,'max'],'Carga rápida':[/(\d+)\s*W\b/,'max'],'Actualizaciones':[/(20\d\d)/,'max'],'Geekbench 6 (1 núcleo / varios)':[/\/\s*(\d[\d.]*)/,'max']};
+  const ganador=k=>{let vals;
+    if(k==='AnTuTu (total)'){const at=picks.map(r=>AT(r.p));if(!at.every(x=>x&&x.n===at[0].n))return -1;vals=at.map(x=>x.v)}
+    else if(k==='Resistencia')vals=picks.map(r=>ipScore(r.p.ip));
+    else if(WIN[k])vals=sm.map(m=>vre(m[k],WIN[k][0]));
+    else return -1;
+    if(vals.some(v=>v==null||isNaN(v)))return -1;
+    const dir=WIN[k]?WIN[k][1]:'max', top=dir==='min'?Math.min(...vals):Math.max(...vals);
+    return vals.filter(v=>v===top).length===1?vals.indexOf(top):-1};
+  const specs=cabeza+GR.map(([g,ks])=>{const rs=ks.filter(k=>sm.some(m=>!vacio(m[k]))).map(k=>{const gw=ganador(k);return `<div class="cmprow"><div class="cmpl">${k.replace(/ \(.*\)/,'')}</div><div class="cmpv" ${cols}>${sm.map((m,i)=>`<div class="${vacio(m[k])?'nd':''}${i===gw?' w':''}">${vacio(m[k])?'—':limpio(m[k])}${i===gw?'<span class="wck" aria-label="gana">✓</span>':''}</div>`).join('')}</div></div>`}).join('');return rs?`<div class="cmpg">${g}</div><div class="cmpbox">${rs}</div>`:''}).join('');
+  const hero=`<section class="vsh n${n}">${picks.map((r,i)=>`${i?'<span class="vsx" aria-hidden="true">VS</span>':''}<div class="vsc${r===best?' rec':''}">
+      ${r===best?`<span class="vsbest">★ ${S.saved?'Mejor para ti':'Mejor en general'}</span>`:''}
+      <div class="vsph">${thumb(r.p)}</div>
+      <b class="vsn">${mk(i)}<span>${sn(r)}</span></b>
+      <div class="vsnums"><span class="vsnota" title="Promedio de las 6 categorías"><b>${n1c(nota(r))}</b><small>/10</small></span>${S.saved?`<span class="vspct" style="--c:${pctCol(r.pct)}">${r.pct}% para ti</span>`:''}</div>
+      <span class="vspr">${r.p.desde?'<small>desde</small> ':''}${fmt(r.p.price)}</span>
+    </div>`).join('')}</section>`;
+  const ids=picks.map(r=>r.p.id), vsUrl=WEB_URL.replace(/#.*$/,'')+'#vs/'+ids.join('-');
+  const vsTxt=picks.map(r=>nomVS(r.p)).join(' vs ')+': mira la comparación en Celu Justo ';
+  const compartir=`<div class="vsshare"><a class="btn share" href="https://wa.me/?text=${encodeURIComponent(vsTxt+vsUrl)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Compartir</a><button class="btn ghost vscopy" data-act="vscopy" data-v="${vsUrl}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copiar link</span></button></div>`;
+  const why=picks.map((r,i)=>{const others=picks.filter(x=>x!==r), adv=ventajas(r,others), uno=others.length===1;
+    return `<div class="vsw"><h3>${mk(i)}<span>¿Por qué el ${sn(r)} es mejor que ${uno?'el '+sn(others[0]):'los otros'}?</span></h3>${adv.length?`<ul>${adv.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>`:`<p class="sub vsnone">No tiene ventajas claras frente ${uno?'al '+sn(others[0]):'a los otros'}.</p>`}</div>`}).join('');
+  const precios=`<div class="vsp" ${cols}>${picks.map((r,i)=>{const of=(r.p.offers||[]).slice(0,4);return `<div class="vspc"><h4>${mk(i)}<span>${sn(r)}</span></h4>${of.map((o,j)=>{const u=linkOf(o,r.p);return `<${u?`a href="${u}" target="_blank" rel="noopener"`:'div'} class="vspo${j===0?' vsbar':''}"><span>${esc(ss(o.store))}</span><b>${fmt(o.price)}</b></${u?'a':'div'}>`}).join('')||'<p class="sub">Sin precios hoy</p>'}${(r.p.offers||[]).length>4?`<button class="btn link vsmore" data-act="detail" data-v="${r.p.id}">Ver las ${r.p.offers.length} tiendas ›</button>`:''}</div>`}).join('')}</div>`;
+  return `${topbar('<button class="btn link" data-act="backresults">‹ Volver</button>')}
     ${hero}
-    ${head}
-    <div class="verdict"><div class="vtx"><h2>Te recomendamos el ${shortName(best.p.name)}</h2>
-    ${lines.length?`<ul>${lines.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}</div><div class="shr">${shareBtn(best.p)}</div></div>
-    <section class="cmpx"><div class="cmph">Comparación punto por punto</div>${rowsMain}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ✓ marca al mejor de cada fila.</p></section>
-    <details class="more"><summary>Especificaciones completas</summary>${specs}</details>
-
+    ${compartir}
+    <div class="verdict"><div class="vtx"><h2>${S.saved?'Para ti, el '+sn(best):'En general, conviene más el '+sn(best)}</h2>
+    ${lines.length?`<ul>${lines.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+    ${S.saved?'':'<p class="vsq">¿Y para ti? <button class="btn link" data-act="start">Responde 6 preguntas y te decimos ›</button></p>'}</div></div>
+    <section class="vswhy n${n}">${why}</section>
+    <section class="cmpx"><div class="cmph">Puntajes por categoría</div>${rowsMain}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ✓ marca al mejor de cada fila. Toca una fila para ver el detalle.</p></section>
+    <section class="vsps"><h3 class="vst">Precios de hoy</h3>${precios}</section>
+    <section class="vsspec"><h3 class="vst">Especificaciones, fila por fila</h3>${specs}</section>
 `;
 }
 /* Animación de entrada solo cuando cambia de pantalla (no en cada toque), con dirección: adelante entra desde la derecha. */
@@ -4310,7 +4473,7 @@ document.addEventListener('click',e=>{if(e.target&&e.target.classList&&e.target.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('lgopen'))cerrarLoginModal()});
 function render(){
   const LGM=!IS_APP&&S.view==='login', VW=LGM?((S.after&&S.after!=='login')?S.after:'intro'):S.view;
-  document.body.dataset.view=VW;if(window.__upchk)setTimeout(window.__upchk,0);
+  document.body.dataset.view=VW;if(!IS_APP){try{const want=VW==='compare'&&S.picks.length>1?'#vs/'+S.picks.join('-'):'';if(want!==location.hash&&(want||/^#vs\//.test(location.hash)))history.replaceState(null,'',want||location.pathname+location.search)}catch(e){}}if(window.__upchk)setTimeout(window.__upchk,0);
   if(S.view!=='intro')S.undoW=null;
   requestAnimationFrame(()=>requestAnimationFrame(eqCards));
   const _sv=S.view;if(LGM)S.view=VW;
@@ -4340,6 +4503,8 @@ app.addEventListener('click',e=>{
   if(!el)return;
   const act=el.dataset.act, v=el.dataset.v;
   if(act==='cmp')return;
+  if(act==='vs'){S.picks=String(v).split(',');S.from=['catalog','ofertas','results'].includes(S.view)?S.view:'intro';S.view='compare';render();return}
+  if(act==='vscopy'){const done=()=>{const sp=el.querySelector('span');if(sp){sp.textContent='¡Link copiado!';setTimeout(()=>{sp.textContent='Copiar link'},2200)}};try{navigator.clipboard.writeText(v).then(done,()=>{prompt('Copia este link:',v)})}catch(x){prompt('Copia este link:',v)}return}
   if(act==='info'){cerrarInfo();app.insertAdjacentHTML('beforeend',infoModal());document.body.classList.add('lgopen');return}
   if(act==='infoclose'){cerrarInfo();return}
   if(act==='gobuy'){const d=document.querySelector('details.offers.pr');if(d){d.open=true;const t=document.querySelector('.top'),off=t&&getComputedStyle(t).position==='sticky'?t.offsetHeight:0;window.scrollTo({top:Math.max(0,d.getBoundingClientRect().top+window.scrollY-off-14),behavior:'smooth'})}return}
@@ -4414,7 +4579,7 @@ app.addEventListener('click',e=>{
     if(i>=0)arr.splice(i,1);else arr.push(v);render();
   }
   else if(act==='gocompare'){if(S.picks.length>=2){if(S.view==='results'||S.view==='catalog')S.from=S.view;S.view='compare';render()}}
-  else if(act==='backresults'){S.view=S.from==='catalog'||S.from==='ofertas'?S.from:'results';render()}
+  else if(act==='backresults'){S.view=['catalog','ofertas','intro'].includes(S.from)?S.from:(S.saved?'results':'intro');render()}
   else if(act==='catalog'){S.view='catalog';S.from='catalog';render()}
   else if(act==='ofertas'){S.view='ofertas';S.from='ofertas';render()}
   else if(act==='home'){S.view='intro';render()}
