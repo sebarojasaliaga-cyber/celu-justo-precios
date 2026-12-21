@@ -1721,6 +1721,35 @@ html.web body[data-view=intro] .vspi b{font-size:15px}
 .stver{margin:0;text-align:center;font-size:12.5px;color:var(--muted)}
 
 .stai small.stw{white-space:normal;line-height:1.35}
+
+/* 12.3: un solo botón de cuenta en la web y menú desplegable */
+.tmenu{display:none}
+html.web .gearbtn{display:none!important}
+html.web .tmenu{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;margin-left:8px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;transition:background .15s}
+html.web .tmenu:hover,html.web .tmenu.abierto{background:color-mix(in srgb,var(--fg) 7%,var(--surface))}
+html.web .tlog.tav.abierto{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+html.web .sheetbg.ddbg{position:fixed!important;inset:0!important;z-index:70!important;background:transparent!important;padding:0!important;display:block!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.dd{position:fixed;top:76px;right:max(20px,calc(50vw - 580px));width:340px;max-height:calc(100vh - 96px);overflow:auto;padding:14px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 60px -18px rgba(0,0,0,.45),0 2px 8px -2px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:10px;animation:ddin .16s ease-out;transform-origin:top right}
+@keyframes ddin{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@media (max-width:1023px){.dd{top:70px;right:12px;width:min(340px,calc(100vw - 24px))}}
+.ddh{display:flex;align-items:center;gap:12px;padding:4px 4px 2px}
+.ddh .stav{width:42px;height:42px;font-size:17px}
+.ddlog{width:100%;min-height:42px!important;border-radius:12px!important;font-weight:700}
+.ddsec{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px;border-top:1px solid var(--line)}
+.ddl{font-size:14.5px;font-weight:600}
+.ddsec .seg button{padding:6px 10px!important;font-size:13px!important}
+.ddlist{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:6px}
+.ddi{display:flex;align-items:center;gap:11px;width:100%;padding:10px 8px;border:0;border-radius:11px;background:none;color:var(--fg);font:inherit;font-size:14.5px;text-align:left;text-decoration:none;cursor:pointer;min-height:0}
+.ddi:hover{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.ddi svg{flex:none;color:var(--muted)}
+.ddi span{flex:1}
+.ddx{font-style:normal;color:var(--muted);font-size:14px}
+.ddi.peligro,.ddi.peligro svg{color:#FF3B30}
+.ddv{margin:2px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+
+.dd{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root[data-theme="dark"] .dd{background:#1C1C1E!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dd{background:#1C1C1E!important}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3427,7 +3456,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='12.2';
+const VERSION='12.3';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -3891,8 +3920,31 @@ const app=document.getElementById('app');
 try{const sb=document.createElement('div');sb.className='statusbg';document.body.appendChild(sb)}catch(e){}
 const GEAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const LOGO='<span class="lg" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A84FF"/><stop offset="1" stop-color="#6B3BFF"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgG)"/><rect x="10" y="6" width="12" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="m12.6 16.2 2.3 2.3 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-const topbar=(extra)=>`<div class="top"><button class="brand" data-act="home" aria-label="Ir al inicio">${LOGO}<span class="bw">Celu<em>Justo</em></span></button><nav class="dnav"><button data-act="home"${S.view==='intro'?' class="on"':''}>Inicio</button><button data-act="start">Encontrar mi celular</button><button data-act="ofertas"${S.view==='ofertas'?' class="on"':''}>Ofertas</button><button data-act="catalog"${S.view==='catalog'?' class="on"':''}>Todos los celulares</button></nav>${S.view==="login"?"":esCuenta(S.user)?`<button class="tlog tav" data-act="menu" aria-label="Mi cuenta">${esc(String(S.user.name||S.user.email||"?").trim().charAt(0).toUpperCase())}</button>`:`<button class="tlog" data-act="gologin"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Iniciar sesión</button>`}<button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${extra?`<div class="subnav">${extra}</div>`:''}`;
+const topbar=(extra)=>`<div class="top"><button class="brand" data-act="home" aria-label="Ir al inicio">${LOGO}<span class="bw">Celu<em>Justo</em></span></button><nav class="dnav"><button data-act="home"${S.view==='intro'?' class="on"':''}>Inicio</button><button data-act="start">Encontrar mi celular</button><button data-act="ofertas"${S.view==='ofertas'?' class="on"':''}>Ofertas</button><button data-act="catalog"${S.view==='catalog'?' class="on"':''}>Todos los celulares</button></nav>${S.view==="login"?"":esCuenta(S.user)?`<button class="tlog tav" data-act="menu" aria-label="Mi cuenta">${esc(String(S.user.name||S.user.email||"?").trim().charAt(0).toUpperCase())}</button>`:`<button class="tlog" data-act="gologin"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Iniciar sesión</button><button class="tmenu" data-act="menu" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`}<button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${extra?`<div class="subnav">${extra}</div>`:''}`;
+/* Web: menú desplegable bajo el botón de la cuenta (la app usa el panel de abajo). */
+function ddHtml(){
+  const g=esCuenta(S.user), nm=g?(S.user.name||S.user.email||'Tu cuenta'):'';
+  const ic=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ext='<i class="ddx" aria-hidden="true">↗</i>';
+  return `<div class="sheetbg ddbg" data-act="menuclose"><div class="dd" role="menu" aria-label="Menú">
+    ${SHOW_LOGIN?(g?`<div class="ddh"><span class="stav">${esc(String(nm).trim().charAt(0).toUpperCase())}</span><span class="stai"><b>${esc(nm)}</b><small>${esc(S.user.email||'')}</small><em class="stsync ${S.nube==='error'?'err':'ok'}">${S.nube==='error'?'Sin conexión con la nube':'Seguidos guardados en tu cuenta'}</em></span></div>`
+      :`<div class="ddh"><span class="stav g">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')}</span><span class="stai"><b>Sin cuenta</b><small class="stw">Inicia sesión para guardar lo que sigues</small></span></div><button class="btn primary ddlog" data-act="gologin">Iniciar sesión</button>`):''}
+    <div class="ddsec"><span class="ddl">Tema</span><div class="seg">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button class="${temaPref()===k?'on':''}" data-act="theme" data-v="${k}" aria-pressed="${temaPref()===k}">${t}</button>`).join('')}</div></div>
+    <div class="ddlist">
+      <button class="ddi" data-act="info">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')}<span>Cómo calculamos los puntajes</span></button>
+      <a class="ddi" href="https://www.solotodo.cl" target="_blank" rel="noopener">${ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>')}<span>Precios y stock · SoloTodo</span>${ext}</a>
+      <a class="ddi" href="${PRIV_URL}" target="_blank" rel="noopener">${ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>')}<span>Política de privacidad</span>${ext}</a>
+      <a class="ddi" href="mailto:${CONTACTO}">${ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>')}<span>Contacto</span>${ext}</a>
+    </div>
+    ${SHOW_LOGIN&&g?`<div class="ddlist ddend"><button class="ddi" data-act="logout">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>')}<span>Cerrar sesión</span></button><button class="ddi peligro" data-act="borrarcuenta">${ic('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>')}<span>${S.delMsg?esc(S.delMsg):'Eliminar mi cuenta'}</span></button></div>`:''}
+    <p class="ddv">Celu Justo · versión ${VERSION}</p>
+  </div></div>`;
+}
+function ddOpen(){S.menu=true;const o=document.querySelector('.ddbg');if(o)o.remove();app.insertAdjacentHTML('beforeend',ddHtml());const b=document.querySelector('.top .tav,.top .tmenu');if(b)b.classList.add('abierto')}
+function ddClose(){S.menu=false;const o=document.querySelector('.ddbg');if(o)o.remove();document.querySelectorAll('.top .abierto').forEach(x=>x.classList.remove('abierto'))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!IS_APP&&S.menu)ddClose()});
 function menuHtml(){
+  if(!IS_APP)return ddHtml();
   const g=esCuenta(S.user), nm=g?(S.user.name||S.user.email||'Tu cuenta'):'';
   const ic=d=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const I={info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),tag:ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'),lock:ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>'),mail:ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>'),moon:ic('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),vib:ic('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9v6M21 9v6"/>'),trash:ic('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')};
@@ -4622,9 +4674,9 @@ app.addEventListener('click',e=>{
     if(!d.bat||!d.cam||!d.rend){d.err='Califica batería, cámara y rendimiento con estrellas.';S.openRv[v]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
     putRv(v,{u:S.user.type==='guest'?'Invitado':S.user.name,bat:d.bat,cam:d.cam,rend:d.rend,txt:(d.txt||'').trim(),t:Date.now()});
     delete S.draft[v];S.openRv[v]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
-  if(act==='theme'){setTheme(v||'auto');render();return}
-  if(act==='menu'){S.menu=true;render();return}
-  if(act==='menuclose'){if(el.classList&&el.classList.contains('sheetbg')&&e.target!==el)return;S.menu=false;render();return}
+  if(act==='theme'){setTheme(v||'auto');if(!IS_APP&&S.menu){ddOpen();return}render();return}
+  if(act==='menu'){if(!IS_APP){S.menu?ddClose():ddOpen();return}S.menu=true;render();return}
+  if(act==='menuclose'){if(el.classList&&el.classList.contains('sheetbg')&&e.target!==el)return;if(!IS_APP){ddClose();return}S.menu=false;render();return}
   if(act==='start'){S.ans=blank();S.fine=false;S.step=0;S.view='quiz';S.picks=[];render()}
   else if(act==='resume'){S.view='results';S.picks=[];render()}
   else if(act==='verw'){S.verW=!S.verW;render()}
