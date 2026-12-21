@@ -35,4 +35,7 @@ jobs:
           if [ -f historial.json ]; then git add historial.json; fi
           if [ -d img ]; then git add img; fi
           git diff --cached --quiet || git commit -m "Precios del $(date +%F)"
-          git push
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && break
+            sleep 10
+          done
