@@ -3368,13 +3368,15 @@ function weights(a){
 /* Horas de pantalla que aguanta un celular según su puntaje de batería (0 a 10), calibrado con las pruebas de PhoneArena
    (puntaje 6,2 = 6 h 25 min; 7,4 = 7 h 54 min) y con los equipos de 7.000 a 8.000 mAh (unas 13 h con puntaje 9,7). */
 const horasPantalla=b=>b<=7.5?b+.5:8+(b-7.5)*2.6;
-function dias(p,a){return horasPantalla(p.bat)/(+a.horas||3)}
+/* Días reales de batería: el laboratorio es optimista (brillo bajo, WiFi), así que en la calle rinde ~80% de esas horas;
+   además el celular gasta ~15% al día con la pantalla apagada (señal, notificaciones) y nadie lo usa hasta el 0% (se carga cerca del 15%). */
+function dias(p,a){const real=horasPantalla(p.bat)*.8, uso=+a.horas||3;return .85/(uso/real+.15)}
 function text(k,p,a){
   const s=scores(p)[k];
   if(k==='bat'){const d=dias(p,a);
     if(d>=1.8)return 'Con tu uso te dura cerca de 2 días';
     if(d>=1.3)return 'Con tu uso te dura día y medio';
-    if(d>=0.95)return 'Con tu uso llega justo al final del día';
+    if(d>=0.85)return 'Con tu uso llega justo al final del día';
     return 'Con tu uso no llega al final del día: lleva cargador';}
   if(k==='rend'){
     if(s>=9)return 'Corre todo fluido, incluso juegos exigentes';
@@ -3514,7 +3516,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='12.4';
+const VERSION='12.5';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
