@@ -5083,7 +5083,11 @@ app.addEventListener('change',e=>{
       if(S.picks.length>=3){el.checked=false;return}
       if(i<0)S.picks.push(id);
     }else if(i>=0)S.picks.splice(i,1);
-    const y=window.scrollY;render();window.scrollTo(0,y);
+    /* sin redibujar la página: solo se actualiza la casilla y la barra de abajo */
+    const lb=el.closest('.rccmp');if(lb)lb.classList.toggle('on',el.checked);
+    const dk=document.querySelector('.dock');
+    if(dk){const n=S.picks.length,t=dk.querySelector('.sub'),b=dk.querySelector('[data-act="gocompare"]');if(t)t.textContent=n<2?'Elige 2 o 3 modelos':n+' elegidos';if(b)b.disabled=n<2}
+    else{const y=window.scrollY;render();window.scrollTo(0,y)}
   }
 });
 app.addEventListener('input',e=>{
