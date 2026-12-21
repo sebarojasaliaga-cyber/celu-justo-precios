@@ -1939,6 +1939,31 @@ html.web .top .tsrch{margin-left:auto!important}
 .dxcard em{flex:none}
 
 .dxcard span{white-space:normal;overflow:visible;line-height:1.25;flex:1}
+
+/* 12.9: especificaciones por secciones */
+.sxwrap{padding:4px 14px 14px}
+.sxsec{margin-top:14px}
+.sxsec h4{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.sxsec h4 span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,#2F7BFF,#8B5CF6)}
+.sxtab{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sxr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:start;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.sxr:first-child{border-top:0}
+.sxr:nth-child(even){background:color-mix(in srgb,var(--fg) 2.5%,transparent)}
+.sxl{color:var(--muted);line-height:1.35}
+.sxv{display:grid;gap:12px}
+.sxv>div{min-width:0;line-height:1.35;overflow-wrap:anywhere;color:color-mix(in srgb,var(--fg) 82%,transparent)}
+.sxv>div.w{font-weight:800;color:var(--fg)}
+.sxb{display:inline-flex;align-items:center;gap:6px}
+.sxb i{width:8px;height:8px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--fg) 35%,transparent)}
+.sxb.on i{border:0;background:var(--accent)}
+.sxna{color:var(--muted)}
+.vsspec .sxr{grid-template-columns:1fr;gap:4px}
+.vsspec .sxl{font-size:12.5px;font-weight:600}
+@media (min-width:1024px){
+html.web .vsspec .sxr{grid-template-columns:minmax(180px,.8fr) minmax(0,2fr);gap:16px}
+html.web .vsspec .sxl{font-size:14px;font-weight:500}
+html.web .sxr{padding:11px 16px}
+}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3347,6 +3372,89 @@ add('ts50',235000,10,{"peso": "210 g", "grosor": "8,2 mm", "cam": "50 MP + auxil
 const SPECK=['Pantalla','Peso','Grosor','Procesador','AnTuTu (total)','Geekbench 6 (1 núcleo / varios)','Memoria','Cámaras traseras','Cámara frontal','Batería','Carga rápida','Sistema','Resistencia','Actualizaciones'];
 const AT=p=>ANTUTU[p.id]?{v:ANTUTU[p.id],n:12}:ANTUTU11[p.id]?{v:ANTUTU11[p.id],n:11}:ANTUTU10[p.id]?{v:ANTUTU10[p.id],n:10}:null;
 const GBof=(f,g)=>(f.gb&&/\d/.test(f.gb))?f.gb:(g.gb||null);
+const SPECX=/*SPECX*/{"a26":{"peso_g":200,"grosor_mm":7.7,"material":"Vidrio y plástico","ip":"IP67","vidrio":"Gorilla Glass Victus+","pan_tipo":"Super AMOLED","pan_pulg":6.7,"res":"1080 x 2340","ppi":385,"hz":120,"nits":777,"chip":"Exynos 1380","cpu_nm":5,"ram":"4, 6 u 8 GB","alm":"128 o 256 GB","microsd":true,"cam_tras":"50 MP f/1.8 OIS + 8 MP ultra gran angular + 2 MP macro","ois":true,"cam_front":"13 MP f/2.2","video_max":"4K a 30 fps","video_front":"1080p a 30 fps","mah":5000,"carga_w":25,"jack":false,"wifi":"Wi-Fi 5","bt":"5.3","nfc":true,"esim":true,"sim":"Dual SIM","usb":"USB-C 2.0","huella":"Lateral","os_lanz":"Android 15"},"ef60":{"peso_g":178,"grosor_mm":8.0,"material":"Vidrio y eco cuero","ip":"IP68/IP69","vidrio":"Gorilla Glass 7i","curva":true,"pan_tipo":"P-OLED","pan_pulg":6.67,"res":"1220 x 2712","ppi":446,"hz":120,"nits":4500,"hdr10p":true,"dolby":true,"chip":"Dimensity 7300","cpu_nm":4,"ram":"8 o 12 GB","alm":"256 o 512 GB","ufs":"UFS 2.2","microsd":true,"cam_tras":"50 MP f/1.9 OIS + 13 MP ultra gran angular","ois":true,"cam_front":"32 MP f/2.2","video_max":"4K a 30 fps","video_front":"4K a 30 fps","mah":5200,"carga_w":68,"estereo":true,"jack":false,"wifi":"Wi-Fi 6","bt":"5.4","nfc":true,"radio":false,"esim":true,"sim":"Nano-SIM + eSIM","usb":"USB-C 2.0","huella":"En pantalla, óptica","os_lanz":"Android 15"},"rn14p":{"peso_g":190,"grosor_mm":8.4,"material":"Plástico o eco cuero","ip":"IP68","vidrio":"Gorilla Glass Victus 2","curva":true,"pan_tipo":"AMOLED","pan_pulg":6.67,"res":"1220 x 2712","ppi":446,"hz":120,"nits":3000,"hdr10p":true,"dolby":true,"chip":"Dimensity 7300 Ultra","cpu_nm":4,"ram":"8 o 12 GB","alm":"256 o 512 GB","ufs":"UFS 2.2","microsd":false,"cam_tras":"200 MP f/1.7 OIS + 8 MP ultra gran angular + 2 MP macro","ois":true,"cam_front":"20 MP f/2.2","video_max":"4K a 30 fps","video_front":"1080p a 60 fps","mah":5110,"carga_w":45,"estereo":true,"jack":false,"wifi":"Wi-Fi 6","bt":"5.4","nfc":true,"ir":true,"esim":true,"sim":"Nano-SIM + eSIM","usb":"USB-C 2.0","huella":"En pantalla, óptica","os_lanz":"Android 14"},"x7p":{"peso_g":195,"grosor_mm":8.3,"material":"Plástico o eco cuero","ip":"IP68/IP69","vidrio":"Gorilla Glass 7i","pan_tipo":"AMOLED","pan_pulg":6.67,"res":"1220 x 2712","ppi":446,"hz":120,"nits":3200,"hdr10p":true,"dolby":true,"chip":"Dimensity 8400 Ultra","cpu_nm":4,"ram":"8 o 12 GB","alm":"256 o 512 GB","ufs":"UFS 4.0","microsd":false,"cam_tras":"50 MP f/1.5 OIS + 8 MP ultra gran angular","ois":true,"cam_front":"20 MP f/2.2","video_max":"4K a 60 fps","video_front":"1080p a 30 fps","mah":6000,"carga_w":90,"inversa":true,"estereo":true,"jack":false,"wifi":"Wi-Fi 6","bt":"6.0","nfc":true,"ir":true,"radio":false,"sim":"Dual SIM","usb":"USB-C 2.0","huella":"En pantalla, óptica","os_lanz":"Android 15"},"s25fe":{"peso_g":190,"grosor_mm":7.4,"material":"Vidrio y aluminio","ip":"IP68","vidrio":"Gorilla Glass Victus+","pan_tipo":"Dynamic AMOLED 2X","pan_pulg":6.7,"res":"1080 x 2340","ppi":385,"hz":120,"nits":1900,"hdr10p":true,"chip":"Exynos 2400","cpu_nm":4,"ram":"8 GB","alm":"128, 256 o 512 GB","ufs":"UFS 4.0","microsd":false,"cam_tras":"50 MP f/1.8 OIS + 8 MP tele 3x OIS + 12 MP ultra gran angular","zoom_opt":3,"ois":true,"cam_front":"12 MP f/2.2","video_max":"8K a 30 fps","video_front":"4K a 60 fps","mah":4900,"carga_w":45,"inalam_w":15,"inversa":true,"estereo":true,"jack":false,"wifi":"Wi-Fi 6E","bt":"5.4","nfc":true,"radio":false,"esim":true,"sim":"Nano-SIM + eSIM","usb":"USB-C 3.2","huella":"En pantalla, óptica","os_lanz":"Android 16"},"s26u":{"peso_g":214,"grosor_mm":7.9,"material":"Vidrio y aluminio","ip":"IP68","vidrio":"Gorilla Armor 2","pan_tipo":"Dynamic AMOLED 2X LTPO","pan_pulg":6.9,"res":"1440 x 3120","ppi":500,"hz":120,"nits":2600,"hdr10p":true,"chip":"Snapdragon 8 Elite Gen 5","cpu_nm":3,"ram":"12 o 16 GB","alm":"256 GB, 512 GB o 1 TB","ufs":"UFS 4.1","microsd":false,"cam_tras":"200 MP f/1.4 OIS + 10 MP tele 3x OIS + 50 MP periscopio 5x OIS + 50 MP ultra gran angular","zoom_opt":5,"ois":true,"cam_front":"12 MP f/2.2","video_max":"8K a 30 fps","video_front":"4K a 60 fps","mah":5000,"carga_w":60,"inalam_w":25,"inversa":true,"estereo":true,"jack":false,"wifi":"Wi-Fi 7","bt":"6.0","nfc":true,"radio":false,"esim":true,"sim":"Nano-SIM + eSIM","usb":"USB-C 3.2","huella":"En pantalla, ultrasónica","sat":true,"os_lanz":"Android 16"},"i17pm":{"peso_g":233,"grosor_mm":8.8,"material":"Aluminio y vidrio","ip":"IP68","vidrio":"Ceramic Shield 2","pan_tipo":"Super Retina XDR OLED LTPO","pan_pulg":6.9,"res":"1320 x 2868","ppi":460,"hz":120,"nits":3000,"dolby":true,"chip":"Apple A19 Pro","cpu_nm":3,"ram":"12 GB","alm":"256 GB a 2 TB","microsd":false,"cam_tras":"48 MP f/1.8 OIS + 48 MP periscopio 4x OIS + 48 MP ultra gran angular","zoom_opt":4,"ois":true,"cam_front":"18 MP f/1.9","video_max":"4K a 120 fps","video_front":"4K a 60 fps","mah":4823,"carga_w":25,"inalam_w":25,"inversa":true,"estereo":true,"jack":false,"wifi":"Wi-Fi 7","bt":"6.0","nfc":true,"radio":false,"esim":true,"sim":"Nano-SIM + eSIM","usb":"USB-C 3.2 (10 Gbps)","huella":"No (Face ID)","sat":true,"os_lanz":"iOS 26"},"x8p":{"grosor_mm":8.2,"material":"Vidrio y aluminio","ip":"IP68/IP69K","pan_tipo":"AMOLED","pan_pulg":6.59,"res":"1268 x 2756","ppi":460,"hz":120,"nits":3500,"hdr10p":true,"dolby":true,"chip":"Dimensity 8500 Ultra","cpu_nm":4,"ram":"12 o 16 GB","alm":"256 o 512 GB","ufs":"UFS 4.1","microsd":false,"cam_tras":"50 MP f/1.5 OIS + 8 MP ultra gran angular","ois":true,"cam_front":"20 MP f/2.2","video_max":"4K a 60 fps","video_front":"1080p a 60 fps","mah":6500,"carga_w":100,"inversa":true,"estereo":true,"jack":false,"wifi":"Wi-Fi 6","bt":"5.4","nfc":true,"ir":true,"radio":false,"sim":"Dual SIM","usb":"USB-C 2.0","huella":"En pantalla, óptica","os_lanz":"Android 16"},"a57":{"material":"Vidrio y aluminio","ip":"IP67","vidrio":"Gorilla Glass Victus+","pan_tipo":"Super AMOLED","pan_pulg":6.7,"res":"1080 x 2340","ppi":385,"hz":120,"nits":1900,"hdr10p":true,"ram":"6 u 8 GB","alm":"128 o 256 GB","microsd":false,"cam_tras":"50 MP f/1.8 OIS + 13 MP ultra gran angular + 5 MP macro","ois":true,"cam_front":"12 MP f/2.2","video_max":"4K a 30 fps","video_front":"4K a 30 fps","mah":5000,"carga_w":45,"estereo":true,"jack":false,"wifi":"Wi-Fi 6","bt":"5.4","nfc":true,"radio":false,"esim":true,"sim":"Nano-SIM + eSIM","usb":"USB-C 2.0","huella":"En pantalla, óptica","sat":true,"os_lanz":"Android 16"},"s25u":{"peso_g":218,"grosor_mm":8.2,"material":"Vidrio y titanio","ip":"IP68","vidrio":"Gorilla Armor 2","curva":false,"pan_tipo":"Dynamic AMOLED 2X LTPO","pan_pulg":6.9,"res":"1440 x 3120","ppi":498,"hz":120,"nits":2600,"hdr10p":true,"chip":"Snapdragon 8 Elite","cpu_nm":3,"ram":"12 o 16 GB","alm":"256 GB, 512 GB o 1 TB","ufs":"UFS 4.0","microsd":false,"cam_tras":"200 MP f/1.7 OIS + 50 MP ultra gran angular + 10 MP tele 3x + 50 MP periscopio 5x","zoom_opt":5,"ois":true,"cam_front":"12 MP f/2.2","video_max":"8K a 30 fps","video_front":"4K a 60 fps","mah":5000,"carga_w":45,"inalam_w":15,"inversa":true,"estereo":true,"jack":false,"wifi":"Wi-Fi 7","bt":"5.4","nfc":true,"radio":false,"esim":true,"sim":"Nano-SIM + eSIM","usb":"USB-C 3.2","huella":"En pantalla, ultrasónica","os_lanz":"Android 15"},"x17u":{"peso_g":227,"grosor_mm":8.3,"material":"Vidrio y aluminio","ip":"IP68","vidrio":"Xiaomi Shield Glass 2.0","pan_tipo":"AMOLED LTPO","pan_pulg":6.82,"res":"1440 x 3200","ppi":515,"hz":120,"nits":3500,"hdr10p":true,"dolby":true,"chip":"Snapdragon 8 Elite Gen 5","cpu_nm":3,"ram":"12 o 16 GB","alm":"256 GB, 512 GB o 1 TB","ufs":"UFS 4.1","microsd":false,"cam_tras":"50 MP f/1.7 OIS + 200 MP periscopio 4,3x OIS + 50 MP ultra gran angular","zoom_opt":4.3,"ois":true,"cam_front":"50 MP f/2.0","video_max":"8K a 30 fps","video_front":"4K a 60 fps","mah":6800,"carga_w":100,"inalam_w":80,"inversa":true,"estereo":true,"jack":false,"wifi":"Wi-Fi 7","bt":"6.0","nfc":true,"ir":true,"radio":false,"esim":true,"sim":"Nano-SIM + eSIM","usb":"USB-C 3.2","huella":"En pantalla, ultrasónica","sat":true,"os_lanz":"Android 16"},"x17":{"peso_g":191,"grosor_mm":8.1,"material":"Vidrio y aluminio","ip":"IP68","vidrio":"Dragon Crystal Glass","pan_tipo":"AMOLED LTPO","pan_pulg":6.3,"res":"1220 x 2656","ppi":464,"hz":120,"nits":3500,"hdr10p":true,"dolby":true,"chip":"Snapdragon 8 Elite Gen 5","cpu_nm":3,"ram":"12 o 16 GB","alm":"256 GB, 512 GB o 1 TB","ufs":"UFS 4.1","microsd":false,"cam_tras":"50 MP f/1.7 OIS + 50 MP tele 2,6x + 50 MP ultra gran angular","zoom_opt":2.6,"ois":true,"cam_front":"50 MP f/2.2","video_max":"8K a 30 fps","video_front":"4K a 60 fps","mah":7000,"carga_w":100,"inalam_w":50,"inversa":true,"estereo":true,"jack":false,"wifi":"Wi-Fi 7","bt":"5.4","nfc":true,"ir":true,"radio":false,"sim":"Dual SIM","usb":"USB-C 3.2","huella":"En pantalla, ultrasónica","os_lanz":"Android 16"},"x500":{"ip":"IP68/IP69","pan_tipo":"AMOLED LTPO","pan_pulg":6.85,"res":"1260 x 2800","ppi":448,"hz":144,"hdr10p":true,"dolby":true,"chip":"Dimensity 9600","cpu_nm":3,"ram":"12 o 16 GB","alm":"256 GB, 512 GB o 1 TB","ufs":"UFS 4.1","microsd":false,"cam_tras":"50 MP f/1.6 OIS + 200 MP periscopio 3,7x + 50 MP ultra gran angular","zoom_opt":3.7,"ois":true,"cam_front":"50 MP f/2.0","video_max":"8K a 30 fps","video_front":"4K a 60 fps","mah":7000,"carga_w":100,"inalam_w":40,"inversa":true,"estereo":true,"jack":false,"wifi":"Wi-Fi 7","bt":"6.0","nfc":true,"ir":true,"radio":false,"sim":"Dual SIM","usb":"USB-C 3.2","huella":"En pantalla, ultrasónica","sat":true,"os_lanz":"Android 16"},"s26p":{"peso_g":190,"grosor_mm":7.3,"material":"Vidrio y aluminio","ip":"IP68","vidrio":"Gorilla Glass Victus 2","pan_tipo":"Dynamic AMOLED 2X LTPO","pan_pulg":6.7,"res":"1440 x 3120","ppi":516,"hz":120,"nits":2600,"hdr10p":true,"chip":"Exynos 2600","cpu_nm":2,"ram":"12 GB","alm":"256 o 512 GB","ufs":"UFS 4.0","microsd":false,"cam_tras":"50 MP f/1.8 OIS + 10 MP tele 3x + 12 MP ultra gran angular","zoom_opt":3,"ois":true,"cam_front":"12 MP f/2.2","video_max":"8K a 30 fps","video_front":"4K a 60 fps","mah":4900,"carga_w":45,"inalam_w":20,"inversa":true,"estereo":true,"jack":false,"wifi":"Wi-Fi 7","bt":"6.0","nfc":true,"radio":false,"esim":true,"sim":"Nano-SIM + eSIM","usb":"USB-C 3.2","huella":"En pantalla, ultrasónica","os_lanz":"Android 16"},"s26":{"peso_g":167,"grosor_mm":7.2,"material":"Vidrio y aluminio","ip":"IP68","vidrio":"Gorilla Glass Victus 2","pan_tipo":"Dynamic AMOLED 2X LTPO","pan_pulg":6.3,"res":"1080 x 2340","ppi":411,"hz":120,"nits":2600,"hdr10p":true,"chip":"Snapdragon 8 Elite Gen 5","cpu_nm":3,"ram":"12 GB","alm":"256 o 512 GB","ufs":"UFS 4.0","microsd":false,"cam_tras":"50 MP f/1.8 OIS + 10 MP tele 3x + 12 MP ultra gran angular","zoom_opt":3,"ois":true,"cam_front":"12 MP f/2.2","video_max":"8K a 30 fps","video_front":"4K a 60 fps","mah":4300,"carga_w":25,"inalam_w":15,"inversa":true,"estereo":true,"jack":false,"wifi":"Wi-Fi 7","bt":"5.4","nfc":true,"radio":false,"esim":true,"sim":"Nano-SIM + eSIM","usb":"USB-C 3.2","huella":"En pantalla, ultrasónica","os_lanz":"Android 16"}}/*FINSPECX*/;
+/* Especificaciones completas por secciones (estilo Versus). Datos de SPECX (fichas técnicas); si falta, se usa lo que ya tenía la app. */
+const SX_SEC=[
+ ['Diseño',[['Peso','peso_g','n',' g','min'],['Grosor','grosor_mm','n',' mm','min'],['Materiales','material','t'],['Resistencia al agua y polvo','ip','ip'],['Vidrio protector','vidrio','t'],['Pantalla curva','curva','b0']]],
+ ['Pantalla',[['Tamaño','pan_pulg','n','"'],['Tipo','pan_tipo','t'],['Resolución','res','res'],['Densidad de píxeles','ppi','n',' ppi','max'],['Frecuencia de actualización','hz','n',' Hz','max'],['Brillo máximo','nits','n',' nits','max'],['HDR10+','hdr10p','b'],['Dolby Vision','dolby','b']]],
+ ['Rendimiento',[['Procesador','chip','t'],['Fabricación del chip','cpu_nm','n',' nm','min'],['AnTuTu','_at','at'],['Geekbench 6 (1 núcleo / varios)','_gb','gb'],['RAM','ram','t'],['Almacenamiento','alm','t'],['Tipo de memoria','ufs','ufs'],['Ranura microSD','microsd','b']]],
+ ['Cámara',[['Cámaras traseras','cam_tras','t'],['Zoom óptico','zoom_opt','n','x','max'],['Estabilizador óptico (OIS)','ois','b'],['Cámara frontal','cam_front','mp'],['Video máximo','video_max','vid'],['Video cámara frontal','video_front','vid']]],
+ ['Batería y carga',[['Capacidad','mah','n',' mAh','max'],['Carga con cable','carga_w','n',' W','max'],['Carga inalámbrica','inalam_w','n',' W','max'],['Carga inversa (cargar otros equipos)','inversa','b']]],
+ ['Audio',[['Parlantes estéreo','estereo','b'],['Conector de audífonos 3,5 mm','jack','b'],['Radio FM','radio','b']]],
+ ['Conectividad',[['SIM','sim','t'],['eSIM','esim','b'],['NFC (pagar con el celular)','nfc','b'],['Wi-Fi','wifi','wifi'],['Bluetooth','bt','bt'],['USB','usb','t'],['Infrarrojo (control remoto)','ir','b'],['SOS por satélite','sat','b']]],
+ ['Software y seguridad',[['Sistema de fábrica','os_lanz','t'],['Actualizaciones','_upd','t'],['Lector de huella','huella','t']]]
+];
+function sxVal(p,k){
+  const x=(SPECX[p.id]||{})[k];
+  if(x!==undefined&&x!==null&&x!=='')return x;
+  const sm=specMap(p);
+  switch(k){
+    case 'peso_g':return vre(sm['Peso'],/(\d+(?:[.,]\d+)?)\s*g\b/);
+    case 'grosor_mm':return vre(sm['Grosor'],/(\d+(?:[.,]\d+)?)\s*mm/);
+    case 'pan_pulg':return +p.size||null;
+    case 'ip':return p.ip||null;
+    case 'chip':return sm['Procesador']||null;
+    case 'ram':return sm['Memoria']||null;
+    case 'cam_tras':return sm['Cámaras traseras']||null;
+    case 'cam_front':return sm['Cámara frontal']||null;
+    case 'mah':return vre(sm['Batería'],/(\d[\d.]*)\s*mAh/i);
+    case 'carga_w':return vre(sm['Carga rápida'],/(\d+)\s*W\b/);
+    case 'os_lanz':return sm['Sistema']||null;
+    case '_at':return sm['AnTuTu (total)']||null;
+    case '_gb':{const g=sm['Geekbench 6 (1 núcleo / varios)'];return g&&!/^\s*sin dato\s*$/i.test(g)?String(g).replace(/^sin dato\s*\/\s*/i,'— / '):null}
+    case '_upd':return sm['Actualizaciones']||null;
+  }
+  return null;
+}
+/* Número para comparar (mayor = mejor salvo 'min'); null si no se puede comparar */
+function sxNum(t,v,p){
+  if(v==null)return null;
+  switch(t){
+    case 'n':return typeof v==='number'?v:vre(v,/(\d+(?:[.,]\d+)?)/);
+    case 'ip':return ipScore(String(v).split('/').pop());
+    case 'res':{const m=String(v).match(/(\d{3,4})\s*x\s*(\d{3,4})/);return m?m[1]*m[2]:null}
+    case 'ufs':return vre(v,/(\d(?:\.\d)?)/);
+    case 'mp':return vre(v,/(\d+)\s*MP/i);
+    case 'vid':{const s=String(v);const r=/8K/i.test(s)?8:/4K/i.test(s)?4:/1080/.test(s)?1:0;const f=vre(s,/(\d+)\s*fps/i)||30;return r*1000+f}
+    case 'wifi':return vre(v,/Wi-?Fi\s*(\d+)/i)+(/6E/i.test(v)?.5:0)||null;
+    case 'bt':return vre(v,/(\d+(?:\.\d+)?)/);
+    case 'at':{const a=AT(p);return a?a.v+a.n*1e9:null}
+    case 'gb':return vre(String(v).split('/').pop(),/(\d[\d.]*)/);
+    case 'b':return v===true?1:v===false?0:null;
+  }
+  return null;
+}
+function sxFmt(t,v,u){
+  if(v==null||v==='')return '<span class="sxna">—</span>';
+  if(t==='b'||t==='b0')return v===true?'<span class="sxb on"><i></i>Sí</span>':v===false?'<span class="sxb"><i></i>No</span>':'<span class="sxna">—</span>';
+  if(t==='n'&&typeof v==='number')return (v>=1000?nCL(v):String(v).replace('.',','))+(u||'');
+  return esc(String(v));
+}
+function sxHtml(ps){
+  const n=ps.length, cols=`style="grid-template-columns:repeat(${n},minmax(0,1fr))"`;
+  let i=0;
+  return SX_SEC.map(([sec,rows])=>{
+    const body=rows.map(([lab,k,t,u,best])=>{
+      const vals=ps.map(p=>sxVal(p,k));
+      if(vals.every(v=>v==null||v===''))return '';
+      let win=-1;
+      if(n>1){
+        const nums=ps.map((p,j)=>sxNum(t,vals[j],p));
+        if(t==='at'){const a=ps.map(p=>AT(p));if(!a.every(x=>x&&x.n===a[0].n))nums.fill(null)}
+        const ok=nums.filter(x=>x!=null&&!isNaN(x));
+        if(ok.length===n&&(best||['ip','res','ufs','mp','vid','wifi','bt','at','gb','b'].includes(t))){
+          const top=best==='min'?Math.min(...ok):Math.max(...ok);
+          if(nums.filter(x=>x===top).length===1&&!(t==='b'&&top===0))win=nums.indexOf(top);
+        }
+      }
+      return `<div class="sxr"><div class="sxl">${lab}</div><div class="sxv" ${cols}>${vals.map((v,j)=>`<div${j===win?' class="w"':''}>${sxFmt(t,v,u)}</div>`).join('')}</div></div>`;
+    }).join('');
+    if(!body)return '';
+    i++;
+    return `<div class="sxsec"><h4><span>${i}</span>${sec}</h4><div class="sxtab">${body}</div></div>`;
+  }).join('');
+}
+
 function specMap(p){
   const f=FICHAS[p.id]||{}, g=GSM[p.id]||{};
   return {'Pantalla':f.pan||g.pan||(p.size.toString().replace('.',',')+'"'),'Peso':f.peso||g.peso,'Grosor':g.grosor,'Procesador':f.chip||g.chip,
@@ -3647,7 +3755,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='12.8';
+const VERSION='12.9';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4570,7 +4678,7 @@ function nosrc(t){
     <section class="vswhy n${n}">${why}</section>
     <section class="cmpx"><div class="cmph">Puntajes por categoría</div>${rowsMain}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ✓ marca al mejor de cada fila. Toca una fila para ver el detalle.</p></section>
     <section class="vsps"><h3 class="vst">Precios de hoy</h3>${precios}</section>
-    <section class="vsspec"><h3 class="vst">Especificaciones, fila por fila</h3>${specs}</section>
+    <section class="vsspec"><h3 class="vst">Especificaciones, fila por fila</h3>${cabeza}${sxHtml(picks.map(r=>r.p))}</section>
 `;
 }
 /* Animación de entrada solo cuando cambia de pantalla (no en cada toque), con dirección: adelante entra desde la derecha. */
@@ -4785,7 +4893,7 @@ function detail(){
     <div class="pc"><div class="up"><h4>Lo bueno</h4><ul>${good.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>${bad.length?`<div class="down"><h4>Lo malo</h4><ul>${bad.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></section>
   <section class="dc"><h3>Puntajes</h3>${rows}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ${p.est?'Este modelo es estimado por su ficha técnica.':''}</p></section>
   ${reviewsHtml(p)}
-  <details class="more"><summary>Especificaciones completas</summary>${specs}</details>
+  <details class="more sxd" open><summary>Especificaciones completas</summary><div class="sxwrap">${sxHtml([p])}</div></details>
   <div class="dock"><div class="in"><span class="sub">${n<1?'Compáralo con otros':n+' en comparación'}</span>
   <button class="btn primary" data-act="detpick" data-v="${p.id}">${picked?'Quitar de comparar':'Agregar a comparar'}</button></div></div>`;
 }
