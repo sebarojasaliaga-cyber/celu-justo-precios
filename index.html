@@ -4024,15 +4024,13 @@ function tarjetaLine(p){const o=mejorTarjeta(p);if(!o)return '';const pc=Math.ro
 
 /* Distintivo de cada tienda: su color y su inicial (no usamos logos de terceros). */
 const TIENDA_C={falabella:['#3A9D23','F'],paris:['#0070D2','P'],ripley:['#5B2D8E','R'],lider:['#0071CE','L'],hites:['#E30613','H'],abc:['#E4002B','abc'],'la polar':['#D6001C','LP'],tottus:['#5BA829','T'],sodimac:['#F47C20','S'],'pc factory':['#E30613','PC'],'sp digital':['#111','SP'],entel:['#002EFF','E'],movistar:['#019DF4','M'],claro:['#DA291C','C'],wom:['#7A1FA2','W'],'mercado libre':['#FFE600','ML','#2D3277'],mercadolibre:['#FFE600','ML','#2D3277'],samsung:['#1428A0','S'],motorola:['#0A4D9C','M'],apple:['#111','A'],xiaomi:['#FF6900','mi'],honor:['#111','H'],huawei:['#CF0A2C','H'],oppo:['#046A38','O'],vivo:['#415FFF','v'],msf:['#333','MSF'],solotodo:['#0D47A1','ST'],'tienda xiaomi':['#FF6900','mi']};
-/* logo de tienda: prueba varias fuentes antes de volver a la letra */
-function logoMal(im){const a=(im.dataset.alt||'').split(' ').filter(Boolean);if(a.length){im.dataset.alt=a.slice(1).join(' ');im.src=a[0];return}const s=im.parentNode;if(s)s.classList.remove('tlg');im.remove()}
-function logoOk(im){const g=/google\.com\/s2/.test(im.src);if(im.naturalWidth<(g?24:16))logoMal(im)}
-const TIENDA_D={falabella:'falabella.com',paris:'paris.cl',ripley:'ripley.cl',lider:'lider.cl',hites:'hites.com',abc:'abc.cl','la polar':'lapolar.cl',tottus:'tottus.cl',sodimac:'sodimac.cl','pc factory':'pcfactory.cl','sp digital':'spdigital.cl',entel:'entel.cl',movistar:'movistar.cl',claro:'clarochile.cl',wom:'wom.cl','mercado libre':'mercadolibre.cl',mercadolibre:'mercadolibre.cl',samsung:'samsung.com',motorola:'motorola.com',apple:'apple.com',xiaomi:'mi.com','tienda xiaomi':'mi.com',honor:'honor.com',huawei:'huawei.com',oppo:'oppo.com',vivo:'vivo.com',solotodo:'solotodo.cl'};
+/* logo de tienda: si no carga, vuelve a la letra */
+function logoMal(im){const s=im.parentNode;if(s)s.classList.remove('tlg');im.remove()}
+const TIENDA_D={falabella:'falabella.com',paris:'paris.cl',ripley:'ripley.cl',lider:'lider.cl',hites:'hites.com',abc:'abc.cl',tottus:'tottus.cl',sodimac:'sodimac.cl','pc factory':'pcfactory.cl',entel:'entel.cl',movistar:'www.movistar.cl',claro:'clarochile.cl',wom:'wom.cl','mercado libre':'mercadolibre.cl',mercadolibre:'mercadolibre.cl',samsung:'samsung.com',motorola:'motorola.com',apple:'apple.com',xiaomi:'mi.com','tienda xiaomi':'mi.com',honor:'honor.com',huawei:'huawei.com',oppo:'oppo.com',vivo:'vivo.com',solotodo:'solotodo.cl'};
 function tiendaBadge(n){const t=normTxt(String(n||'').replace(/\s*\(.*\)/,'')).trim();let k=Object.keys(TIENDA_C).find(x=>t.startsWith(x))||Object.keys(TIENDA_C).find(x=>t.includes(x));
   let c,l,fg='#fff';if(k){[c,l,fg]=TIENDA_C[k];fg=fg||'#fff'}else{let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))%360;c=`hsl(${h} 55% 42%)`;l=(t[0]||'?').toUpperCase()}
   const d=k&&TIENDA_D[k];
-  if(d){const alt=[`https://www.google.com/s2/favicons?domain=www.${d}&sz=64`,`https://icons.duckduckgo.com/ip3/${d}.ico`,`https://icons.duckduckgo.com/ip3/www.${d}.ico`].join(' ');
-    return `<span class="tbad tlg" style="--tb:${c};--tf:${fg}" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=${d}&sz=64" data-alt="${alt}" alt="" loading="lazy" decoding="async" onload="logoOk(this)" onerror="logoMal(this)"><b>${esc(l)}</b></span>`}
+  if(d)return `<span class="tbad tlg" style="--tb:${c};--tf:${fg}" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=${d}&sz=64" alt="" loading="lazy" decoding="async" onerror="logoMal(this)"><b>${esc(l)}</b></span>`;
   return `<span class="tbad" style="--tb:${c};--tf:${fg}" aria-hidden="true"><b>${esc(l)}</b></span>`}
 function offersHtml(p){
   const n=p.offers.length;
