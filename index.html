@@ -1750,6 +1750,64 @@ html.web .sheetbg.ddbg{position:fixed!important;inset:0!important;z-index:70!imp
 .dd{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 :root[data-theme="dark"] .dd{background:#1C1C1E!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dd{background:#1C1C1E!important}}
+
+/* 12.4: tarjetas de resultados rediseñadas */
+.card.rc{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px!important;border-radius:26px!important;background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:0 14px 34px -26px rgba(10,20,50,.35)!important;margin-bottom:14px;overflow:visible}
+.card.rc.first{border:2px solid var(--accent)!important;box-shadow:0 20px 44px -26px color-mix(in srgb,var(--accent) 80%,transparent)!important;margin-top:12px}
+.rcbest{position:absolute;top:-13px;left:18px;padding:5px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;letter-spacing:.01em}
+.rch{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:start;cursor:pointer}
+.rcph{height:128px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 45%,color-mix(in srgb,var(--accent) 12%,var(--surface)),color-mix(in srgb,var(--fg) 3%,var(--surface)))}
+.rcph .thumb{width:auto!important;height:112px!important;aspect-ratio:3/4!important;max-width:96px!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.rcph .thumb img,.rcph .thumb svg{width:100%!important;height:100%!important;object-fit:contain!important;padding:0!important}
+.rcin{min-width:0;display:flex;flex-direction:column;gap:3px;padding-top:2px}
+.rcbr{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rcn{font-family:var(--font-display);font-size:19px;font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--fg)}
+.rcp{font-family:var(--font-display);font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--fg);margin-top:2px}
+.rcp small{font-size:12px;font-weight:600;color:var(--muted);margin-right:5px;letter-spacing:0}
+.rcin .tcard{margin-top:3px}
+.rcin .pj{margin-top:3px;font-size:12.5px}
+.rcring{display:flex;flex-direction:column;align-items:center;gap:0}
+.rcring .ring{width:56px;height:56px}
+.rcring small{font-size:10.5px;font-weight:700;color:var(--muted);margin-top:-2px}
+.rcchips{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.rcwarn{display:flex;flex-wrap:wrap;gap:6px}
+.rcwarn.e,.rcwhy.e{display:none}
+.rcwhy{padding:11px 13px;border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.rcwhy b{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.rcwhy p{margin:0;font-size:14px;line-height:1.45;color:var(--fg)}
+.first .rcwhy{background:color-mix(in srgb,var(--accent) 11%,var(--surface))}
+.rcgood{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rcgood li{position:relative;padding-left:25px;font-size:14.5px;line-height:1.4}
+.rcgood li::before{content:"✓";position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900;color:#fff;background:#1FA34A}
+.rcgood li.no{color:color-mix(in srgb,var(--fg) 75%,transparent)}
+.rcgood li.no::before{content:"!";color:#B45309;background:color-mix(in srgb,#F59E0B 24%,transparent)}
+.rcbuy{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 13px;border:0;border-radius:14px;background:color-mix(in srgb,#1FA34A 9%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,#1FA34A 30%,transparent);color:var(--fg);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;min-height:0}
+.rcbuy em{font-style:normal;font-weight:700;color:var(--accent);white-space:nowrap}
+.rcact{display:flex;align-items:center;gap:8px;margin-top:2px}
+.rccmp{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 13px;border-radius:13px;border:1px solid var(--line);font-size:14px;font-weight:600;cursor:pointer;user-select:none;color:var(--fg)}
+.rccmp input{width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.rccmp.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--accent)}
+.rcact .wbtn.rcw{height:42px!important;min-height:0!important;padding:0 12px!important;margin:0!important;border-radius:13px!important;font-size:14px!important;gap:6px}
+.rcsh{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:#25D366;background:color-mix(in srgb,#25D366 13%,transparent)}
+.rcgo{flex:1;height:42px;min-height:0!important;border-radius:13px!important;border:0!important;background:var(--fg)!important;color:var(--bg)!important;font-weight:700;font-size:14.5px;padding:0 14px!important;box-shadow:none!important}
+@media (max-width:380px){.rch{grid-template-columns:88px minmax(0,1fr) auto;gap:10px}.rcph{height:112px}.rcph .thumb{height:98px!important}.rcn{font-size:17px}.rcp{font-size:21px}.rcwt{display:none}.rcact .wbtn.rcw{padding:0 11px!important}}
+@media (min-width:1024px){
+html.web body[data-view=results] .cards{gap:22px!important}
+html.web body[data-view=results] .card.rc{margin:0!important;padding:18px!important}
+html.web body[data-view=results] .card.rc.first{margin-top:0!important}
+html.web body[data-view=results] .card.rc>.rcact{margin-top:auto}
+html.web body[data-view=results] .rcwarn.e,html.web body[data-view=results] .rcwhy.e{display:block}
+html.web body[data-view=results] .cards{padding-top:14px}
+}
+
+.rcsh{position:absolute;top:-14px;right:16px;width:auto!important;height:28px!important;padding:0 11px;border-radius:999px!important;display:inline-flex!important;align-items:center;gap:5px;font-size:12px;font-weight:800;text-decoration:none;background:#fff!important;color:#128C4B!important;box-shadow:0 0 0 1.5px color-mix(in srgb,#25D366 55%,transparent),0 6px 14px -8px rgba(0,0,0,.3)}
+.rcsh svg{width:14px;height:14px;color:#25D366}
+:root[data-theme="dark"] .rcsh{background:#1C1C1E!important;color:#4ADE80!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rcsh{background:#1C1C1E!important;color:#4ADE80!important}}
+.rcact>*{min-width:0}
+.rcgo{white-space:nowrap}
+.rcgood{align-content:start}
+.card.rc{max-width:100%;box-sizing:border-box}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3456,7 +3514,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='12.3';
+const VERSION='12.4';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4117,24 +4175,32 @@ function results(){
   const cards=shown.map((r,i)=>{
     const rs=reasons(r,w,a), picked=S.picks.includes(r.p.id);
     const bl=BRL[tint(r.p.name)], warn=(r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(r.p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(r.p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+(r.p.est?'<span class="chip plain" title="Las notas salen de la ficha técnica, no de una reseña completa">Notas estimadas</span>':'')+staleChip(r.p);
-    return `<article class="card${i===0?' first':''}">
-      <div class="hd" data-act="detail" data-v="${r.p.id}">${thumb(r.p)}<div class="in">
-        ${i===0?'<span class="best">★ La mejor para ti</span>':''}
-        ${bl?`<div class="br">${bl}</div>`:''}
-        <div class="name">${shortName(r.p.name)}</div>
-        <div class="price">${r.p.desde?'<small class="dsd">desde</small>':''}${fmt(r.p.price)}</div>${tarjetaLine(r.p)}${pjHtml(r.p)}${(()=>{const c=cambioW(r.p);return c&&c.k!=='plain'?`<span class="wchg ${c.k}">${c.k==='ok'?'↓':'↑'} ${c.t} desde que lo guardaste</span>`:''})()}
-        ${tline(r.p)}
-        <div class="hwatch">${wBtn(r.p)}</div>
-      </div>${ring(r.pct)}</div>
-      <div class="ics">${chipsOf(r.p)}</div>
-      ${warn?`<div class="meta">${warn}</div>`:'<div class="meta e"></div>'}
-      ${(()=>{const t=porQue(shown,i,w);return t?`<p class="why${i===0?' top':''}"><b>${i===0?'Por qué te lo recomendamos':'Por qué no es el primero'}</b>${t}</p>`:'<p class="why e"></p>'})()}
-      ${offersHtml(r.p)}
-      ${fichaHtml(r.p)}
-      <ul class="good">${rs.good.slice(0,2).map(t=>`<li>${t}</li>`).join('')}</ul>
-      ${rs.ojo?`<div class="ojo"><span class="oji" aria-hidden="true">!</span><span>${rs.ojo.charAt(0).toUpperCase()+rs.ojo.slice(1)}</span></div>`:'<div class="ojo e"></div>'}
-      ${i===0?`<div class="shr">${shareBtn(r.p)}</div>`:''}
-      <div class="cact"><label class="cmp"><input type="checkbox" data-act="cmp" data-v="${r.p.id}" ${picked?'checked':''}>Comparar</label>${i===0?`<a class="dshare" href="${shareHref(r.p)}" target="_blank" rel="noopener" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.9 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>`:''}<button class="btn link" data-act="detail" data-v="${r.p.id}">Ver ficha ›</button></div>
+    const why=porQue(shown,i,w), chg=cambioW(r.p), mejor=(r.p.offers||[])[0], nt=(r.p.offers||[]).length;
+    return `<article class="card rc${i===0?' first':''}">
+      ${i===0?'<div class="rcbest">★ La mejor para ti</div>':''}
+      ${i===0?`<a class="rcsh" href="${shareHref(r.p)}" target="_blank" rel="noopener" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.9 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.6-.1 1.2z"/></svg><span>Compartir</span></a>`:''}
+      <div class="rch" data-act="detail" data-v="${r.p.id}">
+        <div class="rcph">${thumb(r.p)}</div>
+        <div class="rcin">
+          ${bl?`<div class="rcbr">${bl}</div>`:''}
+          <div class="rcn">${esc(shortName(r.p.name))}</div>
+          <div class="rcp">${r.p.desde?'<small>desde</small>':''}${fmt(r.p.price)}</div>
+          ${tarjetaLine(r.p)}${pjHtml(r.p)}
+          ${chg&&chg.k!=='plain'?`<span class="wchg ${chg.k}">${chg.k==='ok'?'↓':'↑'} ${chg.t} desde que lo guardaste</span>`:''}
+        </div>
+        <div class="rcring">${ring(r.pct)}<small>para ti</small></div>
+      </div>
+      <div class="rcchips">${chipsOf(r.p)}</div>
+      ${warn?`<div class="rcwarn">${warn}</div>`:'<div class="rcwarn e"></div>'}
+      ${why?`<div class="rcwhy"><b>${i===0?'Por qué te lo recomendamos':'Por qué no es el primero'}</b><p>${why}</p></div>`:'<div class="rcwhy e"></div>'}
+      <ul class="rcgood">${rs.good.slice(0,2).map(t=>`<li>${t}</li>`).join('')}${rs.ojo?`<li class="no">${rs.ojo.charAt(0).toUpperCase()+rs.ojo.slice(1)}</li>`:''}</ul>
+      ${mejor?`<button class="rcbuy" data-act="detail" data-v="${r.p.id}"><span>Mejor precio en <b>${esc(ss(mejor.store))}</b></span><em>${nt>1?`Ver ${nt} tiendas`:'Ver tienda'} ›</em></button>`:''}
+      <div class="rcact">
+        <label class="rccmp${picked?' on':''}"><input type="checkbox" data-act="cmp" data-v="${r.p.id}" ${picked?'checked':''}><span>Comparar</span></label>
+        ${wBtn(r.p).replace('class="wbtn','class="wbtn rcw').replace(/<span>[^<]*<\/span>/,'<span class="rcwt">'+(getW()[r.p.id]?'Siguiendo':'Avísame')+'</span>')}
+        
+        <button class="btn rcgo" data-act="detail" data-v="${r.p.id}">Ver ficha</button>
+      </div>
     </article>`;
   }).join('');
   const n=S.picks.length;
@@ -4441,7 +4507,7 @@ const L3CHK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke=
 /* Escritorio: en cada fila de tarjetas iguala la altura de cada bloque para que todo quede alineado */
 function eqCards(){
   const cs=[...document.querySelectorAll('.cards>.card')];if(!cs.length)return;
-  const K=['.hd','.ics','.meta','.why','details.pr','details.rv','details.offers:not(.pr):not(.rv)','.good','.ojo'];
+  const K=['.rch','.rcchips','.rcwarn','.rcwhy','.rcgood','.rcbuy'];
   cs.forEach(c=>K.forEach(k=>{const e=c.querySelector(':scope>'+k);if(e)e.style.minHeight=''}));
   if(!(document.documentElement.classList.contains('web')&&innerWidth>=1024))return;
   const rows={};cs.forEach(c=>{const t=Math.round(c.offsetTop);(rows[t]=rows[t]||[]).push(c)});
