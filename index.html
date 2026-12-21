@@ -1910,6 +1910,35 @@ html.web .top .tsrch{margin-left:auto!important}
 .cempty b{font-size:17px;color:var(--fg)}
 .cempty span{font-size:14px;max-width:360px;line-height:1.5}
 .cempty .btn{margin-top:8px}
+
+/* 12.8: bloque de precio de la ficha */
+.dxprice{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.dxwhere{display:inline-flex;align-items:center;gap:7px;width:fit-content;font-size:13.5px;color:var(--muted);text-decoration:none}
+.dxwhere b{color:var(--fg)}
+.dxwhere small{font-size:12.5px}
+.dxwhere i{font-style:normal;color:var(--accent);font-weight:700}
+.dxwhere .tdot{width:8px;height:8px;border-radius:50%;background:#8A94A6;flex:none}
+.dxwhere.vivo .tdot{background:#1FA34A;box-shadow:0 0 0 3px color-mix(in srgb,#1FA34A 25%,transparent)}
+.dxprice .dxpr{display:flex;align-items:baseline;gap:8px;margin:0}
+.dxprice .dxpr .dsd{margin:0}
+.dxcard{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;width:fit-content;max-width:100%;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#7C3AED 9%,var(--surface));color:var(--fg);font-size:13.5px}
+.dxcard svg{flex:none;color:#7C3AED}
+.dxcard b{font-size:15.5px;color:#6D28D9;font-variant-numeric:tabular-nums}
+.dxcard span{color:var(--muted)}
+.dxcard em{font-style:normal;font-size:12px;font-weight:800;padding:2px 7px;border-radius:999px;color:#15803D;background:color-mix(in srgb,#1FA34A 14%,transparent)}
+:root[data-theme="dark"] .dxcard b{color:#C4B5FD}:root[data-theme="dark"] .dxcard svg{color:#A78BFA}:root[data-theme="dark"] .dxcard em{color:#4ADE80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dxcard b{color:#C4B5FD}:root:not([data-theme="light"]) .dxcard svg{color:#A78BFA}:root:not([data-theme="light"]) .dxcard em{color:#4ADE80}}
+.dxin .pj{margin-top:8px}
+
+.dxwhere{gap:0}
+.dxwhere .tdot{margin-right:7px}
+.dxwhere b{margin-left:.28em}
+.dxwhere i{margin-left:5px}
+.dxcard{flex-wrap:nowrap}
+.dxcard span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dxcard em{flex:none}
+
+.dxcard span{white-space:normal;overflow:visible;line-height:1.25;flex:1}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3618,7 +3647,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='12.7';
+const VERSION='12.8';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4705,6 +4734,18 @@ function histHtml(p){
   </section>`;
 }
 const ICO_CHART='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>';
+
+/* Bloque de precio de la ficha: dónde está más barato, el precio y (si hay) el precio con tarjeta, en ese orden. */
+function dxPrecio(p){
+  const o=(p.offers&&p.offers[0])||null, st=ss(o&&o.store?o.store:p.store).replace(/\s*·\s*desde$/,'');
+  const L=LIVE[p.id], vivo=L&&L.ok&&L.n, d=(o&&o.date)||p.date, n=d?daysAgo(d):0, u=linkOf(o,p)||p.url;
+  const t=mejorTarjeta(p), pc=t?Math.round((1-t.card/p.price)*100):0;
+  return `<div class="dxprice">
+    <a class="dxwhere${vivo?' vivo':''}" href="${u}" target="_blank" rel="noopener"><span class="tdot"></span>Mejor precio hoy en <b>${esc(st)}</b>${n>=2?`<small> · hace ${n} días</small>`:''}<i aria-hidden="true">›</i></a>
+    <div class="dxpr">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</div>
+    ${t?`<div class="dxcard">${ICO_CARD}<b>${fmt(t.card)}</b><span>${conTarjeta(t.cardName)}${t.store!==(o&&o.store)?' en '+esc(ss(t.store)):''}</span>${pc>=1?`<em>−${pc}%</em>`:''}</div>`:''}
+  </div>`;
+}
 function detail(){
   const a=S.ans, ev=evaluate(a), w=ev.w;
   let r=ev.list.find(x=>x.p.id===S.det);
@@ -4730,8 +4771,7 @@ function detail(){
     <div class="dxin">
       ${bl?`<div class="dxbr">${bl}</div>`:''}
       <h1>${shortName(p.name)}</h1>
-      <div class="dxpr">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</div>${tarjetaLine(p)}${(()=>{const L=LIVE[p.id];return L&&L.ok&&!L.n?liveNote(p):''})()}${pjHtml(p)}
-      ${tline(p)}
+      ${dxPrecio(p)}${(()=>{const L=LIVE[p.id];return L&&L.ok&&!L.n?liveNote(p):''})()}${pjHtml(p)}
       ${warn?`<div class="dxchips">${warn}</div>`:''}
       <div class="dxact"><button class="btn primary dxbuy" data-act="gobuy">Ver precios</button>${wBtn(p)}</div>
       ${(()=>{const c=cambioW(p);return c&&!/^Mismo/.test(c.t)?`<span class="chip ${c.k} dxchg">${c.t} desde que lo guardaste</span>`:''})()}
