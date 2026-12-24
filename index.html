@@ -1253,7 +1253,10 @@ html.web body[data-view=results] .cards .card>.ics{align-content:flex-start;alig
 html.web body[data-view=detail] .wrap{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:36px;align-items:start}
 html.web body[data-view=detail] .wrap>*{grid-column:2}
 html.web body[data-view=detail] .wrap>.top,html.web body[data-view=detail] .wrap>.subnav{grid-column:1/-1}
-html.web body[data-view=detail] .wrap>.dx{grid-column:1;grid-row:3/span 40;position:sticky;top:96px}
+/* 13.4 · El pie va debajo de las dos columnas: así ocupa todo el ancho y la foto fija se detiene antes de taparlo */
+html.web body[data-view=detail] .wrap>.wfoot{grid-column:1/-1;grid-row:43}
+html.web body[data-view=detail] .wrap>.dxcol{grid-column:1;grid-row:3/span 40;align-self:stretch}
+html.web body[data-view=detail] .dx{position:sticky;top:96px}
 html.web body[data-view=detail] .wrap>.dh .dph{width:100%;display:flex;justify-content:center}
 html.web body[data-view=detail] .wrap>.dh .dph .thumb{width:240px;height:320px}
 html.web body[data-view=detail] .wrap>.dh .dinfo{width:100%}
@@ -1560,6 +1563,7 @@ html body .imp{display:inline-flex!important;align-items:center;gap:3px;margin-l
 .wfoot{display:none}
 html.web .wfoot{display:block;grid-column:1/-1;margin:56px calc(50% - 50vw) 0;padding:44px max(20px,calc(50vw - 580px)) 28px;background:color-mix(in srgb,var(--fg) 3%,var(--bg));border-top:1px solid var(--line);color:var(--fg)}
 html.web .wrap:has(.dock) .wfoot{padding-bottom:130px}
+html.web .wrap:has(>.wfoot){padding-bottom:0!important}
 html.web .hfoot{display:none}
 .wfin{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px}
 .wfl{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;letter-spacing:-.02em}
@@ -2080,6 +2084,8 @@ html body .home .ocard .oth{box-shadow:0 0 0 1px var(--line)}
 :root[data-theme="dark"] .skconf{color:#FBBF24}
 .dkp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:540px;margin:0 auto 8px}
 html.web .dkp{max-width:none;padding-inline:12px}
+/* Computador: los elegidos y los botones en una sola fila */
+@media (min-width:1024px){html.web .dock:has(.dkp){display:flex;align-items:center;gap:12px}html.web .dock .dkp{flex:1;margin:0;min-width:0}html.web .dock:has(.dkp) .in{flex:none;margin:0}html.web .dock:has(.dkp) .sub{display:none}}
 .dkc{display:inline-flex;align-items:center;max-width:100%;min-width:0;border-radius:999px;background:color-mix(in srgb,var(--act) 10%,transparent);padding-left:12px}
 .dkc b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dkc button{flex:none;width:34px;height:34px;min-height:0;border:0;background:none;color:var(--fg);font-family:inherit;font-weight:600;font-size:20px;line-height:1;cursor:pointer;padding:0}
@@ -3932,7 +3938,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.3';
+const VERSION='13.4';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5179,7 +5185,7 @@ function detail(){
   const fu=fs.length?'Fuentes: '+fs.map(x=>`<a href="${x.u}" target="_blank" rel="noopener">${x.n}</a>`).join(', ')+'.':'Sin reseñas todavía: puntajes estimados.';
   const picked=S.picks.includes(p.id), n=S.picks.length;
   return `${topbar(`<button class="btn link" data-act="backresults">‹ Volver a ${nomAtras()}</button>`)}
-  <section class="dx">
+  <div class="dxcol"><section class="dx">
     <div class="dxph">${thumb(p)}</div>
     <div class="dxin">
       ${bl?`<div class="dxbr">${bl}</div>`:''}
@@ -5190,7 +5196,7 @@ function detail(){
       <div class="dxact"><button class="btn primary dxbuy" data-act="gobuy">Ver precios</button>${wBtn(p)}</div>
       ${(()=>{const c=cambioW(p);return c&&!/^Mismo/.test(c.t)?`<span class="chip ${c.k} dxchg">${c.t} desde que lo guardaste</span>`:''})()}
     </div>
-  </section>
+  </section></div>
   ${offersHtml(p).replace('<details class="offers pr">','<details class="offers pr" open>')}
   ${histHtml(p)}
   <section class="dc"><h3>Datos clave</h3>${specBoard(p)}</section>
