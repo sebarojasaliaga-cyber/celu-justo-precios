@@ -2,7 +2,10 @@ name: Actualizar precios
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # cada 3 horas
+    # Horas en UTC. En verano (UTC-3): cada hora de 7:23 a 0:23, y una vez a las 4:23. En invierno todo corre 1 hora antes.
+    - cron: "23 10-23 * * *"
+    - cron: "23 0-3 * * *"
+    - cron: "23 7 * * *"
   workflow_dispatch:        # tambien se puede lanzar a mano
 
 permissions:
@@ -10,6 +13,10 @@ permissions:
 
 env:
   TZ: America/Santiago   # fechas en hora de Chile
+
+concurrency:   # nunca dos revisiones a la vez
+  group: precios
+  cancel-in-progress: false
 
 jobs:
   precios:
@@ -33,6 +40,7 @@ jobs:
           git config user.email "precios-bot@users.noreply.github.com"
           git add prices.json
           if [ -f historial.json ]; then git add historial.json; fi
+          if [ -f historial_tiendas.json ]; then git add historial_tiendas.json; fi
           if [ -d img ]; then git add img; fi
           git diff --cached --quiet || git commit -m "Precios del $(date +%F)"
           for i in 1 2 3; do

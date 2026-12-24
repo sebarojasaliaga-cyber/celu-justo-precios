@@ -20,7 +20,7 @@ Siempre conserva las ofertas anteriores de un modelo si ese día no salió nada 
 (cada oferta lleva su fecha). Filtra almacenamiento correcto y precios fuera de rango.
 """
 import io, json, os, re, time, unicodedata, urllib.error, urllib.parse, urllib.request
-from datetime import date
+from datetime import date, datetime
 try:
     from PIL import Image
 except Exception:  # sin Pillow se usa la primera foto, como antes
@@ -738,7 +738,7 @@ def ofertas_solotodo(m, hoy):
                         oferta = int(round(float(reg.get("offer_price") or 0)))
                     except (TypeError, ValueError):
                         oferta = 0
-                    if tienda not in SIN_OFERTA and oferta and precio * 0.75 <= oferta <= precio * 0.99:
+                    if tienda not in SIN_OFERTA and oferta and precio * 0.5 <= oferta <= precio * 0.99:
                         o["card"] = oferta
                         o["cardName"] = TARJETA.get(tienda, "transferencia")
                     por_tienda[tienda] = o
@@ -863,6 +863,9 @@ def ofertas_ml(m, hoy):
     return []
 
 # ---------------------------------------------------------------- historial
+HIST_TIENDAS = "historial_tiendas.json"
+
+
 def guardar_historial(salida, hoy):
     """Anota el precio más bajo de hoy de cada modelo (solo ofertas con fecha de hoy) y borra lo de más de DIAS_HIST días.
     La app lo usa para decir "Buen precio" o "Esperar" comparando con los últimos 30 días."""
@@ -871,16 +874,27 @@ def guardar_historial(salida, hoy):
             hist = json.load(f)
     except Exception:
         hist = {}
+    try:
+        with open(HIST_TIENDAS, encoding="utf-8") as f:
+            tiendas = json.load(f)
+    except Exception:
+        tiendas = {}
     h = hoy.isoformat()
     for pid, ent in salida["phones"].items():
-        hoy_precios = [o["price"] for o in ent.get("offers") or [] if o.get("date") == h and o.get("price")]
-        if hoy_precios:
-            hist.setdefault(pid, {})[h] = min(hoy_precios)
+        de_hoy = [o for o in ent.get("offers") or [] if o.get("date") == h and o.get("price")]
+        if de_hoy:
+            mejor = min(de_hoy, key=lambda o: o["price"])
+            hist.setdefault(pid, {})[h] = mejor["price"]
+            tiendas.setdefault(pid, {})[h] = [mejor["store"], mejor["price"]]
     corte = date.fromordinal(hoy.toordinal() - DIAS_HIST).isoformat()
     hist = {pid: {d: p for d, p in dias.items() if d >= corte} for pid, dias in hist.items()}
     hist = {pid: dias for pid, dias in hist.items() if dias}
     with open(HISTORIAL, "w", encoding="utf-8") as f:
         json.dump(hist, f, ensure_ascii=False, indent=0, sort_keys=True)
+    # Tienda del mejor precio de cada día: la ficha muestra dónde estuvo más barato
+    tiendas = {pid: {d: x for d, x in dias.items() if d >= corte} for pid, dias in tiendas.items()}
+    with open(HIST_TIENDAS, "w", encoding="utf-8") as f:
+        json.dump({pid: dias for pid, dias in tiendas.items() if dias}, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
 
 # ---------------------------------------------------------------- principal
@@ -928,6 +942,7 @@ def main():
     #    "stock" dice si hoy hay al menos una tienda con el equipo nuevo y disponible; la app oculta los que no.
     #    Si SoloTodo falla para un modelo, se deja el "stock" anterior (no se oculta por un error de red).
     sin_precio = []
+    bien = mal = 0
     en_tiendas = {}  # ofertas de tiendas chilenas de los modelos que también vende MSF Sale
     ML_ESTADO["token"] = ml_token()
     print("Mercado Libre (tiendas oficiales): " + ("activado" if ML_ESTADO["token"] else "sin ML_CLIENT_ID/ML_CLIENT_SECRET, se omite"))
@@ -944,7 +959,9 @@ def main():
                 entrada["st_ids"] = ids
             entrada["stock"] = bool(lista)
             entrada["revisado"] = hoy.isoformat()
+            bien += 1
         except Exception as e:
+            mal += 1
             print(f"  {pid}: error {e}")
             lista, foto = [], []
         ml = ofertas_ml(m, hoy.isoformat())
@@ -1008,7 +1025,7 @@ def main():
         print(f"  {pid}: {len(cands)} fotos en la ficha -> {'guardada' if str(entrada.get('img') or '').startswith('img/') else 'ninguna sirvió'}")
 
     # 2) SerpApi (opcional): solo para lo que SoloTodo no trajo, con tope diario
-    #    Ahora el script corre cada 3 horas: SerpApi se usa solo en la primera pasada del día,
+    #    Ahora el script corre cada hora: SerpApi se usa solo en la primera pasada del día,
     #    para no gastar más de las 250 búsquedas gratis al mes.
     if not key:
         print("Sin SERPAPI_KEY: se omite el respaldo de Google Shopping.")
@@ -1068,6 +1085,9 @@ def main():
     tiendas_desconocidas()
     salida["phones"] = {k: v for k, v in salida["phones"].items() if v}
     salida["actualizado"] = hoy.isoformat()
+    if bien > mal:  # la hora que muestra la app: solo cambia si la mayoría de los modelos se pudo revisar
+        salida["hora"] = datetime.now().isoformat(timespec="minutes")
+    print(f"SoloTodo: {bien} modelos revisados, {mal} con error")
     guardar_historial(salida, hoy)
     with open(ARCHIVO, "w", encoding="utf-8") as f:
         json.dump(salida, f, ensure_ascii=False, indent=1)
