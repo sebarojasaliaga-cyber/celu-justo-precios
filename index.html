@@ -1610,7 +1610,6 @@ body.lgopen .upbtn{display:none}
 .vsh.n3 .vsx{width:34px;height:34px;font-size:12px;margin:0 -14px}
 .vsshare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
 .vsshare .btn{width:100%;min-height:48px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:16px!important;font-weight:700}
-.vswhy{display:grid;gap:12px;margin:14px 0}
 .vsw{padding:18px;border-radius:24px;background:var(--surface);border:1px solid var(--line)}
 .vsw h3{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;font-size:18px;line-height:1.3;letter-spacing:-.01em}
 .vsw h3 .mk{width:11px;height:11px;flex:none;margin-top:5px}
@@ -1661,8 +1660,6 @@ html.web body[data-view=compare] .vspr{font-size:18px}
 html.web body[data-view=compare] .vsx{width:58px;height:58px;font-size:18px;margin:0 -20px}
 html.web body[data-view=compare] .vsshare{grid-template-columns:auto auto auto;justify-content:center;gap:12px}
 html.web body[data-view=compare] .vsshare .btn{padding:0 26px!important}
-html.web body[data-view=compare] .vswhy.n2{grid-template-columns:1fr 1fr}
-html.web body[data-view=compare] .vswhy.n3{grid-template-columns:1fr 1fr 1fr}
 html.web body[data-view=compare] .vsw{padding:24px;border-radius:28px}
 html.web body[data-view=compare] .vsw h3{font-size:20px}
 html.web body[data-view=compare] .vsps,html.web body[data-view=compare] .vsspec{padding:24px 26px;border-radius:28px;margin-top:22px}
@@ -2125,21 +2122,23 @@ html.web .dkp{max-width:none;padding-inline:12px}
 .vmx{align-self:center;padding:0 4px;font-size:14px;font-weight:600;color:var(--muted)}
 .vmw{padding:16px;border-top:1px solid var(--line)}
 .vmw h2{margin:0 0 10px;font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
-.vmw ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.vmw li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:14px;font-weight:500;line-height:1.3}
-.vmw li svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vmw ul{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.vmw li{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.vmw li svg{flex:none;width:20px;height:20px;margin-top:1px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vmw li span{min-width:0}.vmw li b{display:block;font-size:14px;font-weight:600;line-height:1.35}
+.vmw li small{display:block;font-size:12px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
+.vmw h3{margin:0 0 10px;font-size:14px;font-weight:600;line-height:1.3;color:var(--muted)}
 .vmw p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
-.vmw .vmf{margin-top:12px}.vmw .vmf+.vmf{margin-top:4px}.vmw .vmf b{font-weight:600;color:var(--fg)}
 .vmw .vsq{margin-top:12px}
-.vmds{display:grid;gap:14px}.vmd>b{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:14px;font-weight:600}.vmd .mk{width:10px;height:10px;flex:none}
+.vmd{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.vmds .vmd:first-child{margin-top:0;padding-top:0;border-top:0}
 :root[data-theme="dark"] .vmc.gana .vmo b,:root[data-theme="dark"] .vmb{color:#5AA9FF}
 /* En el celular la etiqueta va sobre la foto, así los nombres quedan a la misma altura */
-@media (max-width:1023px){.vmc{position:relative}.vmb{position:absolute;top:104px;left:50%;transform:translateX(-50%);background:var(--act)!important;color:#fff!important}.n3 .vmb{top:78px}.n3 .vmb i{display:none}.vmc{gap:14px}.vmds li:nth-child(n+3),.vmw>ul>li:nth-child(n+5){display:none}.vmw li{padding:6px 11px}}
+@media (max-width:1023px){.vmc{position:relative}.vmb{position:absolute;top:104px;left:50%;transform:translateX(-50%);background:var(--act)!important;color:#fff!important}.n3 .vmb{top:78px}.n3 .vmb i{display:none}.vmc{gap:14px}}
 @media (max-width:420px){.n3 .vmr{min-height:36px;display:flex;flex-direction:column;justify-content:flex-end}.n3 .vmn{font-size:14px}.n3 .vmo b{font-size:24px}.n3 .vmp,.n3 .vmp img{height:92px;max-height:92px}}
 @media (min-width:1024px){html.web .vm{border-radius:28px;margin:16px 0}html.web .vmg{padding:24px 28px}html.web .vmp{height:176px}html.web .vmp img,html.web .vmp>*{max-height:176px}
 html.web .vm.n2 .vmc{flex-direction:row;gap:24px;text-align:left}html.web .vm.n2 .vmc .vmp{width:auto;min-width:130px}html.web .vm.n2 .vmt{align-items:flex-start;justify-content:center;gap:6px}html.web .vm.n2 .vmo{margin-top:0}
 html.web .vm.n2 .vmc:last-child{flex-direction:row-reverse;text-align:right}html.web .vm.n2 .vmc:last-child .vmt{align-items:flex-end}
-html.web .vmn{font-size:20px}html.web .vmo b{font-size:40px}html.web .vmr{font-size:18px}html.web .vmx{font-size:16px;padding:0 20px}html.web .vmw{padding:20px 28px 22px}html.web .vmw h2{font-size:20px}html.web .n2 .vmds{grid-template-columns:1fr 1fr;gap:28px}html.web .n3 .vmds{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+html.web .vmn{font-size:20px}html.web .vmo b{font-size:40px}html.web .vmr{font-size:18px}html.web .vmx{font-size:16px;padding:0 20px}html.web .vmw{padding:20px 28px 22px}html.web .vmw h2{font-size:20px}html.web .vmw ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px}html.web .vmw li b{font-size:16px}html.web .vmw li small{font-size:14px}html.web .vmw h3{font-size:16px}html.web .vmds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}html.web .n3 .vmds{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}html.web .vmds .vmd{margin:0;padding:0;border:0}html.web .vmds ul{grid-template-columns:1fr;gap:12px}}
 /* 13.5 · Puntajes por categoría en una sola tabla */
 .ptx{--g:minmax(0,1.35fr) repeat(2,minmax(0,1fr)) 18px;margin:14px 0 4px;padding:0 16px 10px;background:var(--surface);border:1px solid var(--line);border-radius:24px}
 .ptx.n3{--g:minmax(0,1.2fr) repeat(3,minmax(0,1fr)) 18px}
@@ -4018,7 +4017,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.8';
+const VERSION='13.9';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5051,13 +5050,15 @@ function nosrc(t){
   const cerca=picks.filter(r=>val(best)-val(r)<(pt?3:.2)), empate=cerca.length>1;
   const vent=r=>ventajas(r,picks.filter(x=>x!==r));
   /* El precio siempre entra si es una ventaja */
-  const top=(r,k)=>{const v=vent(r),p=v.find(x=>/más barato/.test(x[0]));let o=v.slice(0,k);if(p&&!o.includes(p))o=[...o.slice(0,k-1),p];return o.map(x=>x[0])};
+  const top=(r,k)=>{const v=vent(r),p=v.find(x=>/más barato/.test(x[0]));let o=v.slice(0,k);if(p&&!o.includes(p))o=[...o.slice(0,k-1),p];return o};
   const ICV=[[/barato/,'price'],[/bater|dura/i,'bat'],[/carga/i,'bat'],[/potente/,'rend'],[/pantalla/i,'pan'],[/foto|zoom|tele/i,'cam'],[/agua/,'res'],[/actualiz|software/i,'act']];
-  const chipV=t=>{const k=(ICV.find(x=>x[0].test(t))||[])[1];return `<li>${k?icn(k):'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'}${t}</li>`};
-  const minus=t=>/^\$/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);
+  /* 13.9 · Cada razón con sus números; reemplaza la sección "¿Por qué es mejor?", que repetía lo mismo */
+  const razon=([t,sub])=>{const k=(ICV.find(x=>x[0].test(t))||[])[1];return `<li>${k?icn(k):'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'}<span><b>${t}</b><small>${sub}</small></span></li>`};
+  const lista=v=>`<ul>${v.map(razon).join('')}</ul>`;
+  const nada=r=>`<p>El ${sn(r)} no tiene ventajas claras frente ${n===2?'al '+sn(picks.find(x=>x!==r)):'a los otros'}.</p>`;
   const razones=empate
-    ?`<h2>${cerca.length===n?'Están muy parejos':`Muy parejos: ${cerca.map(sn).join(' y ')}`}</h2><div class="vmds">${picks.map(r=>{const v=top(r,3);return `<div class="vmd"><b>${mk(picks.indexOf(r))}${sn(r)}</b>${v.length?`<ul>${v.map(chipV).join('')}</ul>`:'<p>Sin ventajas claras</p>'}</div>`}).join('')}</div>`
-    :`<h2>${pt?`Por qué el ${sn(best)} es mejor para ti`:`Por qué gana el ${sn(best)}`}</h2>${(v=>v.length?`<ul>${v.map(chipV).join('')}</ul>`:`<p>${lines[0]||'Tiene la nota más alta en el conjunto.'}</p>`)(top(best,5))}${picks.filter(r=>r!==best).map(r=>{const v=top(r,3);return v.length?`<p class="vmf"><b>A favor del ${sn(r)}:</b> ${v.map(minus).join(', ')}.</p>`:''}).join('')}`;
+    ?`<h2>${cerca.length===n?'Están muy parejos':`Muy parejos: ${cerca.map(sn).join(' y ')}`}</h2><div class="vmds">${picks.map(r=>{const v=top(r,4);return `<div class="vmd"><h3>A favor del ${sn(r)}</h3>${v.length?lista(v):'<p>Sin ventajas claras.</p>'}</div>`}).join('')}</div>`
+    :`<h2>${pt?`Por qué el ${sn(best)} es mejor para ti`:`Por qué gana el ${sn(best)}`}</h2>${(v=>v.length?lista(v):`<p>${lines[0]||'Tiene la nota más alta en el conjunto.'}</p>`)(top(best,6))}${picks.filter(r=>r!==best).map(r=>{const v=top(r,3);return `<div class="vmd">${v.length?`<h3>A favor del ${sn(r)}</h3>${lista(v)}`:nada(r)}</div>`}).join('')}`;
   const hero=`<section class="vm n${n}"><div class="vmg">${picks.map((r,i)=>`${i&&n===2?'<span class="vmx" aria-hidden="true">VS</span>':''}<div class="vmc${r===best&&!empate?' gana':empate&&cerca.includes(r)?' par':''}">
       <div class="vmp">${thumbIn(r.p)}</div>
       <div class="vmt">${r===best&&!empate?`<span class="vmb">Mejor<i>${pt?' para ti':' en general'}</i></span>`:''}<b class="vmn">${sn(r)}</b>
@@ -5067,13 +5068,10 @@ function nosrc(t){
   const ids=picks.map(r=>r.p.id), vsUrl=WEB_URL.replace(/#.*$/,'')+'#vs/'+ids.join('-');
   const vsTxt=picks.map(r=>nomVS(r.p)).join(' vs ')+': mira la comparación en Celu Justo ';
   const compartir=`<div class="vsshare"><button class="btn primary vsnew" data-act="vsnew">Nueva comparación</button><a class="btn share" href="https://wa.me/?text=${encodeURIComponent(vsTxt+vsUrl)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Compartir</a><button class="btn ghost vscopy" data-act="vscopy" data-v="${vsUrl}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copiar link</span></button></div>`;
-  const why=picks.map((r,i)=>{const others=picks.filter(x=>x!==r), adv=ventajas(r,others), uno=others.length===1;
-    return `<div class="vsw"><h3>${mk(i)}<span>¿Por qué el ${sn(r)} es mejor que ${uno?'el '+sn(others[0]):'los otros'}?</span></h3>${adv.length?`<ul>${adv.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>`:`<p class="sub vsnone">No tiene ventajas claras frente ${uno?'al '+sn(others[0]):'a los otros'}.</p>`}</div>`}).join('');
   const precios=`<div class="vsp" ${cols}>${picks.map((r,i)=>{const of=(r.p.offers||[]).slice(0,4);return `<div class="vspc"><h4>${mk(i)}<span>${sn(r)}</span></h4>${of.map((o,j)=>{const u=linkOf(o,r.p);return `<${u?`a href="${u}" target="_blank" rel="noopener"`:'div'} class="vspo${j===0?' vsbar':''}"><span class="tst">${tiendaBadge(o.store)}${esc(ss(o.store))}</span><b>${fmt(o.price)}</b></${u?'a':'div'}>`}).join('')||'<p class="sub">Sin precios hoy</p>'}${(r.p.offers||[]).length>4?`<button class="btn link vsmore" data-act="detail" data-v="${r.p.id}">Ver las ${r.p.offers.length} tiendas ›</button>`:''}</div>`}).join('')}</div>`;
   return `${topbar('<button class="btn link" data-act="backresults">‹ Volver</button>')}
     ${hero}
     ${compartir}
-    <section class="vswhy n${n}">${why}</section>
     <section class="ptx n${n}">${rowsMain}<p class="sub ptz">Puntajes de 0 a 10 según reseñas y pruebas. En azul, el que gana. Con menos de 0,3 de diferencia los damos por parejos. Toca una fila para ver el detalle.</p></section>
     <section class="vsps"><h3 class="vst">Precios de hoy</h3>${precios}</section>
     <section class="vsspec"><h3 class="vst">Especificaciones</h3>${cabeza}${sxHtml(picks.map(r=>r.p))}</section>
