@@ -3690,6 +3690,7 @@ const AHORA=new Date().getFullYear();
 function actScore(p,a){
   const plan=+((a&&a.anios)||3), queda=p.year+p.upd-AHORA;
   if(queda<=0)return 2;
+  if(!(a&&a.anios))return Math.min(10,3+queda); /* sin preguntas de por medio: más años de soporte, mejor nota */
   const cub=Math.min(1,queda/plan);
   return Math.round((cub>=1?10:4+6*cub)*10)/10;
 }
@@ -4287,6 +4288,13 @@ function swFluido(p){
  /* La versión chilena trae 5.200 mAh; las reseñas que la elogian probaron la de 7.000. */
  n0('ef70',7.3,'Estimado: en Chile trae 5.200 mAh. Las reseñas que la destacan probaron la versión de 7.000 mAh.');
  n0('a08',7.7,'Estimado: 6.000 mAh, carga de 25 W. Sin prueba de autonomía propia todavía.');
+ {const c=(id,v,n)=>{const p=PHONES.find(x=>x.id===id);if(p){p.cam=v;p.notes=p.notes||{};p.notes.cam=n}};
+  c('i18p',9.3,'DXOMARK: 172 puntos, segunda en su ranking, con el mejor resultado en video y en fotos con poca luz. Lo más flojo es el zoom largo.');
+  c('i18pm',9.3,'Mismas cámaras que el 18 Pro, segundo en el ranking de DXOMARK (172 puntos). PhoneArena: confiable y versátil.');
+  c('pf9u',7.8,'PhoneArena le da 7,5 en fotos: confiable, pero con colores distintos entre cámaras. GSMArena: capaz, sin destacar.');
+  n0('pf9u',9.3,'GSMArena y TechRadar destacan su duración, con 8.050 mAh. Nota estimada: no tenemos las horas exactas.');
+  const f=FICHAS.pf9u;if(f){f.mas=['Batería enorme (8.050 mAh)','Rendimiento de gama alta (Snapdragon 8 Elite Gen 5)','Pantalla grande y muy brillante'];f.menos=['Cámara buena, pero no de primer nivel','Pesado (235 g)','Se calienta con uso exigente']}
+  const x=PHONES.find(x=>x.id==='x18pm');if(x)x.upd=5;sin('x18pm',/^Solo 4 años/)}
  {const p=PHONES.find(x=>x.id==='rn17');if(p)p.bat=Math.min(p.bat,8.2)}
  PHONES.forEach(p=>{const h=GSA[p.id];if(!h)return;p.notes=p.notes||{};const o=String(p.notes.bat||'');if(!/uso activo/.test(o))p.notes.bat=`GSMArena: ${hm(h)} de uso activo. `+o});
 }
@@ -4565,7 +4573,10 @@ function filtHtml(){const marcas=[...new Set(PHONES.filter(p=>disponible(p)&&(S.
       </details>`}
 /* Catálogo: todos los celulares a la venta, sin hacer el test. Buscador, orden y los mismos filtros. */
 const normTxt=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const notaGen=p=>{const sc=scores(p,{});return CATS.reduce((t,c)=>t+(+sc[c.k]||0),0)/CATS.length};
+/* Nota general: no todas las categorías pesan igual. La cámara es lo que más separa a un tope de gama; resistencia y actualizaciones pesan menos. */
+const PESO_GEN={cam:.25,rend:.2,bat:.2,pan:.15,res:.1,act:.1};
+const notaDe=s=>CATS.reduce((t,c)=>t+(+s[c.k]||0)*PESO_GEN[c.k],0);
+const notaGen=p=>notaDe(scores(p,{}));
 const notaCol=v=>v>=8.5?'#1FA34A':v>=7.5?'#0A84FF':v>=6.5?'#D97706':'#8A94A6';
 function catList(){
   const q=normTxt(S.q).trim();
@@ -4592,7 +4603,7 @@ function catRows(){
   let pg='';
   if(!IS_APP){const per=POR_PAG(),n=Math.ceil(l.length/per);S.cpag=Math.min(Math.max(1,S.cpag||1),n);pg=pagHtml(l.length);l=l.slice((S.cpag-1)*per,S.cpag*per)}
   return l.map(p=>{const picked=S.picks.includes(p.id), ch=chipsOf(p).split('</span>').filter(Boolean).slice(0,3).map(x=>x+'</span>').join('');return `<div class="crow">
-    ${(()=>{const v=notaGen(p);return `<span class="cnota" style="--c:${notaCol(v)}" title="Nota general (promedio de las 6 categorías)"><b>${n1c(v)}</b><small>/10</small></span>`})()}
+    ${(()=>{const v=notaGen(p);return `<span class="cnota" style="--c:${notaCol(v)}" title="Nota general: cámara 25%, rendimiento 20%, batería 20%, pantalla 15%, resistencia 10% y actualizaciones 10%"><b>${n1c(v)}</b><small>/10</small></span>`})()}
     <button class="cimg" data-act="detail" data-v="${p.id}" aria-label="Ver ficha de ${esc(p.name)}">${thumb(p)}</button>
     <div class="cinfo"><span class="cbrand">${marca(p.name)}</span><b>${esc(shortName(p.name))}</b><div class="cchips">${ch}</div>
       <span class="cprice">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</span>
@@ -4837,7 +4848,7 @@ function nosrc(t){
   const limpio=v=>String(v).replace(/^sin dato\s*\/\s*/i,'— / ').replace(/\s*\(cifra del fabricante\)/i,'');
   const cabeza=`<div class="cmphead vshead" ${cols}>${picks.map((r,i)=>`<div class="vshd"><span class="vshi">${thumbIn(r.p)}</span><span class="vshn">${mk(i)}<span>${esc(nomVS(r.p))}</span></span></div>`).join('')}</div>`;
   const pctCol=x=>x>=80?'#1FA34A':x>=65?'#D97706':'#8A94A6';
-  const nota=r=>CATS.reduce((t,c)=>t+(+r.s[c.k]||0),0)/CATS.length;
+  const nota=r=>notaDe(r.s);
   const sn=r=>esc(nomVS(r.p));
   // Ganador de cada fila de especificaciones (solo filas con un número comparable)
   const WIN={'Peso':[/(\d+(?:,\d+)?)\s*g\b/,'min'],'Grosor':[/(\d+(?:,\d+)?)\s*mm/,'min'],'Batería':[/(\d[\d.]*)\s*mAh/i,'max'],'Carga rápida':[/(\d+)\s*W\b/,'max'],'Actualizaciones':[/(20\d\d)/,'max'],'Geekbench 6 (1 núcleo / varios)':[/\/\s*(\d[\d.]*)/,'max']};
@@ -4854,7 +4865,7 @@ function nosrc(t){
       ${r===best?`<span class="vsbest">★ ${pt?'Mejor para ti':'Mejor en general'}</span>`:''}
       <div class="vsph">${thumb(r.p)}</div>
       <b class="vsn">${mk(i)}<span>${sn(r)}</span></b>
-      <div class="vsnums"><span class="vsnota" title="Promedio de las 6 categorías"><b>${n1c(nota(r))}</b><small>/10</small></span>${pt?`<span class="vspct" style="--c:${pctCol(r.pct)}">${r.pct}% para ti</span>`:''}</div>
+      <div class="vsnums"><span class="vsnota" title="Nota general de las 6 categorías"><b>${n1c(nota(r))}</b><small>/10</small></span>${pt?`<span class="vspct" style="--c:${pctCol(r.pct)}">${r.pct}% para ti</span>`:''}</div>
       <span class="vspr">${r.p.desde?'<small>desde</small> ':''}${fmt(r.p.price)}</span>
     </div>`).join('')}</section>`;
   const ids=picks.map(r=>r.p.id), vsUrl=WEB_URL.replace(/#.*$/,'')+'#vs/'+ids.join('-');
@@ -5123,6 +5134,7 @@ function infoModal(){
     <button class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button>
     <h2>Cómo calculamos los puntajes</h2>
     <div class="ifsec"><b>Notas de 0 a 10</b><p>Cada celular tiene una nota en batería, rendimiento, cámara, pantalla, resistencia y actualizaciones. Salen de reseñas y pruebas de expertos (GSMArena, PhoneArena, Notebookcheck y otros), no de la ficha del fabricante.</p></div>
+    <div class="ifsec"><b>Nota general</b><p>Junta las seis notas, pero no pesan igual: cámara 25%, rendimiento 20%, batería 20%, pantalla 15%, resistencia 10% y actualizaciones 10%.</p></div>
     <div class="ifsec"><b>% compatible</b><p>Tus respuestas definen cuánto pesa cada categoría. Si la cámara te importa mucho, la nota de cámara cuenta más. El % es qué tan bien calza el celular con lo que buscas, no si es "mejor" en general.</p></div>
     <div class="ifsec"><b>Precios</b><p>Se revisan varias veces al día en tiendas chilenas (vía SoloTodo)${S.pricesDate?`; la última vez, ${cuandoAct().replace(/^el /,'el ')}`:''}. Solo equipos nuevos, sin plan de operador. El precio principal es el normal; el precio con tarjeta de la tienda se muestra aparte.</p></div>
     <div class="ifsec"><b>Ofertas y "Buen precio"</b><p>Comparamos el precio de hoy con el de los últimos 30 días. Una oferta es una baja real de al menos 4%, no un precio "antes" inflado por la tienda.</p></div>
