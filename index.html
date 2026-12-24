@@ -4764,8 +4764,9 @@ function populares(){
   if(L.length<2)return '';
   return `<section class="vspop"><div class="vspoph"><h2>Comparaciones populares</h2><span class="sub">Toca una para ver quién gana</span></div><div class="vspg">${L.map(([a,b])=>`<button class="vspi" data-act="vs" data-v="${a.id},${b.id}"><span class="vspts"><span class="vspt">${thumbIn(a)}</span><i>VS</i><span class="vspt">${thumbIn(b)}</span></span><b>${esc(nomVS(a))}<em> vs </em>${esc(nomVS(b))}</b></button>`).join('')}</div></section>`;
 }
+const mj=k=>(k==='act'?'mejores ':'mejor ')+CN[k].toLowerCase();
 function compare(){
-  const pt=conPt(), a=ansV(), ev=evaluate(a), w=ev.w;
+  const pt=conPt(), a=ansV(), ev=evaluate(a), w=pt?ev.w:PESO_GEN;
   const picks=S.picks.filter(id=>PHONES.some(x=>x.id===id)).map(id=>{
     const found=ev.list.find(r=>r.p.id===id);
     if(found)return found;
@@ -4774,18 +4775,18 @@ function compare(){
     return {p,s,pct:Math.round(num/den*100),over:p.price>budgetOf(a)};
   });
   const order=CATS.map(c=>c.k).sort((x,y)=>w[y]-w[x]);
-  const best=picks.slice().sort((x,y)=>y.pct-x.pct)[0];
+  const best=picks.slice().sort((x,y)=>pt?y.pct-x.pct:notaDe(y.s)-notaDe(x.s)||x.p.price-y.p.price)[0];
   /* Frases cortas y concretas: en qué gana el recomendado, cuánto cuesta de diferencia y en qué gana el otro. */
   const lines=picks.filter(r=>r!==best).flatMap(r=>{
     const out=[], nb=shortN(best.p.name), nr=shortN(r.p.name), diff=r.p.price-best.p.price;
     const kb=decisive(best,r,w);
-    let t=kb?`Frente al ${nr}: mejor ${CN[kb].toLowerCase()} (${n1c(best.s[kb])} vs ${n1c(r.s[kb])})`:`Frente al ${nr}: rinde parecido en lo que buscas`;
+    let t=kb?`Frente al ${nr}: ${mj(kb)} (${n1c(best.s[kb])} vs ${n1c(r.s[kb])})`:`Frente al ${nr}: rinde parecido en lo que buscas`;
     if(diff>0)t+=` y cuesta ${fmt(diff)} menos`;
     else if(diff<0)t+=`, aunque cuesta ${fmt(-diff)} más`;
     out.push(t+'.');
     let k=null,gap=0.6;
     CATS.forEach(c=>{const d=r.s[c.k]-best.s[c.k];if(d>=gap){gap=d;k=c.k}});
-    if(k)out.push(`El ${nr} tiene mejor ${CN[k].toLowerCase()} (${n1c(r.s[k])} vs ${n1c(best.s[k])}), por si eso pesa más para ti.`);
+    if(k)out.push(`El ${nr} tiene ${mj(k)} (${n1c(r.s[k])} vs ${n1c(best.s[k])}), por si eso pesa más para ti.`);
     return out;
   });
   const sm=picks.map(r=>specMap(r.p));
