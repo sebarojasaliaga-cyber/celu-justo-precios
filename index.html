@@ -2092,6 +2092,38 @@ html.web .dkp{max-width:none;padding-inline:12px}
 .dkall{min-height:34px;border:0;background:none;color:var(--act);font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:0 6px}
 /* 13.3 · Tamaños de letra: 12, 14, 16, 18, 20, 24, 30, 40 y la portada. Grosores: 400, 500, 600 y 700 (el logo va en 800). */
 .vspi b{text-wrap:balance}
+/* 13.5 · Puntajes por categoría en una sola tabla */
+.ptx{--g:minmax(0,1.35fr) repeat(2,minmax(0,1fr)) 18px;margin:14px 0 4px;padding:0 16px 10px;background:var(--surface);border:1px solid var(--line);border-radius:24px}
+.ptx.n3{--g:minmax(0,1.2fr) repeat(3,minmax(0,1fr)) 18px}
+.pth,.ptr{display:grid;grid-template-columns:var(--g);column-gap:10px;align-items:center}
+.pth{position:sticky;top:0;z-index:5;margin:0 -16px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line);border-radius:24px 24px 0 0}
+.pth>span{font-size:14px;font-weight:600;color:var(--muted);line-height:1.25}
+.pth>b{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.pth i{display:grid;place-items:center;width:44px;height:44px}
+.pth i img{max-width:100%;max-height:44px;object-fit:contain}
+.ptf+.ptf{border-top:1px solid var(--line)}
+.ptr{width:100%;min-height:62px;padding:10px 0;margin:0;border:0;border-radius:0;background:none;color:var(--fg);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ptr:focus-visible{outline:2px solid var(--act);outline-offset:-2px;border-radius:12px}
+.ptc{display:flex;align-items:center;gap:12px;min-width:0;text-align:left}
+.ptc>svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ptc>span{min-width:0}
+.ptc b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.ptc small{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:var(--muted)}
+.ptc em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--act)}
+.ptn{font-size:20px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ptn.pr{font-size:14px;letter-spacing:-.01em}
+.ptn.w{color:var(--act);font-weight:700}
+.ptv{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.ptf.open .ptv{transform:rotate(180deg)}
+.ptx .xp{margin:0 0 14px;background:color-mix(in srgb,var(--fg) 3%,var(--surface))}
+.ptx .ptz{margin:0;padding:12px 0 6px;border-top:1px solid var(--line);font-size:12px;text-align:left}
+@media (max-width:640px){.ptx{padding-inline:12px}.pth{margin-inline:-12px;padding-inline:12px}.pth,.ptr{column-gap:6px}.ptc>svg{display:none}.pth>b{font-size:12px}
+/* Tres celulares en el teléfono: la categoría arriba y los tres números debajo */
+.n3 .pth,.n3 .ptr{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}
+.n3 .pth>span:first-child{grid-column:1/-1}.n3 .pth>span:last-child{display:none}
+.n3 .ptr{position:relative}.n3 .ptc{grid-column:1/-1;padding-right:28px}.n3 .ptv{position:absolute;right:0;top:14px}}
+:root[data-theme="dark"] .ptn.w,:root[data-theme="dark"] .ptc em{color:#5AA9FF}
+@media (min-width:1024px){html.web .ptx{padding:0 28px 12px;border-radius:28px}html.web .pth{top:72px;margin-inline:-28px;padding:14px 28px;border-radius:28px 28px 0 0}html.web .pth>b{flex-direction:row;justify-content:center;font-size:16px;gap:10px}html.web .ptn{font-size:24px}html.web .ptn.pr{font-size:18px}html.web .ptc small{font-size:14px}html.web .ptr:hover{background:color-mix(in srgb,var(--fg) 3%,transparent)}}
 @media (max-width:640px){.cells>.cl2:first-child:nth-last-child(3) .n.sm,.cells>.cl2:first-child:nth-last-child(3)~.cl2 .n.sm{font-size:12px!important;white-space:nowrap;letter-spacing:-.02em}
 .cells>.cl2:first-child:nth-last-child(2) .n.sm,.cells>.cl2:first-child:nth-last-child(2)~.cl2 .n.sm{font-size:18px!important;white-space:nowrap}}
 @media (max-width:380px){.rcact{flex-wrap:wrap}.rcact .rcgo{flex:1 1 100%;order:-1}}
@@ -3938,7 +3970,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.4';
+const VERSION='13.5';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4914,7 +4946,8 @@ function nosrc(t){
     .replace(new RegExp('\\s+(?:por|seg\u00fan|de|en|con datos de|reportado por|medido por)\\s+(?:'+SRCN+')(?![\\w])','g'),'')
     .replace(new RegExp('(?:'+SRCN+'):\\s*','g'),'')
     .replace(new RegExp('(?:'+SRCN+')','g'),'')
-    .replace(/\s+([,.;:])/g,'$1').replace(/\s{2,}/g,' ').replace(/\(\s*\)/g,'');
+    .replace(/\s+([,.;:])/g,'$1').replace(/\s{2,}/g,' ').replace(/\(\s*\)/g,'')
+    .replace(/(<p[^>]*>\s*|[a-záéíóúñ)\d]\. )([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase());
 }
   const expl=ic=>{
     if(ic==='price'){
@@ -4924,18 +4957,29 @@ function nosrc(t){
       const note=mn===mxp?'Cuestan lo mismo.':`Diferencia entre el más barato y el más caro: ${fmt(mxp-mn)}.`;
       return `<div class="xp">${rowsP}<p class="cmpn">${note} Siempre confirma precio y garantía en la tienda.</p></div>`;
     }
-    const top=Math.max(...picks.map(r=>r.s[ic]));
-    return `<div class="xp">${picks.map((r,i)=>{const win=r.s[ic]===top&&picks.filter(x=>x.s[ic]===top).length===1;
+    const gana=juicio(picks.map(r=>r.s[ic])).g;
+    return `<div class="xp">${picks.map((r,i)=>{const win=gana.includes(i);
       return `<div class="who${win?' win':''}"><div class="l"><b>${mk(i)} ${shortName(r.p.name)}</b><span>${(+r.s[ic]).toFixed(1).replace('.',',')}/10</span></div><div class="meter"><i style="width:${r.s[ic]*10}%"></i></div><p>${nosrc(text(ic,r.p,a))}</p>${nosrc(extra(ic,r.p))}</div>`}).join('')}</div>`;
   };
-  const grow=(ic,label,vals,fmv,bestOf,scale,tag)=>{
-    const have=vals.filter(v=>v!=null);if(!have.length)return '';
-    const top=bestOf==='min'?Math.min(...have):Math.max(...have), mx=scale||Math.max(...have,1);
-    const win=have.length>1&&have.filter(v=>v===top).length===1;
-    const op=!!(S.exp&&S.exp[ic]);
-    return `<div class="gr${op?' open':''}"><div class="lab" data-act="exp" data-v="${ic}"><span class="ic" style="--a:${ACOL[ic]}">${icn(ic)}</span>${label}${tag?'<span class="imp" title="Es de lo que más te importa según tus respuestas">★ Prioridad</span>':''}<span class="chev" aria-hidden="true">${op?'▴':'▾'}</span></div><div class="cells" data-act="exp" data-v="${ic}" ${cols}>${vals.map((v,i)=>v==null?`<div class="cl2 na"><div class="n">—</div></div>`:`<div class="cl2${win&&v===top?' w':''}" style="--sc:${SER[i].c}"><div class="n${fmv===fmt?' sm':''}">${fmv(v)}${scale===10?'<span class="o10">/10</span>':''}${win&&v===top?'<span class="wm" aria-label="el mejor">✓</span>':''}</div><div class="bar"><i style="width:${Math.max(6,v/mx*100).toFixed(0)}%"></i></div></div>`).join('')}</div>${op?expl(ic):''}</div>`;
+  const sn=r=>esc(nomVS(r.p));
+  /* 13.5 · Tabla limpia: azul solo para el que gana; menos de 0,3 de distancia es "Parejos" y no gana nadie. */
+  const MARGEN=.3, r1=v=>Math.round(v*10)/10;
+  const juicio=(vals,precio)=>{
+    if(precio){const mn=Math.min(...vals),mx=Math.max(...vals),g=vals.map((v,i)=>v===mn?i:-1).filter(i=>i>=0);
+      if(mn===mx)return {g:[],t:'Cuestan lo mismo'};
+      return {g,t:n===2?`${fmt(mx-mn)} de diferencia`:g.length>1?'Los más baratos cuestan lo mismo':`El más barato: ${sn(picks[g[0]])}`}}
+    const v=vals.map(r1),top=Math.max(...v),g=v.map((x,i)=>r1(top-x)<MARGEN?i:-1).filter(i=>i>=0);
+    if(g.length===v.length)return {g:[],t:'Parejos'};
+    return {g,t:g.length>1?`Parejos arriba: ${g.map(i=>sn(picks[i])).join(' y ')}`:`Gana el ${sn(picks[g[0]])}`};
   };
-  const rowsMain=grow('price','Precio',picks.map(r=>r.p.price),fmt,'min')+order.map(k=>grow(k,CN[k],picks.map(r=>r.s[k]),sc,'max',10,w[k]>=2.5)).join('');
+  const fila=(ic,label,vals,precio,tag)=>{
+    const q=juicio(vals,precio),op=!!(S.exp&&S.exp[ic]);
+    return `<div class="ptf${op?' open':''}"><button class="ptr" data-act="exp" data-v="${ic}" aria-expanded="${op}"><span class="ptc">${icn(ic)}<span><b>${label}</b>${tag?'<em title="Es de lo que más te importa según tus respuestas">★ Prioridad</em>':''}<small>${q.t}</small></span></span>${vals.map((v,i)=>`<span class="ptn${precio?' pr':''}${q.g.includes(i)?' w':''}"${q.g.includes(i)?' aria-label="'+(precio?fmt(v):n1c(v))+', el mejor"':''}>${precio?fmt(v):n1c(v)}</span>`).join('')}<svg class="ptv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${op?expl(ic):''}</div>`;
+  };
+  const conGana=k=>juicio(picks.map(r=>r.s[k])).g.length>0;
+  const rowsMain=`<div class="pth"><span>Puntajes por categoría</span>${picks.map(r=>`<b><i>${thumbIn(r.p)}</i>${sn(r)}</b>`).join('')}<span></span></div>`
+    +fila('price','Precio',picks.map(r=>r.p.price),true)
+    +[...order.filter(conGana),...order.filter(k=>!conGana(k))].map(k=>fila(k,CN[k],picks.map(r=>r.s[k]),false,pt&&w[k]>=2.5)).join('');
   const matchPill=r=>`<span class="pill" style="--p:${r.pct>=80?'#1FA34A':r.pct>=65?'#D97706':'#8A94A6'}">${r.pct}% compatible</span>`;
   const GR=[['Diseño y pantalla',['Pantalla','Peso','Grosor']],['Rendimiento',['Procesador','AnTuTu (total)','Geekbench 6 (1 núcleo / varios)','Memoria']],['Cámara',['Cámaras traseras','Cámara frontal']],['Batería',['Batería','Carga rápida']],['Software y resistencia',['Sistema','Resistencia','Actualizaciones']]];
   const vacio=v=>!v||/^\s*sin dato\s*$/i.test(v);
@@ -4943,7 +4987,6 @@ function nosrc(t){
   const cabeza=`<div class="cmphead vshead" ${cols}>${picks.map((r,i)=>`<div class="vshd"><span class="vshi">${thumbIn(r.p)}</span><span class="vshn">${mk(i)}<span>${esc(nomVS(r.p))}</span></span></div>`).join('')}</div>`;
   const pctCol=x=>x>=80?'#1FA34A':x>=65?'#D97706':'#8A94A6';
   const nota=r=>notaDe(r.s);
-  const sn=r=>esc(nomVS(r.p));
   // Ganador de cada fila de especificaciones (solo filas con un número comparable)
   const WIN={'Peso':[/(\d+(?:,\d+)?)\s*g\b/,'min'],'Grosor':[/(\d+(?:,\d+)?)\s*mm/,'min'],'Batería':[/(\d[\d.]*)\s*mAh/i,'max'],'Carga rápida':[/(\d+)\s*W\b/,'max'],'Actualizaciones':[/(20\d\d)/,'max'],'Geekbench 6 (1 núcleo / varios)':[/\/\s*(\d[\d.]*)/,'max']};
   const ganador=k=>{let vals;
@@ -4975,7 +5018,7 @@ function nosrc(t){
     ${lines.length?`<ul>${lines.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
     ${pt?'':'<p class="vsq">¿Y para ti? <button class="btn link" data-act="start">Responde 6 preguntas y te decimos ›</button></p>'}</div></div>
     <section class="vswhy n${n}">${why}</section>
-    <section class="cmpx"><div class="cmph">Puntajes por categoría</div>${rowsMain}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ✓ marca al mejor de cada fila. Toca una fila para ver el detalle.</p></section>
+    <section class="ptx n${n}">${rowsMain}<p class="sub ptz">Puntajes de 0 a 10 según reseñas y pruebas. En azul, el que gana. Con menos de 0,3 de diferencia los damos por parejos. Toca una fila para ver el detalle.</p></section>
     <section class="vsps"><h3 class="vst">Precios de hoy</h3>${precios}</section>
     <section class="vsspec"><h3 class="vst">Especificaciones</h3>${cabeza}${sxHtml(picks.map(r=>r.p))}</section>
 `;
