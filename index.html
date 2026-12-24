@@ -2515,9 +2515,9 @@ const PHONES=[
  {id:'h600',name:'Honor 600',year:2026,price:749990,store:'Honor Chile (lanzamiento)',url:'https://www.honor.com/cl/phones/honor-600/',date:'2026-12-16',size:6.57,ip:'IP68',upd:6,bat:9.0,rend:6.5,cam:7.6,pan:9.0,spec:'ficha',
    src:[{n:'GSMArena',u:'https://www.gsmarena.com/honor_600-review-2964p6.php'},{n:'TechRadar',u:'https://techradar.com/phones/android/honor-600-review'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/200-MPix-camera-7-000-mAh-battery-and-8-000-nits-is-it-worth-buying-Honor-600-review.1331696.0.html'}],
    notes:{bat:'GSMArena: batería larga y confiable; TechRadar la llama épica. 7.000 mAh con carga de 80 W.',rendt:'GSMArena lo encuentra algo justo de potencia para su precio (Snapdragon 7 Gen 4).',cam:'GSMArena: la principal de 200 MP saca fotos excelentes de día y de noche, pero no tiene teleobjetivo.',pan:'GSMArena: gran pantalla; Honor anuncia hasta 8.000 nits.',act:'Estimado: 6 años de actualizaciones, como el Honor 400; confírmalo en la tienda.'}},
- {id:'h600p',name:'Honor 600 Pro',year:2026,price:1149990,store:'Honor Chile (lanzamiento)',url:'https://www.honor.com/cl/phones/honor-600-pro/',date:'2026-12-16',size:6.57,ip:'IP68',upd:6,bat:9.2,rend:9.0,cam:8.4,pan:9.2,spec:'ficha',
+ {id:'h600p',name:'Honor 600 Pro',year:2026,price:1149990,store:'Honor Chile (lanzamiento)',url:'https://www.honor.com/cl/phones/honor-600-pro/',date:'2026-12-16',size:6.57,ip:'IP68',upd:6,bat:9.0,rend:8.8,cam:7.6,pan:9.0,spec:'ficha',
    src:[{n:'Tech Advisor',u:'https://www.techadvisor.com/article/3178818/honor-600-pro-review.html'},{n:'Digital Camera World',u:'https://www.digitalcameraworld.com/au/tech/android-phones/honor-600-pro-review'},{n:'Expert Reviews',u:'https://www.expertreviews.co.uk/technology/phones/honor-600-pro-review'}],
-   notes:{bat:'Tech Advisor: muy buena autonomía incluso con la batería europea de 6.400 mAh; en Chile trae 7.000 mAh. Carga de 80 W y 50 W inalámbrica.',rendt:'Snapdragon 8 Elite: Digital Camera World destaca su rendimiento de primer nivel.',cam:'Principal de 200 MP con teleobjetivo de 50 MP. Tech Advisor y Digital Camera World: cámaras muy buenas; Expert Reviews las ve de gama media para su precio.',pan:'6,57" AMOLED 120 Hz muy brillante, según Digital Camera World.',act:'Estimado: 6 años de actualizaciones, como el Honor 400; confírmalo en la tienda.'}},
+   notes:{bat:'GSMArena midió 17 h 55 min de uso activo en la versión europea, de 6.400 mAh; en Chile trae 7.000 mAh, así que debería durar algo más (estimado). Carga de 80 W y 50 W inalámbrica.',rendt:'Snapdragon 8 Elite, el tope de la generación pasada: muy rápido, pero bajo los tope de línea de 2026, según GSMArena.',cam:'Buena principal y teleobjetivo de 3,5x. TechRadar les da 3,5 de 5 a sus cámaras; Tech Advisor y Digital Camera World las ven muy buenas, y Expert Reviews, de gama media para su precio.',pan:'6,57" AMOLED de 120 Hz, de las más brillantes que midió GSMArena; no baja los Hz tan bien como las mejores.',act:'Estimado: 6 años de actualizaciones, como el Honor 400; confírmalo en la tienda.'}},
  {id:'hm7p',name:'Honor Magic7 Pro',year:2025,price:899990,store:'SoloTodo (precio «desde»)',url:'https://www.solotodo.cl/celulares',date:'2026-12-16',size:6.8,ip:'IP68',upd:7,bat:8.4,rend:9.1,cam:8.6,pan:9.3,spec:'ficha',
    src:[{n:'TechRadar',u:'https://www.techradar.com/phones/honor-phones/honor-magic-7-pro-review'},{n:'Tom’s Guide',u:'https://www.tomsguide.com/phones/android-phones/honor-magic7-pro-review-on-the-edge-of-excellence'},{n:'PhoneArena',u:'https://phonearena.com/reviews/honor-magic-7-pro-review_id6754'}],
    notes:{bat:'TechRadar lo llama el rey de la autonomía en Android. 5.850 mAh fuera de Europa, carga de 100 W y 80 W inalámbrica.',rendt:'Snapdragon 8 Elite, de gama alta.',cam:'PhoneArena: teleobjetivo de 200 MP muy bueno. TechRadar: al procesado de color le faltan ajustes.',pan:'Tom’s Guide: pantalla espectacular de 6,8" a 120 Hz.',act:'Honor prometió 7 años de actualizaciones para este modelo. Ya tiene sucesor (Magic8 Pro).'}},
@@ -3675,7 +3675,7 @@ const DXO={hpu80:[175,6],ms27:[173,6],i18p:[172,6],i18pm:[172,6,'iPhone 18 Pro']
 const DXC=[[45,2.6],[68,3.8],[89,4.7],[113,5.9],[123,6.5],[138,7.4],[146,7.9],[151,8.2],[157,8.6],[161,8.9],[168,9.3],[175,9.7]];
 const notaDxo=x=>{for(let i=1;i<DXC.length;i++)if(x<=DXC[i][0]||i===DXC.length-1){const [a,b]=DXC[i-1],[c,d]=DXC[i];return +Math.max(2,Math.min(10,b+(x-a)*(d-b)/(c-a))).toFixed(1)}};
 /* Sin prueba de DXOMARK: ajustadas a la misma escala según reseñas, estabilizador, tamaño del sensor y zoom. */
-const CAM_EST={x18pm:9.3,x18p:9.1,x500:9.3,hp80p:9.1,x17tp:8.4,x17t:8,x17:7.9,s25:7.6,zf8u:8.2,idu:8.2,h600p:8,a57:6.2,a37:6.1,a36:5.6,a26:5.2,a27:5.2,a17:4.9,a17l:4.9,
+const CAM_EST={x18pm:9.3,x18p:9.1,x500:9.3,hp80p:9.1,x17tp:8.4,x17t:8,x17:7.9,s25:7.6,zf8u:8.2,idu:8.2,h600p:7.6,a57:6.2,a37:6.1,a36:5.6,a26:5.2,a27:5.2,a17:4.9,a17l:4.9,
   nf2:4.2,hx7c:4.2,hx8b:4.3,h600el:4.2,h600e:4.3,vv70fe:5.6};
 function chipsOf(p){
   const f=FICHAS[p.id]||{}, g=GSM[p.id]||{}, o=[];
@@ -3979,7 +3979,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.6';
+const VERSION='13.7';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
