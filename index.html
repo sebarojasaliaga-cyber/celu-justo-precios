@@ -3677,6 +3677,8 @@ function sxHtml(ps){
         if(ok.length===n&&(best||['ip','res','ufs','vid','wifi','bt','at','gb','b'].includes(t))){
           const top=best==='min'?Math.min(...ok):Math.max(...ok);
           if(nums.filter(x=>x===top).length===1&&!(t==='b'&&top===0))win=nums.indexOf(top);
+          /* 13.11 · Menos de 45 minutos de batería es un empate: otras pruebas pueden dar al revés */
+          if(t==='hm'&&top-[...nums].sort((x,y)=>y-x)[1]<.75)win=-1;
         }
       }
       return `<div class="sxr"><div class="sxl">${lab}</div><div class="sxv" ${cols}>${vals.map((v,j)=>`<div${j===win?' class="w"':''}>${sxFmt(t,v,u)}</div>`).join('')}</div></div>`;
@@ -4023,7 +4025,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.10';
+const VERSION='13.11';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4429,7 +4431,7 @@ function swFluido(p){
  n0('x17u',null,'La versión que se vende en Chile trae 6.000 mAh (en China, 6.800).');n0('x18pm',null,'La versión que se vende en Chile trae 7.050 mAh (en China, 8.500).');
  n0('fx10',null,'La versión global trae 8.000 mAh; la europea, 7.150.');n0('x500',null,'Trae 7.800 mAh; en algunos mercados, 6.750.');
  n0('rn17p',null,'8.340 mAh en la versión que se vende en Chile.');n0('rn17pm',null,'9.210 mAh en la versión que se vende en Chile.');
- n0('i17e',null,'Buena para su tamaño: 4.005 mAh. PhoneArena la midió unos 40 minutos mejor que la del 16e.');n0('i17',null,'Rinde mucho para sus 3.692 mAh. PhoneArena, en cambio, la ve bajo el promedio de su precio.');
+ n0('i17e',null,'Buena para su tamaño: 4.005 mAh. PhoneArena la midió unos 40 minutos mejor que la del 16e.');n0('i17',null,'Queda muy cerca del iPhone 16: en GSMArena y PhoneArena dura un poco menos; en Notebookcheck y Tom’s Guide, un poco más.');
  n0('i17p',null,'PhoneArena la ve algo bajo el promedio de su precio. 3.998 mAh.');
  /* La versión chilena trae 5.200 mAh; las reseñas que la elogian probaron la de 7.000. */
  n0('ef70',7.3,'Estimado: en Chile trae 5.200 mAh. Las reseñas que la destacan probaron la versión de 7.000 mAh.');
