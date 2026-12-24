@@ -825,6 +825,15 @@ def ml_por_catalogo(m, hoy):
             continue
         try:
             items = ml_get(f"/products/{prod['id']}/items")
+            ML_ESTADO["negados"] = 0
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403):  # Mercado Libre no deja ver los precios: a la tercera seguida se deja de insistir
+                ML_ESTADO["negados"] = ML_ESTADO.get("negados", 0) + 1
+                if ML_ESTADO["negados"] >= 3:
+                    print("  Mercado Libre: no entrega precios con este permiso, se omite por esta pasada")
+                    ML_ESTADO["token"] = None
+                    return mejor
+            continue
         except Exception:
             continue
         for it in items.get("results", []):
