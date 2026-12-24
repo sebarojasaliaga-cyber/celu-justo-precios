@@ -1,49 +1,18 @@
 name: Actualizar precios
-
 on:
-  schedule:
-    # Horas en UTC. En verano (UTC-3): cada hora de 7:23 a 0:23, y una vez a las 4:23. En invierno todo corre 1 hora antes.
-    - cron: "23 10-23 * * *"
-    - cron: "23 0-3 * * *"
-    - cron: "23 7 * * *"
-  workflow_dispatch:        # tambien se puede lanzar a mano
-
+  workflow_dispatch:
 permissions:
-  contents: write
-
-env:
-  TZ: America/Santiago   # fechas en hora de Chile
-
-concurrency:   # nunca dos revisiones a la vez
-  group: precios
-  cancel-in-progress: false
-
+  contents: read
 jobs:
-  precios:
+  prueba:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Instalar Pillow (para revisar las fotos)
-        run: pip install pillow numpy scipy
-      - name: Consultar precios
+        with: {python-version: "3.12"}
+      - run: "[ -f requirements.txt ] && pip install -r requirements.txt || true"
+      - name: Prueba
         env:
-          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
-        run: python actualizar_precios.py
-      - name: Guardar cambios
-        run: |
-          git config user.name "precios-bot"
-          git config user.email "precios-bot@users.noreply.github.com"
-          git add prices.json
-          if [ -f historial.json ]; then git add historial.json; fi
-          if [ -f historial_tiendas.json ]; then git add historial_tiendas.json; fi
-          if [ -d img ]; then git add img; fi
-          git diff --cached --quiet || git commit -m "Precios del $(date +%F)"
-          for i in 1 2 3; do
-            git pull --rebase -X theirs origin main && git push && break
-            sleep 10
-          done
+        run: python diag_ml.py
