@@ -2104,6 +2104,42 @@ html.web .dkp{max-width:none;padding-inline:12px}
 .dkall{min-height:34px;border:0;background:none;color:var(--act);font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:0 6px}
 /* 13.3 · Tamaños de letra: 12, 14, 16, 18, 20, 24, 30, 40 y la portada. Grosores: 400, 500, 600 y 700 (el logo va en 800). */
 .vspi b{text-wrap:balance}
+/* 13.8 · Marcador del versus */
+.vm{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.vmg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;padding:16px 10px}
+.n3 .vmg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vmc{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;text-align:center}
+.vmp{height:118px;width:100%;display:grid;place-items:center}
+.vmp img,.vmp svg{max-width:100%;max-height:118px;width:auto;height:auto;object-fit:contain}
+.vmp>*{max-height:118px}
+.vmt{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;max-width:100%;flex:1}
+.vmn{font-size:16px;font-weight:600;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
+.vmo{display:inline-flex;align-items:baseline;gap:2px;margin-top:auto}
+.vmo b{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--muted);font-variant-numeric:tabular-nums}
+.vmo small{font-size:14px;color:var(--muted)}
+.vmc.gana .vmo b{color:var(--act)}.vmc.par .vmo b{color:var(--fg)}
+.vmr{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.vmr small{font-size:12px;font-weight:500;color:var(--muted)}
+.vmb{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--act) 12%,transparent);color:var(--act);font-size:12px;font-weight:600;white-space:nowrap}
+.vmb i{font-style:normal}
+.vmx{align-self:center;padding:0 4px;font-size:14px;font-weight:600;color:var(--muted)}
+.vmw{padding:16px;border-top:1px solid var(--line)}
+.vmw h2{margin:0 0 10px;font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.vmw ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.vmw li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:14px;font-weight:500;line-height:1.3}
+.vmw li svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vmw p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.vmw .vmf{margin-top:12px}.vmw .vmf+.vmf{margin-top:4px}.vmw .vmf b{font-weight:600;color:var(--fg)}
+.vmw .vsq{margin-top:12px}
+.vmds{display:grid;gap:14px}.vmd>b{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:14px;font-weight:600}.vmd .mk{width:10px;height:10px;flex:none}
+:root[data-theme="dark"] .vmc.gana .vmo b,:root[data-theme="dark"] .vmb{color:#5AA9FF}
+/* En el celular la etiqueta va sobre la foto, así los nombres quedan a la misma altura */
+@media (max-width:1023px){.vmc{position:relative}.vmb{position:absolute;top:104px;left:50%;transform:translateX(-50%);background:var(--act)!important;color:#fff!important}.n3 .vmb{top:78px}.n3 .vmb i{display:none}.vmc{gap:14px}.vmds li:nth-child(n+3),.vmw>ul>li:nth-child(n+5){display:none}.vmw li{padding:6px 11px}}
+@media (max-width:420px){.n3 .vmr{min-height:36px;display:flex;flex-direction:column;justify-content:flex-end}.n3 .vmn{font-size:14px}.n3 .vmo b{font-size:24px}.n3 .vmp,.n3 .vmp img{height:92px;max-height:92px}}
+@media (min-width:1024px){html.web .vm{border-radius:28px;margin:16px 0}html.web .vmg{padding:24px 28px}html.web .vmp{height:176px}html.web .vmp img,html.web .vmp>*{max-height:176px}
+html.web .vm.n2 .vmc{flex-direction:row;gap:24px;text-align:left}html.web .vm.n2 .vmc .vmp{width:auto;min-width:130px}html.web .vm.n2 .vmt{align-items:flex-start;justify-content:center;gap:6px}html.web .vm.n2 .vmo{margin-top:0}
+html.web .vm.n2 .vmc:last-child{flex-direction:row-reverse;text-align:right}html.web .vm.n2 .vmc:last-child .vmt{align-items:flex-end}
+html.web .vmn{font-size:20px}html.web .vmo b{font-size:40px}html.web .vmr{font-size:18px}html.web .vmx{font-size:16px;padding:0 20px}html.web .vmw{padding:20px 28px 22px}html.web .vmw h2{font-size:20px}html.web .n2 .vmds{grid-template-columns:1fr 1fr;gap:28px}html.web .n3 .vmds{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
 /* 13.5 · Puntajes por categoría en una sola tabla */
 .ptx{--g:minmax(0,1.35fr) repeat(2,minmax(0,1fr)) 18px;margin:14px 0 4px;padding:0 16px 10px;background:var(--surface);border:1px solid var(--line);border-radius:24px}
 .ptx.n3{--g:minmax(0,1.2fr) repeat(3,minmax(0,1fr)) 18px}
@@ -3982,7 +4018,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.7';
+const VERSION='13.8';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5010,13 +5046,24 @@ function nosrc(t){
     const dir=WIN[k]?WIN[k][1]:'max', top=dir==='min'?Math.min(...vals):Math.max(...vals);
     return vals.filter(v=>v===top).length===1?vals.indexOf(top):-1};
   const specs=cabeza+GR.map(([g,ks])=>{const rs=ks.filter(k=>sm.some(m=>!vacio(m[k]))).map(k=>{const gw=ganador(k);return `<div class="cmprow"><div class="cmpl">${k.replace(/ \(.*\)/,'')}</div><div class="cmpv" ${cols}>${sm.map((m,i)=>`<div class="${vacio(m[k])?'nd':''}${i===gw?' w':''}">${vacio(m[k])?'—':limpio(m[k])}${i===gw?'<span class="wck" aria-label="gana">✓</span>':''}</div>`).join('')}</div></div>`}).join('');return rs?`<div class="cmpg">${g}</div><div class="cmpbox">${rs}</div>`:''}).join('');
-  const hero=`<section class="vsh n${n}">${picks.map((r,i)=>`${i?'<span class="vsx" aria-hidden="true">VS</span>':''}<div class="vsc${r===best?' rec':''}">
-      ${r===best?`<span class="vsbest">★ ${pt?'Mejor para ti':'Mejor en general'}</span>`:''}
-      <div class="vsph">${thumb(r.p)}</div>
-      <b class="vsn">${mk(i)}<span>${sn(r)}</span></b>
-      <div class="vsnums"><span class="vsnota" title="Nota general de las 6 categorías"><b>${n1c(nota(r))}</b><small>/10</small></span>${pt?`<span class="vspct" style="--c:${pctCol(r.pct)}">${r.pct}% para ti</span>`:''}</div>
-      <span class="vspr">${r.p.desde?'<small>desde</small> ':''}${fmt(r.p.price)}</span>
-    </div>`).join('')}</section>`;
+  /* 13.8 · Marcador: los dos (o tres) de igual a igual, el ganador en azul y sus razones a la vista */
+  const val=r=>pt?r.pct:Math.round(nota(r)*10)/10;
+  const cerca=picks.filter(r=>val(best)-val(r)<(pt?3:.2)), empate=cerca.length>1;
+  const vent=r=>ventajas(r,picks.filter(x=>x!==r));
+  /* El precio siempre entra si es una ventaja */
+  const top=(r,k)=>{const v=vent(r),p=v.find(x=>/más barato/.test(x[0]));let o=v.slice(0,k);if(p&&!o.includes(p))o=[...o.slice(0,k-1),p];return o.map(x=>x[0])};
+  const ICV=[[/barato/,'price'],[/bater|dura/i,'bat'],[/carga/i,'bat'],[/potente/,'rend'],[/pantalla/i,'pan'],[/foto|zoom|tele/i,'cam'],[/agua/,'res'],[/actualiz|software/i,'act']];
+  const chipV=t=>{const k=(ICV.find(x=>x[0].test(t))||[])[1];return `<li>${k?icn(k):'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'}${t}</li>`};
+  const minus=t=>/^\$/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);
+  const razones=empate
+    ?`<h2>${cerca.length===n?'Están muy parejos':`Muy parejos: ${cerca.map(sn).join(' y ')}`}</h2><div class="vmds">${picks.map(r=>{const v=top(r,3);return `<div class="vmd"><b>${mk(picks.indexOf(r))}${sn(r)}</b>${v.length?`<ul>${v.map(chipV).join('')}</ul>`:'<p>Sin ventajas claras</p>'}</div>`}).join('')}</div>`
+    :`<h2>${pt?`Por qué el ${sn(best)} es mejor para ti`:`Por qué gana el ${sn(best)}`}</h2>${(v=>v.length?`<ul>${v.map(chipV).join('')}</ul>`:`<p>${lines[0]||'Tiene la nota más alta en el conjunto.'}</p>`)(top(best,5))}${picks.filter(r=>r!==best).map(r=>{const v=top(r,3);return v.length?`<p class="vmf"><b>A favor del ${sn(r)}:</b> ${v.map(minus).join(', ')}.</p>`:''}).join('')}`;
+  const hero=`<section class="vm n${n}"><div class="vmg">${picks.map((r,i)=>`${i&&n===2?'<span class="vmx" aria-hidden="true">VS</span>':''}<div class="vmc${r===best&&!empate?' gana':empate&&cerca.includes(r)?' par':''}">
+      <div class="vmp">${thumbIn(r.p)}</div>
+      <div class="vmt">${r===best&&!empate?`<span class="vmb">Mejor<i>${pt?' para ti':' en general'}</i></span>`:''}<b class="vmn">${sn(r)}</b>
+      <span class="vmo" title="Nota general de las 6 categorías"><b>${n1c(nota(r))}</b><small>/10</small></span>${pt?`<span class="vspct" style="--c:${pctCol(r.pct)}">${r.pct}% para ti</span>`:''}
+      <span class="vmr">${r.p.desde?'<small>desde</small> ':''}${fmt(r.p.price)}</span></div>
+    </div>`).join('')}</div><div class="vmw">${razones}${pt?'':'<p class="vsq">¿Y para ti? <button class="btn link" data-act="start">Responde 6 preguntas y te decimos ›</button></p>'}</div></section>`;
   const ids=picks.map(r=>r.p.id), vsUrl=WEB_URL.replace(/#.*$/,'')+'#vs/'+ids.join('-');
   const vsTxt=picks.map(r=>nomVS(r.p)).join(' vs ')+': mira la comparación en Celu Justo ';
   const compartir=`<div class="vsshare"><button class="btn primary vsnew" data-act="vsnew">Nueva comparación</button><a class="btn share" href="https://wa.me/?text=${encodeURIComponent(vsTxt+vsUrl)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Compartir</a><button class="btn ghost vscopy" data-act="vscopy" data-v="${vsUrl}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copiar link</span></button></div>`;
@@ -5026,9 +5073,6 @@ function nosrc(t){
   return `${topbar('<button class="btn link" data-act="backresults">‹ Volver</button>')}
     ${hero}
     ${compartir}
-    <div class="verdict"><div class="vtx"><h2>${pt?'Para ti, el '+sn(best):'En general, conviene más el '+sn(best)}</h2>
-    ${lines.length?`<ul>${lines.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
-    ${pt?'':'<p class="vsq">¿Y para ti? <button class="btn link" data-act="start">Responde 6 preguntas y te decimos ›</button></p>'}</div></div>
     <section class="vswhy n${n}">${why}</section>
     <section class="ptx n${n}">${rowsMain}<p class="sub ptz">Puntajes de 0 a 10 según reseñas y pruebas. En azul, el que gana. Con menos de 0,3 de diferencia los damos por parejos. Toca una fila para ver el detalle.</p></section>
     <section class="vsps"><h3 class="vst">Precios de hoy</h3>${precios}</section>
