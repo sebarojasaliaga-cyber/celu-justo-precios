@@ -2067,6 +2067,27 @@ html body .home .ocard .oth{box-shadow:0 0 0 1px var(--line)}
 /* Buscador: comparar dos */
 .skvs .skvsi{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--act);color:#fff;font-weight:800;font-size:14px}
 .skvs .skgo{margin-left:auto;font-size:24px;color:var(--muted)}
+.skfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 6px 10px}
+.skf{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;padding:10px 6px;border-radius:16px;border:1px solid var(--line);text-align:center}
+.skf b{font-size:13px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.skf small{font-size:12px;color:var(--muted);line-height:1.25}
+.skf.prev,.skf.vac{border-style:dashed}.skf.prev .skph{opacity:.55}
+.skmas{font-size:26px;line-height:1;color:var(--muted)}
+.skq{position:absolute;top:0;right:0;width:36px;height:36px;min-height:0;border:0;background:none;color:var(--muted);font:600 20px/1 inherit;cursor:pointer}
+.sknota{margin:6px 10px;font-size:14px;color:var(--muted)}
+.skvar{display:block;width:calc(100% - 12px);margin:6px;padding:12px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--act);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.skconf{font-style:normal;font-size:12px;font-weight:700;color:#B45309}
+:root[data-theme="dark"] .skconf{color:#FBBF24}
+.dkp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:540px;margin:0 auto 8px}
+html.web .dkp{max-width:none;padding-inline:12px}
+.dkc{display:inline-flex;align-items:center;max-width:100%;min-width:0;border-radius:999px;background:color-mix(in srgb,var(--act) 10%,transparent);padding-left:12px}
+.dkc b{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dkc button{flex:none;width:34px;height:34px;min-height:0;border:0;background:none;color:var(--fg);font:600 19px/1 inherit;cursor:pointer;padding:0}
+.dkall{min-height:34px;border:0;background:none;color:var(--act);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0 6px}
+html body .vsshare .vsnew{flex:1 1 100%;grid-column:1/-1}
+@media (min-width:1024px){html.web body .vsshare .vsnew{flex:0 1 auto;grid-column:auto}}
+.sconf{margin:6px 0 0;font-size:13.5px}
+.crow .chip.warn{align-self:flex-start;margin-top:4px}
 /* Mejor precio registrado */
 .phb{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line)}
 .phb>span:last-child{display:flex;flex-direction:column;min-width:0}
@@ -2708,8 +2729,8 @@ const FICHAS={
   mas:['Batería enorme: 21 h 55 min en PCMark','Pantalla muy brillante al sol','Resiste agua y polvo (IP68)'],
   menos:['Sin teleobjetivo','Cámara de noche más débil','Rendimiento medio para su precio']},
  x8p:{pan:'6,59", 3.475 nits medidos',bat:'6.500 mAh',
-  mas:['Pantalla muy brillante','Mueve bien juegos exigentes','Cámara principal de 50 MP muy buena de día'],
-  menos:['Parpadeo (PWM) bajo: puede cansar la vista','Baja el rendimiento en carga larga','Ultra gran angular de solo 8 MP']},
+  mas:['Pantalla muy brillante','Mueve bien juegos exigentes','Fotos muy buenas de día'],
+  menos:['Parpadeo (PWM) bajo: puede cansar la vista','Baja el rendimiento en carga larga','Gran angular floja']},
  a57:{pan:'6,7", brillo mínimo 1,7 nits',chip:'Exynos 1680',bat:'5.000 mAh',
   mas:['Pantalla grande y brillante','Actualizaciones hasta 2032'],
   menos:['Batería bajo el promedio de su clase','Rinde menos que sus rivales','Video nocturno flojo']},
@@ -2732,7 +2753,7 @@ const FICHAS={
   mas:['Pantalla grande plegable, ~3.000 nits','CPU casi igual al Ultra'],
   menos:['Zoom débil','Batería justa (6 h 25 min)','IP48: no resiste polvo fino']},
  fx10:{pan:'6,78" LTPO 144 Hz, 3.600 nits',chip:'Dimensity 9600 Pro',bat:'7.150 mAh (versión europea)',carga:'80 W',
-  mas:['Tres cámaras de 200 MP, excelentes de 3x a 8x','Batería enorme','Fluido y frío incluso jugando'],
+  mas:['Zoom excelente, de 3x a 8x','Batería enorme','Fluido y frío incluso jugando'],
   menos:['Sin imanes Qi2','Pesado','Destellos al apuntar al sol']},
  x500:{pan:'6,85" 144 Hz, 4.329 nits',bat:'8.000 mAh',carga:'1 h para llenar',
   mas:['Mejor zoom y cámara principal medidos por PhoneArena','Pantalla de 4.329 nits','Rendimiento muy alto'],
@@ -2746,7 +2767,7 @@ FICHAS.ef60={pan:'6,7" OLED 120 Hz',chip:'Dimensity 7300',gb:'1.054 / 3.030',bat
   mas:['Batería: la mejor de su clase según PhoneArena','Carga rápida de 68 W','Resiste agua y polvo (IP68 e IP69)'],
   menos:['Rendimiento bajo frente a sus rivales','Sin carga inalámbrica','Solo 3 actualizaciones de Android']};
 FICHAS.rn14p={pan:'6,7" OLED 120 Hz, ~1.150 nits',peso:'190 g',chip:'Dimensity 7300 Ultra',gb:'1.021 / 2.870',bat:'5.110 mAh',carga:'45 W (57 min)',
-  mas:['Muy buena batería','Principal de 200 MP con buen detalle','Viene con 256 GB'],
+  mas:['Muy buena batería','Fotos con buen detalle de día','Viene con 256 GB'],
   menos:['Ultra gran angular débil','Solo 2 actualizaciones de Android','HyperOS puede cortar notificaciones de algunas apps']};
 FICHAS.x7p={pan:'6,67" AMOLED 120 Hz',peso:'198 g',chip:'Dimensity 8400 Ultra',gb:'1.895 / sin dato',bat:'6.000 mAh',carga:'90 W (menos de 40 min)',
   mas:['Rendimiento de gama alta','Buena batería y carga rápida','4 años de actualizaciones de Android'],
@@ -2761,10 +2782,10 @@ FICHAS.a26.fuentes=[{n:'Notebookcheck',u:R.a26_nb}];
    Batería: horas de la prueba de GSMArena (25 h=4,5 · 40 h=7 · 55 h=8,8 · 70 h=9,8). Rendimiento: Geekbench 6 (2.000=3,8 · 6.300=7 · 10.000=9,3).
    Pantalla: OLED + LTPO + 120 Hz + brillo. Cámara: sensor, OIS, teleobjetivo y ultra gran angular. */
 FICHAS.i17pm={pan:'6,9" LTPO OLED 120 Hz, hasta 3.000 nits',peso:'233 g',chip:'Apple A19 Pro',gb:'sin dato / 10.118',bat:'4.823 mAh',carga:'25 W',
-  mas:['Batería de las mejores: 53 h en la prueba de GSMArena','Tres cámaras de 48 MP con zoom 4x','Pantalla de hasta 3.000 nits y 120 Hz'],
+  mas:['Batería de las mejores: 53 h en la prueba de GSMArena','Zoom 4x y video de primer nivel','Pantalla de hasta 3.000 nits y 120 Hz'],
   menos:['Pesado (233 g)','Carga de 25 W, lenta frente a los Android','Es de los más caros']};
 FICHAS.i17p={pan:'6,3" LTPO OLED 120 Hz, hasta 3.000 nits',peso:'206 g',chip:'Apple A19 Pro',gb:'sin dato / 9.923',bat:'3.998 mAh',carga:'25 W',
-  mas:['Tres cámaras de 48 MP con zoom 4x','Rendimiento muy alto (A19 Pro)','Más compacto que el Pro Max'],
+  mas:['Zoom 4x y video de primer nivel','Rendimiento muy alto (A19 Pro)','Más compacto que el Pro Max'],
   menos:['Batería menor que la del Pro Max','Carga de 25 W','Precio alto']};
 FICHAS.i17={pan:'6,3" LTPO OLED 120 Hz, hasta 3.000 nits',peso:'177 g',chip:'Apple A19',gb:'sin dato / 9.360',bat:'3.692 mAh',carga:'25 W',
   mas:['Pantalla de 120 Hz y 3.000 nits','Rendimiento alto','Liviano (177 g)'],
@@ -2782,7 +2803,7 @@ FICHAS.i17e={pan:'6,1" OLED 60 Hz',peso:'169 g',chip:'Apple A19',gb:'— / 9.296
   mas:['Chip A19: rinde como el iPhone 17','256 GB desde el modelo base','Ahora con MagSafe y resiste agua (IP68)'],
   menos:['Una sola cámara, sin gran angular','Pantalla de 60 Hz con notch','Batería correcta, no destacada']};
 FICHAS.i15={pan:'6,1" OLED 60 Hz, 1.643 nits medidos',peso:'171 g',chip:'Apple A16 Bionic',gb:'sin dato / 6.526',bat:'3.349 mAh',carga:'15 W',
-  mas:['Pantalla brillante (1.643 nits medidos)','Cámara principal de 48 MP','Precio más bajo que la serie 16'],
+  mas:['Pantalla brillante (1.643 nits medidos)','Buenas fotos y buen video','Precio más bajo que la serie 16'],
   menos:['Pantalla de 60 Hz','Batería justa','Chip A16, ya de dos generaciones atrás']};
 FICHAS.s26p={pan:'6,7" LTPO AMOLED 120 Hz, 1.498 nits medidos',peso:'190 g',chip:'Snapdragon 8 Elite Gen 5 (o Exynos 2600)',gb:'sin dato / 10.982',bat:'4.900 mAh',carga:'45 W',
   mas:['Pantalla excelente','Rendimiento de gama alta','7 años de actualizaciones'],
@@ -2798,7 +2819,7 @@ FICHAS.s24fe={pan:'6,7" AMOLED 120 Hz, 1.372 nits medidos',peso:'213 g',chip:'Ex
   menos:['Pesado (213 g)','Rendimiento medio frente a un S25','Carga de 25 W']};
 FICHAS.a36={pan:'6,7" Super AMOLED 120 Hz, 1.233 nits medidos',peso:'195 g',chip:'Snapdragon 6 Gen 3',gb:'sin dato / 2.917',bat:'5.000 mAh',carga:'45 W',
   mas:['6 años de actualizaciones','Pantalla AMOLED de 120 Hz y buen brillo','Buena batería y carga de 45 W'],
-  menos:['Rendimiento básico para su precio','Sin teleobjetivo','Macro de 5 MP poco útil']};
+  menos:['Rendimiento básico para su precio','Sin teleobjetivo','Macro poco útil']};
 FICHAS.a17={pan:'6,7" Super AMOLED 90 Hz, 738 nits medidos',peso:'192 g',chip:'Exynos 1330',gb:'sin dato / 2.048',bat:'5.000 mAh',carga:'25 W',
   mas:['6 años de actualizaciones a precio muy bajo','Pantalla AMOLED','Batería de 5.000 mAh que rinde 43 h'],
   menos:['Rendimiento básico','Pantalla de 90 Hz y poco brillo','Resistencia solo IP54']};
@@ -2857,13 +2878,13 @@ FICHAS.x15t={pan:'6,83" AMOLED 120 Hz, 1.525 nits medidos (pico 3.200)',peso:'19
   mas:['Excelente precio para lo que ofrece','Batería de 57 h y pantalla de 1.525 nits','Delgado (7,5 mm) y resistente (IP68)'],
   menos:['Tele de solo 2x y sin OIS','Sin carga inalámbrica','Solo 4 actualizaciones de Android']};
 FICHAS.rn15pp={pan:'6,83" AMOLED 120 Hz, pico de 3.200 nits (cifra del fabricante)',peso:'207 g',chip:'Snapdragon 7s Gen 4',gb:'sin dato',bat:'6.500 mAh',carga:'100 W',
-  mas:['Batería de 6.500 mAh y carga de 100 W','Cámara principal de 200 MP con OIS','Resiste agua y polvo (IP68 e IP69K)'],
+  mas:['Batería de 6.500 mAh y carga de 100 W','Fotos más estables gracias al estabilizador óptico','Resiste agua y polvo (IP68 e IP69K)'],
   menos:['Sin teleobjetivo','Rendimiento medio']};
 FICHAS.rn15p={pan:'6,83" AMOLED 120 Hz, pico de 3.200 nits (cifra del fabricante)',peso:'210 g',chip:'MediaTek Dimensity 7400 Ultra',gb:'sin dato',bat:'6.580 mAh',carga:'45 W',
-  mas:['Batería de 6.580 mAh','Cámara principal de 200 MP con OIS','Resiste agua y polvo (IP68 e IP69K)'],
+  mas:['Batería de 6.580 mAh','Fotos más estables gracias al estabilizador óptico','Resiste agua y polvo (IP68 e IP69K)'],
   menos:['Carga de 45 W, más lenta que la del Pro+','Sin teleobjetivo','Rendimiento medio']};
 FICHAS.rn15={pan:'6,77" AMOLED 120 Hz, 800 nits típicos y pico de 3.200 (cifra del fabricante)',peso:'178 g',chip:'Snapdragon 6 Gen 3',gb:'sin dato',bat:'5.520 mAh',carga:'45 W',
-  mas:['Liviano (178 g) con pantalla AMOLED','Cámara de 108 MP con OIS','Ranura microSD'],
+  mas:['Liviano (178 g) con pantalla AMOLED','Fotos más estables gracias al estabilizador óptico','Ranura microSD'],
   menos:['Resistencia IP66: no aguanta inmersión','Rendimiento básico']};
 FICHAS.r15={pan:'6,9" IPS LCD 144 Hz, pico de 850 nits',peso:'217 g',chip:'Snapdragon 6s Gen 3',gb:'sin dato / 2.179',bat:'7.000 mAh',carga:'33 W',
   mas:['Batería enorme: 67 h en la prueba','Pantalla grande de 144 Hz','Precio muy bajo'],
@@ -2884,7 +2905,7 @@ FICHAS.nair={pan:'6,78" AMOLED 120 Hz, hasta 4.500 nits (cifra del fabricante)',
   mas:['Pantalla AMOLED de 120 Hz a precio mínimo','Delgado (6,7 mm) y liviano (172 g)','Resiste agua y polvo (IP68 e IP69K)'],
   menos:['Rendimiento básico','Cámara sin OIS','Sin dato de años de actualizaciones']};
 FICHAS.nf2={pan:'6,7" IPS LCD 120 Hz, hasta 1.000 nits (cifra del fabricante)',peso:'sin dato',chip:'Unisoc T760',gb:'sin dato',bat:'5.000 mAh',carga:'22,5 W',
-  mas:['8 GB de RAM a precio bajo','Cámara de 108 MP','Pantalla de 120 Hz'],
+  mas:['8 GB de RAM a precio bajo','Pantalla grande','Pantalla de 120 Hz'],
   menos:['Pantalla LCD','Sin certificación de resistencia al agua','Rendimiento básico']};
 FICHAS.nn5={pan:'6,8" IPS LCD 120 Hz, hasta 1.000 nits (cifra del fabricante)',peso:'sin dato',chip:'Unisoc T9300',gb:'sin dato',bat:'6.050 mAh',carga:'45 W',
   mas:['Batería de 6.050 mAh y carga de 45 W','8 GB de RAM','Android 16 de fábrica'],
@@ -2911,7 +2932,7 @@ FICHAS.zfl7fe={pan:'6,7" LTPO AMOLED 120 Hz plegable, 1.444 nits medidos (pico 2
   mas:['Plegable más barato de Samsung','Pantalla de 1.444 nits','7 años de actualizaciones'],
   menos:['Batería de 4.000 mAh y solo 10 h de uso activo','Se calienta y baja el rendimiento con carga prolongada','Pantalla externa pequeña de 3,4" y 60 Hz']};
 FICHAS.zf7={pan:'8,0" LTPO AMOLED 120 Hz plegable, 1.408 nits medidos (pico 2.600); pantalla externa de 6,5"',peso:'215 g',chip:'Snapdragon 8 Elite',gb:'sin dato / 9.152',bat:'4.400 mAh',carga:'25 W',
-  mas:['Pantalla de 8" y solo 4,2 mm abierto','Cámara principal de 200 MP','Snapdragon 8 Elite y 12 GB de RAM'],
+  mas:['Pantalla de 8" y solo 4,2 mm abierto','Buen desempeño de sus tres cámaras','Snapdragon 8 Elite y 12 GB de RAM'],
   menos:['Precio muy alto (visto con plan de Entel)','Carga lenta de 25 W y batería mejorable','Zoom 3x flojo']};
 FICHAS.idu={pan:'7,6" OLED plegable 120 Hz (exterior 5,4"), hasta 3.000 nits de pico (cifra de Apple)',peso:'254 g',chip:'Apple A20 Pro',gb:'sin dato',bat:'Doble batería (capacidad no informada)',carga:'60 W o más (50% en ~20 min); MagSafe y Qi2 25 W',
   mas:['IP68: resiste agua y polvo','Muy delgado: 5,2 mm abierto','Hasta 31 h de video con la pantalla interior y 44 h con la exterior'],
@@ -2926,19 +2947,19 @@ FICHAS.h4l={pan:'6,7" AMOLED 120 Hz, hasta 3.500 nits (cifra del fabricante)',pe
   mas:['Pantalla AMOLED vibrante','Delgado y liviano (171 g)','Batería sólida y botón de cámara'],
   menos:['Rinde menos que sus rivales','Cámara floja con HDR y de noche','Video solo a 1080p']};
 FICHAS.h400={pan:'6,55" AMOLED 120 Hz, hasta 5.000 nits (cifra del fabricante)',chip:'Snapdragon 7 Gen 3',bat:'5.300 a 6.000 mAh según región',carga:'66 W',
-  mas:['Pantalla excelente','Principal de 200 MP con OIS, buena de día y de noche','6 años de actualizaciones de Android'],
+  mas:['Pantalla excelente','Buenas fotos de día y de noche','6 años de actualizaciones de Android'],
   menos:['Autonomía bajo el promedio','Ultra gran angular flojo','Sin teleobjetivo']};
 FICHAS.h600={pan:'6,57" AMOLED 120 Hz, hasta 8.000 nits (cifra del fabricante)',chip:'Snapdragon 7 Gen 4',bat:'7.000 mAh',carga:'80 W',
-  mas:['Batería larga y confiable, carga de 80 W','Principal de 200 MP excelente de día y de noche','Resiste agua y polvo (IP68 e IP69)'],
+  mas:['Batería larga y confiable, carga de 80 W','Fotos excelentes de día y de noche','Resiste agua y polvo (IP68 e IP69)'],
   menos:['Sin teleobjetivo, a diferencia de rivales de su precio','Rendimiento algo justo para lo que cuesta']};
 FICHAS.h600p={pan:'6,57" AMOLED 120 Hz, hasta 8.000 nits (cifra del fabricante)',peso:'195 a 200 g',chip:'Snapdragon 8 Elite',bat:'7.000 mAh',carga:'80 W (50 W inalámbrica)',
-  mas:['Muy buena batería y carga inalámbrica de 50 W','Rendimiento de gama alta','200 MP con teleobjetivo de 50 MP'],
+  mas:['Muy buena batería y carga inalámbrica de 50 W','Rendimiento de gama alta','Tiene teleobjetivo con zoom 3,5x'],
   menos:['Diseño muy parecido al iPhone','Precio de lanzamiento alto en Chile','Algunas reseñas ven sus cámaras por debajo de su precio']};
 FICHAS.hm7p={pan:'6,8" LTPO OLED 120 Hz',peso:'223 g',chip:'Snapdragon 8 Elite',bat:'5.850 mAh',carga:'100 W (80 W inalámbrica)',
-  mas:['Gran autonomía y carga de 100 W','Teleobjetivo de 200 MP','7 años de actualizaciones y desbloqueo facial 3D'],
+  mas:['Gran autonomía y carga de 100 W','Muy buen teleobjetivo','7 años de actualizaciones y desbloqueo facial 3D'],
   menos:['Ya tiene sucesor (Magic8 Pro)','Pesado (223 g)','Procesado de fotos irregular']};
 FICHAS.np3={pan:'6,67" AMOLED 120 Hz',chip:'Snapdragon 8s Gen 4',bat:'5.150 mAh',carga:'65 W (15 W inalámbrica)',
-  mas:['Diseño único con pantalla Glyph trasera','Buen rendimiento','Tres cámaras de 50 MP con periscopio 3x'],
+  mas:['Diseño único con pantalla Glyph trasera','Buen rendimiento','Zoom óptico 3x'],
   menos:['Batería solo correcta','Pantalla poco brillante al sol','Caro para lo que ofrece']};
 FICHAS.np3ap={pan:'6,77" AMOLED 120 Hz, 1.307 nits medidos',chip:'Snapdragon 7s Gen 3',bat:'5.000 mAh',carga:'50 W',
   mas:['Teleobjetivo periscópico 3x a precio medio','Software limpio (Nothing OS)','Diseño transparente con luces Glyph'],
@@ -3178,7 +3199,7 @@ FICHAS.px8pm={peso:'218 g',pan:'6,83" AMOLED 1.5K 120 Hz, 3.500 nits',chip:'Medi
   mas:['Batería enorme (8.500 mAh)','Rendimiento de gama alta (MediaTek Dimensity 9500s)','Buena cámara para su precio'],
   menos:['Notas estimadas: aún sin reseña completa']};
 FICHAS.x18pm={pan:'6,9" LTPO 1-120 Hz, 4.000 nits + pantalla trasera',peso:'229 g',chip:'Snapdragon 8 Elite Extreme Gen 6',bat:'7.050 mAh',carga:'100 W (50 W inalámbrica)',
-  mas:['El chip más rápido del momento','Dos cámaras Leica de 200 MP, incluido el teleobjetivo','Pantalla trasera para selfies con la cámara principal'],
+  mas:['El chip más rápido del momento','Fotos excelentes de día, de noche y con zoom','Pantalla trasera para selfies con la cámara principal'],
   menos:['Muy caro','Solo 4 años de actualizaciones','No trae cargador en la caja']};
 FICHAS.x18p={pan:'6,4" + pantalla trasera',chip:'Snapdragon 8 Elite Gen 6',bat:'6.000 mAh',carga:'90 W (50 W inalámbrica)',
   mas:['Cámaras de gama alta en tamaño compacto','Rendimiento tope','Pantalla trasera para selfies'],
@@ -3555,7 +3576,7 @@ function sxHtml(ps){
         const nums=ps.map((p,j)=>sxNum(t,vals[j],p));
         if(t==='at'){const a=ps.map(p=>AT(p));if(!a.every(x=>x&&x.n===a[0].n))nums.fill(null)}
         const ok=nums.filter(x=>x!=null&&!isNaN(x));
-        if(ok.length===n&&(best||['ip','res','ufs','mp','vid','wifi','bt','at','gb','b'].includes(t))){
+        if(ok.length===n&&(best||['ip','res','ufs','vid','wifi','bt','at','gb','b'].includes(t))){
           const top=best==='min'?Math.min(...ok):Math.max(...ok);
           if(nums.filter(x=>x===top).length===1&&!(t==='b'&&top===0))win=nums.indexOf(top);
         }
@@ -3593,10 +3614,19 @@ const ICA={res:'ip',act:'sw'};
 const icn=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ICA[k]||k]}</svg>`;
 const BRL={hu:'Huawei',ap:'Apple',sm:'Samsung',xi:'Xiaomi',mo:'Motorola',pi:'Google',op:'Oppo',vi:'Vivo',ot:''};
 const shortName=n=>n.replace(/^(Samsung|Xiaomi|Motorola|Google|Apple|Oppo|Vivo|Huawei)\s+/i,'');
+/* Pruebas de cámara de DXOMARK (dic 2026) */
+const DXO={hpu80:[175,6],ms27:[173,6],i18p:[172,6],i18pm:[172,6,'iPhone 18 Pro'],fx10:[169,6],p11p:[168,6,'Pixel 11 Pro XL'],i17p:[168,6],i17pm:[168,6,'iPhone 17 Pro'],x17u:[166,6],msig:[164,6],rzf:[164,6],
+  i16pm:[161,6],x15u:[159,6],s26u:[157,6],i17:[157,6],s25u:[151,6],x15tp:[149,6],s26:[146,6],s26p:[146,6,'Galaxy S26'],tc50u:[146,6],zf7:[145,6],
+  hm7p:[148,5],x15:[147,5],i16:[147,5],i15:[145,5],s24u:[144,5],s22u:[135,5],x14t:[134,5],s24p:[133,5],s24fe:[133,5],rn14pp:[118,5],a55:[108,5],rz50:[92,5],a16l:[85,5],rn14:[84,5],a16:[77,5],r14c:[63,5]};
+const DXC=[[45,2.6],[68,3.8],[89,4.7],[113,5.9],[123,6.5],[138,7.4],[146,7.9],[151,8.2],[157,8.6],[161,8.9],[168,9.3],[175,9.7]];
+const notaDxo=x=>{for(let i=1;i<DXC.length;i++)if(x<=DXC[i][0]||i===DXC.length-1){const [a,b]=DXC[i-1],[c,d]=DXC[i];return +Math.max(2,Math.min(10,b+(x-a)*(d-b)/(c-a))).toFixed(1)}};
+/* Sin prueba de DXOMARK: ajustadas a la misma escala según reseñas, estabilizador, tamaño del sensor y zoom. */
+const CAM_EST={x18pm:9.3,x18p:9.1,x500:9.3,hp80p:9.1,x17tp:8.4,x17t:8,x17:7.9,s25:7.6,zf8u:8.2,idu:8.2,h600p:8,a57:6.2,a37:6.1,a36:5.6,a26:5.2,a27:5.2,a17:4.9,a17l:4.9,
+  nf2:4.2,hx7c:4.2,hx8b:4.3,h600el:4.2,h600e:4.3,vv70fe:5.6};
 function chipsOf(p){
   const f=FICHAS[p.id]||{}, g=GSM[p.id]||{}, o=[];
   const bm=/[\d.]+\s*mAh/.exec(f.bat||g.bat||''); if(bm)o.push(['bat',bm[0].replace(/\s+/,' '),'Batería']);
-  const cm=/^(\d+)/.exec(g.cam||''); if(cm)o.push(['cam',cm[1]+' MP','Cámara principal']);
+  const cm=/^(\d+)/.exec(g.cam||''); if(p.cam)o.push(['cam',n1c(p.cam),'Nota de cámara, de 0 a 10']);
   o.push(['pan',p.size.toString().replace('.',',')+'"','Pantalla']);
   if(ANTUTU[p.id])o.push(['rend',(ANTUTU[p.id]/1e6).toFixed(1).replace('.',',')+' M','Rendimiento (AnTuTu)']);
   return o.slice(0,4).map(([k,t,l])=>`<span class="ic2" style="--a:${ACOL[k]}" title="${l}">${icn(k)}${t}</span>`).join('');
@@ -3622,7 +3652,7 @@ function specBoard(p){
   const bm=/[\d.]+\s*mAh/.exec(f.bat||g.bat||'');
   add('#30D158','bat','Batería',bm?bm[0]:(f.bat||g.bat),(f.carga||g.carga)?'Carga de '+(f.carga||g.carga):'',nivel(sc.bat,['Excelente','Muy buena','Normal','Justa']));
   const cm=/^(\d+)/.exec(g.cam||'');
-  add('#FF2D78','cam','Cámara',cm?cm[1]+' MP':g.cam,g.cam?(g.cam+(g.sel?' · selfie '+g.sel:'')):'',nivel(sc.cam));
+  add('#FF2D78','cam','Cámara',n1c(sc.cam)+' de 10',(DXO[p.id]?'DXOMARK: '+DXO[p.id][0]+' puntos':p.camEst?'Nota estimada':'Según reseñas')+(g.cam?' · lentes '+g.cam:'')+(g.sel?' · selfie '+g.sel:''),nivel(sc.cam));
   add('#14B8A6','ip','Resistencia',p.ip||'Sin certificación',p.ip?ipTxt(p.ip):'Cuídalo del agua',sc.res>=8?['Muy resistente','a']:sc.res>=4?['Salpicaduras','c']:['Frágil al agua','d']);
   const hasta=p.year+p.upd, quedan=hasta-AHORA;
   add('#5E5CE6','sw','Actualizaciones','Hasta '+hasta,g.os,quedan>=6?['Largo plazo','a']:quedan>=4?['Bien','b']:quedan>=2?['Corto','c']:['Muy corto','d']);
@@ -3773,7 +3803,25 @@ const budgetOf=a=>modeOf(a)==='tope'?+a.budget:Infinity;
 /* Se puede comprar hoy: SoloTodo lo vio nuevo y disponible en alguna tienda en la última revisión
    (de hace 3 días o menos). Sin datos de stock (sin internet la primera vez) se muestra igual.
    Los importados de MSF Sale no están en SoloTodo: dependen de la casilla de importados. */
+/* 13.3 · Agotados que una sola tienda sigue mostrando con el precio pegado (vuelven solos si aparecen en dos tiendas). */
+const AGOTADOS=['x15t'];
+const cuantasT=p=>new Set((p.offers||[]).map(o=>o.store)).size;
+const diasRev=p=>S.pricesDate&&p.revisado?Math.round((new Date(S.pricesDate+'T12:00:00')-new Date(p.revisado+'T12:00:00'))/864e5):0;
+/* Una sola tienda y una semana sin mover el precio: puede ser stock viejo. No se recomienda ni va en Ofertas. */
+function porConfirmar(p){
+  if(p.imp||cuantasT(p)!==1)return false;
+  /* La tienda oficial de la marca suele mantener el precio fijo: eso no indica stock viejo */
+  if(/^(Xiaomi|Huawei|Samsung|Motorola|Honor|Apple|Oppo|Vivo)\b/i.test(p.offers[0].store))return false;
+  const h=S.hist&&S.hist[p.id];if(!h)return false;
+  const v=Object.keys(h).sort().slice(-7).map(k=>+h[k]);
+  return v.length===7&&v.every(x=>x>0&&x===v[0]);
+}
+const chipConf=p=>porConfirmar(p)?'<span class="chip warn">Stock por confirmar</span>':'';
 function disponible(p){
+  if(typeof S!=='undefined'){
+    if(AGOTADOS.includes(p.id)&&cuantasT(p)<2)return false;
+    if(p.stock===true&&diasRev(p)>2)return false;
+  }
   if(p.stock===false&&p.revisado&&daysAgo(p.revisado)<=3)return false;
   return true;
 }
@@ -3821,7 +3869,7 @@ const shareBtn=p=>`<a class="btn share" href="${shareHref(p)}" target="_blank" r
 function evaluate(a){
   const w=weights(a), mode=modeOf(a), budget=budgetOf(a);
   const lps=PHONES.map(p=>Math.log(p.price)), lo=Math.min(...lps), hi=Math.max(...lps);
-  let list=PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)&&pasaFiltro(p)).map(p=>{
+  let list=PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)&&!porConfirmar(p)&&pasaFiltro(p)).map(p=>{
     const s=scores(p,a); let num=0,den=0;
     CATS.forEach(c=>{num+=w[c.k]*s[c.k];den+=w[c.k]*10});
     let pct=num/den*100;
@@ -3837,7 +3885,7 @@ function evaluate(a){
   let none=false;
   if(!list.length){
     none=true;
-    list=PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)&&pasaFiltro(p)).sort((x,y)=>x.price-y.price).slice(0,3).map(p=>{
+    list=PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)&&!porConfirmar(p)&&pasaFiltro(p)).sort((x,y)=>x.price-y.price).slice(0,3).map(p=>{
       const s=scores(p,a);let num=0,den=0;CATS.forEach(c=>{num+=w[c.k]*s[c.k];den+=w[c.k]*10});
       return {p,s,pct:Math.round(num/den*100),over:true};
     });
@@ -3877,7 +3925,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.2';
+const VERSION='13.3';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4216,7 +4264,7 @@ function ofertaDe(p){
   return {antes:med,hoy,baja,pct,minimo:hoy<=min,dias:ant.length,store:o.store,url:o.url};
 }
 function ofertasHoy(){
-  return PHONES.filter(p=>disponible(p)&&(S.imp||!p.imp)&&pasaFiltro(p)).map(p=>({p,o:ofertaDe(p)})).filter(x=>x.o).sort((a,b)=>b.o.pct-a.o.pct);
+  return PHONES.filter(p=>disponible(p)&&!porConfirmar(p)&&(S.imp||!p.imp)&&pasaFiltro(p)).map(p=>({p,o:ofertaDe(p)})).filter(x=>x.o).sort((a,b)=>b.o.pct-a.o.pct);
 }
 function diasHist(){let n=0;if(S.hist)Object.values(S.hist).forEach(h=>{n=Math.max(n,Object.keys(h).length)});return n}
 function ofertas(){
@@ -4298,6 +4346,26 @@ function swFluido(p){
  {const p=PHONES.find(x=>x.id==='rn17');if(p)p.bat=Math.min(p.bat,8.2)}
  PHONES.forEach(p=>{const h=GSA[p.id];if(!h)return;p.notes=p.notes||{};const o=String(p.notes.bat||'');if(!/uso activo/.test(o))p.notes.bat=`GSMArena: ${hm(h)} de uso activo. `+o});
 }
+/* 13.3 · Cámara: manda DXOMARK (nunca los megapíxeles). [puntos, prueba 5 o 6, 'mismas cámaras que']. La prueba 5 es la anterior y da unos 5 puntos menos. */
+PHONES.forEach(p=>{
+  p.notes=p.notes||{};
+  const d=DXO[p.id], x=SPECX[p.id]||{}, ct=String(x.cam_tras||(GSM[p.id]||{}).cam||'');
+  let n=String(p.notes.cam||'').replace(/\s+de \d+ ?MP(?= )/g,'').replace(/\s+de \d+ ?MP(?=[.,;])/g,'').replace(/ ?\((?=[^)]*MP)[^)]*\)/g,'').replace(/(^|\. )\d+ MP[^.]*\./g,'$1').trim(), est=/^Estimado|Sin rese[ñn]a de c/i.test(n);
+  if(d){
+    const v=notaDxo(d[0]+(d[1]===5?5:0)),dif=v-p.cam;
+    if(p.camx)Object.keys(p.camx).forEach(k=>p.camx[k]=+Math.max(1,Math.min(10,p.camx[k]+dif)).toFixed(1));
+    p.cam=v;
+    n=/DXOMARK/i.test(n)?n:`DXOMARK: ${d[0]} puntos${d[1]===5?' en su prueba anterior':''}${d[2]?', medidos en el '+d[2]+', que trae las mismas cámaras':''}. `+(est?'':n);
+  }else{
+    if(CAM_EST[p.id]!=null){const dif=CAM_EST[p.id]-p.cam;if(p.camx)Object.keys(p.camx).forEach(k=>p.camx[k]=+Math.max(1,Math.min(10,p.camx[k]+dif)).toFixed(1));p.cam=CAM_EST[p.id]}
+    if(est||!n){
+      const z=/(?:tele|periscopio)\s*(\d+(?:,\d+)?)x/i.exec(ct);p.camEst=true;
+      const lente=[z?`Zoom óptico de ${z[1]}x`:'Sin zoom óptico',/gran angular/i.test(ct)?(z?'y':'pero con')+' gran angular':''].filter(Boolean).join(' ');
+      n='Nota estimada: todavía no hay una prueba de cámara. '+(x.ois===true?'Tiene estabilizador óptico, que ayuda de noche. ':x.ois===false?'No tiene estabilizador óptico, así que sufre de noche. ':'')+lente+'.';
+    }
+  }
+  p.notes.cam=n;
+});
 /* Modelos que ya no se venden en Chile: se quitan del catálogo. */
 {const RETIRADOS=['s23u'];for(let i=PHONES.length-1;i>=0;i--)if(RETIRADOS.includes(PHONES[i].id))PHONES.splice(i,1)}
 PHONES.forEach(p=>{if(LOCAL_IMG[p.id]!==undefined){p.imgLoc='img/'+p.id+'.webp';if(!p.img)p.img=p.imgLoc}});
@@ -4598,7 +4666,7 @@ function pagHtml(tot){
 function catRows(){
   let l=catList();
   const pr=!l.length&&S.q&&window.parBuscado?window.parBuscado(S.q):null;
-  if(pr)return `<div class="cempty"><b>${esc(nomVS(pr[0]))} vs ${esc(nomVS(pr[1]))}</b><span>Buscaste dos celulares. Puedes verlos frente a frente.</span><button class="btn primary" data-act="vs" data-v="${pr[0].id},${pr[1].id}">Comparar los dos</button></div>`;
+  if(pr)return `<div class="cempty"><b>${pr.map(p=>esc(nomVS(p))).join(' vs ')}</b><span>Buscaste ${pr.length===2?'dos':'tres'} celulares. Puedes verlos frente a frente.</span><button class="btn primary" data-act="vs" data-v="${pr.map(p=>p.id).join()}">Comparar los ${pr.length===2?'dos':'tres'}</button></div>`;
   if(!l.length)return `<div class="cempty"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><b>No encontramos ${S.q?`"${esc(S.q)}"`:'celulares con esos filtros'}</b><span>Prueba con la marca o el modelo, por ejemplo "S25", "iPhone 17" o "Redmi"${S.q?'':', o quita algún filtro'}.</span>${S.q?'<button class="btn ghost" data-act="qclear">Borrar búsqueda</button>':''}</div>`;
   let pg='';
   if(!IS_APP){const per=POR_PAG(),n=Math.ceil(l.length/per);S.cpag=Math.min(Math.max(1,S.cpag||1),n);pg=pagHtml(l.length);l=l.slice((S.cpag-1)*per,S.cpag*per)}
@@ -4606,9 +4674,24 @@ function catRows(){
     ${(()=>{const v=notaGen(p);return `<span class="cnota" style="--c:${notaCol(v)}" title="Nota general: cámara 25%, rendimiento 20%, batería 20%, pantalla 15%, resistencia 10% y actualizaciones 10%"><b>${n1c(v)}</b><small>/10</small></span>`})()}
     <button class="cimg" data-act="detail" data-v="${p.id}" aria-label="Ver ficha de ${esc(p.name)}">${thumb(p)}</button>
     <div class="cinfo"><span class="cbrand">${marca(p.name)}</span><b>${esc(shortName(p.name))}</b><div class="cchips">${ch}</div>
-      <span class="cprice">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</span>
+      <span class="cprice">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</span>${chipConf(p)}
       <div class="cfoot"><label class="cmp"><input type="checkbox" data-act="cmp" data-v="${p.id}" ${picked?'checked':''}>Comparar</label><button class="btn link" data-act="detail" data-v="${p.id}">Ver ficha ›</button></div>
     </div></div>`}).join('')+pg;
+}
+/* Barra de abajo: cada elegido con su ×, "Quitar todos" y Comparar. */
+function dockPicks(){
+  const l=S.picks.map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
+  return l.length?`<div class="dkp">${l.map(p=>`<span class="dkc"><b>${esc(nomVS(p))}</b><button data-act="unpick" data-v="${p.id}" aria-label="Quitar ${esc(shortName(p.name))}">×</button></span>`).join('')}${l.length>1?'<button class="dkall" data-act="unpickall">Quitar todos</button>':''}</div>`:'';
+}
+function dockHtml(){
+  const n=S.picks.length;
+  return `<div class="dock">${dockPicks()}<div class="in"><span class="sub">${n<2?(n?'Elige uno más':'Elige 2 o 3 modelos'):n+' elegidos'}</span><button class="btn primary" data-act="gocompare" ${n<2?'disabled':''}>Comparar</button></div></div>`;
+}
+/* Pone al día casillas y barra sin redibujar la página */
+function syncPicks(){
+  document.querySelectorAll('#app [data-act="cmp"]').forEach(c=>{c.checked=S.picks.includes(c.dataset.v);const lb=c.closest('.rccmp');if(lb)lb.classList.toggle('on',c.checked)});
+  const dk=document.querySelector('#app .dock');
+  if(dk&&S.view!=='detail')dk.outerHTML=dockHtml();else{const y=window.scrollY;render();window.scrollTo(0,y)}
 }
 function catalog(){
   const n=S.picks.length, tot=catList().length;
@@ -4618,8 +4701,7 @@ function catalog(){
   <div class="csort">${[['nota','Mejor nota'],['precio','Más baratos'],['precio-d','Más caros'],['nombre','A–Z']].map(([k,t])=>`<button class="fc${(S.sort||'nota')===k?' on':''}" data-act="csort" data-v="${k}">${t}</button>`).join('')}<span class="ccount" id="ccount">${tot} modelos</span></div></div>
   ${filtHtml()}</div>
   <div id="clist" class="clist">${catRows()}</div>
-  <div class="dock"><div class="in"><span class="sub">${n<2?'Elige 2 o 3 modelos':n+' elegidos'}</span>
-  <button class="btn primary" data-act="gocompare" ${n<2?'disabled':''}>Comparar</button></div></div>`;
+  ${dockHtml()}`;
 }
 function results(){
   const a=S.ans, ev=evaluate(a), w=ev.w;
@@ -4669,8 +4751,7 @@ function results(){
     ${(()=>{const n=sinStock().length;return n?`<p class="note">${n} ${n>1?'modelos ocultos porque hoy no están a la venta nuevos':'modelo oculto porque hoy no está a la venta nuevo'} en tiendas chilenas.</p>`:''})()}
     <p class="note">Precios y stock: <a href="https://www.solotodo.cl" target="_blank" rel="noopener">SoloTodo.cl</a>. Confirma precio y garantía en la tienda.</p>
     <p class="note" style="opacity:.6">Datos: ${S.pstat||"cargando…"} · ${S.pricesDate?dm(S.pricesDate):"sin fecha"} · fotos de la nube: ${PHONES.filter(p=>p.img&&/^https?:/.test(p.img)&&p.img!==p.img0).length}</p>
-    <div class="dock"><div class="in"><span class="sub">${n<2?'Elige 2 o 3 modelos':n+' elegidos'}</span>
-    <button class="btn primary" data-act="gocompare" ${n<2?'disabled':''}>Comparar</button></div></div>`;
+    ${dockHtml()}`;
 }
 function extra(k,p){
   let h='';
@@ -4749,7 +4830,6 @@ function ventajas(r,others){
   b=top('size','max');if(b&&a.size-b>=0.2)add(0.1,'Pantalla más grande',`${d1(a.size)}" vs ${d1(b)}"`);
   b=top('g','min');if(b&&b-a.g>=10)add((b-a.g)/b,`${Math.round(b-a.g)} g más liviano`,`${nCL(a.g)} vs ${nCL(b)} g`);
   b=top('mm','min');if(b&&b-a.mm>=0.4)add(0.12,'Más delgado',`${d1(a.mm)} vs ${d1(b)} mm`);
-  b=top('mp','max');if(b&&a.mp/b>=1.5)add(0.25,'Cámara principal con más resolución',`${a.mp} MP vs ${b} MP`);
   b=Math.max(0,...B.map(x=>x.zoom||0));if(a.zoom&&a.zoom>=2&&a.zoom>b)add(0.3,b?'Más zoom óptico':'Tiene teleobjetivo',b?`${d1(a.zoom)}x vs ${d1(b)}x`:`Zoom óptico de ${d1(a.zoom)}x`);
   b=maxS('cam');if(a.s.cam-b>=0.5)add((a.s.cam-b)/10+0.1,'Mejores fotos según reseñas',`Cámara ${n1c(a.s.cam)} vs ${n1c(b)}`);
   b=maxS('pan');if(a.s.pan-b>=0.6)add((a.s.pan-b)/10+0.05,'Mejor pantalla según reseñas',`Pantalla ${n1c(a.s.pan)} vs ${n1c(b)}`);
@@ -4871,7 +4951,7 @@ function nosrc(t){
     </div>`).join('')}</section>`;
   const ids=picks.map(r=>r.p.id), vsUrl=WEB_URL.replace(/#.*$/,'')+'#vs/'+ids.join('-');
   const vsTxt=picks.map(r=>nomVS(r.p)).join(' vs ')+': mira la comparación en Celu Justo ';
-  const compartir=`<div class="vsshare"><a class="btn share" href="https://wa.me/?text=${encodeURIComponent(vsTxt+vsUrl)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Compartir</a><button class="btn ghost vscopy" data-act="vscopy" data-v="${vsUrl}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copiar link</span></button></div>`;
+  const compartir=`<div class="vsshare"><button class="btn primary vsnew" data-act="vsnew">Nueva comparación</button><a class="btn share" href="https://wa.me/?text=${encodeURIComponent(vsTxt+vsUrl)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Compartir</a><button class="btn ghost vscopy" data-act="vscopy" data-v="${vsUrl}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copiar link</span></button></div>`;
   const why=picks.map((r,i)=>{const others=picks.filter(x=>x!==r), adv=ventajas(r,others), uno=others.length===1;
     return `<div class="vsw"><h3>${mk(i)}<span>¿Por qué el ${sn(r)} es mejor que ${uno?'el '+sn(others[0]):'los otros'}?</span></h3>${adv.length?`<ul>${adv.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>`:`<p class="sub vsnone">No tiene ventajas claras frente ${uno?'al '+sn(others[0]):'a los otros'}.</p>`}</div>`}).join('');
   const precios=`<div class="vsp" ${cols}>${picks.map((r,i)=>{const of=(r.p.offers||[]).slice(0,4);return `<div class="vspc"><h4>${mk(i)}<span>${sn(r)}</span></h4>${of.map((o,j)=>{const u=linkOf(o,r.p);return `<${u?`a href="${u}" target="_blank" rel="noopener"`:'div'} class="vspo${j===0?' vsbar':''}"><span class="tst">${tiendaBadge(o.store)}${esc(ss(o.store))}</span><b>${fmt(o.price)}</b></${u?'a':'div'}>`}).join('')||'<p class="sub">Sin precios hoy</p>'}${(r.p.offers||[]).length>4?`<button class="btn link vsmore" data-act="detail" data-v="${r.p.id}">Ver las ${r.p.offers.length} tiendas ›</button>`:''}</div>`}).join('')}</div>`;
@@ -5099,7 +5179,7 @@ function detail(){
       <h1>${shortName(p.name)}</h1>
       ${pt?`<span class="dxpct" style="--c:${col}" aria-label="${r.pct}% de compatibilidad contigo"><b>${r.pct}%</b> compatible</span>`:''}
       ${dxPrecio(p)}${(()=>{const L=LIVE[p.id];return L&&L.ok&&!L.n?liveNote(p):''})()}${pjHtml(p)}
-      ${warn?`<div class="dxchips">${warn}</div>`:''}
+      ${warn||porConfirmar(p)?`<div class="dxchips">${chipConf(p)}${warn}</div>`:''}${porConfirmar(p)?'<p class="sub sconf">Lo muestra una sola tienda y su precio no cambia hace una semana. Confirma que quede antes de ir.</p>':''}
       <div class="dxact"><button class="btn primary dxbuy" data-act="gobuy">Ver precios</button>${wBtn(p)}</div>
       ${(()=>{const c=cambioW(p);return c&&!/^Mismo/.test(c.t)?`<span class="chip ${c.k} dxchg">${c.t} desde que lo guardaste</span>`:''})()}
     </div>
@@ -5113,8 +5193,8 @@ function detail(){
   <section class="dc"><h3>Puntajes</h3>${rows}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ${p.est?'Este modelo es estimado por su ficha técnica.':''}</p></section>
   ${reviewsHtml(p)}
   <details class="more sxd" open><summary>Especificaciones completas</summary><div class="sxwrap">${sxHtml([p])}</div></details>
-  <div class="dock${n>1?' dos':''}"><div class="in"><span class="sub">${n<1?'Compáralo con otros':n===1?(picked?'Agrega otro para comparar':'1 en comparación'):n+' en comparación'}</span>
-  <button class="btn ${n>1?'ghost':'primary'}" data-act="detpick" data-v="${p.id}">${picked?(n>1?'Quitar':'Quitar de comparar'):(n>1?'Agregar':'Agregar a comparar')}</button>${n>1?`<button class="btn primary" data-act="gocompare">Comparar (${n})</button>`:''}</div></div>`;
+  <div class="dock${n>1?' dos':''}">${n>1?dockPicks():''}<div class="in"><span class="sub">${n<1?'Compáralo con otros':n===1?(picked?'Agrega otro para comparar':'1 en comparación'):n+' en comparación'}</span>
+  ${picked&&n>1?'':`<button class="btn ${n>1?'ghost':'primary'}" data-act="detpick" data-v="${p.id}">${picked?'Quitar de comparar':(n>1?'Agregar':'Agregar a comparar')}</button>`}${n>1?`<button class="btn primary" data-act="gocompare">Comparar (${n})</button>`:''}</div></div>`;
 }
 
 
@@ -5233,6 +5313,9 @@ app.addEventListener('click',e=>{
   if(act==='vibtoggle'){window.__novib=window.__novib?0:1;try{localStorage.setItem('celujusto.vib',window.__novib?'0':'1')}catch(x){}render();if(!window.__novib)vib();return}
   if(act==='exp'){S.exp=S.exp||{};S.exp[v]=!S.exp[v];const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='detail'){if(e.target.closest('a'))return;if(S.view==='results'||S.view==='catalog'||S.view==='ofertas'||S.view==='intro')S.from=S.view;S.det=v;S.view='detail';render();const pp=PHONES.find(x=>x.id===v);if(pp){livePrice(pp);render()}return}
+  if(act==='unpick'){S.picks=S.picks.filter(x=>x!==v);syncPicks();return}
+  if(act==='unpickall'){S.picks=[];syncPicks();return}
+  if(act==='vsnew'){abrirBuscador(true);return}
   if(act==='detpick'){const i=S.picks.indexOf(v);if(i>=0)S.picks.splice(i,1);else if(S.picks.length<3)S.picks.push(v);else{S.picks.shift();S.picks.push(v)}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(act==='loginback'){S.pendW=null;S.loginMsg='';S.lmail=false;S.lerr='';S.view=S.user?(S.after||'intro'):'intro';if(!S.user)setUser({type:'guest',name:'Invitado'});S.after='intro';render();return}
@@ -5309,11 +5392,7 @@ app.addEventListener('change',e=>{
       if(S.picks.length>=3){el.checked=false;return}
       if(i<0)S.picks.push(id);
     }else if(i>=0)S.picks.splice(i,1);
-    /* sin redibujar la página: solo se actualiza la casilla y la barra de abajo */
-    const lb=el.closest('.rccmp');if(lb)lb.classList.toggle('on',el.checked);
-    const dk=document.querySelector('.dock');
-    if(dk){const n=S.picks.length,t=dk.querySelector('.sub'),b=dk.querySelector('[data-act="gocompare"]');if(t)t.textContent=n<2?'Elige 2 o 3 modelos':n+' elegidos';if(b)b.disabled=n<2}
-    else{const y=window.scrollY;render();window.scrollTo(0,y)}
+    syncPicks();
   }
 });
 app.addEventListener('input',e=>{
@@ -5377,7 +5456,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
 
 /* Buscador instantáneo (Ctrl+K): ventana propia, fuera de #app para no perder lo que escribes al re-dibujar. */
 (function(){
-  let box=null, sel=0, lista=[];
+  let box=null, sel=0, lista=[], modo=false, fijos=[], listos=null;
+  const elegido={}; /* nombre completo tocado -> id exacto */
   const nrm=t=>normTxt(String(t||'')).trim();
   /* Mejor calce de un texto con un solo celular: palabras completas y el nombre más corto ("s26" es el S26, no el S26 Ultra). */
   function uno(ws,otra){
@@ -5390,6 +5470,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
     const t=nrm(q), sep=t.split(/\s+(?:vs\.?|versus|contra|o|y)\s+|\s*[,\/]\s*/).map(x=>x.split(/\s+/).filter(Boolean)).filter(x=>x.length);
     const dos=(x,y)=>{const a=uno(x);if(!a)return null;const b=uno(y,marca(a.name));return b&&b.id!==a.id?[a,b]:null};
     if(sep.length===2)return dos(sep[0],sep[1]);
+    if(sep.length===3){const d=dos(sep[0],sep[1]),c=d&&uno(sep[2],marca(d[1].name));return c&&!d.includes(c)?[...d,c]:null}
     const w=t.split(/\s+/).filter(Boolean);if(sep.length>2||w.length<2||uno(w))return null;
     for(let i=w.length-1;i>0;i--){const x=w.slice(0,i),y=w.slice(i);if(!x.some(z=>/\d/.test(z))||!y.some(z=>/\d/.test(z)))continue;const d=dos(x,y);if(d)return d}
     return null;
@@ -5408,31 +5489,81 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
     const q0=nrm(q);
     return l.sort((a,b)=>(nrm(shortName(b.name)).startsWith(q0)-nrm(shortName(a.name)).startsWith(q0))||a.price-b.price).slice(0,8);
   }
+  /* "s26 ultra vs xia…": lo ya escrito queda fijo arriba y se sugiere solo para la última parte. */
+  const SEP=/\s+(?:vs\.?|versus|contra|o|y)(?:\s+|$)|\s*[,\/]\s*/i;
+  function trozos(q){
+    q=q.replace(/^\s+/,'');const t=q.split(SEP);
+    /* "y" u "o" al final todavía puede ser el comienzo de una palabra */
+    if(t.length>1&&!t[t.length-1]&&/\s[oy]$/i.test(q)){t.pop();const u=t.pop();t.push(u+q.slice(-2))}
+    return t.length>1||modo?t:null;
+  }
+  const deTexto=(t,otra)=>{const k=nrm(t);if(!k)return null;if(elegido[k])return PHONES.find(p=>p.id===elegido[k])||null;return uno(k.split(/\s+/),otra)};
+  const filaTel=(p,i)=>{const v=notaGen(p);return `<button class="skit${i===sel?' on':''}" data-id="${p.id}"><span class="skph">${thumbIn(p)}</span><span class="sktx"><small>${esc(marca(p.name))}</small><b>${esc(shortName(p.name))}</b>${porConfirmar(p)?'<i class="skconf">Stock por confirmar</i>':''}</span><span class="skr"><b>${p.desde?'<small>desde </small>':''}${fmt(p.price)}</b><em style="--c:${notaCol(v)}">${n1c(v)}</em></span></button>`};
+  /* "17" a secas no dice nada: se muestra "Xiaomi 17" */
+  const nomB=p=>{const n=shortName(p.name);return /^\d/.test(n)?marca(p.name)+' '+n:n};
+  function pintarVarios(tr,res){
+    const ini=tr.slice(0,-1).slice(0,3), ult=tr.length>3?'':tr[tr.length-1].trim();
+    fijos=[];let mal='';
+    ini.forEach(t=>{const p=deTexto(t,fijos.length?marca(fijos[fijos.length-1].name):'');if(p){if(!fijos.includes(p))fijos.push(p)}else if(t.trim())mal=mal||t.trim()});
+    const otra=fijos.length?marca(fijos[fijos.length-1].name):'', cand=ult&&fijos.length<3?deTexto(ult,otra):null;
+    let sug=fijos.length>=3?[]:buscar(ult).filter(p=>!fijos.includes(p));
+    /* Si solo hay una marca escrita, primero los de precio parecido al que ya elegiste */
+    if(ult&&!/\d/.test(ult)&&fijos.length){const pr=fijos[fijos.length-1].price;sug=PHONES.filter(p=>disponible(p)&&(S.imp||!p.imp)&&!fijos.includes(p)&&nrm(ult).split(/\s+/).every(x=>nrm(p.name+' '+marca(p.name)).includes(x))).sort((a,b)=>Math.abs(Math.log(a.price/pr))-Math.abs(Math.log(b.price/pr)))}
+    else if(cand&&!fijos.includes(cand))sug=[cand,...sug.filter(p=>p!==cand)];
+    /* La última parte ya se entiende si fue tocada, si trae número ("a37") o si queda una sola opción */
+    const claro=cand&&!fijos.includes(cand)&&(elegido[nrm(ult)]||/\d/.test(ult)||sug.length===1)?cand:null;
+    const todos=claro?[...fijos,claro]:fijos.slice();listos=todos.length>1&&(claro||!ult)?todos.map(p=>p.id):null;
+    if(claro&&elegido[nrm(ult)])sug=[];
+    lista=(listos?[{par:todos}]:[]).concat(sug.slice(0,6));sel=Math.min(sel,Math.max(0,lista.length-1));
+    const caja=(p,i,prev)=>`<div class="skf${prev?' prev':''}"><span class="skph">${thumbIn(p)}</span><b>${esc(nomB(p))}</b><button class="skq" data-q="${i}" aria-label="Quitar ${esc(shortName(p.name))}">×</button></div>`;
+    const v0=!claro&&sug[0]&&ult?sug[0]:null;
+    const huecos=[...todos.map((p,i)=>caja(p,i)),...(todos.length<3?[v0?`<div class="skf prev"><span class="skph">${thumbIn(v0)}</span><b>${esc(nomB(v0))}</b><small>¿Este?</small></div>`:`<div class="skf vac"><span class="skmas">+</span><small>${!todos.length?'Escribe el primero':todos.length<2?'Escribe otro':'Puedes agregar un tercero'}</small></div>`]:[])];
+    let i=listos?1:0;
+    res.innerHTML=`<div class="skfs">${huecos.join('')}</div>`
+      +(listos?`<button class="skit skvs${sel===0?' on':''}" data-par="${listos.join(',')}"><span class="skvsi" aria-hidden="true">VS</span><span class="sktx"><b>Comparar los ${todos.length} celulares</b></span><span class="skgo" aria-hidden="true">›</span></button>`:'')
+      +(mal?`<p class="sknota">No encontramos "${esc(mal)}". Revisa cómo está escrito.</p>`:'')
+      +(sug.length?`<div class="sktit">${ult?'Toca para agregar':'Populares'}</div>`+sug.slice(0,6).map(p=>filaTel(p,i++)).join(''):ult&&!claro&&!listos?(agotado(ult)||`<p class="sknota">No encontramos "${esc(ult)}".</p>`):'');
+  }
   function pintar(){
-    const q=box.querySelector('input').value, res=box.querySelector('.skres');
+    const q=box.querySelector('input').value, res=box.querySelector('.skres'), tr=trozos(q);listos=null;fijos=[];
+    if(tr)return pintarVarios(tr,res);
     const pr=par(q);lista=pr?[{par:pr},...pr]:buscar(q); sel=Math.min(sel,Math.max(0,lista.length-1));
-    res.innerHTML=(q.trim()?'':'<div class="sktit">Populares</div>')+(lista.length?lista.map((p,i)=>{if(p.par)return `<button class="skit skvs${i===sel?' on':''}" data-par="${p.par.map(x=>x.id).join(',')}"><span class="skvsi" aria-hidden="true">VS</span><span class="sktx"><small>Comparar</small><b>${esc(nomVS(p.par[0]))} vs ${esc(nomVS(p.par[1]))}</b></span><span class="skgo" aria-hidden="true">›</span></button>`;const v=notaGen(p);return `<button class="skit${i===sel?' on':''}" data-id="${p.id}"><span class="skph">${thumbIn(p)}</span><span class="sktx"><small>${esc(marca(p.name))}</small><b>${esc(shortName(p.name))}</b></span><span class="skr"><b>${p.desde?'<small>desde </small>':''}${fmt(p.price)}</b><em style="--c:${notaCol(v)}">${n1c(v)}</em></span></button>`}).join(''):agotado(q)||`<div class="sknada"><b>No encontramos "${esc(q)}"</b><span>Prueba con la marca o el modelo, por ejemplo "S25", "iPhone 17" o "Redmi".</span></div>`);
+    res.innerHTML=(q.trim()?'':'<button class="skvar" data-varios="1">Comparar 2 o 3 celulares</button><div class="sktit">Populares</div>')+(lista.length?lista.map((p,i)=>p.par?`<button class="skit skvs${i===sel?' on':''}" data-par="${p.par.map(x=>x.id).join(',')}"><span class="skvsi" aria-hidden="true">VS</span><span class="sktx"><small>Comparar</small><b>${p.par.map(x=>esc(nomVS(x))).join(' vs ')}</b></span><span class="skgo" aria-hidden="true">›</span></button>`:filaTel(p,i)).join(''):agotado(q)||`<div class="sknada"><b>No encontramos "${esc(q)}"</b><span>Prueba con la marca o el modelo, por ejemplo "S25", "iPhone 17" o "Redmi".</span></div>`);
+  }
+  /* Deja escrito en el buscador lo elegido: "Galaxy S26 Ultra vs 17 Ultra vs " */
+  function escribir(ps){
+    const nom=p=>{const n=nomB(p).replace(/[,\/]/g,' ').replace(/\s+/g,' ');elegido[nrm(n)]=p.id;return n};
+    const inp=box.querySelector('input');inp.value=ps.map(nom).join(' vs ')+(ps.length&&ps.length<3?' vs ':'');modo=true;sel=0;pintar();inp.focus();
+    try{inp.setSelectionRange(inp.value.length,inp.value.length);inp.scrollLeft=inp.scrollWidth}catch(e){}
+  }
+  function tocar(id){
+    if(!trozos(box.querySelector('input').value))return abrir(id);
+    const p=PHONES.find(x=>x.id===id);escribir([...fijos.filter(x=>x!==p),p].slice(0,3));
   }
   function abrir(id){
     cerrar();S.from=['catalog','ofertas'].includes(S.view)?S.view:'intro';
     S.det=id;S.view='detail';render();const p=PHONES.find(x=>x.id===id);if(p){livePrice(p);render()}
   }
   function abrirPar(ids){cerrar();S.from=['catalog','ofertas'].includes(S.view)?S.view:'intro';S.picks=ids.slice();S.view='compare';render()}
-  function cerrar(){if(box){box.remove();box=null;document.body.classList.remove('lgopen')}}
+  function cerrar(){modo=false;if(box){box.remove();box=null;document.body.classList.remove('lgopen')}}
   window.cerrarBuscador=cerrar;
-  window.abrirBuscador=function(){
-    if(box&&box.isConnected)return;
+  window.abrirBuscador=function(varios){
+    if(box&&box.isConnected)return;modo=varios===true;
     box=document.createElement('div');box.className='skbg';
     box.innerHTML=`<div class="skbox" role="dialog" aria-label="Buscar celular"><div class="skin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Busca un celular: S25, iPhone 17, Redmi…" autocomplete="off" spellcheck="false"><button class="skx" aria-label="Cerrar">Esc</button></div><div class="skres"></div></div>`;
     document.body.appendChild(box);document.body.classList.add('lgopen');if(window.__cjArm)try{window.__cjArm()}catch(x){}
     const inp=box.querySelector('input');sel=0;pintar();setTimeout(()=>inp.focus(),30);
+    if(modo)inp.placeholder='Escribe el primero: S26 Ultra…';
     inp.addEventListener('input',()=>{sel=0;pintar()});
     inp.addEventListener('keydown',e=>{
       if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,lista.length-1);pintar()}
       else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);pintar()}
-      else if(e.key==='Enter'){const x=lista[sel];if(x)x.par?abrirPar(x.par.map(p=>p.id)):abrir(x.id)}
+      else if(e.key==='Enter'){const x=lista[sel];if(x)x.par?abrirPar(x.par.map(p=>p.id)):tocar(x.id)}
     });
-    box.addEventListener('click',e=>{const it=e.target.closest('.skit');if(it)return it.dataset.par?abrirPar(it.dataset.par.split(',')):abrir(it.dataset.id);if(e.target===box||e.target.closest('.skx'))cerrar()});
+    box.addEventListener('click',e=>{
+      const qx=e.target.closest('.skq');if(qx){const l=listos?listos.map(id=>PHONES.find(p=>p.id===id)):fijos.slice();l.splice(+qx.dataset.q,1);return escribir(l)}
+      if(e.target.closest('[data-varios]')){modo=true;inp.placeholder='Escribe el primero: S26 Ultra…';pintar();return inp.focus()}
+      const it=e.target.closest('.skit');if(it)return it.dataset.par?abrirPar(it.dataset.par.split(',')):tocar(it.dataset.id);if(e.target===box||e.target.closest('.skx'))cerrar()});
   };
   document.addEventListener('keydown',e=>{
     if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();box?cerrar():abrirBuscador()}
