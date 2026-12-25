@@ -3821,7 +3821,7 @@ function specBoard(p){
   add('#FF2D78','cam','Cámara',n1c(sc.cam)+' de 10',(DXO[p.id]?'DXOMARK: '+DXO[p.id][0]+' puntos':p.camEst?'Nota estimada':'Según reseñas')+(g.cam?' · lentes '+g.cam:'')+(g.sel?' · selfie '+g.sel:''),nivel(sc.cam));
   add('#14B8A6','ip','Resistencia',p.ip||'Sin certificación',p.ip?ipTxt(p.ip):'Cuídalo del agua',sc.res>=8?['Muy resistente','a']:sc.res>=4?['Salpicaduras','c']:['Frágil al agua','d']);
   const hasta=p.year+p.upd, quedan=hasta-AHORA;
-  add('#5E5CE6','sw','Actualizaciones','Hasta '+hasta,g.os,quedan>=6?['Largo plazo','a']:quedan>=4?['Bien','b']:quedan>=2?['Corto','c']:['Muy corto','d']);
+  add('#5E5CE6','sw','Actualizaciones','Hasta '+hasta,(g.os||'')+(marca(p.name)==='Apple'?(g.os?' · ':'')+'estimado':''),quedan>=6?['Largo plazo','a']:quedan>=4?['Bien','b']:quedan>=2?['Corto','c']:['Muy corto','d']);
   return `<div class="kl">${T.join('')}</div>`;
 }
 /* "Lo malo" no castiga el precio (ya tiene su propia categoría) ni la falta de datos. */
@@ -4095,7 +4095,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.17';
+const VERSION='13.18';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4521,6 +4521,8 @@ function swFluido(p){
   const f=FICHAS.pf9u;if(f){f.mas=['Batería enorme (8.050 mAh)','Rendimiento de gama alta (Snapdragon 8 Elite Gen 5)','Pantalla grande y muy brillante'];f.menos=['Cámara buena, pero no de primer nivel','Pesado (235 g)','Se calienta con uso exigente']}
   const x=PHONES.find(x=>x.id==='x18pm');if(x)x.upd=5;sin('x18pm',/^Solo 4 años/)}
  {const p=PHONES.find(x=>x.id==='rn17');if(p)p.bat=Math.min(p.bat,8.2)}
+/* 13.18 · iPhone: 7 años, por lo que Apple cumple en la práctica (el iPhone 11, de 2019, recibió iOS 27 en 2026). Apple solo garantiza 5. */
+PHONES.forEach(p=>{if(marca(p.name)==='Apple'){p.upd=7;if(p.notes)p.notes.act='Estimado en 7 años: el iPhone 11, de 2019, recibió iOS 27 en 2026. Apple solo garantiza 5 de seguridad.'}});
  PHONES.forEach(p=>{const h=GSA[p.id];if(!h)return;p.notes=p.notes||{};const o=String(p.notes.bat||'');if(!/uso activo/.test(o))p.notes.bat=`GSMArena: ${hm(h)} de uso activo. `+o});
 }
 /* 13.13 · "Lo malo" no contradice la etiqueta de "Datos clave": si el celular es rápido o su batería es buena, el punto en contra dice frente a qué. */
