@@ -2257,6 +2257,14 @@ html.web .clist .orow .cinfo{flex:1}html.web .clist .orow .cfoot{margin-top:auto
 .n3 .vmds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .n3 .vmds .vmd{margin:0;padding:0;border:0}.n3 .vmds .vmd+.vmd{padding-left:18px;border-left:1px solid var(--line)}
 }
+
+/* 13.19 · Todo / Solo diferencias */
+.sxbar{display:flex;gap:4px;padding:4px;margin:0 0 12px;border-radius:14px;background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.sxbar button{flex:1;min-height:40px;padding:6px 12px;border:0;border-radius:11px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.sxbar button.on{background:var(--surface);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.14)}:root[data-theme="dark"] .sxbar button.on{background:#3A3A3E}
+.sxbar small{font-size:12px;font-weight:500;color:var(--muted);margin-left:3px}
+.sxpie{margin:16px 0 0;text-align:center;font-size:14px;color:var(--muted)}.sxpie .btn.link{font-size:14px;padding:4px}
+@media (min-width:600px){.sxbar{width:max-content}.sxbar button{padding:6px 18px}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3669,7 +3677,7 @@ const SPECX=/*SPECX*/{"a26":{"peso_g":200,"grosor_mm":7.7,"material":"Vidrio y p
 /* Especificaciones completas por secciones (estilo Versus). Datos de SPECX (fichas técnicas); si falta, se usa lo que ya tenía la app. */
 const SX_SEC=[
  ['Diseño',[['Peso','peso_g','n',' g','min'],['Grosor','grosor_mm','n',' mm','min'],['Materiales','material','t'],['Resistencia al agua y polvo','ip','ip'],['Vidrio protector','vidrio','t'],['Pantalla curva','curva','b0']]],
- ['Pantalla',[['Tamaño','pan_pulg','n','"'],['Tipo','pan_tipo','t'],['Resolución','res','res'],['Densidad de píxeles','ppi','n',' ppi','max'],['Frecuencia de actualización','hz','n',' Hz','max'],['Brillo máximo','nits','n',' nits','max'],['HDR10+','hdr10p','b'],['Dolby Vision','dolby','b']]],
+ ['Pantalla',[['Tamaño','pan_pulg','n','"'],['Tipo','pan_tipo','t'],['Resolución','res','res'],['Densidad de píxeles','ppi','n',' ppi','max'],['Frecuencia de actualización','hz','n',' Hz','max'],['Brillo máximo (ficha)','nits','n',' nits','max'],['HDR10+','hdr10p','b'],['Dolby Vision','dolby','b']]],
  ['Rendimiento',[['Procesador','chip','t'],['Fabricación del chip','cpu_nm','n',' nm','min'],['AnTuTu','_at','at'],['Geekbench 6 (1 núcleo / varios)','_gb','gb'],['RAM','ram','t'],['Almacenamiento','alm','t'],['Tipo de memoria','ufs','ufs'],['Ranura microSD','microsd','b']]],
  ['Cámara',[['Cámaras traseras','cam_tras','t'],['Zoom óptico','zoom_opt','n','x','max'],['Estabilizador óptico (OIS)','ois','b'],['Cámara frontal','cam_front','mp'],['Video máximo','video_max','vid'],['Video cámara frontal','video_front','vid']]],
  ['Batería y carga',[['Duración en uso activo (GSMArena)','_gs','hm','','max'],['Capacidad','mah','n',' mAh'],['Carga con cable','carga_w','n',' W','max'],['Carga inalámbrica','inalam_w','n',' W','max'],['Carga inversa (cargar otros equipos)','inversa','b']]],
@@ -3727,13 +3735,17 @@ function sxFmt(t,v,u){
   if(t==='n'&&typeof v==='number')return (v>=1000?nCL(v):String(v).replace('.',','))+(u||'');
   return esc(String(v));
 }
-function sxHtml(ps){
+/* 13.19 · Filas con el mismo dato en todos: se pueden esconder con "Solo diferencias" */
+const sxIgual=(ps,k,t,u)=>{const v=ps.map(p=>sxFmt(t,sxVal(p,k),u));return v.every(x=>x===v[0])};
+const sxCuenta=ps=>{let t=0,g=0;SX_SEC.forEach(([,rows])=>rows.forEach(([,k,ty,u])=>{if(ps.every(p=>{const v=sxVal(p,k);return v==null||v===''}))return;t++;if(sxIgual(ps,k,ty,u))g++}));return[t,g]};
+function sxHtml(ps,dif){
   const n=ps.length, cols=`style="grid-template-columns:repeat(${n},minmax(0,1fr))"`;
   let i=0;
   return SX_SEC.map(([sec,rows])=>{
     const body=rows.map(([lab,k,t,u,best])=>{
       const vals=ps.map(p=>sxVal(p,k));
       if(vals.every(v=>v==null||v===''))return '';
+      if(dif&&sxIgual(ps,k,t,u))return '';
       let win=-1;
       if(n>1){
         const nums=ps.map((p,j)=>sxNum(t,vals[j],p));
@@ -3924,9 +3936,13 @@ function weights(a){
 /* Horas de pantalla que aguanta un celular según su puntaje de batería (0 a 10), calibrado con las pruebas de PhoneArena
    (puntaje 6,2 = 6 h 25 min; 7,4 = 7 h 54 min) y con los equipos de 7.000 a 8.000 mAh (unas 13 h con puntaje 9,7). */
 const horasPantalla=b=>b<=7.5?b+.5:8+(b-7.5)*2.6;
+/* 13.19 · Horas de pantalla en uso real: la mitad de las horas de uso activo de GSMArena. Calza con quienes lo midieron a diario:
+   iPhone 17 Pro Max, 18 h en la prueba y unas 9 h reales (PhoneArena 9,5; Gadgetbyte 8 a 9). La nota de batería se pasa de vuelta a horas con la misma curva. */
+const HREAL=[[5,7.5],[5.8,9],[6.2,10],[6.7,11.7],[7,12.7],[7.3,13.7],[7.6,14.7],[8,16],[8.4,17.5],[8.8,19],[9.2,20.3],[9.7,22.5],[9.9,25.4]];
+const horasReales=b=>{const P=HREAL;if(b<=P[0][0])return P[0][1]/2;for(let i=1;i<P.length;i++)if(b<=P[i][0]){const[x,y]=P[i-1],[u,v]=P[i];return(y+(v-y)*(b-x)/(u-x))/2}return P[P.length-1][1]/2};
 /* Días reales de batería: el laboratorio es optimista (brillo bajo, WiFi), así que en la calle rinde ~72% de esas horas (con 5G gasta bastante más que con el WiFi de las pruebas);
    además el celular gasta ~15% al día con la pantalla apagada (señal, notificaciones) y nadie lo usa hasta el 0% (se carga cerca del 15%). */
-function dias(p,a){const real=horasPantalla(p.bat)*.72, uso=+a.horas||3;return .85/(uso/real+.15)}
+function dias(p,a){const real=horasReales(p.bat), uso=+a.horas||3;return .85/(uso/real+.15)}
 function text(k,p,a){
   const s=scores(p)[k];
   if(k==='bat'){const d=dias(p,a), u=a&&a.horas?'Con tu uso':'Con uso normal';
@@ -4094,7 +4110,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.18';
+const VERSION='13.19';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5019,7 +5035,8 @@ function ventajas(r,others){
   b=top('w','max');if(b&&a.w/b>=1.2)add((a.w/b-1)*0.6,'Carga más rápida',`${a.w} W vs ${b} W`);
   if(a.at&&B.every(x=>x.at&&x.atn===a.atn)){b=Math.max(...B.map(x=>x.at));if(a.at/b>=1.1)add(a.at/b-1,`${Math.round((a.at/b-1)*100)}% más potente`,`AnTuTu ${a.atn}: ${nCL(a.at)} vs ${nCL(b)}`)}
   else{b=top('gb','max');if(b&&a.gb/b>=1.1)add(a.gb/b-1,`${Math.round((a.gb/b-1)*100)}% más potente`,`Geekbench 6 multinúcleo: ${nCL(a.gb)} vs ${nCL(b)}`)}
-  b=top('nits','max');if(b&&a.nits/b>=1.2){const x=a.nits/b;add(x-1,x>=1.95?`Pantalla ${d1(x)} veces más brillante`:`Pantalla ${Math.round((x-1)*100)}% más brillante`,`${nCL(a.nits)} vs ${nCL(b)} nits`)}
+  /* 13.19 · Son cifras máximas de ficha, no medidas: no se dice "más brillante", pesa poco y no sale si las reseñas prefieren la otra pantalla */
+  b=top('nits','max');if(b&&a.nits/b>=1.3&&a.s.pan>=maxS('pan')-.1)add(.12,'Más brillo máximo en la ficha',`${nCL(a.nits)} vs ${nCL(b)} nits, cifra máxima anunciada`);
   b=top('hz','max');if(b&&a.hz>b)add(0.35,'Pantalla más fluida',`${a.hz} Hz vs ${b} Hz`);
   b=top('size','max');if(b&&a.size-b>=0.2)add(0.1,'Pantalla más grande',`${d1(a.size)}" vs ${d1(b)}"`);
   b=top('g','min');if(b&&b-a.g>=10)add((b-a.g)/b,`${Math.round(b-a.g)} g más liviano`,`${nCL(a.g)} vs ${nCL(b)} g`);
@@ -5133,6 +5150,8 @@ function nosrc(t){
   const GR=[['Diseño y pantalla',['Pantalla','Peso','Grosor']],['Rendimiento',['Procesador','AnTuTu (total)','Geekbench 6 (1 núcleo / varios)','Memoria']],['Cámara',['Cámaras traseras','Cámara frontal']],['Batería',['Batería','Carga rápida']],['Software y resistencia',['Sistema','Resistencia','Actualizaciones']]];
   const vacio=v=>!v||/^\s*sin dato\s*$/i.test(v);
   const limpio=v=>String(v).replace(/^sin dato\s*\/\s*/i,'— / ').replace(/\s*\(cifra del fabricante\)/i,'');
+  const [sxT,sxG]=sxCuenta(picks.map(r=>r.p));
+  const barraDif=sxG?`<div class="sxbar" role="group" aria-label="Qué datos mostrar"><button data-act="sxdif" data-v="" class="${S.sxdif?'':'on'}" aria-pressed="${!S.sxdif}">Todo <small>${sxT}</small></button><button data-act="sxdif" data-v="1" class="${S.sxdif?'on':''}" aria-pressed="${!!S.sxdif}">Solo diferencias <small>${sxT-sxG}</small></button></div>`:'';
   const cabeza=`<div class="cmphead vshead"><span class="vshl">Especificaciones</span><div class="vshg" ${cols}>${picks.map((r,i)=>`<div class="vshd"><span class="vshi">${thumbIn(r.p)}</span><span class="vshn">${mk(i)}<span>${esc(nomVS(r.p))}</span></span></div>`).join('')}</div></div>`;
   const pctCol=x=>x>=80?'#1FA34A':x>=65?'#D97706':'#8A94A6';
   const nota=r=>notaDe(r.s);
@@ -5151,7 +5170,7 @@ function nosrc(t){
   const val=r=>pt?r.pct:Math.round(nota(r)*10)/10;
   const cerca=picks.filter(r=>val(best)-val(r)<(pt?3:.2)), empate=cerca.length>1;
   /* 13.10 · Todas las listas siguen el mismo orden: precio, cámara, pantalla, potencia, batería, carga, resistencia, tamaño y software */
-  const ICV=[[/barato/,'price'],[/foto|zoom|tele/i,'cam'],[/pantalla/i,'pan'],[/potente/,'rend'],[/bater|dura/i,'bat'],[/carga/i,'bat'],[/agua/,'res'],[/liviano/,'peso'],[/delgado/,'peso'],[/software/i,'act'],[/actualiz/i,'act']];
+  const ICV=[[/barato/,'price'],[/foto|zoom|tele/i,'cam'],[/pantalla|brillo/i,'pan'],[/potente/,'rend'],[/bater|dura/i,'bat'],[/carga/i,'bat'],[/agua/,'res'],[/liviano/,'peso'],[/delgado/,'peso'],[/software/i,'act'],[/actualiz/i,'act']];
   const lugar=t=>{const i=ICV.findIndex(x=>x[0].test(t));return i<0?99:i};
   /* Lo que va junto se dice una sola vez: duración con tamaño de batería, y peso con grosor */
   const juntar=(v,a,b,f)=>{const x=v.find(z=>a.test(z[0])),y=v.find(z=>b.test(z[0]));return x&&y?v.filter(z=>z!==y).map(z=>z===x?f(x,y):z):v};
@@ -5182,7 +5201,7 @@ function nosrc(t){
     ${compartir}
     <section class="ptx n${n}">${rowsMain}<p class="sub ptz">Puntajes de 0 a 10 según reseñas y pruebas. En azul, el que gana. Con menos de 0,3 de diferencia los damos por parejos. Toca una fila para ver el detalle.</p></section>
     <section class="vsps"><h3 class="vst">Precios de hoy</h3>${precios}</section>
-    <section class="vsspec"><h3 class="vst">Especificaciones</h3>${cabeza}${sxHtml(picks.map(r=>r.p))}</section>
+    <section class="vsspec"><h3 class="vst">Especificaciones</h3>${barraDif}${cabeza}${sxHtml(picks.map(r=>r.p),S.sxdif)}${S.sxdif?`<p class="sxpie">Escondimos ${sxG} datos iguales. <button class="btn link" data-act="sxdif" data-v="">Ver todo</button></p>`:''}</section>
 `;
 }
 /* Animación de entrada solo cuando cambia de pantalla (no en cada toque), con dirección: adelante entra desde la derecha. */
@@ -5521,6 +5540,7 @@ app.addEventListener('click',e=>{
   if(act==='unwatch'){const o=getW();if(o[v]){S.undoW={id:v,data:o[v]};delete o[v];putW(o);syncRunner(false)}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='undow'){if(S.undoW){const o=getW();o[S.undoW.id]=S.undoW.data;putW(o);syncRunner(false);S.undoW=null}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='watch'){toggleW(v);const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
+  if(act==='sxdif'){S.sxdif=!!v;const pie=el.closest('.sxpie'),y=window.scrollY;render();try{if(pie){const b=document.querySelector('.sxbar');window.scrollTo(0,b.getBoundingClientRect().top+window.scrollY-120)}else window.scrollTo(0,y)}catch(x){}return}
   if(act==='ofp'){S.ofp=v;const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='fopen'){e.preventDefault();S.fopen=!S.fopen;const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='fbrand'||act==='fg5'||act==='fcl'||act==='fclear'){
