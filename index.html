@@ -2048,15 +2048,15 @@ html body .btn.primary,html body .offers.pr summary,html body .dock .btn.primary
 html.web .dnav button[data-act=start]{background:var(--act)}
 html.web .dgo{background:var(--act);color:#fff;box-shadow:0 14px 30px -12px rgba(0,113,227,.8)}
 html.web .tlog:not(.tav){background:var(--surface);color:var(--fg);border:1px solid var(--line)}
-/* Inicio: solo la tarjeta de las preguntas lleva color fuerte */
-html body .home .ocard,html body .home .htile.tcat,html body .home .htile.tres{background:var(--surface)!important;color:var(--fg)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important}
-html body .home .ocard::after,html body .home .htile.tcat::before,html body .home .htile.tres::before{display:none!important}
-html body .home .ocard .oic{background:color-mix(in srgb,#FF3B5C 14%,var(--surface));color:#E11D48}
-:root[data-theme="dark"] body .home .ocard .oic{color:#FF6B85}
-html body .home .htile .hic{background:var(--accent-soft)!important;color:var(--accent)!important}
-html body .home .ocard small,html body .home .htile small{color:var(--muted)!important;opacity:1!important}
-html body .home .ocard .ochev,html body .home .htile::after{color:var(--muted)!important}
-html body .home .ocard .oth{box-shadow:0 0 0 1px var(--line)}
+/* 13.14 · Las tarjetas del inicio vuelven a llevar color; tonos algo más oscuros para que el texto blanco se lea bien */
+html body .home .ocard,html body .home .htile.tcat,html body .home .htile.tres{color:#fff!important;border:0!important}
+html body .home .ocard{background:linear-gradient(120deg,#DB3F12 0%,#E11D48 55%,#B0185A 100%)!important;box-shadow:0 12px 28px -14px rgba(225,29,72,.6)}
+html body .home .htile.tcat{background:linear-gradient(125deg,#0B806E 0%,#0B7A8E 55%,#0A5FC0 100%)!important;box-shadow:0 12px 28px -14px rgba(11,122,142,.6)}
+html body .home .htile.tres{background:linear-gradient(125deg,#9333EA 0%,#7C3AED 55%,#4F46E5 100%)!important;box-shadow:0 12px 28px -14px rgba(124,58,237,.6)}
+html body .home .ocard.ccard{background:linear-gradient(120deg,#2B3F80 0%,#1B2756 60%,#141B3D 100%)!important;box-shadow:0 12px 28px -14px rgba(27,39,86,.6)}
+html body .home .ocard .oic,html body .home .htile .hic{background:rgba(255,255,255,.2)!important;color:#fff!important}
+html body .home .ocard small,html body .home .htile small{color:#fff!important;opacity:1!important}
+html body .home .ocard .ochev,html body .home .htile::after{color:rgba(255,255,255,.9)!important}
 /* Letra chica o muy gris: más grande y con más contraste */
 :root:root{--muted:#5F5F66}
 :root:root[data-theme="dark"]{--muted:#A6A6AD}
@@ -2194,9 +2194,6 @@ html body .vsshare .vsnew{flex:1 1 100%;grid-column:1/-1}
 @media (min-width:1024px){html.web .top{gap:14px;padding-inline:max(56px,calc(50vw - 580px))!important}html.web .dnav{gap:0;margin-right:0}html.web .dnav button{padding:9px 11px}html.web .tlog:not(.tav){padding:0 14px}}
 
 /* 13.12 · Portada: tarjetas alineadas, con foto, y "Comparar" a la vista */
-html body .home .ocard .oic{background:color-mix(in srgb,#FF3B5C 14%,var(--surface))!important;color:#E11D48!important}
-:root[data-theme="dark"] body .home .ocard .oic{color:#FF6B85!important}
-html body .home .ocard.ccard .oic{background:var(--accent-soft)!important;color:var(--accent)!important}
 .home .htile{position:relative}
 .home .htile .oths{position:absolute!important;top:14px;right:12px;display:flex}
 .home .htile .oth{width:30px;height:40px;margin-left:-10px;border-radius:9px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
@@ -4049,7 +4046,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.13';
+const VERSION='13.14';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
