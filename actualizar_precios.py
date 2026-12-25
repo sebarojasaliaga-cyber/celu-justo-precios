@@ -258,6 +258,11 @@ def rango_ok(precio, m):
     return lo * ref <= precio <= hi * ref
 
 
+# Publicaciones que SoloTodo da como disponibles, pero la tienda muestra "Agotado" (revisadas a mano).
+# 00040005109155: Xiaomi 15T con reloj en Lider, agotado el 25 dic 2026.
+PUBLICACIONES_MALAS = ("00040005109155",)
+
+
 def ofertas_de(data, m, hoy):
     por_tienda = {}
     for it in data.get("shopping_results", []):
@@ -719,6 +724,8 @@ def ofertas_solotodo(m, hoy):
                         d["ejemplo"] = d["ejemplo"] or (e.get("external_url") or "")
                     continue
                 if e.get("condition") != NUEVO or e.get("is_visible") is False:
+                    continue
+                if any(x in (e.get("external_url") or "") for x in PUBLICACIONES_MALAS):
                     continue
                 if e.get("cell_plan_name") or reg.get("cell_monthly_payment") or not reg.get("is_available"):
                     continue

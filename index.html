@@ -3972,7 +3972,9 @@ const budgetOf=a=>modeOf(a)==='tope'?+a.budget:Infinity;
    (de hace 3 días o menos). Sin datos de stock (sin internet la primera vez) se muestra igual.
    Los importados de MSF Sale no están en SoloTodo: dependen de la casilla de importados. */
 /* 13.3 · Agotados que una sola tienda sigue mostrando con el precio pegado (vuelven solos si aparecen en dos tiendas). */
-const AGOTADOS=['x15t'];
+const AGOTADOS=[]; /* x15t salió el 25 dic 2026: Entel lo tiene en stock (visto por Seboshi) */
+/* 13.17 · Publicaciones que SoloTodo da como disponibles, pero la tienda muestra "Agotado" (revisadas a mano) */
+const MALAS=/00040005109155/;
 const cuantasT=p=>new Set((p.offers||[]).map(o=>o.store)).size;
 const diasRev=p=>S.pricesDate&&p.revisado?Math.round((new Date(S.pricesDate+'T12:00:00')-new Date(p.revisado+'T12:00:00'))/864e5):0;
 /* Una sola tienda y una semana sin mover el precio: puede ser stock viejo. No se recomienda ni va en Ofertas. */
@@ -4571,7 +4573,7 @@ function applyPrices(data){
     if(Array.isArray(d.colores)&&d.colores.length)p.colores=d.colores.map(String);
     if(Array.isArray(d.offers)&&d.offers.length)p.desde=!!d.desde;
     if(Array.isArray(d.offers)){
-      const ok=d.offers.filter(o=>o&&o.store&&+o.price>0).map(o=>{const x={store:String(o.store),price:+o.price,url:o.url||'',date:o.date||data.actualizado||p.date};if(+o.card>0&&+o.card<+o.price){x.card=+o.card;x.cardName=String(o.cardName||'tarjeta de la tienda')}return x});
+      const ok=d.offers.filter(o=>o&&o.store&&+o.price>0&&!MALAS.test(o.url||'')).map(o=>{const x={store:String(o.store),price:+o.price,url:o.url||'',date:o.date||data.actualizado||p.date};if(+o.card>0&&+o.card<+o.price){x.card=+o.card;x.cardName=String(o.cardName||'tarjeta de la tienda')}return x});
       if(ok.length)p.offers=ok;
     }
     if(d.img&&(!IMG_SKIP.has(p.id)||/^img\//.test(d.img))){
@@ -4603,7 +4605,7 @@ function livePrice(p){
     const best={};
     (data&&data.results||[]).forEach(res=>(res.entities||[]).forEach(e=>{
       const t=ST_TIENDAS[e.store_id], r=e.active_registry||{};
-      if(!t||e.condition!=='https://schema.org/NewCondition'||e.is_visible===false)return;
+      if(!t||e.condition!=='https://schema.org/NewCondition'||e.is_visible===false||MALAS.test(e.external_url||''))return;
       if(e.cell_plan_name||r.cell_monthly_payment||!r.is_available)return;
       const pr=Math.round(+r.normal_price);if(!(pr>0)||pr<ref*.55||pr>ref*1.45)return;
       if(!best[t]||pr<best[t].price){best[t]={store:t,price:pr,url:e.external_url||'',date:hoy};
