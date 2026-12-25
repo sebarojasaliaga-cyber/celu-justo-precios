@@ -4116,7 +4116,7 @@ const budgetOf=a=>modeOf(a)==='tope'?+a.budget:Infinity;
 /* 13.3 · Agotados que una sola tienda sigue mostrando con el precio pegado (vuelven solos si aparecen en dos tiendas). */
 const AGOTADOS=[]; /* x15t salió el 25 dic 2026: Entel lo tiene en stock (visto por Seboshi) */
 /* 13.17 · Publicaciones que SoloTodo da como disponibles, pero la tienda muestra "Agotado" (revisadas a mano) */
-const MALAS=/00040005109155/;
+const MALAS=/00040005109155|00693255444898/;
 const cuantasT=p=>new Set((p.offers||[]).map(o=>o.store)).size;
 const diasRev=p=>S.pricesDate&&p.revisado?Math.round((new Date(S.pricesDate+'T12:00:00')-new Date(p.revisado+'T12:00:00'))/864e5):0;
 /* Una sola tienda y una semana sin mover el precio: puede ser stock viejo. No se recomienda ni va en Ofertas. */
@@ -4744,14 +4744,15 @@ function livePrice(p){
   const L=LIVE[p.id];if(L&&(L.busy||Date.now()-L.at<10*60e3))return;
   LIVE[p.id]={busy:true,at:0};
   const url='https://publicapi.solotodo.com/products/available_entities/?'+p.stIds.map(i=>'ids='+i).join('&');
-  const ref=p.price, hoy=hoyLocal();
+  /* 13.25 · el rango se mide contra todas las tiendas conocidas: con solo la más barata, se perdían las más caras (Entel en el Xiaomi 15T) */
+  const refs=(p.offers||[]).map(o=>+o.price).filter(x=>x>0).concat(p.price), rmin=Math.min(...refs)*.55, rmax=Math.max(...refs)*1.45, hoy=hoyLocal();
   stJSON(url).then(data=>{
     const best={};
     (data&&data.results||[]).forEach(res=>(res.entities||[]).forEach(e=>{
       const t=ST_TIENDAS[e.store_id], r=e.active_registry||{};
       if(!t||e.condition!=='https://schema.org/NewCondition'||e.is_visible===false||MALAS.test(e.external_url||''))return;
       if(e.cell_plan_name||r.cell_monthly_payment||!r.is_available)return;
-      const pr=Math.round(+r.normal_price);if(!(pr>0)||pr<ref*.55||pr>ref*1.45)return;
+      const pr=Math.round(+r.normal_price);if(!(pr>0)||pr<rmin||pr>rmax)return;
       if(!best[t]||pr<best[t].price){best[t]={store:t,price:pr,url:e.external_url||'',date:hoy};
         const of=Math.round(+r.offer_price);if(of>0&&of<=pr*.99&&of>=pr*.5){best[t].card=of;best[t].cardName=TARJETA[t]||'transferencia'}}
     }));

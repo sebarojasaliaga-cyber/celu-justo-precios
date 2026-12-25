@@ -260,7 +260,7 @@ def rango_ok(precio, m):
 
 # Publicaciones que SoloTodo da como disponibles, pero la tienda muestra "Agotado" (revisadas a mano).
 # 00040005109155: Xiaomi 15T con reloj en Lider, agotado el 25 dic 2026.
-PUBLICACIONES_MALAS = ("00040005109155",)
+PUBLICACIONES_MALAS = ("00040005109155", "00693255444898")
 
 
 def ofertas_de(data, m, hoy):
