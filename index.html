@@ -2372,6 +2372,26 @@ html.web body[data-view=intro] .home .hgrid .htile.tres .oth{width:36px;height:4
 html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform:translateY(-54%)}
 }
 @media (min-width:1024px) and (max-width:1199px){.poi{padding:10px;gap:8px}.pfo{width:42px;height:62px}.pot strong{font-size:16px}.pop{gap:5px}.pml button{padding:0 10px}.pml b{font-size:14px}html.web .pof,html.web .pma{padding:20px}}
+/* 13.25 · ¿Ves un error?: aviso por correo con el celular, la tienda y el precio ya escritos */
+.rpb{display:flex;align-items:center;gap:8px;margin:6px 18px 6px;padding:8px 0;min-height:44px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.rpb b{color:var(--accent);font-weight:600}.rpb:hover b{text-decoration:underline}
+.rpcard{max-width:480px!important}
+.rpcard h2{margin-bottom:4px!important}
+.rpcard .rpm{margin:0 40px 20px 0;color:var(--muted);font-size:14px}
+.rpcard .rpt{display:block;margin:18px 0 8px;font-size:14px;font-weight:600}
+.rpo{display:flex;flex-wrap:wrap;gap:8px}
+.rpo button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--fg);font:inherit;font-size:14px;cursor:pointer;transition:background .15s,border-color .15s}
+.rpo button:hover{border-color:var(--muted)}
+.rpo button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:#fff}
+.rpcard textarea{display:block;width:100%;box-sizing:border-box;min-height:84px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px;resize:vertical}
+.rpcard textarea:focus-visible{outline:2px solid var(--act);outline-offset:1px}
+.rpf{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.rpf a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:99px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+.rpf a.p{background:var(--act);color:#fff}.rpf a.s{border:1px solid var(--line);color:var(--fg)}
+.rpf a[aria-disabled=true]{opacity:.45;pointer-events:none}
+.rpn{margin:14px 0 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.rpn button{border:0;background:none;padding:6px 0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;min-height:0}
+@media (max-width:600px){.rpcard{padding:24px 20px 20px!important}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -4217,7 +4237,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.24';
+const VERSION='13.25';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4491,7 +4511,7 @@ function offersHtml(p){
     const old=daysAgo(o.date)>3;
     return `<li><span class="tst">${tiendaBadge(o.store)}${linkOf(o,p)?`<a href="${linkOf(o,p)}" target="_blank" rel="noopener">${ss(o.store)}</a>`:ss(o.store)}${i===0&&n>1?' <span class="chip ok">Más barato</span>':''}</span><span class="price">${fmt(o.price)}${cardOk(o)?`<small class="ocard2">${fmt(o.card)} ${conTarjeta(o.cardName)}</small>`:''}</span><span class="sub">${dm(o.date)}${old&&!p.imp?' · hace '+daysAgo(o.date)+' días: confirma en la tienda':''}</span></li>`;
   }).join('');
-  return `<details class="offers pr"><summary>${n>1?'Dónde comprar · '+n+' tiendas':'Dónde comprar'}</summary><ul>${rows}</ul></details>`;
+  return `<details class="offers pr"><summary>${n>1?'Dónde comprar · '+n+' tiendas':'Dónde comprar'}</summary><ul>${rows}</ul><button type="button" class="rpb" data-rp="abrir" data-id="${p.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4.5c5-3 9 3 14 0v9.5c-5 3-9-3-14 0"/></svg><span>¿Ves un error? <b>Avísanos</b></span></button></details>`;
 }
 function reviewChip(p){
   const n=(p.src||[]).length;
@@ -5981,6 +6001,57 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
 (()=>{let p=0;const ver=()=>{p=0;const t=document.querySelector('#app .top');if(!t)return;const h=document.querySelector('#app .dhero'),a=t.getBoundingClientRect(),b=h&&h.offsetWidth?h.getBoundingClientRect():null,m=a.top+a.height/2;const D=document.documentElement.classList;D.toggle('bosc',!!b&&b.top<a.bottom-6&&b.bottom>m);D.toggle('bmed',!!b&&(b.top>a.top||b.bottom<a.bottom));D.toggle('bpega',b?b.top<a.bottom-6:scrollY>14)};
   const pide=()=>{if(!p)p=requestAnimationFrame(ver)};
   addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);new MutationObserver(pide).observe(document.getElementById('app'),{childList:true,subtree:true});pide()})();
+/* 13.25 · ¿Ves un error?: arma el correo; lo envía la propia persona desde su correo */
+(function(){
+  const TIPOS=[['precio','El precio está mal',1],['agotado','Está agotado',1],['dato','Un dato está mal',0],['otro','Otra cosa',0]];
+  let R=null;
+  function texto(){
+    const p=R.p,t=TIPOS.find(x=>x[0]===R.t),o=t&&t[2]?p.offers[R.o]:null;
+    const l=['Celular: '+p.name,'Problema: '+(t?t[1]:'')];
+    if(o){l.push('Tienda: '+ss(o.store),'Precio en Celu Justo: '+fmt(o.price)+' ('+dm(o.date)+')');const u=linkOf(o,p);if(u)l.push('Link: '+u)}
+    if(R.x.trim())l.push('Detalle: '+R.x.trim());
+    l.push('','Celu Justo '+VERSION+(IS_APP?' (app)':' (web)'));
+    return {a:'Error en Celu Justo: '+p.name,c:l.join('\n')};
+  }
+  function links(m){
+    const t=TIPOS.find(x=>x[0]===R.t),falta=!t||(t[2]&&R.p.offers.length>1&&R.o<0),d=texto(),a=encodeURIComponent(d.a),c=encodeURIComponent(d.c.replace(/\n/g,'\r\n'));
+    m.querySelectorAll('.rpf a').forEach(e=>{
+      if(falta){e.removeAttribute('href');e.setAttribute('aria-disabled','true')}
+      else{e.removeAttribute('aria-disabled');e.href=e.dataset.g?'https://mail.google.com/mail/?view=cm&fs=1&to='+CONTACTO+'&su='+a+'&body='+c:'mailto:'+CONTACTO+'?subject='+a+'&body='+c}
+    });
+    m.querySelector('.rpn').hidden=falta;
+    m.querySelector('.rpti').hidden=!(t&&t[2]&&R.p.offers.length>1);
+    m.querySelectorAll('[data-rp=tipo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===R.t));
+    m.querySelectorAll('[data-rp=tienda]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===R.o));
+  }
+  function abrir(id){
+    const p=PHONES.find(x=>x.id===id);if(!p)return;
+    R={p,t:'',o:p.offers.length===1?0:-1,x:''};
+    const pc=!IS_APP&&window.innerWidth>=1024;
+    cerrarInfo();
+    app.insertAdjacentHTML('beforeend',`<div class="lgmod infomod rpmod" role="dialog" aria-modal="true" aria-label="Avisar un error"><div class="ifcard rpcard">
+      <button class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button>
+      <h2>¿Qué está mal?</h2><p class="rpm">${esc(nomVS(p))}</p>
+      <div class="rpo">${TIPOS.filter(x=>!x[2]||p.offers.length).map(x=>`<button type="button" data-rp="tipo" data-k="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div>
+      <div class="rpti" hidden><span class="rpt">¿En qué tienda?</span><div class="rpo">${p.offers.map((o,i)=>`<button type="button" data-rp="tienda" data-k="${i}" aria-pressed="false">${esc(ss(o.store))}</button>`).join('')}</div></div>
+      <label class="rpt" for="rptx">Cuéntanos más (opcional)</label><textarea id="rptx" maxlength="500" placeholder="Por ejemplo: en la tienda sale a $299.990"></textarea>
+      <div class="rpf">${pc?'<a class="p" data-g="1" target="_blank" rel="noopener">Enviar con Gmail</a><a class="s">Usar otro correo</a>':'<a class="p">Enviar por correo</a>'}</div>
+      <p class="rpn" hidden>Se abre tu correo con todo escrito, solo falta enviarlo. ¿No se abrió? <button type="button" data-rp="copiar">Copiar el mensaje</button></p>
+    </div></div>`);
+    document.body.classList.add('lgopen');if(window.__cjArm)try{window.__cjArm()}catch(x){}
+    const m=document.querySelector('.rpmod');links(m);m.querySelector('[data-rp=tipo]').focus({preventScroll:true});
+    m.querySelector('textarea').addEventListener('input',e=>{R.x=e.target.value;links(m)});
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('[data-rp]');if(!b)return;
+    const k=b.dataset.rp,m=document.querySelector('.rpmod');
+    if(k==='abrir'){e.preventDefault();abrir(b.dataset.id);return}
+    if(!m||!R)return;
+    if(k==='tipo'){R.t=b.dataset.k;links(m)}
+    else if(k==='tienda'){R.o=+b.dataset.k;links(m)}
+    else if(k==='copiar'){const n=m.querySelector('.rpn'),ok=()=>{n.textContent='Mensaje copiado. Pégalo en un correo a '+CONTACTO},no=()=>{n.textContent='No se pudo copiar. Escríbenos a '+CONTACTO};try{navigator.clipboard.writeText(texto().c).then(ok,no)}catch(x){no()}}
+  });
+})();
 </script>
 
 </body></html>
