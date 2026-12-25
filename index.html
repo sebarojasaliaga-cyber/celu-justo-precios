@@ -2310,6 +2310,18 @@ html body .dock .sub{color:var(--fg)}
 .skbox .skin,.skbox .skin input::placeholder,.skbox .sktit,.skbox .skf small{color:color-mix(in srgb,var(--fg) 72%,transparent)}
 @media (prefers-reduced-transparency:reduce){html.web .top,html body .dock,.skbg .skbox{background:var(--surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.web .top,html body .dock,.skbg .skbox{background:var(--surface)!important}}
+
+/* 13.22 · Sobre el bloque azul de la portada la barra se vuelve vidrio oscuro con letras blancas */
+@media (min-width:1024px){
+html.web .top{transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+html.web .top button,html.web .top .wm,html.web .top .brand{transition:color .3s ease,background .3s ease}
+html.web body .top.osc .bw{color:#fff!important}html.web body .top.osc .bw em{background:linear-gradient(90deg,#5AB0FF,#A48BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.web body .top.osc{--vd:rgba(16,24,66,.52);--vb:rgba(255,255,255,.26);--vs:0 1px 0 rgba(255,255,255,.38) inset,0 -1px 1px rgba(255,255,255,.12) inset,0 0 0 .5px rgba(0,0,0,.35),0 18px 40px -16px rgba(0,0,10,.75);color:#fff}
+html.web body[data-view=intro] .top.osc .dnav button,html.web body .top.osc .tsrch,html.web body .top.osc .tthm,html.web body .top.osc .tmenu,html.web body .top.osc .tlog:not(.tav){color:#fff!important}
+html.web body .top.osc .dnav button.on{background:rgba(255,255,255,.18)!important}
+html.web body[data-view=intro] .top.osc .dnav button:not(.on):hover{background:rgba(255,255,255,.12)!important}
+html.web body .top.osc .tsrch,html.web body .top.osc .tthm,html.web body .top.osc .tmenu,html.web body .top.osc .tlog:not(.tav){background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.2)!important}
+}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -4155,7 +4167,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.21';
+const VERSION='13.22';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5903,6 +5915,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
   const buscar=()=>{pend=0;document.querySelectorAll('#app .top,#app .dock').forEach(el=>{if(!ya.has(el)){ya.add(el);ro.observe(el)}})};
   new MutationObserver(()=>{if(!pend)pend=requestAnimationFrame(buscar)}).observe(document.getElementById('app'),{childList:true,subtree:true});buscar();
 })();
+
+/* 13.22 · Avisa a la barra de arriba si está pasando sobre el bloque azul de la portada */
+(()=>{let p=0;const ver=()=>{p=0;const t=document.querySelector('#app .top');if(!t)return;const h=document.querySelector('#app .dhero'),a=t.getBoundingClientRect(),b=h&&h.offsetWidth?h.getBoundingClientRect():null,m=a.top+a.height/2;t.classList.toggle('osc',!!b&&b.top<m&&b.bottom>m)};
+  const pide=()=>{if(!p)p=requestAnimationFrame(ver)};
+  addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);new MutationObserver(pide).observe(document.getElementById('app'),{childList:true,subtree:true});pide()})();
 </script>
 
 </body></html>
