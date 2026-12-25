@@ -2265,6 +2265,29 @@ html.web .clist .orow .cinfo{flex:1}html.web .clist .orow .cfoot{margin-top:auto
 .sxbar small{font-size:12px;font-weight:500;color:var(--muted);margin-left:3px}
 .sxpie{margin:16px 0 0;text-align:center;font-size:14px;color:var(--muted)}.sxpie .btn.link{font-size:14px;padding:4px}
 @media (min-width:600px){.sxbar{width:max-content}.sxbar button{padding:6px 18px}}
+
+/* 13.20 · Siguiendo precio en tarjetas */
+.hundo{width:max-content;max-width:100%;margin:0 0 12px;padding:4px 8px 4px 16px;border-radius:99px;gap:6px;font-size:14px;background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wcard{position:relative;display:flex;flex-direction:column;min-width:0;padding:14px 14px 12px;border:1px solid var(--line);border-radius:22px;background:var(--surface);overflow:hidden;transition:box-shadow .18s ease,transform .18s ease}
+.wgo{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer;border-radius:22px}.wgo:focus-visible{outline:3px solid var(--act);outline-offset:-3px}
+.wtop{display:flex;justify-content:space-between;align-items:flex-start;height:84px;margin-bottom:10px}
+.wph{display:block;height:84px;pointer-events:none}.wph img,.wph svg{height:84px;width:auto;max-width:96px;object-fit:contain;display:block}
+.wx{position:relative;z-index:1;flex:none;width:32px;height:32px;margin:-4px -4px 0 0;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:var(--muted);cursor:pointer}
+.wx::after{content:"";position:absolute;inset:-6px}.wx:hover{background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg)}
+.wnom{font-size:14px;font-weight:600;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wpr{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--fg)}
+.wch{font-size:12px;font-weight:500;color:var(--muted);line-height:1.4}.wcard.ok .wch{color:#0A7A3D;font-weight:700}.wcard.warn .wch{color:#B45309;font-weight:700}
+:root[data-theme="dark"] .wcard.ok .wch{color:#4ADE80}:root[data-theme="dark"] .wcard.warn .wch{color:#FBBF24}
+.wcard.nada{opacity:.65}
+.wgr{margin-top:auto;padding-top:12px;pointer-events:none}.wgr small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}.wgr small b{font-weight:600;color:var(--act)}
+.wsv{position:relative;display:block;height:44px;margin:0 -14px}.wsp{display:block;width:100%;height:44px;overflow:visible;--k:#0071E3}.wsp.baja{--k:#16A34A}.wsp.sube{--k:#D97706}
+.wsp .l{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.wsp .a{fill:var(--k);opacity:.09}
+.wdot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#0071E3;box-shadow:0 0 0 3px var(--surface)}.wdot.baja{background:#16A34A}.wdot.sube{background:#D97706}
+.wadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:14px;border:1.5px dashed color-mix(in srgb,var(--fg) 20%,transparent);border-radius:22px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.wadd i{font-style:normal;font-size:24px;font-weight:400;line-height:1}.wadd:hover{color:var(--act);border-color:var(--act)}
+@media (hover:hover){.wcard:hover{box-shadow:0 14px 30px -16px rgba(10,27,51,.3);transform:translateY(-2px)}}
+@media (min-width:1024px){html.web .wgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}html.web .wcard{padding:18px 18px 14px}html.web .wsv{margin:0 -18px}html.web .wtop,html.web .wph,html.web .wph img{height:96px}html.web .wnom{font-size:16px}html.web .wpr{font-size:24px}html.web .wch{font-size:14px}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -4035,7 +4058,7 @@ function toggleW(id){const o=getW();const p=PHONES.find(x=>x.id===id);if(!p)retu
 const RUNNER='cl.celujusto.app.precios';
 function syncRunner(pedir){
   const b=IS_APP&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BackgroundRunner;if(!b)return;
-  const w=getW(),g={};Object.keys(w).forEach(id=>{const p=PHONES.find(x=>x.id===id);g[id]={price:w[id].price,name:p?shortName(p.name):id}});
+  const w=getW(),g={};Object.keys(w).forEach(id=>{const p=PHONES.find(x=>x.id===id);g[id]={price:w[id].price,name:p?nomVS(p):id}});
   try{Promise.resolve(b.dispatchEvent({label:RUNNER,event:'guardar',details:{guardados:g}})).catch(()=>{})}catch(e){}
   if(pedir){try{Promise.resolve(b.checkPermissions()).then(st=>{if(!st||st.notifications!=='granted')return b.requestPermissions({apis:['notifications']})}).catch(()=>{})}catch(e){}}
 }
@@ -4110,7 +4133,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.19';
+const VERSION='13.20';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4757,18 +4780,32 @@ function ofertaCard(){
     ${top?`<span class="oths">${top}</span>`:''}<span class="ochev" aria-hidden="true">›</span>
   </button>`;
 }
+/* 13.20 · Siguiendo precio: línea con el precio de los últimos días (el más bajo de cada día) y dónde está hoy */
+function curvaW(p){
+  const h=S.hist&&S.hist[p.id];if(!h)return null;
+  const ref=S.pricesDate||hoyLocal(),v=Object.entries(h).filter(([d,x])=>d<ref&&daysAgo(d)<=30&&+x>0).sort((a,b)=>a[0]<b[0]?-1:1).map(x=>+x[1]).concat(p.price);
+  if(v.length<4)return null;
+  const mn=Math.min(...v),mx=Math.max(...v),W=200,H=44,n=v.length-1,plano=(mx-mn)/mx<.005;
+  const P=v.map((x,i)=>[+(i/n*(W-16)).toFixed(1),plano?H/2:+(5+(mx-x)/(mx-mn)*(H-12)).toFixed(1)]);
+  /* Escalones: el precio se mantiene hasta el día en que cambia */
+  let d='M'+P[0].join(' ');for(let i=1;i<P.length;i++)d+=` H${P[i][0]} V${P[i][1]}`;
+  const u=P[P.length-1],k=plano?'igual':v[v.length-1]<v[0]*.985?'baja':v[v.length-1]>v[0]*1.015?'sube':'igual';
+  return {k,plano,dias:v.length,minimo:!plano&&p.price<=mn,svg:`<svg class="wsp ${k}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="${d} V${H} H${P[0][0]} Z"/><path class="l" d="${d}"/></svg><i class="wdot ${k}" style="left:${(u[0]/W*100).toFixed(1)}%;top:${(u[1]/H*100).toFixed(1)}%"></i>`};
+}
 function intro(){
   const w=esCuenta(S.user)?getW():{}, ids=Object.keys(w).filter(id=>PHONES.some(p=>p.id===id));
-  const muestra=S.verW?ids:ids.slice(0,3);
+  const muestra=S.verW?ids:ids.slice(0,4);
   const fotos=['s26u','i17pm','x15u'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
   const und=S.undoW&&PHONES.find(x=>x.id===S.undoW.id);
   const seg=(ids.length||und)?`<section class="hsec">
-    <div class="hsh"><h3>Siguiendo precio</h3>${ids.length>3?`<button class="btn link" data-act="verw">${S.verW?'Ver menos':'Ver los '+ids.length}</button>`:''}</div>
-    ${und?`<div class="hundo"><span>Dejaste de seguir el ${esc(shortName(und.name))}</span><button class="btn link" data-act="undow">Deshacer</button></div>`:''}
-    <div class="hlist">${muestra.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p);
-      return `<div class="hwrap"><button class="hrow" data-act="detail" data-v="${id}"><span class="hth">${thumbIn(p)}</span>
-        <span class="hn"><b>${esc(shortName(p.name))}</b><small>Guardado a ${fmt(w[id].price)}</small></span>
-        <span class="hr"><b>${fmt(p.price)}</b>${ok?`<em class="${c.k}">${c.k==='plain'?'Sin cambios':c.t}</em>`:'<em class="warn">Sin stock</em>'}</span></button><button class="hdel" data-act="unwatch" data-v="${id}" aria-label="Dejar de seguir ${esc(shortName(p.name))}" title="Dejar de seguir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}).join('')}</div>
+    <div class="hsh"><h3>Siguiendo precio</h3>${ids.length>4?`<button class="btn link" data-act="verw">${S.verW?'Ver menos':'Ver los '+ids.length}</button>`:''}</div>
+    ${und?`<div class="hundo"><span>Dejaste de seguir el ${esc(nomVS(und))}</span><button class="btn link" data-act="undow">Deshacer</button></div>`:''}
+    <div class="wgrid">${muestra.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p),g=ok?curvaW(p):null,nm=esc(nomVS(p));
+      return `<article class="wcard ${ok?c.k:'nada'}"><button class="wgo" data-act="detail" data-v="${id}" aria-label="Ver ${nm}"></button>
+        <div class="wtop"><span class="wph">${thumbIn(p)}</span><button class="wx" data-act="unwatch" data-v="${id}" aria-label="Dejar de seguir ${nm}" title="Dejar de seguir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <b class="wnom">${nm}</b><span class="wpr">${fmt(p.price)}</span>
+        <span class="wch">${!ok?'Sin stock hoy':c.k==='ok'?'↓ '+c.t:c.k==='warn'?'↑ '+c.t:'Igual que al guardarlo'}</span>
+        <div class="wgr">${g?`<span class="wsv">${g.svg}</span><small>${g.minimo?'<b>En su precio más bajo</b>':g.plano?`Sin cambios en ${g.dias} días`:`Últimos ${g.dias} días`}</small>`:''}</div></article>`}).join('')}${ids.length<4?`<button class="wadd" data-act="catalog"><i aria-hidden="true">+</i><span>Seguir ${ids.length?'otro celular':'un celular'}</span></button>`:''}</div>
   </section>`:'';
   const nDisp=PHONES.filter(disponible).length;
   /* 13.12 · Las tres tarjetas muestran fotos; la del último resultado dice cuál celular salió */
