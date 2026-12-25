@@ -3888,6 +3888,8 @@ function text(k,p,a){
   if(k==='bat'){const d=dias(p,a), u=a&&a.horas?'Con tu uso':'Con uso normal';
     if(d>=1.8)return u+' te dura cerca de 2 días';
     if(d>=1.3)return u+' te dura día y medio';
+    /* 13.15 · "Justo" es terminar con menos de 15%. Si sobra más, se dice cuánto queda */
+    if(d>=1){const q=Math.round((1-(.85/d))*20)*5;return `${u} te dura todo el día: terminas con cerca de ${Math.max(15,q)}%`}
     if(d>=0.85)return u+' llega justo al final del día';
     return u+' no llega al final del día: lleva cargador';}
   if(k==='rend'){
@@ -4038,7 +4040,7 @@ function porQue(list,i,w){
 }
 function reasons(r,w,a){
   const order=CATS.map(c=>c.k).sort((x,y)=>w[y]-w[x]);
-  const e=Object.assign({},r.s,{bat:Math.min(10,dias(r.p,a)*5)});
+  const e=Object.assign({},r.s,{bat:(d=>d>=1?Math.max(6.5,Math.min(10,d*5)):d*5)(dias(r.p,a))});
   let good=order.filter(k=>e[k]>=6.5).slice(0,3);
   if(good.length<2)good=order.slice().sort((x,y)=>e[y]-e[x]).slice(0,2);
   const bad=order.filter(k=>e[k]<=6&&!good.includes(k)).sort((x,y)=>w[y]*(10-e[y])-w[x]*(10-e[x]))[0];
@@ -4046,7 +4048,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.14';
+const VERSION='13.15';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5045,13 +5047,13 @@ function nosrc(t){
     if(ic==='price'){
       const mn=Math.min(...picks.map(r=>r.p.price)), mxp=Math.max(...picks.map(r=>r.p.price));
       const rowsP=picks.map((r,i)=>{const p=r.p,n=p.offers.length,hi=Math.max(...p.offers.map(o=>o.price));
-        return `<div class="who${p.price===mn&&mn!==mxp?' win':''}"><div class="l"><b>${mk(i)} ${shortName(p.name)}</b><span>${fmt(p.price)}</span></div><p>Mejor precio en ${nosrc(ss(p.store))}${p.imp?'':` (${dm(p.date)})`}${n>1?`. Hay ${n} tiendas, hasta ${fmt(hi)}`:''}.${p.imp?' Es importado: garantía de 6 meses.':''}</p></div>`}).join('');
+        return `<div class="who${p.price===mn&&mn!==mxp?' win':''}"><div class="l"><b>${mk(i)} ${esc(nomVS(p))}</b><span>${fmt(p.price)}</span></div><p>Mejor precio en ${nosrc(ss(p.store))}${p.imp?'':` (${dm(p.date)})`}${n>1?`. Hay ${n} tiendas, hasta ${fmt(hi)}`:''}.${p.imp?' Es importado: garantía de 6 meses.':''}</p></div>`}).join('');
       const note=mn===mxp?'Cuestan lo mismo.':`Diferencia entre el más barato y el más caro: ${fmt(mxp-mn)}.`;
       return `<div class="xp">${rowsP}<p class="cmpn">${note} Siempre confirma precio y garantía en la tienda.</p></div>`;
     }
     const gana=juicio(picks.map(r=>r.s[ic])).g;
     return `<div class="xp">${picks.map((r,i)=>{const win=gana.includes(i);
-      return `<div class="who${win?' win':''}"><div class="l"><b>${mk(i)} ${shortName(r.p.name)}</b><span>${(+r.s[ic]).toFixed(1).replace('.',',')}/10</span></div><div class="meter"><i style="width:${r.s[ic]*10}%"></i></div><p>${nosrc(text(ic,r.p,a))}</p>${nosrc(extra(ic,r.p))}</div>`}).join('')}</div>`;
+      return `<div class="who${win?' win':''}"><div class="l"><b>${mk(i)} ${esc(nomVS(r.p))}</b><span>${(+r.s[ic]).toFixed(1).replace('.',',')}/10</span></div><div class="meter"><i style="width:${r.s[ic]*10}%"></i></div><p>${nosrc(text(ic,r.p,a))}</p>${nosrc(extra(ic,r.p))}</div>`}).join('')}</div>`;
   };
   const sn=r=>esc(nomVS(r.p));
   /* 13.5 · Tabla limpia: azul solo para el que gana; menos de 0,3 de distancia es "Parejos" y no gana nadie. */
