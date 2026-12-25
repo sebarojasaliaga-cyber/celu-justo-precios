@@ -2288,6 +2288,28 @@ html.web .clist .orow .cinfo{flex:1}html.web .clist .orow .cfoot{margin-top:auto
 .wadd i{font-style:normal;font-size:24px;font-weight:400;line-height:1}.wadd:hover{color:var(--act);border-color:var(--act)}
 @media (hover:hover){.wcard:hover{box-shadow:0 14px 30px -16px rgba(10,27,51,.3);transform:translateY(-2px)}}
 @media (min-width:1024px){html.web .wgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}html.web .wcard{padding:18px 18px 14px}html.web .wsv{margin:0 -18px}html.web .wtop,html.web .wph,html.web .wph img{height:96px}html.web .wnom{font-size:16px}html.web .wpr{font-size:24px}html.web .wch{font-size:14px}}
+
+/* 13.21 · Vidrio: solo en lo que flota (barra de arriba, buscador y barra de comparar). El contenido sigue sólido */
+:root{--vd:rgba(255,255,255,.76);--vb:rgba(255,255,255,.85);--vs:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 1px rgba(255,255,255,.35) inset,0 0 0 .5px rgba(10,20,50,.12),0 14px 34px -14px rgba(10,20,50,.35);--vf:blur(14px) saturate(190%)}
+:root[data-theme="dark"]{--vd:rgba(34,35,42,.66);--vb:rgba(255,255,255,.16);--vs:0 1px 0 rgba(255,255,255,.2) inset,0 -1px 1px rgba(255,255,255,.06) inset,0 0 0 .5px rgba(0,0,0,.6),0 16px 36px -14px rgba(0,0,0,.8)}
+@media (min-width:1024px){
+html.web .top{top:12px;margin:12px calc(50% - min(50vw - 24px,604px)) 20px!important;padding:8px 10px 8px 22px!important;border:1px solid var(--vb)!important;border-radius:99px;background:var(--vd)!important;box-shadow:var(--vs);-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--lente,) var(--vf)}
+html.web .top .dnav button:not([data-act=start]),html.web body[data-view=intro] .top .dnav button[data-act=start]{color:var(--fg)}html.web body:not([data-view=intro]) .top .dnav button[data-act=start]{color:#fff}
+html.web .dd{top:84px}html.web .pth{top:78px}
+html.web .top .tsrch,html.web .top .tthm,html.web .top .tmenu,html.web .top .tlog:not(.tav){background:color-mix(in srgb,var(--surface) 60%,transparent);border-color:color-mix(in srgb,var(--fg) 9%,transparent)}
+html.web .top .tsrch{color:var(--fg)}
+}
+html body .dock{left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;padding:10px 12px 10px 18px!important;border:1px solid var(--vb)!important;border-radius:26px!important;background:var(--vd)!important;box-shadow:var(--vs)!important;-webkit-backdrop-filter:var(--vf)!important;backdrop-filter:var(--lente,) var(--vf)!important}
+html body .dock{--vd:rgba(255,255,255,.84)}:root[data-theme="dark"] body .dock{--vd:rgba(34,35,42,.82)}
+html body .dock .sub{color:var(--fg)}
+@media (min-width:1024px){html.web body .dock{left:50%!important;right:auto!important;bottom:18px!important;border-radius:30px!important}}
+.skbg{background:rgba(8,12,30,.3)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.skbg .skbox{--vd:rgba(255,255,255,.8);background:var(--vd)!important;border:1px solid var(--vb);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 .5px rgba(10,20,50,.14),0 50px 100px -30px rgba(5,10,40,.65);-webkit-backdrop-filter:blur(26px) saturate(200%);backdrop-filter:blur(26px) saturate(200%)}
+:root[data-theme="dark"] .skbg .skbox{--vd:rgba(28,29,36,.8);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 0 0 .5px rgba(0,0,0,.6),0 50px 100px -30px #000}
+.skbox .skf:not(.vac){background:color-mix(in srgb,var(--surface) 65%,transparent)}
+.skbox .skin,.skbox .skin input::placeholder,.skbox .sktit,.skbox .skf small{color:color-mix(in srgb,var(--fg) 72%,transparent)}
+@media (prefers-reduced-transparency:reduce){html.web .top,html body .dock,.skbg .skbox{background:var(--surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.web .top,html body .dock,.skbg .skbox{background:var(--surface)!important}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -4133,7 +4155,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.20';
+const VERSION='13.21';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5850,6 +5872,36 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
     if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();box?cerrar():abrirBuscador()}
     else if(e.key==='Escape'&&box)cerrar();
   });
+})();
+
+/* 13.21 · Borde de lente (como Liquid Glass): dobla lo que pasa por detrás. Solo Chrome y parecidos lo permiten; en el resto queda el vidrio esmerilado.
+   No se usa en equipos con poca memoria ni si la persona pide menos transparencia. */
+(()=>{
+  const chromium=!!(navigator.userAgentData&&navigator.userAgentData.brands||[]).some(b=>/Chromium/.test(b.brand))||/Chrome\/\d+/.test(navigator.userAgent)&&!/Edg[AiW]|Firefox/.test(navigator.userAgent);
+  if(!chromium||(navigator.deviceMemory||8)<4||matchMedia('(prefers-reduced-transparency:reduce)').matches||!window.ResizeObserver)return;
+  const NS='http://www.w3.org/2000/svg',hechos=new Map();
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');svg.style.cssText='position:absolute;pointer-events:none';document.body.appendChild(svg);
+  function filtro(w,h,rad){
+    const k=w+'x'+h+'x'+rad;if(hechos.has(k))return hechos.get(k);
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data,B=Math.min(22,h/2.4);
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      const px=i+.5-w/2,py=j+.5-h/2,qx=Math.abs(px)-(w/2-rad),qy=Math.abs(py)-(h/2-rad),mx=Math.max(qx,0),my=Math.max(qy,0),l=Math.hypot(mx,my);
+      const dist=-(l+Math.min(Math.max(qx,qy),0)-rad);let nx,ny;
+      if(l>0){nx=mx/l*Math.sign(px);ny=my/l*Math.sign(py)}else if(qx>qy){nx=Math.sign(px);ny=0}else{nx=0;ny=Math.sign(py)}
+      const t=dist<=0?1:dist>=B?0:1-dist/B,m=t*t*(3-2*t),o=(j*w+i)*4;
+      d[o]=128-nx*m*127;d[o+1]=128-ny*m*127;d[o+2]=128;d[o+3]=255}
+    x.putImageData(im,0,0);
+    if(hechos.size>12){const v=hechos.keys().next().value;const e=document.getElementById(hechos.get(v));if(e)e.remove();hechos.delete(v)}
+    const id='lente'+w+'_'+h+'_'+rad,f=document.createElementNS(NS,'filter');
+    f.id=id;f.setAttribute('filterUnits','userSpaceOnUse');f.setAttribute('color-interpolation-filters','sRGB');[['x',0],['y',0],['width',w],['height',h]].forEach(a=>f.setAttribute(...a));
+    f.innerHTML=`<feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/>`;
+    svg.appendChild(f);hechos.set(k,id);return id}
+  const poner=el=>{const cs=getComputedStyle(el);if(cs.position!=='sticky'&&cs.position!=='fixed'){el.style.removeProperty('--lente');return}
+    const w=el.offsetWidth,h=el.offsetHeight;if(w<60||h<30||h>260)return;
+    const rad=Math.round(Math.min(parseFloat(cs.borderTopLeftRadius)||0,h/2));el.style.setProperty('--lente',`url(#${filtro(w,h,rad)})`);el.style.setProperty('--vf','blur(9px) saturate(190%)')};
+  const ro=new ResizeObserver(es=>es.forEach(e=>poner(e.target))),ya=new WeakSet();let pend=0;
+  const buscar=()=>{pend=0;document.querySelectorAll('#app .top,#app .dock').forEach(el=>{if(!ya.has(el)){ya.add(el);ro.observe(el)}})};
+  new MutationObserver(()=>{if(!pend)pend=requestAnimationFrame(buscar)}).observe(document.getElementById('app'),{childList:true,subtree:true});buscar();
 })();
 </script>
 
