@@ -3774,7 +3774,7 @@ function specBoard(p){
   const at=AT(p), gbm=(GBof(f,g)||'').split('/').pop().trim();
   add('#FF9F0A','chip','Procesador',f.chip||g.chip,[g.mem,at?'AnTuTu '+dots(at.v):(/\d/.test(gbm)?'Geekbench 6: '+gbm:'')].filter(Boolean).join(' · '),nivel(sc.rend,['Gama alta','Rápido','Medio','Básico']));
   const bm=/[\d.]+\s*mAh/.exec(f.bat||g.bat||'');
-  add('#30D158','bat','Batería',bm?bm[0]:(f.bat||g.bat),(f.carga||g.carga)?'Carga de '+(f.carga||g.carga):'',nivel(sc.bat,['Excelente','Muy buena','Normal','Justa']));
+  add('#30D158','bat','Batería',bm?bm[0]:(f.bat||g.bat),(f.carga||g.carga)?'Carga de '+(f.carga||g.carga):'',nivel(sc.bat,['Excelente',sc.bat>=8?'Muy buena':'Buena','Normal','Justa']));
   const cm=/^(\d+)/.exec(g.cam||'');
   add('#FF2D78','cam','Cámara',n1c(sc.cam)+' de 10',(DXO[p.id]?'DXOMARK: '+DXO[p.id][0]+' puntos':p.camEst?'Nota estimada':'Según reseñas')+(g.cam?' · lentes '+g.cam:'')+(g.sel?' · selfie '+g.sel:''),nivel(sc.cam));
   add('#14B8A6','ip','Resistencia',p.ip||'Sin certificación',p.ip?ipTxt(p.ip):'Cuídalo del agua',sc.res>=8?['Muy resistente','a']:sc.res>=4?['Salpicaduras','c']:['Frágil al agua','d']);
@@ -4049,7 +4049,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.12';
+const VERSION='13.13';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4469,6 +4469,18 @@ function swFluido(p){
   const x=PHONES.find(x=>x.id==='x18pm');if(x)x.upd=5;sin('x18pm',/^Solo 4 años/)}
  {const p=PHONES.find(x=>x.id==='rn17');if(p)p.bat=Math.min(p.bat,8.2)}
  PHONES.forEach(p=>{const h=GSA[p.id];if(!h)return;p.notes=p.notes||{};const o=String(p.notes.bat||'');if(!/uso activo/.test(o))p.notes.bat=`GSMArena: ${hm(h)} de uso activo. `+o});
+}
+/* 13.13 · "Lo malo" no contradice la etiqueta de "Datos clave": si el celular es rápido o su batería es buena, el punto en contra dice frente a qué. */
+{
+ const cambia=(id,re,t)=>{const f=FICHAS[id];if(f&&f.menos)f.menos=t?f.menos.map(x=>re.test(x)?t:x):f.menos.filter(x=>!re.test(x))};
+ ['hpu80','hp80p'].forEach(i=>{cambia(i,/^Chip flojo/,'Rápido, pero menos potente que otros de su precio');cambia(i,/^Autonomía/,'La batería dura menos que en otros de su precio')});
+ cambia('p11p',/^Tensor G6/,'Menos potente que los Snapdragon y se calienta jugando');
+ cambia('s24fe',/^Rendimiento medio/,'Menos potente que un S25');
+ cambia('s25fe',/^Rendimiento sostenido/,'Pierde velocidad en sesiones largas de juego');
+ cambia('i15',/^Batería justa/,'La batería dura menos que la del iPhone 16');
+ cambia('s26p',/^Batería solo/,'La batería dura menos que la del S26 Ultra');
+ ['np3','np3ap','s25'].forEach(i=>cambia(i,/^Batería (?:solo correcta|promedio|media)/,'Batería que no destaca'));
+ ['i16','rz50'].forEach(i=>cambia(i,/^Batería justa/));
 }
 /* 13.3 · Cámara: manda DXOMARK (nunca los megapíxeles). [puntos, prueba 5 o 6, 'mismas cámaras que']. La prueba 5 es la anterior y da unos 5 puntos menos. */
 PHONES.forEach(p=>{
