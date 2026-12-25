@@ -2213,6 +2213,30 @@ html.web body[data-view=intro] .dnav button[data-act=start]{background:none;colo
 html.web body[data-view=intro] .dnav button[data-act=start]:hover{background:color-mix(in srgb,var(--fg) 6%,transparent);color:var(--fg)}
 }
 @media (min-width:1024px) and (max-width:1199px){html.web .dnav button{padding:9px 8px;font-size:14px}html.web body[data-view=intro] .home .ocard .otx b,html.web body[data-view=intro] .home .htile b{font-size:20px}html.web body[data-view=intro] .home .htile .oths,html.web body[data-view=intro] .home .ocard .oths{right:52px}}
+
+/* 13.16 · Ofertas: nota a la vista, rojo fuerte solo desde 10% y un botón principal */
+.ohero p span{color:var(--muted);font-weight:500}
+.obar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 14px}
+.obar>.fc{min-height:40px;padding:6px 14px}.obar .fc small{opacity:.7;font-size:12px;margin-left:2px}
+.obar .filt{margin:0;border-radius:20px}.obar .filt:not([open]) summary{padding:9px 0;font-size:14px;gap:8px;font-weight:500}.obar .filt[open]{flex-basis:100%}
+.orow .opct{background:color-mix(in srgb,#E11D48 12%,var(--surface));color:#BE123C}
+:root[data-theme="dark"] .orow .opct{background:color-mix(in srgb,#FF5C85 20%,var(--surface));color:#FF9DB4}
+.orow.ofuerte .opct,:root[data-theme="dark"] .orow.ofuerte .opct{background:linear-gradient(120deg,#DB3F12,#E11D48);color:#fff}
+.orow.ofuerte{border-color:color-mix(in srgb,#E11D48 45%,var(--line))}
+.ombr{display:flex;align-items:center;gap:8px;padding-right:58px}
+.onota{font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 13%,var(--surface));color:color-mix(in srgb,var(--c) 68%,#000);white-space:nowrap}
+.onota b,.crow .onota b{font-size:14px;font-weight:700}
+:root[data-theme="dark"] .onota{color:color-mix(in srgb,var(--c) 70%,#fff)}
+.otags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.otags .oahorro{margin:0}
+.omin{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--act) 12%,transparent);color:color-mix(in srgb,var(--act) 85%,#000)}
+:root[data-theme="dark"] .omin{color:#7DBBFF}
+.orow .cfoot{margin-top:10px;gap:8px}.orow .cfoot .btn.link{white-space:nowrap;padding:4px 0;min-width:0}
+.ohero p i{font-style:normal}
+@media (max-width:600px){.obar>.fc{padding:6px 11px}.obar>.fc small{display:none}.ohero p span{display:block;font-size:14px}.ohero p i{display:none}}
+.ogo{background:var(--act);color:#fff!important;font-size:14px;font-weight:600;padding:9px 13px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.ogo:hover{filter:brightness(1.08)}
+html.web .clist .orow .cinfo{flex:1}html.web .clist .orow .cfoot{margin-top:auto;padding-top:12px}
+@media (min-width:1024px){html.web .ombr{padding-right:0;justify-content:space-between}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -4048,7 +4072,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.15';
+const VERSION='13.16';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4296,7 +4320,7 @@ function linkOf(o,p){
   for(const [re,f] of STORES)if(re.test(st))return f(q);
   return u;
 }
-const ss=t=>String(t||'').replace(/\s*\(precio\s*«desde»\)/i,' · desde');
+const ss=t=>String(t||'').replace(/^MercadoLibre$/,'Mercado Libre').replace(/\s*\(precio\s*«desde»\)/i,' · desde');
 /* Precio con la tarjeta de la tienda (el "precio oferta" de SoloTodo). */
 const TARJETA={'Falabella':'CMR Falabella','Lider':'Tarjeta Lider BCI','Tottus':'CMR Falabella','Sodimac':'CMR Falabella','Paris':'Tarjeta Cencosud','Ripley':'Tarjeta Ripley','Hites':'Tarjeta Hites','La Polar':'Tarjeta La Polar','ABC':'Tarjeta ABC'};
 const conTarjeta=n=>n==='transferencia'?'pagando con transferencia':'con '+n;
@@ -4390,19 +4414,26 @@ function ofertasHoy(){
   return PHONES.filter(p=>disponible(p)&&!porConfirmar(p)&&(S.imp||!p.imp)&&pasaFiltro(p)).map(p=>({p,o:ofertaDe(p)})).filter(x=>x.o).sort((a,b)=>b.o.pct-a.o.pct);
 }
 function diasHist(){let n=0;if(S.hist)Object.values(S.hist).forEach(h=>{n=Math.max(n,Object.keys(h).length)});return n}
+/* 13.16 · Tramos de precio de Ofertas, nombre sin repetir la marca y tienda en el botón */
+const OF_TR=[['','Todas',0,1/0],['a','Hasta $300 mil',0,300000],['b','$300 a $800 mil',300001,800000],['c','Más de $800 mil',800001,1/0]];
+const sinMarca=p=>{const t=shortName(p.name),m=marca(p.name)+' ';return t.toLowerCase().startsWith(m.toLowerCase())?t.slice(m.length):t};
 function ofertas(){
-  const l=ofertasHoy(), n=diasHist();
-  const rows=l.map(({p,o},k)=>`<div class="crow orow${k===0?' otop':''}"><span class="opct">−${Math.round(o.pct*100)}%</span>
+  const todas=ofertasHoy(), n=diasHist(), en=(x,t)=>x.o.hoy>=t[2]&&x.o.hoy<=t[3];
+  let tr=OF_TR.find(t=>t[0]===(S.ofp||''))||OF_TR[0];if(!todas.some(x=>en(x,tr)))tr=OF_TR[0];
+  const l=todas.filter(x=>en(x,tr));
+  const rows=l.map(({p,o})=>{const g=o.pct>=.0995,v=notaGen(p),ml=/^(.+) \(Mercado Libre\)$/.exec(o.store),ti=ml?'Mercado Libre':ss(o.store);
+    return `<div class="crow orow${g?' ofuerte':''}"><span class="opct">−${Math.round(o.pct*100)}%</span>
     <button class="cimg" data-act="detail" data-v="${p.id}" aria-label="Ver ficha de ${esc(p.name)}">${thumb(p)}</button>
-    <div class="cinfo"><span class="cbrand">${marca(p.name)}</span><b>${esc(shortName(p.name))}</b>
-      <span class="oprice"><b>${fmt(o.hoy)}</b> <s>${fmt(o.antes)}</s></span><span class="oahorro">Ahorras ${fmt(o.baja)}</span>
-      <small class="osub">En ${esc(o.store)}${o.minimo?` · <b>${o.dias>=14?'el más bajo del mes':'el más bajo registrado'}</b>`:''}</small>
-      <div class="cfoot">${o.url?`<a class="btn link" href="${o.url}" target="_blank" rel="noopener">Ir a la tienda ›</a>`:'<span></span>'}<button class="btn link" data-act="detail" data-v="${p.id}">Ver ficha ›</button></div>
-    </div></div>`).join('');
+    <div class="cinfo"><span class="ombr"><span class="cbrand">${marca(p.name)}</span><span class="onota" style="--c:${notaCol(v)}" title="Nota general, de 0 a 10"><b>${n1c(v)}</b>/10</span></span><b class="onom">${esc(sinMarca(p))}</b>
+      <span class="oprice"><b>${fmt(o.hoy)}</b> <s>${fmt(o.antes)}</s></span>
+      <span class="otags"><span class="oahorro">Ahorras ${fmt(o.baja)}</span>${o.minimo?`<span class="omin">↓ ${o.dias>=14?'El más bajo del mes':'El más bajo registrado'}</span>`:''}</span>
+      ${ml?`<small class="osub">Vendido por ${esc(ml[1])}</small>`:''}
+      <div class="cfoot">${o.url?`<a class="ogo" href="${o.url}" target="_blank" rel="noopener">Ver en ${esc(ti)}</a>`:`<small class="osub">En ${esc(ti)}</small>`}<button class="btn link" data-act="detail" data-v="${p.id}">Ver ficha</button></div>
+    </div></div>`}).join('');
   return `${topbar('<button class="btn link" data-act="home">‹ Inicio</button>')}
-  <div class="ohero"><h1 class="ctitle">Ofertas de hoy</h1><p>${l.length?`${l.length} ${l.length>1?'bajas reales':'baja real'} de precio`:'Sin bajas hoy'}</p></div>
-  <p class="note">Celulares que hoy están más baratos que su precio habitual de los últimos ${Math.min(30,Math.max(n-1,1))} días. Comparamos contra lo que realmente costaron, no contra un "precio normal" inventado.</p>
-  ${filtHtml()}
+  <div class="ohero"><h1 class="ctitle">Ofertas de hoy</h1><p>${todas.length?`${todas.length} ${todas.length>1?'bajas reales':'baja real'} de precio`:'Sin bajas hoy'}${S.pricesDate?`<span><i> · </i>Revisado ${cuandoAct()}</span>`:''}</p></div>
+  <p class="note">Más baratos que su precio habitual de los últimos ${Math.min(30,Math.max(n-1,1))} días. Comparamos contra lo que realmente costaron, no contra un "precio normal" inventado.</p>
+  <div class="obar">${todas.length>3?OF_TR.filter(t=>todas.some(x=>en(x,t))).map(t=>`<button class="fc${t===tr?' on':''}" data-act="ofp" data-v="${t[0]}" aria-pressed="${t===tr}">${t[1]} <small>${todas.filter(x=>en(x,t)).length}</small></button>`).join(''):''}${filtHtml()}</div>
   <div class="clist">${rows||`<p class="note">Hoy no hay bajas reales de precio${n<8?' (el historial de precios recién empieza y se llena solo cada día)':''}. Vuelve mañana o activa “Avísame si baja” en el celular que te interese.</p>`}</div>`;
 }
 const pjHtml=p=>{const j=precioJusto(p);return j?`<div class="pj ${j.k}"><b>${j.t}</b> · ${j.d}</div>`:''};
@@ -5466,6 +5497,7 @@ app.addEventListener('click',e=>{
   if(act==='unwatch'){const o=getW();if(o[v]){S.undoW={id:v,data:o[v]};delete o[v];putW(o);syncRunner(false)}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='undow'){if(S.undoW){const o=getW();o[S.undoW.id]=S.undoW.data;putW(o);syncRunner(false);S.undoW=null}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='watch'){toggleW(v);const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
+  if(act==='ofp'){S.ofp=v;const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='fopen'){e.preventDefault();S.fopen=!S.fopen;const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='fbrand'||act==='fg5'||act==='fcl'||act==='fclear'){
     if(act==='fbrand'){const i=S.f.si.indexOf(v);if(i>=0)S.f.si.splice(i,1);else S.f.si.push(v)}
