@@ -299,15 +299,15 @@
      "cardName": "CMR Falabella"
     },
     {
-     "store": "Samsung (Mercado Libre)",
-     "price": 961360,
-     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3A462",
-     "date": "2026-12-25"
-    },
-    {
      "store": "MercadoLibre",
      "price": 961360,
      "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
+     "date": "2026-12-25"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 961360,
+     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3A462",
      "date": "2026-12-25"
     },
     {
@@ -699,6 +699,14 @@
      "cardName": "Tarjeta Ripley"
     },
     {
+     "store": "Falabella",
+     "price": 1499990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
+     "date": "2026-12-25",
+     "card": 1449990,
+     "cardName": "CMR Falabella"
+    },
+    {
      "store": "Entel",
      "price": 1579990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630051",
@@ -771,6 +779,12 @@
      "store": "MercadoLibre",
      "price": 1029990,
      "url": "https://www.mercadolibre.cl/p/MLC1055308917?pdp_filters=official_store%3Aall",
+     "date": "2026-12-25"
+    },
+    {
+     "store": "Falabella",
+     "price": 1029990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564056/apple-iphone-17/17564056",
      "date": "2026-12-25"
     },
     {
@@ -849,21 +863,15 @@
      "date": "2026-12-25"
     },
     {
-     "store": "Lider",
-     "price": 1299990,
-     "url": "https://www.lider.cl/ip/iPhone-Air-256-GB-5G-Negro-espacial/00019595062249",
+     "store": "Apple",
+     "price": 1399990,
+     "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-air",
      "date": "2026-12-25"
     },
     {
      "store": "Falabella",
-     "price": 1299990,
-     "url": "https://www.falabella.com/falabella-cl/product/17564087/apple-iphone-air/17564087",
-     "date": "2026-12-25"
-    },
-    {
-     "store": "Apple",
-     "price": 1399990,
-     "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-air",
+     "price": 1406990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564087/apple-iphone-air/17564091",
      "date": "2026-12-25"
     }
    ],
@@ -1650,6 +1658,14 @@
    "img": "img/idu.png?v=3",
    "offers": [
     {
+     "store": "Falabella",
+     "price": 2499990,
+     "url": "https://www.falabella.com/falabella-cl/product/17776888/iphone-duo-256gb-night-sky/17776887",
+     "date": "2026-12-25",
+     "card": 2449990,
+     "cardName": "CMR Falabella"
+    },
+    {
      "store": "Ripley",
      "price": 2499990,
      "url": "https://simple.ripley.cl/iphone-duo-256gb-48mp-76-2000412932591",
@@ -1776,7 +1792,7 @@
     {
      "store": "Samsung",
      "price": 299989,
-     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaoltl/",
+     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkoltl/",
      "date": "2026-12-25"
     },
     {
@@ -1968,6 +1984,14 @@
      "price": 1249990,
      "url": "https://www.mercadolibre.cl/p/MLC1055308774?pdp_filters=official_store%3Aall",
      "date": "2026-12-25"
+    },
+    {
+     "store": "Falabella",
+     "price": 1399990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564066/apple-iphone-17-pro/17564067",
+     "date": "2026-12-25",
+     "card": 1349990,
+     "cardName": "CMR Falabella"
     },
     {
      "store": "Movistar",
@@ -5628,7 +5652,7 @@
     {
      "store": "Ripley",
      "price": 499990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-cargador-45w-2000411774260",
+     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-2000411774185",
      "date": "2026-12-25",
      "card": 479990,
      "cardName": "Tarjeta Ripley"
@@ -6416,6 +6440,12 @@
      "date": "2026-12-25"
     },
     {
+     "store": "Falabella",
+     "price": 819990,
+     "url": "https://www.falabella.com/falabella-cl/product/17683635/apple-iphone-17e-256gb/17683635",
+     "date": "2026-12-25"
+    },
+    {
      "store": "Apple",
      "price": 849990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-17e",
@@ -6628,5 +6658,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-25",
- "hora": "2026-12-25T16:23"
+ "hora": "2026-12-25T17:20"
 }
