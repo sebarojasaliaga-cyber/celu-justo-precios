@@ -2293,7 +2293,7 @@ html.web .clist .orow .cinfo{flex:1}html.web .clist .orow .cfoot{margin-top:auto
 :root{--vd:rgba(255,255,255,.76);--vb:rgba(255,255,255,.85);--vs:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 1px rgba(255,255,255,.35) inset,0 0 0 .5px rgba(10,20,50,.12),0 14px 34px -14px rgba(10,20,50,.35);--vf:blur(14px) saturate(190%)}
 :root[data-theme="dark"]{--vd:rgba(34,35,42,.66);--vb:rgba(255,255,255,.16);--vs:0 1px 0 rgba(255,255,255,.2) inset,0 -1px 1px rgba(255,255,255,.06) inset,0 0 0 .5px rgba(0,0,0,.6),0 16px 36px -14px rgba(0,0,0,.8)}
 @media (min-width:1024px){
-html.web .top{top:12px;margin:12px calc(50% - min(50vw - 24px,604px)) 20px!important;padding:8px 10px 8px 22px!important;border:1px solid var(--vb)!important;border-radius:99px;background:var(--vd)!important;box-shadow:var(--vs);-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--lente,) var(--vf)}
+html.web .top{top:12px;margin:4px calc(50% - min(50vw - 56px,580px)) 16px!important;padding:8px 10px 8px 20px!important;border:1px solid var(--vb)!important;border-radius:99px;background:var(--vd)!important;box-shadow:var(--vs);-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--lente,) var(--vf)}
 html.web .top .dnav button:not([data-act=start]),html.web body[data-view=intro] .top .dnav button[data-act=start]{color:var(--fg)}html.web body:not([data-view=intro]) .top .dnav button[data-act=start]{color:#fff}
 html.web .dd{top:84px}html.web .pth{top:78px}
 html.web .top .tsrch,html.web .top .tthm,html.web .top .tmenu,html.web .top .tlog:not(.tav){background:color-mix(in srgb,var(--surface) 60%,transparent);border-color:color-mix(in srgb,var(--fg) 9%,transparent)}
@@ -2315,12 +2315,21 @@ html body .dock .sub{color:var(--fg)}
 @media (min-width:1024px){
 html.web .top{transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
 html.web .top button,html.web .top .wm,html.web .top .brand{transition:color .3s ease,background .3s ease}
-html.web body .top.osc .bw{color:#fff!important}html.web body .top.osc .bw em{background:linear-gradient(90deg,#5AB0FF,#A48BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
-html.web body .top.osc{--vd:rgba(16,24,66,.52);--vb:rgba(255,255,255,.26);--vs:0 1px 0 rgba(255,255,255,.38) inset,0 -1px 1px rgba(255,255,255,.12) inset,0 0 0 .5px rgba(0,0,0,.35),0 18px 40px -16px rgba(0,0,10,.75);color:#fff}
-html.web body[data-view=intro] .top.osc .dnav button,html.web body .top.osc .tsrch,html.web body .top.osc .tthm,html.web body .top.osc .tmenu,html.web body .top.osc .tlog:not(.tav){color:#fff!important}
-html.web body .top.osc .dnav button.on{background:rgba(255,255,255,.18)!important}
-html.web body[data-view=intro] .top.osc .dnav button:not(.on):hover{background:rgba(255,255,255,.12)!important}
-html.web body .top.osc .tsrch,html.web body .top.osc .tthm,html.web body .top.osc .tmenu,html.web body .top.osc .tlog:not(.tav){background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.2)!important}
+html.web.bosc body .top .bw{color:#fff!important}html.web.bosc body .top .bw em{background:linear-gradient(90deg,#5AB0FF,#A48BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.web.bosc body .top{--vd:rgba(16,24,66,.52);--vb:rgba(255,255,255,.26);--vs:0 1px 0 rgba(255,255,255,.38) inset,0 -1px 1px rgba(255,255,255,.12) inset,0 0 0 .5px rgba(0,0,0,.35),0 18px 40px -16px rgba(0,0,10,.75);color:#fff}
+html.web.bosc body[data-view=intro] .top .dnav button,html.web.bosc body .top .tsrch,html.web.bosc body .top .tthm,html.web.bosc body .top .tmenu,html.web.bosc body .top .tlog:not(.tav){color:#fff!important}
+html.web.bosc body .top .dnav button.on{background:rgba(255,255,255,.18)!important}
+html.web.bosc body[data-view=intro] .top .dnav button:not(.on):hover{background:rgba(255,255,255,.12)!important}
+html.web.bosc body .top .tsrch,html.web.bosc body .top .tthm,html.web.bosc body .top .tmenu,html.web.bosc body .top .tlog:not(.tav){background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.2)!important}
+}
+
+/* 13.23 · Arriba de todo la barra va sin caja y alineada al contenido; el vidrio aparece al bajar */
+@media (min-width:1024px){
+html.web .top{transition:padding .32s cubic-bezier(.3,.7,.2,1),background .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+html.web:not(.bpega) body .top{padding:8px 0!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.web.bosc.bmed body .top{--vd:rgba(9,15,46,.94)}
+html.web:not(.bpega) .dd{top:92px}
+html.web .top .tsrch{white-space:nowrap;flex-shrink:0}html.web.bpega .top{gap:10px}
 }
 </style>
 
@@ -4167,7 +4176,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.22';
+const VERSION='13.23';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5917,7 +5926,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
 })();
 
 /* 13.22 · Avisa a la barra de arriba si está pasando sobre el bloque azul de la portada */
-(()=>{let p=0;const ver=()=>{p=0;const t=document.querySelector('#app .top');if(!t)return;const h=document.querySelector('#app .dhero'),a=t.getBoundingClientRect(),b=h&&h.offsetWidth?h.getBoundingClientRect():null,m=a.top+a.height/2;t.classList.toggle('osc',!!b&&b.top<m&&b.bottom>m)};
+(()=>{let p=0;const ver=()=>{p=0;const t=document.querySelector('#app .top');if(!t)return;const h=document.querySelector('#app .dhero'),a=t.getBoundingClientRect(),b=h&&h.offsetWidth?h.getBoundingClientRect():null,m=a.top+a.height/2;const D=document.documentElement.classList;D.toggle('bosc',!!b&&b.top<a.bottom-6&&b.bottom>m);D.toggle('bmed',!!b&&(b.top>a.top||b.bottom<a.bottom));D.toggle('bpega',b?b.top<a.bottom-6:scrollY>14)};
   const pide=()=>{if(!p)p=requestAnimationFrame(ver)};
   addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);new MutationObserver(pide).observe(document.getElementById('app'),{childList:true,subtree:true});pide()})();
 </script>
