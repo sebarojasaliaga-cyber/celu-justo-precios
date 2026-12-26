@@ -47,7 +47,8 @@ MODELOS = {
     "x17u":  {"manual": True, "st": "xiaomi 17 ultra", "q": "Xiaomi 17 Ultra 512GB", "debe": ["17 ultra"], "gb": "512", "ref": 1299990},
     # Solo para traer la foto (su precio viene de MSF Sale, no de este script)
     "p11p":  {"manual": True, "st": "pixel 11 pro", "q": "Google Pixel 11 Pro", "debe": ["pixel 11 pro"], "no": ["xl", "fold"], "solo_img": True},
-    "fold8": {"manual": True, "plegable": True, "st": "fold 8", "q": "Samsung Galaxy Z Fold 8", "debe": ["fold", "8"], "no": ["ultra"], "solo_img": True},
+    "fold8": {"manual": True, "plegable": True, "st": "fold8", "q": "Samsung Galaxy Z Fold 8", "debe": ["fold8"], "no": ["ultra"], "ref": 1899990, "desde": True},
+    "zfl8":  {"manual": True, "plegable": True, "st": "flip8", "q": "Samsung Galaxy Z Flip 8", "debe": ["flip8"], "ref": 1261764, "desde": True},
     "fx10":  {"manual": True, "st": "find x10", "q": "Oppo Find X10 Pro Max", "debe": ["find x10", "max"], "solo_img": True},
     "x500":  {"manual": True, "st": "x500", "q": "Vivo X500 Pro Max", "debe": ["x500", "max"], "ref": 1549990},
     "x17":   {"manual": True, "st": "xiaomi 17", "q": "Xiaomi 17 512GB",                    "debe": ["xiaomi 17"],    "gb": "512",  "ref": 899990,
@@ -506,17 +507,25 @@ FOTOS_A_MANO = {"g06", "s25u", "iair", "pm8p", "rn15", "a07", "g35", "s22p", "rm
                "x18p", "x18pm", "ms27", "msig", "g17", "e15"}
 
 
-# Fotos desde MSF Sale (importadora): para los modelos que no están en SoloTodo
-MSF = {
-    "fx10":  "https://msfsale.cl/product/oppo-find-x10-pro-max-512gb-version-global/",
-    "x500":  "https://msfsale.cl/product/vivo-x500-pro-max-512gb-version-global/",
-    "p11p":  "https://msfsale.cl/product/productos-google-pixel-11-pro-5g/",
-    "fold8": "https://msfsale.cl/product/galaxy-z-fold-8-256gb-graphite/",
-    "zfl8":  "https://msfsale.cl/product/galaxy-z-flip-8-256gb-negro/",
+# MSF Sale (importadora). Desde diciembre de 2026 su sitio y su publicación en Falabella rechazan la revisión
+# automática (error 403), así que ya no se consultan: lo que se vea a mano va en OFERTAS_MANO.
+MSF = {}
+# Ofertas vistas a mano en la tienda. Se muestran 2 días después de "date" y luego desaparecen solas.
+DIAS_MANO = 2
+OFERTAS_MANO = {
+    "x500": [{"store": "Falabella (vendido por MSF Sale)", "price": 1459990, "card": 1399990, "cardName": "CMR Falabella",
+              "url": "https://www.falabella.com/falabella-cl/product/160230072/vivo-x500-pro-max-512gb-version-global/160230073",
+              "date": "2026-12-26"}],
 }
+
+
+def ofertas_mano(pid, hoy):
+    return [dict(o) for o in OFERTAS_MANO.get(pid, []) if 0 <= (hoy - date.fromisoformat(o["date"])).days <= DIAS_MANO]
+
+
 MSF_TIENDA = "MSF Sale (importado)"
 # Importados que además venden tiendas chilenas (más caros): se muestran todas las ofertas juntas
-MSF_Y_TIENDAS = {"x500"}
+MSF_Y_TIENDAS = set()
 
 
 def html_de(url):
@@ -900,6 +909,7 @@ def guardar_historial(salida, hoy):
     h = hoy.isoformat()
     for pid, ent in salida["phones"].items():
         de_hoy = [o for o in ent.get("offers") or [] if o.get("date") == h and o.get("price")]
+        de_hoy = [o for o in de_hoy if "MSF" not in o["store"]] or de_hoy  # el importado no ensucia el historial
         if de_hoy:
             mejor = min(de_hoy, key=lambda o: o["price"])
             hist.setdefault(pid, {})[h] = mejor["price"]
@@ -985,6 +995,11 @@ def main():
         ml = ofertas_ml(m, hoy.isoformat())
         if ml:  # tienda oficial en Mercado Libre: se suma como una tienda más
             lista = sorted([o for o in lista if o["store"] != ML_TIENDA] + ml, key=lambda o: o["price"])
+            entrada["stock"] = True
+            entrada["revisado"] = hoy.isoformat()
+        mano = ofertas_mano(pid, hoy)
+        if mano and not m.get("solo_img"):  # vistas a mano en la tienda: se suman como una más
+            lista = sorted(lista + mano, key=lambda o: o["price"])
             entrada["stock"] = True
             entrada["revisado"] = hoy.isoformat()
         if pid in MSF_Y_TIENDAS:  # se junta con el precio de MSF Sale en el paso 1b
