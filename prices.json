@@ -1563,7 +1563,7 @@
     {
      "store": "Lider",
      "price": 1649990,
-     "url": "https://www.lider.cl/ip/iPhone-18-Pro-Max-256GB-Burgundy/00019595140956",
+     "url": "https://www.lider.cl/ip/iPhone-18-Pro-Max-256GB-Black/00019595140954",
      "date": "2026-12-26"
     },
     {
@@ -4269,7 +4269,7 @@
     {
      "store": "Movistar",
      "price": 189990,
-     "url": "https://catalogo.movistar.cl/tienda/xiaomi-redmi-17-5g-128gb-azul",
+     "url": "https://catalogo.movistar.cl/tienda/xiaomi-redmi-17-5g-128gb-negro",
      "date": "2026-12-26"
     },
     {
@@ -4301,7 +4301,7 @@
     {
      "store": "Paris",
      "price": 259990,
-     "url": "https://www.paris.cl/smartphone-redmi-17-5g-128gb-69-azul-liberado-598984999.html",
+     "url": "https://www.paris.cl/smartphone-redmi-17-5g-128gb-69-negro-liberado-598983999.html",
      "date": "2026-12-26",
      "card": 249990,
      "cardName": "Tarjeta Cencosud"
@@ -6787,5 +6787,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-26",
- "hora": "2026-12-26T14:20"
+ "hora": "2026-12-26T15:20"
 }
