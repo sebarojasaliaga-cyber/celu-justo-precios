@@ -1939,9 +1939,12 @@ html.web .top .tsrch{margin-left:auto!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dxcard b{color:#C4B5FD}:root:not([data-theme="light"]) .dxcard svg{color:#A78BFA}:root:not([data-theme="light"]) .dxcard em{color:#4ADE80}}
 .dxin .pj{margin-top:8px}
 
-.dxwhere{gap:0}
+.dxwhere{gap:0;display:block;line-height:1.45}
+.dxwhere .tdot{display:inline-block;vertical-align:1px}
+.dxno{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.dxno b{display:block;font-size:22px;line-height:1.3;letter-spacing:-.02em;color:var(--fg)}
 .dxwhere .tdot{margin-right:7px}
-.dxwhere b{margin-left:.28em}
+.dxwhere b{margin-left:0}
 .dxwhere i{margin-left:5px}
 .dxcard{flex-wrap:nowrap}
 .dxcard span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2560,7 +2563,7 @@ const PHONES=[
           bat:'PhoneArena: unas 5 h 44 min de estimación (jugando, 4 h 23 min). La peor autonomía del grupo.',
           rend:'PhoneArena: el Tensor G6 queda bastante atrás de los Snapdragon y se calienta jugando.',
           pan:'PhoneArena: más de 3.000 nits, la más brillante que midieron en modelos de EE. UU. No baja tanto el brillo de noche.'}},
- {id:'fold8',name:'Samsung Galaxy Z Fold 8',    year:2026, price:1649990, store:'MSF Sale', url:'https://msfsale.cl/product/galaxy-z-fold-8-256gb-graphite/', date:'2026-11-21', size:7.6,  ip:'IP48', upd:7, bat:6.2, rend:9.0, pan:9.3, spec:'ficha', imp:true,
+ {id:'fold8',name:'Samsung Galaxy Z Fold 8',    year:2026, price:1899990, store:'Samsung (Mercado Libre)', url:'https://www.mercadolibre.cl/up/MLCU5820434236?pdp_filters=official_store%3A462', date:'2026-12-26', size:7.6,  ip:'IP48', upd:7, bat:6.2, rend:9.0, pan:9.3, spec:'ficha',
    camx:{princ:8.2,zoom:7.4,noche:7.6,video:8.0},
    batx:{tot:'6 h 25 min'},
    src:[{n:'PhoneArena',u:R.fd_pa}],
@@ -2576,7 +2579,7 @@ const PHONES=[
           bat:'9to5Google: 7.150 mAh en la versión europea; nunca bajó de 30% en días pesados. Carga a 80 W. La versión global puede traer otra capacidad.',
           rend:'9to5Google: Dimensity 9600 Pro fluido y frío, incluso jugando.',
           pan:'9to5Google: 6,78" LTPO a 144 Hz y hasta 3.600 nits. Sin imanes Qi2 y pesado.'}},
- {id:'x500', name:'Vivo X500 Pro Max',          year:2026, price:1549990, store:'MSF Sale (versión global)', url:'https://msfsale.cl/product/vivo-x500-pro-max-512gb-version-global/', date:'2026-11-21', size:6.85, ip:'IP68', upd:4, bat:8.8, rend:9.5, pan:9.5, spec:'ficha',
+ {id:'x500', name:'Vivo X500 Pro Max',          year:2026, price:1749990, store:'Ripley', url:'https://simple.ripley.cl/smartphone-vivo-x500-pro-max-512gb-12gb-ram-200mp-68-audifonos-2000413451480', date:'2026-12-26', size:6.85, ip:'IP68', upd:4, bat:8.8, rend:9.5, pan:9.5, spec:'ficha',
    camx:{princ:9.6,zoom:9.8,noche:9.2,video:8.9},
    batx:{tot:'9 h 41 min',nav:'21 h 51 min'},
    src:[{n:'PhoneArena',u:R.vx_pa},{n:'Digital Camera World',u:R.vx_dcw}],
@@ -2758,7 +2761,7 @@ const PHONES=[
  {id:'rma7',name:'Xiaomi Redmi A7',year:2026,price:119990,store:'Lider',url:L,date:'2026-12-14',size:6.88,ip:'',upd:2,bat:7.8,rend:2.5,cam:3.2,pan:5.0,spec:'ficha',est:true,
    src:[{n:'Xiaomi (ficha oficial)',u:'https://www.mi.com/global/product/redmi-a7/specs/'}],
    notes:{bat:'Estimado: 5.200 mAh. Xiaomi indica 1,78 días de uso liviano en sus pruebas internas.',rendt:'Estimado: Unisoc T7250 con 3 GB de RAM y Android Go: para WhatsApp, llamadas y redes, no para juegos.',cam:'Estimado: una cámara de 13 MP. Solo para fotos ocasionales con buena luz.',pan:'Estimado: LCD 6,88" HD+ (720p) a 120 Hz, 450 nits: se ve justa al sol.',act:'Estimado: Android 15 Go; pocas actualizaciones.'}},
- {id:'zfl8',name:'Samsung Galaxy Z Flip 8',year:2026,price:1199990,store:'MSF Sale (importado)',url:'https://msfsale.cl/product/galaxy-z-flip-8-256gb-negro/',date:'2026-12-14',size:6.9,ip:'IP48',upd:7,bat:6.4,rend:8.6,cam:7.0,pan:8.8,spec:'ficha',parcial:true,imp:true,
+ {id:'zfl8',name:'Samsung Galaxy Z Flip 8',year:2026,price:1261764,store:'Samsung (Mercado Libre)',url:'https://www.mercadolibre.cl/up/MLCU5820446966?pdp_filters=official_store%3A462',date:'2026-12-26',size:6.9,ip:'IP48',upd:7,bat:6.4,rend:8.6,cam:7.0,pan:8.8,spec:'ficha',parcial:true,
    src:[{n:'PhoneArena',u:'https://www.phonearena.com/reviews/samsung-galaxy-flip-8-review_id8020'},{n:'91mobiles',u:'https://www.91mobiles.com/reviews/samsung-galaxy-z-flip8-review/'},{n:'Notebookcheck',u:'https://www.notebookcheck.net/Ultra-lightweight-smartphone-powerhouse-with-a-6-9-inch-OLED-screen-Samsung-Galaxy-Z-Flip-8-review.1398173.0.html'},{n:"Tom's Guide",u:'https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-z-flip-8-review'}],
    notes:{bat:'Gizbot: los 4.300 mAh dejan poco margen en días intensos y se calienta con juegos o cargando.',rendt:'Exynos 2600, muy rápido en pruebas cortas; Notebookcheck y 91mobiles notan que se calienta y baja rendimiento bajo carga larga.',cam:"Misma cámara que el Z Flip 7 (50 + 12 MP, sin tele). Tom's Guide la destaca para grabarse (vlogs).",pan:'SamMobile: la pantalla se ve muy bien incluso a pleno sol.',act:'7 años de actualizaciones de Android (Digit).'}},
  {id:'hpu80',name:'Huawei Pura 80 Ultra',year:2025,price:1399990,store:'Huawei Shop',url:'https://www.solotodo.cl/products/298262-huawei-pura-80-ultra-512-gb-16-gb-golden-black',date:'2026-12-14',size:6.8,ip:'IP68',upd:3,bat:7.3,rend:7.2,pan:9.3,spec:'ficha',nogms:true,
@@ -4170,7 +4173,9 @@ const PREVENTA={h90pm:{hasta:'2027-01-03',t:'En la tienda de Huawei queda en $1.
  h90p:{hasta:'2027-01-03',t:'En la tienda de Huawei queda en $1.099.990 si lo reservas con $99.990 hasta el 3 de enero. Despachan desde el 4 de enero.'}};
 const enPrev=p=>{const x=PREVENTA[p.id];return x&&hoyLocal()<=x.hasta?x:null};
 const chipConf=p=>enPrev(p)?'<span class="chip plain">En preventa</span>':porConfirmar(p)?'<span class="chip warn">Stock por confirmar</span>':'';
+/* 13.34 · Un importado (MSF Sale) sin precio visto en los últimos 2 días no se da por disponible */
 function disponible(p){
+  if(p.imp&&daysAgo(p.date)>2)return false;
   if(typeof S!=='undefined'){
     if(AGOTADOS.includes(p.id)&&cuantasT(p)<2)return false;
     if(p.stock===true&&diasRev(p)>2)return false;
@@ -4278,7 +4283,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.33';
+const VERSION='13.34';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4518,8 +4523,14 @@ function cutAll(){
   });
 }
 const daysAgo=d=>{const t=new Date(d+'T12:00:00');return isNaN(t)?0:Math.floor((Date.now()-t.getTime())/864e5)};
+/* 13.34 · Oferta importada (MSF Sale) de un modelo que también venden tiendas chilenas */
+const ofImp=o=>/MSF/.test(o&&o.store||'');
+const mejorImp=p=>!!(p.imp||ofImp(p.offers&&p.offers[0]));
 function refreshBest(){
   PHONES.forEach(p=>{
+    if(p.ofTodas&&p.ofTodas.de!==p.offers)p.ofTodas=null;
+    const todas=p.ofTodas?p.ofTodas.l:p.offers;
+    if(!p.imp&&todas.some(ofImp)){const l=S.imp?todas.slice():todas.filter(o=>!ofImp(o));if(l.length){p.offers=l;p.ofTodas={l:todas,de:l}}}
     p.offers.sort((x,y)=>x.price-y.price);
     const o=p.offers[0];p.price=o.price;p.store=o.store;p.url=o.url||p.url;p.date=o.date||p.date;
   });
@@ -4539,7 +4550,7 @@ function linkOf(o,p){
   for(const [re,f] of STORES)if(re.test(st))return f(q);
   return u;
 }
-const ss=t=>String(t||'').replace(/^MercadoLibre$/,'Mercado Libre').replace(/\s*\(precio\s*«desde»\)/i,' · desde');
+const ss=t=>String(t||'').replace(/^MercadoLibre$/,'Mercado Libre').replace(/ \(vendido por .*\)$/,'').replace(/\s*\(precio\s*«desde»\)/i,' · desde');
 /* Precio con la tarjeta de la tienda (el "precio oferta" de SoloTodo). */
 const TARJETA={'Falabella':'CMR Falabella','Lider':'Tarjeta Lider BCI','Tottus':'CMR Falabella','Sodimac':'CMR Falabella','Paris':'Tarjeta Cencosud','Ripley':'Tarjeta Ripley','Hites':'Tarjeta Hites','La Polar':'Tarjeta La Polar','ABC':'Tarjeta ABC'};
 const conTarjeta=n=>n==='transferencia'?'pagando con transferencia':'con '+n;
@@ -4563,7 +4574,7 @@ function offersHtml(p){
   const n=p.offers.length;
   const rows=p.offers.map((o,i)=>{
     const old=daysAgo(o.date)>3;
-    return `<li><span class="tst">${tiendaBadge(o.store)}${linkOf(o,p)?`<a href="${linkOf(o,p)}" target="_blank" rel="noopener">${ss(o.store)}</a>`:ss(o.store)}${i===0&&n>1?' <span class="chip ok">Más barato</span>':''}</span><span class="price">${fmt(o.price)}${cardOk(o)?`<small class="ocard2">${fmt(o.card)} ${conTarjeta(o.cardName)}</small>`:''}</span><span class="sub">${dm(o.date)}${old&&!p.imp?' · hace '+daysAgo(o.date)+' días: confirma en la tienda':''}</span></li>`;
+    return `<li><span class="tst">${tiendaBadge(o.store)}${linkOf(o,p)?`<a href="${linkOf(o,p)}" target="_blank" rel="noopener">${ss(o.store)}</a>`:ss(o.store)}${i===0&&n>1?' <span class="chip ok">Más barato</span>':''}</span><span class="price">${fmt(o.price)}${cardOk(o)?`<small class="ocard2">${fmt(o.card)} ${conTarjeta(o.cardName)}</small>`:''}</span><span class="sub">${dm(o.date)}${old&&!p.imp?' · hace '+daysAgo(o.date)+' días: confirma en la tienda':''}${ofImp(o)&&!p.imp?' · Vendido por MSF Sale, importado, garantía 6 meses':''}</span></li>`;
   }).join('');
   return `<details class="offers pr"><summary>${n>1?'Dónde comprar · '+n+' tiendas':'Dónde comprar'}</summary><ul>${rows}</ul><button type="button" class="rpb" data-rp="abrir" data-id="${p.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4.5c5-3 9 3 14 0v9.5c-5 3-9-3-14 0"/></svg><span>¿Ves un error? <b>Avísanos</b></span></button></details>`;
 }
@@ -4611,7 +4622,7 @@ function loadHistT(){
 }
 /* Compara el precio de hoy con los 30 días anteriores. Necesita al menos 7 días con precio; si no, no dice nada. */
 function precioJusto(p){
-  const h=S.hist&&S.hist[p.id];if(!h||p.imp||!p.offers||!p.offers.length)return null;
+  const h=S.hist&&S.hist[p.id];if(!h||mejorImp(p)||!p.offers||!p.offers.length)return null;
   const hoy=Math.min(...p.offers.map(o=>o.price)), ref=S.pricesDate||p.offers[0].date;
   const ant=Object.entries(h).filter(([d])=>d<ref&&daysAgo(d)<=30);
   if(ant.length<6)return null;
@@ -4623,7 +4634,7 @@ function precioJusto(p){
 /* Ofertas de hoy: celulares cuyo precio de hoy está bajo lo que costaron los días anteriores (historial real, hasta 30 días).
    Se compara contra la mediana de esos días para que un solo día raro no cree una oferta falsa. */
 function ofertaDe(p){
-  const h=S.hist&&S.hist[p.id];if(!h||!p.offers||!p.offers.length)return null;
+  const h=S.hist&&S.hist[p.id];if(!h||!p.offers||!p.offers.length||(!p.imp&&mejorImp(p)))return null;
   const hoy=Math.min(...p.offers.map(o=>o.price)), ref=S.pricesDate||p.offers[0].date;
   const ant=Object.entries(h).filter(([d,v])=>d<ref&&daysAgo(d)<=30&&+v>0);
   if(ant.length<2)return null;
@@ -4706,7 +4717,7 @@ function swFluido(p){
  if(FICHAS.rn17p)FICHAS.rn17p.mas=FICHAS.rn17p.mas.map(t=>/^Batería/.test(t)?'Batería enorme (8.340 mAh)':t);
  if(FICHAS.rn17pm)FICHAS.rn17pm.mas=FICHAS.rn17pm.mas.map(t=>/^Batería/.test(t)?'Batería enorme (9.210 mAh)':t);
  n0('x17u',null,'La versión que se vende en Chile trae 6.000 mAh (en China, 6.800).');n0('x18pm',null,'La versión que se vende en Chile trae 7.050 mAh (en China, 8.500).');
- n0('fx10',null,'La versión global trae 8.000 mAh; la europea, 7.150.');n0('x500',null,'Trae 7.800 mAh; en algunos mercados, 6.750.');
+ n0('fx10',null,'La versión global trae 8.000 mAh; la europea, 7.150.');n0('x500',null,'Trae 7.800 mAh. La versión importada que vende MSF Sale trae 6.750, según la tienda.');
  n0('rn17p',null,'8.340 mAh en la versión que se vende en Chile.');n0('rn17pm',null,'9.210 mAh en la versión que se vende en Chile.');
  n0('i17e',null,'Buena para su tamaño: 4.005 mAh. PhoneArena la midió unos 40 minutos mejor que la del 16e.');n0('i17',null,'Queda muy cerca del iPhone 16: en GSMArena y PhoneArena dura un poco menos; en Notebookcheck y Tom’s Guide, un poco más.');
  n0('i17p',null,'PhoneArena la ve algo bajo el promedio de su precio. 3.998 mAh.');
@@ -4866,7 +4877,7 @@ function livePrice(p){
       if(!best[t]||pr<best[t].price){best[t]={store:t,price:pr,url:e.external_url||'',date:hoy};
         const of=Math.round(+r.offer_price);if(of>0&&of<=pr*.99&&of>=pr*.5){best[t].card=of;best[t].cardName=TARJETA[t]||'transferencia'}}
     }));
-    const keep=(p.offers||[]).filter(o=>/MSF/.test(o.store)); /* el importado de MSF Sale no está en SoloTodo: se conserva */
+    const keep=(p.ofTodas?p.ofTodas.l:p.offers||[]).filter(ofImp); /* el importado de MSF Sale no está en SoloTodo: se conserva */
     const offers=Object.values(best).concat(keep).sort((a,b)=>a.price-b.price);
     LIVE[p.id]={busy:false,at:Date.now(),ok:true,n:offers.length};
     if(offers.length){p.offers=offers;p.stock=true;p.revisado=hoy;refreshBest()}
@@ -4926,7 +4937,7 @@ function loadPrices(){
   const to=setTimeout(()=>ctl&&ctl.abort(),8000);
   fetch(PRICES_URL+(PRICES_URL.includes('?')?'&':'?')+'t='+Date.now(),ctl?{signal:ctl.signal,cache:'no-store'}:{cache:'no-store'})
     .then(r=>r.ok?r.json():Promise.reject(r.status))
-    .then(j=>{if(applyPrices(j)){S.pstat='ok';try{localStorage.setItem(PCACHE,JSON.stringify(j))}catch(e){}if(['intro','results','ofertas','login'].includes(S.view))renderQuieto();else if(S.view==='catalog'){const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}}}else S.pstat='datos vacíos'})
+    .then(j=>{if(applyPrices(j)){S.pstat='ok';try{localStorage.setItem(PCACHE,JSON.stringify(j))}catch(e){}if(['intro','results','ofertas','login','detail','compare'].includes(S.view)){renderQuieto();if(S.view==='detail'){const q=PHONES.find(x=>x.id===S.det);if(q)livePrice(q)}}else if(S.view==='catalog'){const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}}}else S.pstat='datos vacíos'})
     .catch(e=>{S.pstat='sin conexión ('+(e&&e.message||e)+')'}).finally(()=>clearTimeout(to));
 }
 
@@ -5184,7 +5195,7 @@ function results(){
   const shown=ev.list.slice(0,6);
   const cards=shown.map((r,i)=>{
     const rs=reasons(r,w,a), picked=S.picks.includes(r.p.id);
-    const bl=BRL[tint(r.p.name)], warn=(r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(r.p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(r.p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+estChip(r.p)+staleChip(r.p);
+    const bl=BRL[tint(r.p.name)], warn=(r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(r.p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(mejorImp(r.p)?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+estChip(r.p)+staleChip(r.p);
     const why=porQue(shown,i,w), chg=cambioW(r.p), mejor=(r.p.offers||[])[0], nt=(r.p.offers||[]).length;
     return `<article class="card rc${i===0?' first':''}">
       ${i===0?'<div class="rcbest">★ La mejor para ti</div>':''}
@@ -5389,7 +5400,7 @@ function nosrc(t){
     if(ic==='price'){
       const mn=Math.min(...picks.map(r=>r.p.price)), mxp=Math.max(...picks.map(r=>r.p.price));
       const rowsP=picks.map((r,i)=>{const p=r.p,n=p.offers.length,hi=Math.max(...p.offers.map(o=>o.price));
-        return `<div class="who${p.price===mn&&mn!==mxp?' win':''}"><div class="l"><b>${mk(i)} ${esc(nomVS(p))}</b><span>${fmt(p.price)}</span></div><p>Mejor precio en ${nosrc(ss(p.store))}${p.imp?'':` (${dm(p.date)})`}${n>1?`. Hay ${n} tiendas, hasta ${fmt(hi)}`:''}.${p.imp?' Es importado: garantía de 6 meses.':''}</p></div>`}).join('');
+        return `<div class="who${p.price===mn&&mn!==mxp?' win':''}"><div class="l"><b>${mk(i)} ${esc(nomVS(p))}</b><span>${fmt(p.price)}</span></div><p>Mejor precio en ${nosrc(ss(p.store))}${p.imp?'':` (${dm(p.date)})`}${n>1?`. Hay ${n} tiendas, hasta ${fmt(hi)}`:''}.${mejorImp(p)?' Es importado: garantía de 6 meses.':''}</p></div>`}).join('');
       const note=mn===mxp?'Cuestan lo mismo.':`Diferencia entre el más barato y el más caro: ${fmt(mxp-mn)}.`;
       return `<div class="xp">${rowsP}<p class="cmpn">${note} Siempre confirma precio y garantía en la tienda.</p></div>`;
     }
@@ -5626,7 +5637,8 @@ function mejorTienda(p,pts,mn){
 }
 function histHtml(p){
   const h=S.hist&&S.hist[p.id], pts=h?Object.entries(h).filter(([d,v])=>+v>0).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0):[];
-  const hoy=(p.offers&&p.offers.length)?Math.min(...p.offers.map(o=>o.price)):p.price;
+  const nac=(p.offers||[]).filter(o=>!ofImp(o)), conImp=nac.length<(p.offers||[]).length;
+  const hoy=nac.length?Math.min(...nac.map(o=>o.price)):p.price;
   if(p.imp)return '';
   if(pts.length<3)return `<section class="dc phist"><h3>Historial de precio</h3><p class="phwait">${ICO_CHART}<span>Estamos juntando datos${pts.length?`: el historial de este modelo empezó el ${dm(pts[0][0])}`:''}. En unos días vas a ver aquí cómo se ha movido el precio.</span></p></section>`;
   const vals=pts.map(x=>+x[1]), mn=Math.min(...vals), mx=Math.max(...vals), span=Math.max(mx-mn,mx*.04);
@@ -5638,7 +5650,7 @@ function histHtml(p){
   const dot=(i,cls,lab)=>`<span class="phdot ${cls}" style="left:${(X(i)/W*100).toFixed(2)}%;top:${(Y(vals[i])/H*100).toFixed(2)}%"><i></i>${lab?`<em>${lab}</em>`:''}</span>`;
   const sobre=hoy-mn, enMin=hoy<=mn*1.01;
   const veredicto=enMin?`<div class="phv ok"><b>Está en su precio más bajo</b> desde el ${dm(pts[0][0]).replace(/ \d{4}$/,'')}.</div>`
-    :`<div class="phv ${sobre/mn>.05?'warn':'plain'}"><b>Está ${fmt(sobre)} sobre su mínimo</b> (${fmt(mn)} el ${dm(pts[iMin][0])}).</div>`;
+    :`<div class="phv ${sobre/mn>.05?'warn':'plain'}"><b>Está ${fmt(sobre)} sobre su mínimo</b> (${fmt(mn)} el ${dm(pts[iMin][0])}).${conImp?' Sin contar el importado.':''}</div>`;
   return `<section class="dc phist"><div class="phh"><h3>Historial de precio</h3><span class="sub">Desde el ${dm(pts[0][0]).replace(/ \d{4}$/,'')}</span></div>
     ${veredicto}
     ${mejorTienda(p,pts,mn)}
@@ -5657,6 +5669,7 @@ function dxPrecio(p){
   const o=(p.offers&&p.offers[0])||null, st=ss(o&&o.store?o.store:p.store).replace(/\s*·\s*desde$/,'');
   const L=LIVE[p.id], vivo=L&&L.ok&&L.n, d=(o&&o.date)||p.date, n=d?daysAgo(d):0, u=linkOf(o,p)||p.url;
   const t=mejorTarjeta(p), pc=t?Math.round((1-t.card/p.price)*100):0;
+  if(!disponible(p))return `<div class="dxprice"><p class="dxno"><b>Sin stock hoy</b>El último precio que vimos fue ${fmt(p.price)} en ${esc(st)}${d?', el '+dm(d):''}.</p></div>`;
   return `<div class="dxprice">
     <a class="dxwhere${vivo?' vivo':''}" href="${u}" target="_blank" rel="noopener"><span class="tdot"></span>Mejor precio hoy en <b>${esc(st)}</b>${n>=2&&!p.imp?`<small> · hace ${n} días</small>`:''}<i aria-hidden="true">›</i></a>
     <div class="dxpr">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</div>
@@ -5671,7 +5684,7 @@ function detail(){
   const order=CATS.map(c=>c.k).sort((x,y)=>w[y]-w[x]);
   const sw=swFluido(p), good0=(f&&f.mas&&f.mas.length)?f.mas:rs.good, good=sw?[...good0.slice(0,3),'Software muy fluido ('+sw.split(':')[0]+')']:good0, bad=malos((f&&f.menos&&f.menos.length)?f.menos:[]).length?malos(f.menos):(rs.ojo?[rs.ojo]:[]);
   const col=r.pct>=80?'#1FA34A':r.pct>=65?'#D97706':'#8A94A6';
-  const warn=(pt&&r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+estChip(p)+staleChip(p);
+  const warn=(pt&&r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(mejorImp(p)?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+estChip(p)+staleChip(p);
   const rows=order.map(k=>{
     const v=+r.s[k];
     return `<div class="srow"><div class="sl"><span class="ic" style="--a:${ACOL[k]}">${icn(k)}</span><b>${CN[k]}</b>${pt&&w[k]>=2.5?'<span class="imp" title="Es de lo que más te importa según tus respuestas">★ Prioridad</span>':''}<span class="sv" style="--a:${ACOL[k]}">${v.toFixed(1).replace('.',',')}<small>/10</small></span></div><div class="meter"><i style="width:${v*10}%;background:${ACOL[k]}"></i></div><p class="sub">${text(k,p,a)}${k==='cam'&&fvTxt(p)?`. ${fvTxt(p)}`:''}</p></div>`;
@@ -5691,11 +5704,11 @@ function detail(){
       ${pt?`<span class="dxpct" style="--c:${col}" aria-label="${r.pct}% de compatibilidad contigo"><b>${r.pct}%</b> compatible</span>`:''}
       ${dxPrecio(p)}${(()=>{const L=LIVE[p.id];return L&&L.ok&&!L.n?liveNote(p):''})()}${pjHtml(p)}
       ${warn||porConfirmar(p)||enPrev(p)?`<div class="dxchips">${chipConf(p)}${warn}</div>`:''}${enPrev(p)?`<p class="sub sconf">${enPrev(p).t}</p>`:''}${porConfirmar(p)?'<p class="sub sconf">Lo muestra una sola tienda y su precio no cambia hace una semana. Confirma que quede antes de ir.</p>':''}
-      <div class="dxact"><button class="btn primary dxbuy" data-act="gobuy">Ver precios</button>${wBtn(p)}</div>
+      <div class="dxact">${disponible(p)?'<button class="btn primary dxbuy" data-act="gobuy">Ver precios</button>':''}${wBtn(p)}</div>
       ${(()=>{const c=cambioW(p);return c&&!/^Mismo/.test(c.t)?`<span class="chip ${c.k} dxchg">${c.t} desde que lo guardaste</span>`:''})()}
     </div>
   </section></div>
-  ${offersHtml(p).replace('<details class="offers pr">','<details class="offers pr" open>')}
+  ${!disponible(p)?'':offersHtml(p).replace('<details class="offers pr">','<details class="offers pr" open>')}
   ${histHtml(p)}
   <section class="dc"><h3>Datos clave</h3>${specBoard(p)}</section>
   ${coloresHtml(p)}
@@ -5821,7 +5834,7 @@ app.addEventListener('click',e=>{
   if(act==='fbrand'||act==='fg5'||act==='fcl'||act==='fclear'){
     if(act==='fbrand'){const i=S.f.si.indexOf(v);if(i>=0)S.f.si.splice(i,1);else S.f.si.push(v)}
     if(act==='fg5')S.f.g5=!S.f.g5;
-    if(act==='fcl'){S.imp=!S.imp;if(!S.imp)S.picks=S.picks.filter(id=>{const q=PHONES.find(x=>x.id===id);return q&&!q.imp})}
+    if(act==='fcl'){S.imp=!S.imp;refreshBest();if(!S.imp)S.picks=S.picks.filter(id=>{const q=PHONES.find(x=>x.id===id);return q&&!q.imp})}
     if(act==='fclear'){S.f={si:[],g5:false};S.imp=true}
     saveF();const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='vibtoggle'){window.__novib=window.__novib?0:1;try{localStorage.setItem('celujusto.vib',window.__novib?'0':'1')}catch(x){}render();if(!window.__novib)vib();return}

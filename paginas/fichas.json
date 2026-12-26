@@ -1958,13 +1958,13 @@
 "corto": "Galaxy Z Fold 8",
 "marca": "Samsung",
 "anio": 2026,
-"imp": true,
+"imp": false,
 "est": false,
 "nogms": false,
 "prev": null,
 "estTxt": "",
 "estChip": "",
-"ref": 1649990,
+"ref": 1899990,
 "nota": 7.8,
 "notas": [
 {
@@ -2265,14 +2265,14 @@
 "prev": null,
 "estTxt": "",
 "estChip": "",
-"ref": 1549990,
+"ref": 1749990,
 "nota": 9.2,
 "notas": [
 {
 "k": "bat",
 "n": "Batería",
 "v": 9.8,
-"t": "GSMArena: 24 h 6 min de uso activo. Trae 7.800 mAh; en algunos mercados, 6.750."
+"t": "GSMArena: 24 h 6 min de uso activo. Trae 7.800 mAh. La versión importada que vende MSF Sale trae 6.750, según la tienda."
 },
 {
 "k": "rend",
@@ -11096,13 +11096,13 @@
 "corto": "Galaxy Z Flip 8",
 "marca": "Samsung",
 "anio": 2026,
-"imp": true,
+"imp": false,
 "est": false,
 "nogms": false,
 "prev": null,
 "estTxt": "",
 "estChip": "",
-"ref": 1199990,
+"ref": 1261764,
 "nota": 7.5,
 "notas": [
 {

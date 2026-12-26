@@ -29,6 +29,7 @@
 "Claro": "<span class=\"tbad tlg\" style=\"--tb:#DA291C;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=clarochile.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>C</b></span>",
 "Entel": "<span class=\"tbad tlg\" style=\"--tb:#002EFF;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=entel.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>E</b></span>",
 "Falabella": "<span class=\"tbad tlg\" style=\"--tb:#3A9D23;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=falabella.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>F</b></span>",
+"Falabella (vendido por MSF Sale)": "<span class=\"tbad tlg\" style=\"--tb:#3A9D23;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=falabella.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>F</b></span>",
 "Hites": "<span class=\"tbad tlg\" style=\"--tb:#E30613;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=hites.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>H</b></span>",
 "Huawei": "<span class=\"tbad tlg\" style=\"--tb:#CF0A2C;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=huawei.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>H</b></span>",
 "Lider": "<span class=\"tbad tlg\" style=\"--tb:#0071CE;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=lider.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>L</b></span>",
@@ -126,6 +127,10 @@
 "Country Air": [
 "Country Air",
 "#c7c7cc"
+],
+"Cream": [
+"Crema",
+"#d6bf8e"
 ],
 "Crema": [
 "Crema",
