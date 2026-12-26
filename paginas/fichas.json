@@ -734,7 +734,7 @@
 "imp": false,
 "est": false,
 "ref": 448800,
-"nota": 7.7,
+"nota": 7.5,
 "notas": [
 {
 "k": "bat",
@@ -751,8 +751,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 7.3,
-"t": "Tom’s Guide: principal buena con luz y con buen rango dinámico; el zoom óptico 3x le da ventaja sobre rivales a esa distancia (el Pixel 10 gana desde 5x); el modo nocturno responde muy bien con tono algo cálido; macro débil. Sin veredicto de video."
+"v": 6.2,
+"t": "DXOMARK: 118 puntos (130 en foto y 98 en video). Lo más flojo es el video. Tom’s Guide: buena principal de día y zoom óptico de 3x útil."
 },
 {
 "k": "pan",
@@ -781,7 +781,8 @@
 "menos": [
 "Batería floja (9 h 46 min en la prueba de Tom’s Guide)",
 "Pierde velocidad en sesiones largas de juego",
-"Pantalla menos brillante que la generación anterior"
+"Pantalla menos brillante que la generación anterior",
+"Video flojo para su precio"
 ],
 "specs": [
 [
@@ -7938,7 +7939,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 4.6,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "GSMArena: cámara básica, aunque de noche cumple para su precio. 91mobiles la ve floja en color y detalle."
 },
 {
 "k": "pan",
@@ -9481,7 +9482,7 @@
 "imp": false,
 "est": false,
 "ref": 849990,
-"nota": 6.8,
+"nota": 7,
 "notas": [
 {
 "k": "bat",
@@ -9498,8 +9499,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 6.5,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
+"v": 7.2,
+"t": "GSMArena la encuentra tan buena como la del Galaxy Z Flip7, que tiene 137 puntos en DXOMARK. Sin zoom óptico."
 },
 {
 "k": "pan",
@@ -9795,8 +9796,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 8.2,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"v": 8.5,
+"t": "PhoneArena: muy capaz en casi todo, con video parecido al del iPhone 18 Pro. No tiene zoom óptico y de lejos se nota."
 },
 {
 "k": "pan",
@@ -9823,7 +9824,8 @@
 "Hasta 31 h de video con la pantalla interior y 44 h con la exterior"
 ],
 "menos": [
-"Solo eSIM: no usa SIM física"
+"Solo eSIM: no usa SIM física",
+"Sin zoom óptico"
 ],
 "specs": [
 [
@@ -10505,8 +10507,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 7,
-"t": "Misma cámara que el Z Flip 7. Tom's Guide la destaca para grabarse (vlogs)."
+"v": 7.3,
+"t": "DXOMARK: 137 puntos (142 en foto y 128 en video), medidos en el Galaxy Z Flip7, que trae las mismas cámaras. Tom’s Guide la destaca para grabarse."
 },
 {
 "k": "pan",
@@ -13351,7 +13353,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 8.2,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 3x y gran angular."
+"t": "Tom’s Guide: queda cerca del Galaxy S26 Ultra, pero pierde de noche y con zoom."
 },
 {
 "k": "pan",
@@ -15178,8 +15180,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 6.2,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
+"v": 6.1,
+"t": "Mismas cámaras traseras que el Redmi Note 17 Pro 5G, según 91mobiles. Digital Camera World las encuentra modestas para el celular que es."
 },
 {
 "k": "pan",
@@ -15294,7 +15296,7 @@
 "imp": false,
 "est": false,
 "ref": 599990,
-"nota": 8.2,
+"nota": 8.1,
 "notas": [
 {
 "k": "bat",
@@ -15311,8 +15313,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 7.6,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 2,5x y gran angular."
+"v": 7,
+"t": "PhoneArena: 133 puntos (145 en foto y 121 en video). La principal cumple; el video y las fotos de noche con zoom son lo más flojo."
 },
 {
 "k": "pan",
@@ -15336,9 +15338,11 @@
 "mas": [
 "Muy buena batería (6.210 mAh)",
 "Rendimiento de gama alta (Snapdragon 8 Elite)",
-"Buena cámara para su precio"
+"Zoom óptico de 2,5x"
 ],
-"menos": [],
+"menos": [
+"Video flojo para su precio"
+],
 "specs": [
 [
 "Pantalla y diseño",
@@ -15431,7 +15435,7 @@
 "imp": false,
 "est": false,
 "ref": 799990,
-"nota": 8.5,
+"nota": 8.4,
 "notas": [
 {
 "k": "bat",
@@ -15448,8 +15452,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 8,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 5x y gran angular."
+"v": 7.7,
+"t": "PhoneArena: 141 puntos (154 en foto y 128 en video). Buenas fotos de día; con poca luz y en video queda por debajo de los mejores."
 },
 {
 "k": "pan",
@@ -15473,9 +15477,11 @@
 "mas": [
 "Batería enorme (6.500 mAh)",
 "Rendimiento de gama alta (Snapdragon 8 Elite Gen 5)",
-"Cámaras de gama alta"
+"Buenas fotos de día"
 ],
-"menos": [],
+"menos": [
+"Video y fotos de noche por debajo de los mejores"
+],
 "specs": [
 [
 "Pantalla y diseño",
@@ -15709,7 +15715,7 @@
 "imp": false,
 "est": false,
 "ref": 749990,
-"nota": 8.5,
+"nota": 8.4,
 "notas": [
 {
 "k": "bat",
@@ -15726,7 +15732,7 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 7.8,
+"v": 7.4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 2,5x y gran angular."
 },
 {
@@ -16819,7 +16825,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 9.1,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 3,2x y gran angular."
+"t": "PhoneArena destaca sus cámaras como excelentes, también en selfies. Nota puesta comparando con el 18 Pro Max."
 },
 {
 "k": "pan",
@@ -17368,7 +17374,7 @@
 "imp": false,
 "est": false,
 "ref": 1299990,
-"nota": 7.7,
+"nota": 7.6,
 "notas": [
 {
 "k": "bat",
@@ -17385,8 +17391,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 7.6,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"v": 7.2,
+"t": "PhoneArena: 137 puntos (146 en foto y 128 en video). Muy buenas fotos de día, según GSMArena. Sin zoom óptico."
 },
 {
 "k": "pan",
@@ -17409,7 +17415,7 @@
 ],
 "mas": [
 "Rendimiento de gama alta (Snapdragon 8 Elite)",
-"Buena cámara para su precio",
+"Muy buenas fotos de día",
 "Pantalla de gama alta"
 ],
 "menos": [
@@ -20734,7 +20740,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 7,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
+"t": "Digital Camera World y GSMArena la destacan entre los de su precio. Sin zoom óptico."
 },
 {
 "k": "pan",
@@ -20988,7 +20994,7 @@
 "imp": false,
 "est": false,
 "ref": 549990,
-"nota": 7.4,
+"nota": 7.5,
 "notas": [
 {
 "k": "bat",
@@ -21005,8 +21011,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 7,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 3,7x y gran angular."
+"v": 7.3,
+"t": "GSMArena: muy buena principal y excelentes selfies; el gran angular es lo más flojo."
 },
 {
 "k": "pan",
@@ -21139,7 +21145,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 5.6,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico pero con gran angular."
+"t": "91mobiles: le falta mejorar. YugaTech: buen video de día y aceptable con poca luz."
 },
 {
 "k": "pan",
