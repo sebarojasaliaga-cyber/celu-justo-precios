@@ -25,7 +25,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.2,
 "t": "Notebookcheck: describe la cámara principal como \"decente\", sin más detalle."
 },
@@ -170,7 +170,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.8,
 "t": "PhoneArena: cámara \"sólida\": principal buena, ultra gran angular y sin teleobjetivo, por eso el zoom es su punto débil. La reseña da dos puntajes distintos (125 y 135); usamos el más conservador."
 },
@@ -315,7 +315,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.7,
 "t": "PhoneArena: puntaje de cámara 120 (foto 129, video 110). La principal da buen detalle; el ultra gran angular (17) y el zoom (20) son flojos y el macro no aporta."
 },
@@ -460,7 +460,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.1,
 "t": "91mobiles: la principal sale buena y natural de día; con poca luz rinde menos. Ultra gran angular pasable y sin teleobjetivo."
 },
@@ -605,7 +605,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.3,
 "t": "Notebookcheck: la principal con OIS rinde bien de día (a veces con colores muy saturados); de noche funciona pero con poco detalle; el ultra gran angular es \"correcto\" y el zoom entrega poco detalle. Veredicto: cámara \"promedio\" para su rango."
 },
@@ -750,7 +750,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.3,
 "t": "Tom’s Guide: principal buena con luz y con buen rango dinámico; el zoom óptico 3x le da ventaja sobre rivales a esa distancia (el Pixel 10 gana desde 5x); el modo nocturno responde muy bien con tono algo cálido; macro débil. Sin veredicto de video."
 },
@@ -899,7 +899,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.3,
 "t": "Notebookcheck: la principal rinde muy bien de día. Con poca luz depende de exposiciones largas. Ultra gran angular y sin teleobjetivo."
 },
@@ -1044,7 +1044,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.2,
 "t": "PhoneArena: cámara \"promedio\". Principal correcta, sin teleobjetivo, macro poco útil y video nocturno flojo en el ultra gran angular."
 },
@@ -1184,9 +1184,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.2,
-"t": "DXOMARK: 151 puntos. Xataka: zoom 3x y 5x, ultra gran angular y video (gran estabilización) muy buenos. La principal no mejoró en nitidez y la nocturna es débil: empieza a quedar atrás de los rivales más nuevos."
+"t": "DXOMARK: 151 puntos (152 en foto y 150 en video). Xataka: zoom 3x y 5x, ultra gran angular y video (gran estabilización) muy buenos. La principal no mejoró en nitidez y la nocturna es débil: empieza a quedar atrás de los rivales más nuevos."
 },
 {
 "k": "pan",
@@ -1329,9 +1329,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.6,
-"t": "DXOMARK: 157 puntos. PhoneArena: puntaje de cámara parecido al del S25 Ultra (foto 169, video 155), con mejor foto nocturna y menos ruido. Digital Camera World: principal muy buena, pero el zoom 3x es flojo y el procesado es fuerte; calificó la cámara con 8/10 y dice que no es la mejor del mercado. Los Vivo y Xiaomi de gama alta tienen más refinamiento."
+"t": "DXOMARK: 157 puntos (160 en foto y 153 en video). PhoneArena: puntaje de cámara parecido al del S25 Ultra (foto 169, video 155), con mejor foto nocturna y menos ruido. Digital Camera World: principal muy buena, pero el zoom 3x es flojo y el procesado es fuerte; calificó la cámara con 8/10 y dice que no es la mejor del mercado. Los Vivo y Xiaomi de gama alta tienen más refinamiento."
 },
 {
 "k": "pan",
@@ -1478,9 +1478,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.2,
-"t": "GSMArena: la cámara principal de 1 pulgada es probablemente la mejor de su tipo. DXOMARK: 166 puntos, muy fuerte en foto principal y retratos, más flojo en tele y video. PhoneArena: puntaje de cámara 155 (foto 163, video 147), un poco bajo el del S26 Ultra (158). TechRadar: sensor de 1 pulgada con muy buen rango dinámico, casi sin ruido de noche y teleobjetivo, pero el video con poca luz en el ultra gran angular sale blando y no es de nivel profesional."
+"t": "GSMArena: la cámara principal de 1 pulgada es probablemente la mejor de su tipo. DXOMARK: 166 puntos (170 en foto y 157 en video), muy fuerte en foto principal y retratos, más flojo en tele y video. PhoneArena: puntaje de cámara 155 (foto 163, video 147), un poco bajo el del S26 Ultra (158). TechRadar: sensor de 1 pulgada con muy buen rango dinámico, casi sin ruido de noche y teleobjetivo, pero el video con poca luz en el ultra gran angular sale blando y no es de nivel profesional."
 },
 {
 "k": "pan",
@@ -1635,7 +1635,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.9,
 "t": "PhoneArena: foto 7,4 (el promedio de su clase es 7,5) y video 6,3 (promedio 6,2). Buen detalle y nitidez, pero con contraste alto y colores que cambian al pasar de una cámara a otra. Sin reseña de fotos nocturnas."
 },
@@ -1780,9 +1780,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.3,
-"t": "DXOMARK: 168 puntos, medidos en el Pixel 11 Pro XL, que trae las mismas cámaras. PhoneArena: puntaje de cámara 156 (foto 163, video 149). El autor prefiere sus fotos a las del Galaxy S26."
+"t": "DXOMARK: 168 puntos (171 en foto y 162 en video), medidos en el Pixel 11 Pro XL, que trae las mismas cámaras. PhoneArena: puntaje de cámara 156 (foto 163, video 149). El autor prefiere sus fotos a las del Galaxy S26."
 },
 {
 "k": "pan",
@@ -1924,7 +1924,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.8,
 "t": "PhoneArena: cámara Samsung sólida con colores saturados. El zoom es su punto débil (tele 3x y sensor principal menor que en los Ultra)."
 },
@@ -2068,9 +2068,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.4,
-"t": "DXOMARK: 169 puntos. 9to5Google: tres cámaras, excelentes sobre todo entre 3x y 8x. La calidad del tele cae antes de los 120x anunciados. TechRadar: aspecto muy natural, buena con poca luz y un ultra gran angular de los mejores. Hay destellos al apuntar al sol."
+"t": "DXOMARK: 169 puntos (173 en foto y 161 en video). 9to5Google: tres cámaras, excelentes sobre todo entre 3x y 8x. La calidad del tele cae antes de los 120x anunciados. TechRadar: aspecto muy natural, buena con poca luz y un ultra gran angular de los mejores. Hay destellos al apuntar al sol."
 },
 {
 "k": "pan",
@@ -2217,7 +2217,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.3,
 "t": "PhoneArena: los mejores puntajes de cámara principal y zoom que ha medido (foto 169, video 143). Digital Camera World: teleobjetivo sobresaliente hasta cerca de 10x. El procesado es algo agresivo y aclara de más las escenas oscuras."
 },
@@ -2365,9 +2365,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.3,
-"t": "DXOMARK: 168 puntos, medidos en el iPhone 17 Pro, que trae las mismas cámaras. PhoneArena: el iPhone 17 Pro (mismas cámaras) saca 156 puntos, sobre el Xiaomi 17 Ultra (155). Tele de 8x mejorado."
+"t": "DXOMARK: 168 puntos (166 en foto y 172 en video), medidos en el iPhone 17 Pro, que trae las mismas cámaras. PhoneArena: el iPhone 17 Pro (mismas cámaras) saca 156 puntos, sobre el Xiaomi 17 Ultra (155). Tele de 8x mejorado."
 },
 {
 "k": "pan",
@@ -2517,9 +2517,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.3,
-"t": "DXOMARK: 168 puntos. PhoneArena: 156 puntos de cámara, sobre el Xiaomi 17 Ultra (155) y cerca del mejor (158)."
+"t": "DXOMARK: 168 puntos (166 en foto y 172 en video). PhoneArena: 156 puntos de cámara, sobre el Xiaomi 17 Ultra (155) y cerca del mejor (158)."
 },
 {
 "k": "pan",
@@ -2660,9 +2660,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.6,
-"t": "DXOMARK: 157 puntos. PhoneArena: 150 puntos de cámara, igual que el S26 (149). Sin teleobjetivo."
+"t": "DXOMARK: 157 puntos (155 en foto y 162 en video). PhoneArena: 150 puntos de cámara, igual que el S26 (149). Sin teleobjetivo."
 },
 {
 "k": "pan",
@@ -2684,6 +2684,7 @@
 }
 ],
 "mas": [
+"Muy bueno grabando video",
 "Pantalla de 120 Hz y 3.000 nits",
 "Rendimiento alto",
 "Liviano (177 g)"
@@ -2791,7 +2792,7 @@
 "imp": false,
 "est": false,
 "ref": 799990,
-"nota": 8.1,
+"nota": 8.3,
 "notas": [
 {
 "k": "bat",
@@ -2807,9 +2808,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
-"v": 6.8,
-"t": "GSMArena: para ser tan delgado, la cámara es donde más sacrifica; solo una cámara trasera."
+"n": "Foto y video",
+"v": 7.6,
+"t": "DXOMARK: 141 puntos (134 en foto y 155 en video). GSMArena: para ser tan delgado, la cámara es donde más sacrifica; solo una cámara trasera."
 },
 {
 "k": "pan",
@@ -2831,6 +2832,7 @@
 }
 ],
 "mas": [
+"Video muy estable",
 "Ultradelgado: 5,6 mm y 165 g",
 "Pantalla de 120 Hz y 3.000 nits",
 "Chip A19 Pro"
@@ -2960,7 +2962,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.3,
 "t": "DXOMARK: 147 puntos en su prueba anterior. PhoneArena: 149 puntos de cámara; GSMArena destaca fotos y video de gran calidad en todas las cámaras."
 },
@@ -3112,7 +3114,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.6,
 "t": "PhoneArena: 118 puntos de cámara; buena cámara principal pero sin ultra gran angular."
 },
@@ -3265,7 +3267,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.3,
 "t": "Una sola cámara con estabilizador. Buena de día; PhoneArena la pone bajo el promedio en fotos y video y no tiene gran angular."
 },
@@ -3418,7 +3420,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.1,
 "t": "DXOMARK: 145 puntos en su prueba anterior. "
 },
@@ -3563,9 +3565,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.9,
-"t": "DXOMARK: 146 puntos, medidos en el Galaxy S26, que trae las mismas cámaras. PhoneArena: puntaje de cámara 149, bajo el S26 Ultra (158) y el Xiaomi 17 Ultra (155). Tele de solo 3x."
+"t": "DXOMARK: 146 puntos (144 en foto y 151 en video), medidos en el Galaxy S26, que trae las mismas cámaras. PhoneArena: puntaje de cámara 149, bajo el S26 Ultra (158) y el Xiaomi 17 Ultra (155). Tele de solo 3x."
 },
 {
 "k": "pan",
@@ -3716,9 +3718,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.9,
-"t": "DXOMARK: 146 puntos. PhoneArena: puntaje de cámara 149 y tele débil."
+"t": "DXOMARK: 146 puntos (144 en foto y 151 en video). PhoneArena: puntaje de cámara 149 y tele débil."
 },
 {
 "k": "pan",
@@ -3861,7 +3863,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.6,
 "t": "GSMArena: la experiencia de cámara es «solo correcta»; incluso el iPhone 16 saca fotos algo mejores."
 },
@@ -4010,7 +4012,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.4,
 "t": "DXOMARK: 133 puntos en su prueba anterior. "
 },
@@ -4155,7 +4157,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.6,
 "t": "PhoneArena: cámara poco impresionante y video decepcionante; 91mobiles le da 6,5 en cámara."
 },
@@ -4308,7 +4310,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.9,
 "t": "PhoneArena: 124 puntos de cámara; correcta si no esperas mucho."
 },
@@ -4461,7 +4463,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7,
 "t": "Creative Bloq: saca fotos sorprendentemente buenas; 91mobiles le da 8,6 en cámara. Sin tele."
 },
@@ -4618,7 +4620,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
 },
@@ -4771,7 +4773,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico pero con gran angular."
 },
@@ -4916,7 +4918,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.8,
 "t": "PhoneArena: 135 puntos de cámara, de las mejores por su precio; GSMArena la encontró algo inconsistente."
 },
@@ -5065,7 +5067,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 3x y gran angular."
 },
@@ -5210,7 +5212,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7,
 "t": "91mobiles le da 7,9 en cámara; GSMArena destaca las selfies."
 },
@@ -5363,7 +5365,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.8,
 "t": "Tech Advisor: cámaras correctas; le falta tele y mejor video."
 },
@@ -5516,7 +5518,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico pero con gran angular."
 },
@@ -5665,7 +5667,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -5814,7 +5816,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -5955,9 +5957,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.5,
-"t": "Mismas cámaras que el 18 Pro, segundo en el ranking de DXOMARK (172 puntos). PhoneArena: confiable y versátil."
+"t": "Mismas cámaras que el 18 Pro, segundo en el ranking de DXOMARK (172 puntos: 171 en foto y 176 en video). PhoneArena: confiable y versátil."
 },
 {
 "k": "pan",
@@ -5979,6 +5981,7 @@
 }
 ],
 "mas": [
+"El mejor video, según DXOMARK",
 "Batería más grande de la línea iPhone (5.391 mAh)",
 "Apertura variable en la cámara principal y tele 4x",
 "Chip A20 Pro de 2 nm"
@@ -6103,9 +6106,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.5,
-"t": "DXOMARK: 172 puntos, segunda en su ranking, con el mejor resultado en video y en fotos con poca luz. Lo más flojo es el zoom largo."
+"t": "DXOMARK: 172 puntos (171 en foto y 176 en video), segunda en su ranking, con el mejor resultado en video y en fotos con poca luz. Lo más flojo es el zoom largo."
 },
 {
 "k": "pan",
@@ -6127,6 +6130,7 @@
 }
 ],
 "mas": [
+"El mejor video, según DXOMARK",
 "Apertura variable en la cámara principal y tele 4x",
 "Chip A20 Pro de 2 nm",
 "Compacto para ser Pro (6,3\")"
@@ -6250,7 +6254,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.5,
 "t": "Tom’s Guide y Digital Trends: cámara principal confiable y de buena calidad; 91mobiles le da 8,5 en cámara."
 },
@@ -6406,7 +6410,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.1,
 "t": "Android Authority: el sensor principal más grande saca fotos realmente buenas; las cámaras secundarias son débiles."
 },
@@ -6562,7 +6566,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.4,
 "t": "Amateur Photographer: muy buena cámara principal y tele 5x. PhoneArena lo elige como el teléfono con el que más le gusta sacar fotos."
 },
@@ -6714,7 +6718,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8,
 "t": "Digital Trends y 91mobiles destacan su excelente tele 5x (8,7 en cámara para 91mobiles)."
 },
@@ -6867,9 +6871,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.1,
-"t": "DXOMARK: 149 puntos. PhoneArena: 140 puntos de cámara y buen tele; Notebookcheck lo llama una joya subestimada entre los teléfonos con buena cámara."
+"t": "DXOMARK: 149 puntos (152 en foto y 144 en video). PhoneArena: 140 puntos de cámara y buen tele; Notebookcheck lo llama una joya subestimada entre los teléfonos con buena cámara."
 },
 {
 "k": "pan",
@@ -7020,7 +7024,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.3,
 "t": "PhoneArena: 136 puntos de cámara; la principal es correcta, pero le parece caro para lo que ofrece."
 },
@@ -7173,7 +7177,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.6,
 "t": "PhoneArena: 6,6 en calidad de foto, apenas sobre el promedio de su precio."
 },
@@ -7325,7 +7329,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.5,
 "t": "GSMArena: la cámara principal saca buenas fotos, con buen detalle y colores."
 },
@@ -7478,7 +7482,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.2,
 "t": "91mobiles le da 7,7 en cámara; correcta para su precio."
 },
@@ -7630,7 +7634,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.2,
 "t": "Notebookcheck: cámaras de calidad más bien mediocre."
 },
@@ -7779,7 +7783,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.4,
 "t": "GSMArena: muy buenas fotos y videos con la cámara principal; Tech Advisor la ve promedio en general."
 },
@@ -7932,7 +7936,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -8081,7 +8085,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -8222,7 +8226,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -8355,7 +8359,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -8495,7 +8499,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -8632,7 +8636,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -8764,7 +8768,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -8905,7 +8909,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.2,
 "t": "GSMArena: la cámara principal y la frontal cumplen bien en el día a día; 91mobiles nota que de noche sobreexpone."
 },
@@ -9054,7 +9058,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.9,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
 },
@@ -9199,7 +9203,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.9,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -9344,7 +9348,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.5,
 "t": "DXOMARK: 135 puntos en su prueba anterior. "
 },
@@ -9493,7 +9497,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.5,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
 },
@@ -9638,7 +9642,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.8,
 "t": "DXOMARK: 145 puntos. Stuff: gran desempeño de las tres cámaras para ser plegable; cámara principal. GSMArena: el tele se queda corto."
 },
@@ -9790,7 +9794,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -9925,7 +9929,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.4,
 "t": "PhoneArena le da 6,9 en calidad de foto, bajo el promedio de su precio (7,2), aunque dice que el sistema de cámaras es bueno."
 },
@@ -10074,7 +10078,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.1,
 "t": "Notebookcheck: el mejor hardware de cámara en Android (sensor de 1\"), a cambio de concesiones."
 },
@@ -10219,7 +10223,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
 },
@@ -10371,7 +10375,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -10500,7 +10504,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7,
 "t": "Misma cámara que el Z Flip 7. Tom's Guide la destaca para grabarse (vlogs)."
 },
@@ -10653,9 +10657,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.7,
-"t": "DXOMARK: 175 puntos. Notebookcheck lo llama un monstruo de la cámara: sensor principal de 1 pulgada y tele doble intercambiable (3,7x y 9,4x)."
+"t": "DXOMARK: 175 puntos (180 en foto y 166 en video). Notebookcheck lo llama un monstruo de la cámara: sensor principal de 1 pulgada y tele doble intercambiable (3,7x y 9,4x)."
 },
 {
 "k": "pan",
@@ -10806,7 +10810,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4,
 "t": "Tech Advisor: cámaras correctas, nada más."
 },
@@ -10947,7 +10951,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -11088,7 +11092,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.8,
 "t": "TechRadar: la principal sufre con HDR y de noche; ultra gran angular pobre y video solo a 1080p."
 },
@@ -11233,7 +11237,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.1,
 "t": "GSMArena: buena cámara principal con OIS, que cubre bien el zoom 2x de día y de noche; el ultra gran angular es flojo."
 },
@@ -11378,7 +11382,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.2,
 "t": "GSMArena: la principal saca fotos excelentes de día y de noche. TechRadar les da 4 de 5 a sus cámaras. No tiene teleobjetivo y la gran angular es básica."
 },
@@ -11522,7 +11526,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.6,
 "t": "Buena principal y teleobjetivo de 3,5x. TechRadar les da 3,5 de 5 a sus cámaras; Tech Advisor y Digital Camera World las ven muy buenas, y Expert Reviews, de gama media para su precio."
 },
@@ -11666,7 +11670,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.3,
 "t": "DXOMARK: 148 puntos en su prueba anterior. PhoneArena: teleobjetivo muy bueno. TechRadar: al procesado de color le faltan ajustes."
 },
@@ -11811,7 +11815,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.4,
 "t": "Tres cámaras con periscopio 3x. PhoneArena: 135 puntos y sobreprocesado; Digital Trends la considera una gran cámara."
 },
@@ -11955,7 +11959,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7,
 "t": "Teleobjetivo periscópico 3x, raro en su precio. 91mobiles le da 8,4 en cámara."
 },
@@ -12100,7 +12104,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.4,
 "t": "Digital Camera World: cámara versátil con tele 2x; PhoneArena le da 126 puntos."
 },
@@ -12245,7 +12249,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.2,
 "t": "WhistleOut: cámara principal sólida para su precio, con OIS; sin teleobjetivo."
 },
@@ -12390,7 +12394,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.8,
 "t": "DXOMARK: 85 puntos en su prueba anterior. "
 },
@@ -12527,7 +12531,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.4,
 "t": "DXOMARK: 77 puntos en su prueba anterior. PhoneArena: 124 puntos de cámara; colores y balance de blancos irregulares, video algo mejor."
 },
@@ -12668,7 +12672,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -12805,7 +12809,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -12936,7 +12940,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.9,
 "t": "DXOMARK: 108 puntos en su prueba anterior. "
 },
@@ -13071,7 +13075,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.1,
 "t": "DXOMARK: 144 puntos en su prueba anterior. "
 },
@@ -13208,7 +13212,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.4,
 "t": "DXOMARK: 133 puntos en su prueba anterior. "
 },
@@ -13345,7 +13349,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 3x y gran angular."
 },
@@ -13476,9 +13480,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.9,
-"t": "DXOMARK: 161 puntos. "
+"t": "DXOMARK: 161 puntos (158 en foto y 167 en video). "
 },
 {
 "k": "pan",
@@ -13500,9 +13504,9 @@
 }
 ],
 "mas": [
+"Video de primer nivel",
 "Muy buena batería (4.685 mAh)",
-"Rendimiento de gama alta (Apple A18 Pro)",
-"Cámaras de gama alta"
+"Rendimiento de gama alta (Apple A18 Pro)"
 ],
 "menos": [],
 "specs": [
@@ -13613,7 +13617,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -13740,7 +13744,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -13867,7 +13871,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -14010,7 +14014,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "DXOMARK: 63 puntos en su prueba anterior. "
 },
@@ -14139,7 +14143,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -14262,7 +14266,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -14389,7 +14393,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -14516,7 +14520,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 2.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -14645,7 +14649,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -14772,7 +14776,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.7,
 "t": "DXOMARK: 84 puntos en su prueba anterior. GSMArena: sin gran angular ni estabilizador, y no graba en 4K."
 },
@@ -14910,7 +14914,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.5,
 "t": "DxOMark destaca su cámara principal como de las mejores de gama media."
 },
@@ -15047,7 +15051,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -15173,7 +15177,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
 },
@@ -15306,7 +15310,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 2,5x y gran angular."
 },
@@ -15443,7 +15447,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 5x y gran angular."
 },
@@ -15580,7 +15584,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.6,
 "t": "GSMArena: cámara sólida para su precio, pero sin teleobjetivo."
 },
@@ -15721,7 +15725,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 2,5x y gran angular."
 },
@@ -15862,7 +15866,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.8,
 "t": "PhoneArena le da 7,5 en fotos: confiable, pero con colores distintos entre cámaras. GSMArena: capaz, sin destacar."
 },
@@ -16003,7 +16007,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.5,
 "t": "DXOMARK: 134 puntos en su prueba anterior. "
 },
@@ -16140,7 +16144,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.3,
 "t": "DXOMARK: 147 puntos en su prueba anterior. "
 },
@@ -16277,9 +16281,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 8.8,
-"t": "DXOMARK: 159 puntos. GSMArena: cámaras líderes de la industria y teleobjetivo de primer nivel; las selfies son lo más débil."
+"t": "DXOMARK: 159 puntos (167 en foto y 143 en video). GSMArena: cámaras líderes de la industria y teleobjetivo de primer nivel; las selfies son lo más débil."
 },
 {
 "k": "pan",
@@ -16414,7 +16418,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico pero con gran angular."
 },
@@ -16541,7 +16545,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico pero con gran angular."
 },
@@ -16678,7 +16682,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.3,
 "t": "Dos cámaras Leica (principal y teleobjetivo) + gran angular. La pantalla trasera sirve de visor para selfies con la cámara principal."
 },
@@ -16813,7 +16817,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.1,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 3,2x y gran angular."
 },
@@ -16948,9 +16952,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.6,
-"t": "DXOMARK le dio 173 puntos, la mejor cámara de los celulares lanzados en 2026: principal Sony LYTIA, periscopio 5x y gran angular."
+"t": "DXOMARK le dio 173 puntos (173 en foto y 173 en video), la mejor cámara de los celulares lanzados en 2026: principal Sony LYTIA, periscopio 5x y gran angular."
 },
 {
 "k": "pan",
@@ -17104,9 +17108,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.1,
-"t": "DXOMARK: 164 puntos. PhoneArena: 143 puntos de cámara (152 en fotos, más flojo en video)."
+"t": "DXOMARK: 164 puntos (170 en foto y 154 en video). PhoneArena: 143 puntos de cámara (152 en fotos, más flojo en video)."
 },
 {
 "k": "pan",
@@ -17245,9 +17249,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 9.1,
-"t": "DXOMARK: 164 puntos. "
+"t": "DXOMARK: 164 puntos (169 en foto y 154 en video). "
 },
 {
 "k": "pan",
@@ -17380,7 +17384,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -17519,7 +17523,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.1,
 "t": "DXOMARK: 92 puntos en su prueba anterior. "
 },
@@ -17648,7 +17652,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
 },
@@ -17785,7 +17789,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 2.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -17914,7 +17918,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 2.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -18043,7 +18047,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 2.8,
 "t": "Trusted Reviews: cámara única, mediocre."
 },
@@ -18184,7 +18188,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5,
 "t": "Cámara principal con estabilizador óptico, poco común en su precio."
 },
@@ -18323,7 +18327,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.3,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico pero con gran angular."
 },
@@ -18452,7 +18456,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -18583,7 +18587,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -18706,7 +18710,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -18829,7 +18833,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -18950,7 +18954,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -19045,7 +19049,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -19166,7 +19170,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5,
 "t": "GSMArena: la cámara no mejoró y el video 4K tiene rango dinámico flojo."
 },
@@ -19303,7 +19307,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
 },
@@ -19440,7 +19444,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -19545,7 +19549,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -19672,7 +19676,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.3,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -19801,7 +19805,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
 },
@@ -19932,7 +19936,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
 },
@@ -20061,7 +20065,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.8,
 "t": "Digital Camera World: cámara justa y video sin estabilización."
 },
@@ -20204,7 +20208,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -20339,7 +20343,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -20470,7 +20474,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -20599,7 +20603,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -20728,7 +20732,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
 },
@@ -20865,7 +20869,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -21000,7 +21004,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 3,7x y gran angular."
 },
@@ -21133,7 +21137,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico pero con gran angular."
 },
@@ -21262,7 +21266,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -21390,7 +21394,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -21525,7 +21529,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Zoom óptico de 3x y gran angular."
 },
@@ -21656,7 +21660,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 5,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -21783,7 +21787,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -21910,9 +21914,9 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 7.9,
-"t": "DxOMark: teleobjetivo consistente con la cámara principal en fotos y video."
+"t": "DXOMARK: 146 puntos (154 en foto y 132 en video). DxOMark: teleobjetivo consistente con la cámara principal en fotos y video."
 },
 {
 "k": "pan",
@@ -22030,7 +22034,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.2,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -22152,7 +22156,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -22282,7 +22286,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4.8,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -22415,7 +22419,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
@@ -22544,7 +22548,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 3.4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
@@ -22671,7 +22675,7 @@
 },
 {
 "k": "cam",
-"n": "Cámara",
+"n": "Foto y video",
 "v": 4,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
