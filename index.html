@@ -2283,13 +2283,14 @@ html.web .clist .orow .cinfo{flex:1}html.web .clist .orow .cfoot{margin-top:auto
 :root[data-theme="dark"] .wcard.ok .wch{color:#4ADE80}:root[data-theme="dark"] .wcard.warn .wch{color:#FBBF24}
 .wcard.nada{opacity:.65}
 .wgr{margin-top:auto;padding-top:12px;pointer-events:none}.wgr small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}.wgr small b{font-weight:600;color:var(--act)}
-.wsv{position:relative;display:block;height:44px;margin:0 -14px}.wsp{display:block;width:100%;height:44px;overflow:visible;--k:#0071E3}.wsp.baja{--k:#16A34A}.wsp.sube{--k:#D97706}
-.wsp .l{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.wsp .a{fill:var(--k);opacity:.09}
-.wdot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#0071E3;box-shadow:0 0 0 3px var(--surface)}.wdot.baja{background:#16A34A}.wdot.sube{background:#D97706}
+.wsv{position:relative;display:block;height:56px}.wsp{display:block;width:100%;height:56px;overflow:visible;--k:#0071E3}.wsp.baja{--k:#16A34A}.wsp.sube{--k:#D97706}
+.wsp .l{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.wdot{--k:#0071E3;position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--k);box-shadow:0 0 0 2px var(--surface),0 0 0 6px color-mix(in srgb,var(--k) 20%,transparent)}.wdot.baja{--k:#16A34A}.wdot.sube{--k:#D97706}
+:root[data-theme="dark"] .wgr small b{color:#4DA3FF}:root[data-theme="dark"] :is(.wsp,.wdot){--k:#4DA3FF}:root[data-theme="dark"] :is(.wsp,.wdot).baja{--k:#34D27B}:root[data-theme="dark"] :is(.wsp,.wdot).sube{--k:#FBBF24}
 .wadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:14px;border:1.5px dashed color-mix(in srgb,var(--fg) 20%,transparent);border-radius:22px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .wadd i{font-style:normal;font-size:24px;font-weight:400;line-height:1}.wadd:hover{color:var(--act);border-color:var(--act)}
 @media (hover:hover){.wcard:hover{box-shadow:0 14px 30px -16px rgba(10,27,51,.3);transform:translateY(-2px)}}
-@media (min-width:1024px){html.web .wgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}html.web .wcard{padding:18px 18px 14px}html.web .wsv{margin:0 -18px}html.web .wtop,html.web .wph,html.web .wph img{height:96px}html.web .wnom{font-size:16px}html.web .wpr{font-size:24px}html.web .wch{font-size:14px}}
+@media (min-width:1024px){html.web .wgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}html.web .wcard{padding:18px 18px 14px}html.web .wtop,html.web .wph,html.web .wph img{height:96px}html.web .wnom{font-size:16px}html.web .wpr{font-size:24px}html.web .wch{font-size:14px}}
 
 /* 13.21 · Vidrio: solo en lo que flota (barra de arriba, buscador y barra de comparar). El contenido sigue sólido */
 :root{--vd:rgba(255,255,255,.76);--vb:rgba(255,255,255,.85);--vs:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 1px rgba(255,255,255,.35) inset,0 0 0 .5px rgba(10,20,50,.12),0 14px 34px -14px rgba(10,20,50,.35);--vf:blur(14px) saturate(190%)}
@@ -4253,7 +4254,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.31';
+const VERSION='13.32';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4979,12 +4980,14 @@ function curvaW(p){
   const h=S.hist&&S.hist[p.id];if(!h)return null;
   const ref=S.pricesDate||hoyLocal(),v=Object.entries(h).filter(([d,x])=>d<ref&&daysAgo(d)<=30&&+x>0).sort((a,b)=>a[0]<b[0]?-1:1).map(x=>+x[1]).concat(p.price);
   if(v.length<4)return null;
-  const mn=Math.min(...v),mx=Math.max(...v),W=200,H=44,n=v.length-1,plano=(mx-mn)/mx<.005;
-  const P=v.map((x,i)=>[+(i/n*(W-16)).toFixed(1),plano?H/2:+(5+(mx-x)/(mx-mn)*(H-12)).toFixed(1)]);
-  /* Escalones: el precio se mantiene hasta el día en que cambia */
-  let d='M'+P[0].join(' ');for(let i=1;i<P.length;i++)d+=` H${P[i][0]} V${P[i][1]}`;
-  const u=P[P.length-1],k=plano?'igual':v[v.length-1]<v[0]*.985?'baja':v[v.length-1]>v[0]*1.015?'sube':'igual';
-  return {k,plano,dias:v.length,minimo:!plano&&p.price<=mn,svg:`<svg class="wsp ${k}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="${d} V${H} H${P[0][0]} Z"/><path class="l" d="${d}"/></svg><i class="wdot ${k}" style="left:${(u[0]/W*100).toFixed(1)}%;top:${(u[1]/H*100).toFixed(1)}%"></i>`};
+  /* 13.32 · Curva suave: pasa justo por el precio de cada día y no se inventa subidas. El alto mínimo es un 5% del precio, para que un cambio chico se vea chico.
+     El color es el del texto de la tarjeta: cuánto cambió desde que lo guardaste. */
+  const mn=Math.min(...v),mx=Math.max(...v),W=200,H=56,n=v.length-1,plano=(mx-mn)/mx<.005,R=Math.max(mx-mn,mx*.05),md=(mx+mn)/2,r1=x=>+x.toFixed(1);
+  const P=v.map((x,i)=>[r1(i/n*(W-8)),plano?H*.5:r1(9+(md+R/2-x)/R*(H-24))]);
+  const D=P.slice(1).map((q,i)=>(q[1]-P[i][1])/(q[0]-P[i][0])),m=P.map((_,i)=>!i?D[0]:i===n?D[n-1]:D[i-1]*D[i]<=0?0:2*D[i-1]*D[i]/(D[i-1]+D[i]));
+  let d='M'+P[0].join(' ');for(let i=1;i<=n;i++){const a=P[i-1],b=P[i],g=(b[0]-a[0])/3;d+=`C${r1(a[0]+g)} ${r1(a[1]+m[i-1]*g)} ${r1(b[0]-g)} ${r1(b[1]-m[i]*g)} ${b[0]} ${b[1]}`}
+  const u=P[n],c=(cambioW(p)||{}).k,k=c==='ok'?'baja':c==='warn'?'sube':'igual',q='wg-'+p.id;
+  return {k,plano,dias:v.length,minimo:!plano&&p.price<=mn,svg:`<svg class="wsp ${k}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${q}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--k)" stop-opacity=".22"/><stop offset="1" stop-color="var(--k)" stop-opacity="0"/></linearGradient><linearGradient id="${q}l" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0"><stop offset="0" stop-color="var(--k)" stop-opacity=".3"/><stop offset=".55" stop-color="var(--k)"/></linearGradient><linearGradient id="${q}h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="${q}m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${q}h)"/></mask></defs><path d="${d}V${H}H0Z" fill="url(#${q}a)" mask="url(#${q}m)"/><path class="l" d="${d}" stroke="url(#${q}l)"/></svg><i class="wdot ${k}" style="left:${(u[0]/W*100).toFixed(1)}%;top:${(u[1]/H*100).toFixed(1)}%"></i>`};
 }
 function intro(){
   const w=esCuenta(S.user)?getW():{}, ids=Object.keys(w).filter(id=>PHONES.some(p=>p.id===id));
