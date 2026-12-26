@@ -79,14 +79,6 @@
      "cardName": "CMR Falabella"
     },
     {
-     "store": "Ripley",
-     "price": 529990,
-     "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a57-5g-256gb-8gb-ram-50mp-67-2000410252714",
-     "date": "2026-12-26",
-     "card": 499990,
-     "cardName": "Tarjeta Ripley"
-    },
-    {
      "store": "ABC",
      "price": 529990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-a57-256-gb-6.7-navy/29186677.html",
@@ -105,10 +97,26 @@
      "date": "2026-12-26"
     },
     {
+     "store": "Ripley",
+     "price": 569990,
+     "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a57-5g-256gb-8gb-ram-50mp-67-2000410252714",
+     "date": "2026-12-26",
+     "card": 549990,
+     "cardName": "Tarjeta Ripley"
+    },
+    {
      "store": "Entel",
      "price": 599990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710094",
      "date": "2026-12-26"
+    },
+    {
+     "store": "Paris",
+     "price": 639990,
+     "url": "https://www.paris.cl/smartphone-galaxy-a57-5g-256gb-67-awesome-navy-liberado-424620999.html",
+     "date": "2026-12-26",
+     "card": 629990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Samsung",
@@ -167,15 +175,15 @@
   "rn14p": {
    "offers": [
     {
-     "store": "Xiaomi",
-     "price": 399990,
-     "url": "https://www.mi.com/cl/product/redmi-note-14-pro-5g/",
+     "store": "Lider",
+     "price": 289990,
+     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-14-Pro-5G-256GB-Negro/00694181275782",
      "date": "2026-12-26"
     },
     {
-     "store": "Lider",
-     "price": 399991,
-     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-14-Pro-5G-256GB-Negro-Parlante/00040005081661",
+     "store": "Xiaomi",
+     "price": 399990,
+     "url": "https://www.mi.com/cl/product/redmi-note-14-pro-5g/",
      "date": "2026-12-26"
     }
    ],
@@ -790,15 +798,15 @@
      "cardName": "Tarjeta Ripley"
     },
     {
-     "store": "MercadoLibre",
-     "price": 1029990,
-     "url": "https://www.mercadolibre.cl/p/MLC1055308917?pdp_filters=official_store%3Aall",
-     "date": "2026-12-26"
-    },
-    {
      "store": "Falabella",
      "price": 1029990,
      "url": "https://www.falabella.com/falabella-cl/product/17564056/apple-iphone-17/17564056",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 1029990,
+     "url": "https://www.mercadolibre.cl/p/MLC1055308917?pdp_filters=official_store%3Aall",
      "date": "2026-12-26"
     },
     {
@@ -1128,14 +1136,6 @@
    "revisado": "2026-12-26",
    "offers": [
     {
-     "store": "Paris",
-     "price": 729990,
-     "url": "https://www.paris.cl/smartphone-galaxy-s26-5g-256gb-63-sky-blue-393980999.html",
-     "date": "2026-12-26",
-     "card": 699990,
-     "cardName": "Tarjeta Cencosud"
-    },
-    {
      "store": "MercadoLibre",
      "price": 729990,
      "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3Aall",
@@ -1180,6 +1180,14 @@
      "date": "2026-12-26",
      "card": 859990,
      "cardName": "Tarjeta Hites"
+    },
+    {
+     "store": "Paris",
+     "price": 999990,
+     "url": "https://www.paris.cl/smartphone-galaxy-s26-5g-256gb-63-sky-blue-393980999.html",
+     "date": "2026-12-26",
+     "card": 969990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "ABC",
@@ -1638,6 +1646,14 @@
      "date": "2026-12-26"
     },
     {
+     "store": "Falabella",
+     "price": 1479990,
+     "url": "https://www.falabella.com/falabella-cl/product/17776863/iphone-18-pro-256gb-black/17776863",
+     "date": "2026-12-26",
+     "card": 1459990,
+     "cardName": "CMR Falabella"
+    },
+    {
      "store": "ABC",
      "price": 1499990,
      "url": "https://www.abc.cl/apple-iphone-18-pro-5g-256-gb-63-negro/29639337.html",
@@ -1791,7 +1807,7 @@
    "offers": [
     {
      "store": "Ripley",
-     "price": 209990,
+     "price": 219990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a17-5g-128gb-2000408130192",
      "date": "2026-12-26"
     },
@@ -1838,6 +1854,14 @@
      "price": 299989,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkoltl/",
      "date": "2026-12-26"
+    },
+    {
+     "store": "Falabella",
+     "price": 299990,
+     "url": "https://www.falabella.com/falabella-cl/product/17586084/Celular-Samsung-Galaxy-A17-5G-256GB/17586083",
+     "date": "2026-12-26",
+     "card": 279990,
+     "cardName": "CMR Falabella"
     },
     {
      "store": "MercadoLibre",
@@ -2274,7 +2298,7 @@
    "offers": [
     {
      "store": "Ripley",
-     "price": 809990,
+     "price": 899990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-s26-256gb-2000409988563",
      "date": "2026-12-26"
     },
@@ -2522,15 +2546,15 @@
    "revisado": "2026-12-26",
    "offers": [
     {
-     "store": "Samsung (Mercado Libre)",
-     "price": 899990,
-     "url": "https://www.mercadolibre.cl/p/MLC52056868?pdp_filters=official_store%3A462",
-     "date": "2026-12-26"
-    },
-    {
      "store": "MercadoLibre",
      "price": 899990,
      "url": "https://www.mercadolibre.cl/p/MLC52056868?pdp_filters=official_store%3Aall",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 899990,
+     "url": "https://www.mercadolibre.cl/p/MLC52056868?pdp_filters=official_store%3A462",
      "date": "2026-12-26"
     },
     {
@@ -2667,7 +2691,7 @@
     },
     {
      "store": "Ripley",
-     "price": 669990,
+     "price": 679990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-s26-fe-128gb-2000412700114",
      "date": "2026-12-26",
      "card": 649990,
@@ -2934,7 +2958,7 @@
     {
      "store": "Entel",
      "price": 749990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2740044",
+     "url": "https://miportal.entel.cl/personas/producto/prod2740050",
      "date": "2026-12-26"
     },
     {
@@ -3165,15 +3189,15 @@
      "date": "2026-12-26"
     },
     {
-     "store": "Ripley",
-     "price": 179990,
-     "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a07-lte-128gb-4gb-ram-50mp-67-2000408130123",
-     "date": "2026-12-26"
-    },
-    {
      "store": "Entel",
      "price": 189990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710065",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Ripley",
+     "price": 189990,
+     "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a07-lte-128gb-4gb-ram-50mp-67-2000408130123",
      "date": "2026-12-26"
     },
     {
@@ -6539,6 +6563,12 @@
      "date": "2026-12-26"
     },
     {
+     "store": "Falabella",
+     "price": 819990,
+     "url": "https://www.falabella.com/falabella-cl/product/17683635/apple-iphone-17e-256gb/17683635",
+     "date": "2026-12-26"
+    },
+    {
      "store": "Apple",
      "price": 849990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-17e",
@@ -6688,28 +6718,10 @@
     {
      "store": "Paris",
      "price": 1699990,
-     "url": "https://www.paris.cl/smartphone-motorola-signature-27-12-512gb-5g-68-verde-liberado-680854999.html",
+     "url": "https://www.paris.cl/smartphone-signature-27-12512gb-5g-68-gris-liberado-680853999.html",
      "date": "2026-12-26",
      "card": 1599990,
      "cardName": "Tarjeta Cencosud"
-    },
-    {
-     "store": "Hites",
-     "price": 1799990,
-     "url": "https://www.hites.com/smartphone-motorola-signature-27-5g-512-gb-verde-liberado-985820001.html",
-     "date": "2026-12-26"
-    },
-    {
-     "store": "ABC",
-     "price": 1799990,
-     "url": "https://www.abc.cl/celular-motorola-signature-27-5g-512-gb-68-verde/29762511.html",
-     "date": "2026-12-26"
-    },
-    {
-     "store": "Motorola",
-     "price": 1799990,
-     "url": "https://www.motorola.cl/motorola-signature-27/p?skuId=460",
-     "date": "2026-12-26"
     },
     {
      "store": "Ripley",
@@ -6718,9 +6730,27 @@
      "date": "2026-12-26"
     },
     {
+     "store": "ABC",
+     "price": 1799990,
+     "url": "https://www.abc.cl/celular-motorola-signature-27-5g-512-gb-68-gris/29762503.html",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Motorola",
+     "price": 1799990,
+     "url": "https://www.motorola.cl/motorola-signature-27/p?skuId=459",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Hites",
+     "price": 1799990,
+     "url": "https://www.hites.com/smartphone-motorola-signature-27-5g-512-gb-verde-liberado-985820001.html",
+     "date": "2026-12-26"
+    },
+    {
      "store": "PC Factory",
      "price": 1855690,
-     "url": "https://www.pcfactory.cl/producto/59141-motorola-celular-motorola-signature-27-512gb-12gb-verde-liberado",
+     "url": "https://www.pcfactory.cl/producto/59140-motorola-celular-motorola-signature-27-512gb-12gb-gris-liberado",
      "date": "2026-12-26",
      "card": 1799990,
      "cardName": "transferencia"
@@ -6751,5 +6781,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-26",
- "hora": "2026-12-26T09:19"
+ "hora": "2026-12-26T10:19"
 }
