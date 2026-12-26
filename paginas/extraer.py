@@ -15,16 +15,29 @@ JS = r"""(()=>{
    nota:+notaGen(p).toFixed(1),notas:CATS.map(c=>({k:c.k,n:CN[c.k],v:+(+s[c.k]).toFixed(1),t:n[c.k]||(c.k==='rend'?n.rendt:'')||''})),
    mas:(f.mas||[]).slice(0,4),menos:malos(f.menos||[]).slice(0,4),
    specs:GR.map(([g,ks])=>[g,ks.filter(k=>sm[k]&&!/^\s*sin dato/i.test(sm[k])).map(k=>[k,String(sm[k])])]).filter(x=>x[1].length),fuentes:fu}})})()"""
+# Comparaciones con página propia: elegidas a mano, las que la gente busca. Las dos tienen que existir en la app.
+PAREJAS = """i17-i16 i17-i17e i17-i17p i17-iair i17p-i17pm i18p-i17p i18pm-i17pm i18p-i18pm i16-i15 i16-i16e i17e-i16e i17e-i16
+i17-s26 i17pm-s26u i18pm-s26u i17p-s26p i16-s25 i16e-s25fe
+s26-s25 s26u-s25u s26-s26p s26p-s26u s26fe-s25fe s26-s26fe a57-a55 a57-a37 a37-a36 a27-a26 a27-a17 a17-a16 s25fe-a57
+s26u-x17u s26-x17 s25fe-x15t a37-rn17p a57-rn17p a27-rn15p
+x17-x15 x17tp-x17t x17t-x15t x17u-x15u x18pm-x17u rn17pm-rn17p rn17p-rn15p rn15p-rn14p pf9p-pf8p
+e70-ef70 ef70-ef60 e70-a57 ms27-s26u msig-s26 g86p-g86 h600-h400 h600p-h600 np3ap-np3a""".split()
+JS2 = """l=>l.map(x=>{const [a,b]=x.split('-').map(i=>PHONES.find(p=>p.id===i));if(!a||!b)throw 'no existe '+x;const R=p=>({p,s:scores(p,{}),pct:0});
+ const f=(u,v)=>ventajas(R(u),[R(v)]).filter(z=>!/más barato/.test(z[0]));return {a:a.id,b:b.id,va:f(a,b),vb:f(b,a)}})"""
+
+
 def main():
     with sync_playwright() as p:
         g = p.chromium.launch().new_page()
         g.route('**/*', lambda r: r.continue_() if r.request.url.startswith(('file:', 'data:')) else r.abort())
         g.goto('file://' + R + '/index.html'); g.wait_for_timeout(1200)
         d = g.evaluate(JS)
+        c = g.evaluate(JS2, PAREJAS)
     s = [x['slug'] for x in d]; assert len(set(s)) == len(s), 'nombres repetidos'
     json.dump(d, open(R + '/paginas/fichas.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    json.dump(c, open(R + '/paginas/parejas.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     t = open(R + '/index.html', encoding='utf-8').read()
     m = re.search(r"@font-face\{font-family:'Inter'.*?url\(data:font/woff2;base64,([^)]+)\)", t)
     open(R + '/paginas/inter.woff2', 'wb').write(base64.b64decode(m.group(1)))
-    print(len(d), 'celulares')
+    print(len(d), 'celulares y', len(c), 'comparaciones')
 if __name__ == '__main__': main()

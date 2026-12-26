@@ -1,0 +1,1689 @@
+[
+{
+"a": "i17",
+"b": "i16",
+"va": [
+[
+"Carga más rápida",
+"40 W vs 25 W"
+],
+[
+"Pantalla más fluida",
+"120 Hz vs 60 Hz"
+],
+[
+"Mejor pantalla según reseñas",
+"Pantalla 9,3 vs 7,9"
+],
+[
+"18% más potente",
+"Geekbench 6 multinúcleo: 9.360 vs 7.929"
+],
+[
+"Más brillo máximo en la ficha",
+"3.000 vs 1.708 nits, cifra máxima anunciada"
+],
+[
+"Pantalla más grande",
+"6,3\" vs 6,1\""
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2032 vs 2031"
+]
+],
+"vb": []
+},
+{
+"a": "i17",
+"b": "i17e",
+"va": [
+[
+"Mejor pantalla según reseñas",
+"Pantalla 9,3 vs 6,0"
+],
+[
+"Carga más rápida",
+"40 W vs 25 W"
+],
+[
+"Pantalla más fluida",
+"120 Hz vs 60 Hz"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 8,6 vs 6,3"
+],
+[
+"Pantalla más grande",
+"6,3\" vs 6,1\""
+]
+],
+"vb": [
+[
+"1 año más de actualizaciones",
+"Hasta 2033 vs 2032"
+],
+[
+"Batería 8% más grande",
+"4.005 vs 3.692 mAh"
+]
+]
+},
+{
+"a": "i17",
+"b": "i17p",
+"va": [
+[
+"29 g más liviano",
+"177 vs 206 g"
+],
+[
+"Más delgado",
+"8 vs 8,8 mm"
+]
+],
+"vb": [
+[
+"Mejores fotos según reseñas",
+"Cámara 9,3 vs 8,6"
+],
+[
+"Batería 8% más grande",
+"3.998 vs 3.692 mAh"
+]
+]
+},
+{
+"a": "i17",
+"b": "iair",
+"va": [
+[
+"Carga más rápida",
+"40 W vs 20 W"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 8,6 vs 6,8"
+],
+[
+"La batería dura más",
+"14 h 59 min vs 12 h 44 min de uso activo (GSMArena)"
+],
+[
+"Batería 17% más grande",
+"3.692 vs 3.149 mAh"
+]
+],
+"vb": [
+[
+"19% más potente",
+"Geekbench 6 multinúcleo: 11.101 vs 9.360"
+],
+[
+"Más delgado",
+"5,6 vs 8 mm"
+],
+[
+"Pantalla más grande",
+"6,5\" vs 6,3\""
+],
+[
+"12 g más liviano",
+"165 vs 177 g"
+]
+]
+},
+{
+"a": "i17p",
+"b": "i17pm",
+"va": [
+[
+"27 g más liviano",
+"206 vs 233 g"
+]
+],
+"vb": [
+[
+"La batería dura más",
+"17 h 58 min vs 15 h 23 min de uso activo (GSMArena)"
+],
+[
+"Pantalla más grande",
+"6,9\" vs 6,3\""
+],
+[
+"Batería 21% más grande",
+"4.823 vs 3.998 mAh"
+]
+]
+},
+{
+"a": "i18p",
+"b": "i17p",
+"va": [
+[
+"Carga más rápida",
+"60 W vs 40 W"
+],
+[
+"28% más potente",
+"Geekbench 6 multinúcleo: 12.677 vs 9.923"
+],
+[
+"La batería dura más",
+"16 h 44 min vs 15 h 23 min de uso activo (GSMArena)"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2033 vs 2032"
+]
+],
+"vb": []
+},
+{
+"a": "i18pm",
+"b": "i17pm",
+"va": [
+[
+"Carga más rápida",
+"60 W vs 40 W"
+],
+[
+"24% más potente",
+"Geekbench 6 multinúcleo: 12.575 vs 10.118"
+],
+[
+"La batería dura más",
+"19 h 20 min vs 17 h 58 min de uso activo (GSMArena)"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2033 vs 2032"
+],
+[
+"Batería 12% más grande",
+"5.391 vs 4.823 mAh"
+]
+],
+"vb": [
+[
+"16 g más liviano",
+"233 vs 249 g"
+]
+]
+},
+{
+"a": "i18p",
+"b": "i18pm",
+"va": [
+[
+"38 g más liviano",
+"211 vs 249 g"
+]
+],
+"vb": [
+[
+"La batería dura más",
+"19 h 20 min vs 16 h 44 min de uso activo (GSMArena)"
+],
+[
+"19% más potente",
+"AnTuTu 11: 3.504.165 vs 2.937.698"
+],
+[
+"Pantalla más grande",
+"6,9\" vs 6,3\""
+],
+[
+"Batería 33% más grande",
+"5.391 vs 4.056 mAh"
+]
+]
+},
+{
+"a": "i16",
+"b": "i15",
+"va": [
+[
+"La batería dura más",
+"15 h 42 min vs 13 h 20 min de uso activo (GSMArena)"
+],
+[
+"21% más potente",
+"Geekbench 6 multinúcleo: 7.929 vs 6.526"
+],
+[
+"Carga más rápida",
+"25 W vs 20 W"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2031 vs 2030"
+],
+[
+"Batería 6% más grande",
+"3.561 vs 3.349 mAh"
+]
+],
+"vb": []
+},
+{
+"a": "i16",
+"b": "i16e",
+"va": [
+[
+"La batería dura más",
+"15 h 42 min vs 11 h 53 min de uso activo (GSMArena)"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 8,3 vs 6,6"
+],
+[
+"Mejor pantalla según reseñas",
+"Pantalla 7,9 vs 5,9"
+],
+[
+"Carga más rápida",
+"25 W vs 20 W"
+],
+[
+"Más brillo máximo en la ficha",
+"1.708 vs 799 nits, cifra máxima anunciada"
+]
+],
+"vb": [
+[
+"1 año más de actualizaciones",
+"Hasta 2032 vs 2031"
+],
+[
+"Batería 12% más grande",
+"4.005 vs 3.561 mAh, aunque en pruebas dura menos"
+]
+]
+},
+{
+"a": "i17e",
+"b": "i16e",
+"va": [
+[
+"La batería dura más",
+"15 h 30 min vs 11 h 53 min de uso activo (GSMArena)"
+],
+[
+"Carga más rápida",
+"25 W vs 20 W"
+],
+[
+"13% más potente",
+"Geekbench 6 multinúcleo: 9.296 vs 8.224"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2033 vs 2032"
+]
+],
+"vb": []
+},
+{
+"a": "i17e",
+"b": "i16",
+"va": [
+[
+"17% más potente",
+"Geekbench 6 multinúcleo: 9.296 vs 7.929"
+],
+[
+"2 años más de actualizaciones",
+"Hasta 2033 vs 2031"
+],
+[
+"Batería 12% más grande",
+"4.005 vs 3.561 mAh, aunque en pruebas dura menos"
+]
+],
+"vb": [
+[
+"Mejores fotos según reseñas",
+"Cámara 8,3 vs 6,3"
+],
+[
+"Mejor pantalla según reseñas",
+"Pantalla 7,9 vs 6,0"
+]
+]
+},
+{
+"a": "i17",
+"b": "s26",
+"va": [
+[
+"Carga más rápida",
+"40 W vs 25 W"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 8,6 vs 7,9"
+],
+[
+"Más brillo máximo en la ficha",
+"3.000 vs 1.383 nits, cifra máxima anunciada"
+]
+],
+"vb": [
+[
+"16% más potente",
+"Geekbench 6 multinúcleo: 10.824 vs 9.360"
+],
+[
+"Más delgado",
+"7,2 vs 8 mm"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2033 vs 2032"
+],
+[
+"10 g más liviano",
+"167 vs 177 g"
+],
+[
+"Batería 16% más grande",
+"4.300 vs 3.692 mAh"
+]
+]
+},
+{
+"a": "i17pm",
+"b": "s26u",
+"va": [
+[
+"Mejores fotos según reseñas",
+"Cámara 9,3 vs 8,6"
+],
+[
+"La batería dura más",
+"17 h 58 min vs 16 h 23 min de uso activo (GSMArena)"
+]
+],
+"vb": [
+[
+"Carga más rápida",
+"60 W vs 40 W"
+],
+[
+"Más delgado",
+"7,9 vs 8,8 mm"
+],
+[
+"11% más potente",
+"Geekbench 6 multinúcleo: 11.259 vs 10.118"
+],
+[
+"19 g más liviano",
+"214 vs 233 g"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2033 vs 2032"
+]
+]
+},
+{
+"a": "i18pm",
+"b": "s26u",
+"va": [
+[
+"La batería dura más",
+"19 h 20 min vs 16 h 23 min de uso activo (GSMArena)"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 9,5 vs 8,6"
+],
+[
+"12% más potente",
+"Geekbench 6 multinúcleo: 12.575 vs 11.259"
+],
+[
+"Batería 8% más grande",
+"5.391 vs 5.000 mAh"
+]
+],
+"vb": [
+[
+"35 g más liviano",
+"214 vs 249 g"
+],
+[
+"Más delgado",
+"7,9 vs 8,8 mm"
+]
+]
+},
+{
+"a": "i17p",
+"b": "s26p",
+"va": [
+[
+"Mejores fotos según reseñas",
+"Cámara 9,3 vs 7,9"
+],
+[
+"Más brillo máximo en la ficha",
+"3.000 vs 1.498 nits, cifra máxima anunciada"
+]
+],
+"vb": [
+[
+"Más delgado",
+"7,3 vs 8,8 mm"
+],
+[
+"La batería dura más",
+"16 h 25 min vs 15 h 23 min de uso activo (GSMArena)"
+],
+[
+"11% más potente",
+"Geekbench 6 multinúcleo: 10.982 vs 9.923"
+],
+[
+"Pantalla más grande",
+"6,7\" vs 6,3\""
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2033 vs 2032"
+],
+[
+"16 g más liviano",
+"190 vs 206 g"
+],
+[
+"Batería 23% más grande",
+"4.900 vs 3.998 mAh"
+]
+]
+},
+{
+"a": "i16",
+"b": "s25",
+"va": [
+[
+"La batería dura más",
+"15 h 42 min vs 13 h 9 min de uso activo (GSMArena)"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 8,3 vs 7,6"
+]
+],
+"vb": [
+[
+"Pantalla más fluida",
+"120 Hz vs 60 Hz"
+],
+[
+"27% más potente",
+"Geekbench 6 multinúcleo: 10.050 vs 7.929"
+],
+[
+"Mejor pantalla según reseñas",
+"Pantalla 8,8 vs 7,9"
+],
+[
+"Más delgado",
+"7,2 vs 7,8 mm"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2032 vs 2031"
+],
+[
+"Batería 12% más grande",
+"4.000 vs 3.561 mAh, aunque en pruebas dura menos"
+]
+]
+},
+{
+"a": "i16e",
+"b": "s25fe",
+"va": [
+[
+"16% más potente",
+"Geekbench 6 multinúcleo: 8.224 vs 7.066"
+],
+[
+"23 g más liviano",
+"167 vs 190 g"
+]
+],
+"vb": [
+[
+"Carga más rápida",
+"45 W vs 20 W"
+],
+[
+"Pantalla más fluida",
+"120 Hz vs 60 Hz"
+],
+[
+"Mejor pantalla según reseñas",
+"Pantalla 8,2 vs 5,9"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 7,3 vs 6,6"
+],
+[
+"Más brillo máximo en la ficha",
+"1.133 vs 799 nits, cifra máxima anunciada"
+],
+[
+"Pantalla más grande",
+"6,7\" vs 6,1\""
+],
+[
+"Batería 22% más grande",
+"4.900 vs 4.005 mAh"
+]
+]
+},
+{
+"a": "s26",
+"b": "s25",
+"va": [
+[
+"La batería dura más",
+"15 h 20 min vs 13 h 9 min de uso activo (GSMArena)"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2033 vs 2032"
+],
+[
+"Batería 7% más grande",
+"4.300 vs 4.000 mAh"
+]
+],
+"vb": []
+},
+{
+"a": "s26u",
+"b": "s25u",
+"va": [
+[
+"23% más potente",
+"AnTuTu 12: 3.722.911 vs 3.034.642"
+],
+[
+"Carga más rápida",
+"60 W vs 45 W"
+],
+[
+"La batería dura más",
+"16 h 23 min vs 14 h 49 min de uso activo (GSMArena)"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2033 vs 2032"
+]
+],
+"vb": []
+},
+{
+"a": "s26",
+"b": "s26p",
+"va": [
+[
+"23 g más liviano",
+"167 vs 190 g"
+]
+],
+"vb": [
+[
+"Carga más rápida",
+"45 W vs 25 W"
+],
+[
+"La batería dura más",
+"16 h 25 min vs 15 h 20 min de uso activo (GSMArena)"
+],
+[
+"Pantalla más grande",
+"6,7\" vs 6,3\""
+],
+[
+"Batería 14% más grande",
+"4.900 vs 4.300 mAh"
+]
+]
+},
+{
+"a": "s26p",
+"b": "s26u",
+"va": [
+[
+"Más delgado",
+"7,3 vs 7,9 mm"
+],
+[
+"24 g más liviano",
+"190 vs 214 g"
+]
+],
+"vb": [
+[
+"Carga más rápida",
+"60 W vs 45 W"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 8,6 vs 7,9"
+],
+[
+"Más brillo máximo en la ficha",
+"2.420 vs 1.498 nits, cifra máxima anunciada"
+],
+[
+"Pantalla más grande",
+"6,9\" vs 6,7\""
+]
+]
+},
+{
+"a": "s26fe",
+"b": "s25fe",
+"va": [
+[
+"1 año más de actualizaciones",
+"Hasta 2033 vs 2032"
+]
+],
+"vb": [
+[
+"Mejor pantalla según reseñas",
+"Pantalla 8,2 vs 7,5"
+]
+]
+},
+{
+"a": "s26",
+"b": "s26fe",
+"va": [
+[
+"41% más potente",
+"Geekbench 6 multinúcleo: 10.824 vs 7.699"
+],
+[
+"Mejor pantalla según reseñas",
+"Pantalla 8,8 vs 7,5"
+],
+[
+"Dura más en pruebas reales",
+"Batería 7,8 vs 6,6 según reseñas"
+],
+[
+"26 g más liviano",
+"167 vs 193 g"
+]
+],
+"vb": [
+[
+"Carga más rápida",
+"45 W vs 25 W"
+],
+[
+"Pantalla más grande",
+"6,7\" vs 6,3\""
+],
+[
+"Batería 14% más grande",
+"4.900 vs 4.300 mAh"
+]
+]
+},
+{
+"a": "a57",
+"b": "a55",
+"va": [
+[
+"Carga más rápida",
+"45 W vs 25 W"
+],
+[
+"4 años más de actualizaciones",
+"Hasta 2032 vs 2028"
+],
+[
+"34 g más liviano",
+"179 vs 213 g"
+]
+],
+"vb": []
+},
+{
+"a": "a57",
+"b": "a37",
+"va": [
+[
+"17 g más liviano",
+"179 vs 196 g"
+]
+],
+"vb": [
+[
+"Más resistente al agua y polvo",
+"IP68 vs IP67"
+],
+[
+"Más brillo máximo en la ficha",
+"1.200 vs 7 nits, cifra máxima anunciada"
+]
+]
+},
+{
+"a": "a37",
+"b": "a36",
+"va": [
+[
+"La batería dura más",
+"13 h 49 min vs 11 h 38 min de uso activo (GSMArena)"
+],
+[
+"Más resistente al agua y polvo",
+"IP68 vs IP67"
+],
+[
+"19% más potente",
+"Geekbench 6 multinúcleo: 3.457 vs 2.917"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 6,1 vs 5,6"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2032 vs 2031"
+]
+],
+"vb": []
+},
+{
+"a": "a27",
+"b": "a26",
+"va": [
+[
+"Más brillo máximo en la ficha",
+"1.090 vs 731 nits, cifra máxima anunciada"
+],
+[
+"11% más potente",
+"AnTuTu 11: 849.080 vs 768.287"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2032 vs 2031"
+]
+],
+"vb": [
+[
+"Más resistente al agua y polvo",
+"IP67 vs IP64"
+]
+]
+},
+{
+"a": "a27",
+"b": "a17",
+"va": [
+[
+"46% más potente",
+"Geekbench 6 multinúcleo: 2.993 vs 2.048"
+],
+[
+"Pantalla más fluida",
+"120 Hz vs 90 Hz"
+],
+[
+"Más resistente al agua y polvo",
+"IP64 vs IP54"
+],
+[
+"Mejor pantalla según reseñas",
+"Pantalla 7,6 vs 6,2"
+],
+[
+"La batería dura más",
+"12 h 40 min vs 11 h 48 min de uso activo (GSMArena)"
+],
+[
+"Más brillo máximo en la ficha",
+"1.090 vs 738 nits, cifra máxima anunciada"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2032 vs 2031"
+]
+],
+"vb": []
+},
+{
+"a": "a17",
+"b": "a16",
+"va": [
+[
+"Mejores fotos según reseñas",
+"Cámara 4,9 vs 4,4"
+],
+[
+"12% más potente",
+"Geekbench 6 multinúcleo: 2.048 vs 1.826"
+],
+[
+"Más delgado",
+"7,5 vs 7,9 mm"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2031 vs 2030"
+]
+],
+"vb": [
+[
+"Mejor pantalla según reseñas",
+"Pantalla 7,2 vs 6,2"
+]
+]
+},
+{
+"a": "s25fe",
+"b": "a57",
+"va": [
+[
+"54% más potente",
+"AnTuTu 12: 2.331.611 vs 1.510.056"
+],
+[
+"Software muy fluido",
+"One UI: pulido y estable"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 7,3 vs 6,2"
+],
+[
+"Más resistente al agua y polvo",
+"IP68 vs IP67"
+],
+[
+"Más brillo máximo en la ficha",
+"1.133 vs 7 nits, cifra máxima anunciada"
+]
+],
+"vb": [
+[
+"La batería dura más",
+"13 h 59 min vs 11 h 57 min de uso activo (GSMArena)"
+],
+[
+"11 g más liviano",
+"179 vs 190 g"
+]
+]
+},
+{
+"a": "s26u",
+"b": "x17u",
+"va": [
+[
+"Software muy fluido",
+"One UI: pulido y estable"
+],
+[
+"3 años más de actualizaciones",
+"Hasta 2033 vs 2030"
+],
+[
+"Más delgado",
+"7,9 vs 8,3 mm"
+]
+],
+"vb": [
+[
+"Carga más rápida",
+"90 W vs 60 W"
+],
+[
+"La batería dura más",
+"19 h 9 min vs 16 h 23 min de uso activo (GSMArena)"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 9,2 vs 8,6"
+],
+[
+"Más brillo máximo en la ficha",
+"3.500 vs 2.420 nits, cifra máxima anunciada"
+],
+[
+"Batería 20% más grande",
+"6.000 vs 5.000 mAh"
+]
+]
+},
+{
+"a": "s26",
+"b": "x17",
+"va": [
+[
+"Software muy fluido",
+"One UI: pulido y estable"
+],
+[
+"3 años más de actualizaciones",
+"Hasta 2033 vs 2030"
+],
+[
+"24 g más liviano",
+"167 vs 191 g"
+],
+[
+"Más delgado",
+"7,2 vs 8,1 mm"
+]
+],
+"vb": [
+[
+"Carga más rápida",
+"100 W vs 25 W"
+],
+[
+"La batería dura más",
+"21 h 15 min vs 15 h 20 min de uso activo (GSMArena)"
+],
+[
+"Batería 47% más grande",
+"6.330 vs 4.300 mAh"
+],
+[
+"Más brillo máximo en la ficha",
+"3.400 vs 1.383 nits, cifra máxima anunciada"
+]
+]
+},
+{
+"a": "s25fe",
+"b": "x15t",
+"va": [
+[
+"Software muy fluido",
+"One UI: pulido y estable"
+],
+[
+"3 años más de actualizaciones",
+"Hasta 2032 vs 2029"
+],
+[
+"12% más potente",
+"Geekbench 6 multinúcleo: 7.066 vs 6.327"
+]
+],
+"vb": [
+[
+"Carga más rápida",
+"67 W vs 45 W"
+],
+[
+"Dura más en pruebas reales",
+"Batería 8,4 vs 6,8 según reseñas"
+],
+[
+"Más brillo máximo en la ficha",
+"1.525 vs 1.133 nits, cifra máxima anunciada"
+],
+[
+"Batería 12% más grande",
+"5.500 vs 4.900 mAh"
+]
+]
+},
+{
+"a": "a37",
+"b": "rn17p",
+"va": [
+[
+"21% más potente",
+"AnTuTu 11: 1.064.079 vs 876.983"
+],
+[
+"2 años más de actualizaciones",
+"Hasta 2032 vs 2030"
+],
+[
+"27 g más liviano",
+"196 vs 223 g"
+],
+[
+"Más delgado",
+"7,4 vs 8,6 mm"
+]
+],
+"vb": [
+[
+"La batería dura más",
+"17 h 32 min vs 13 h 49 min de uso activo (GSMArena)"
+],
+[
+"Carga más rápida",
+"67 W vs 45 W"
+],
+[
+"Batería 67% más grande",
+"8.340 vs 5.000 mAh"
+]
+]
+},
+{
+"a": "a57",
+"b": "rn17p",
+"va": [
+[
+"44 g más liviano",
+"179 vs 223 g"
+],
+[
+"2 años más de actualizaciones",
+"Hasta 2032 vs 2030"
+]
+],
+"vb": [
+[
+"La batería dura más",
+"17 h 32 min vs 13 h 59 min de uso activo (GSMArena)"
+],
+[
+"Carga más rápida",
+"67 W vs 45 W"
+],
+[
+"Batería 67% más grande",
+"8.340 vs 5.000 mAh"
+],
+[
+"Más resistente al agua y polvo",
+"IP68 vs IP67"
+]
+]
+},
+{
+"a": "a27",
+"b": "rn15p",
+"va": [
+[
+"2 años más de actualizaciones",
+"Hasta 2032 vs 2030"
+],
+[
+"10 g más liviano",
+"200 vs 210 g"
+]
+],
+"vb": [
+[
+"Carga más rápida",
+"45 W vs 25 W"
+],
+[
+"La batería dura más",
+"15 h 27 min vs 12 h 40 min de uso activo (GSMArena)"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 6,5 vs 5,2"
+],
+[
+"Más resistente al agua y polvo",
+"IP68 vs IP64"
+],
+[
+"Más brillo máximo en la ficha",
+"3.200 vs 1.090 nits, cifra máxima anunciada"
+],
+[
+"Batería 32% más grande",
+"6.580 vs 5.000 mAh"
+]
+]
+},
+{
+"a": "x17",
+"b": "x15",
+"va": [
+[
+"La batería dura más",
+"21 h 15 min vs 16 h 28 min de uso activo (GSMArena)"
+],
+[
+"11% más potente",
+"Geekbench 6 multinúcleo: 10.303 vs 9.243"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2030 vs 2029"
+],
+[
+"Batería 21% más grande",
+"6.330 vs 5.240 mAh"
+]
+],
+"vb": []
+},
+{
+"a": "x17tp",
+"b": "x17t",
+"va": [
+[
+"43% más potente",
+"Geekbench 6 multinúcleo: 9.438 vs 6.607"
+],
+[
+"Pantalla más fluida",
+"144 Hz vs 120 Hz"
+],
+[
+"La batería dura más",
+"21 h 41 min vs 17 h 16 min de uso activo (GSMArena)"
+],
+[
+"Carga más rápida",
+"100 W vs 67 W"
+],
+[
+"Pantalla más grande",
+"6,8\" vs 6,6\""
+],
+[
+"Batería 8% más grande",
+"7.000 vs 6.500 mAh"
+]
+],
+"vb": [
+[
+"19 g más liviano",
+"200 vs 219 g"
+]
+]
+},
+{
+"a": "x17t",
+"b": "x15t",
+"va": [
+[
+"Mejores fotos según reseñas",
+"Cámara 8,0 vs 7,3"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2030 vs 2029"
+],
+[
+"Batería 18% más grande",
+"6.500 vs 5.500 mAh"
+]
+],
+"vb": [
+[
+"Mejor pantalla según reseñas",
+"Pantalla 8,6 vs 7,5"
+],
+[
+"Más brillo máximo en la ficha",
+"1.525 vs 1.035 nits, cifra máxima anunciada"
+],
+[
+"Más delgado",
+"7,5 vs 8,2 mm"
+],
+[
+"Pantalla más grande",
+"6,8\" vs 6,6\""
+]
+]
+},
+{
+"a": "x17u",
+"b": "x15u",
+"va": [
+[
+"La batería dura más",
+"19 h 9 min vs 16 h 13 min de uso activo (GSMArena)"
+],
+[
+"Más delgado",
+"8,3 vs 9,4 mm"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2030 vs 2029"
+],
+[
+"Batería 11% más grande",
+"6.000 vs 5.410 mAh"
+]
+],
+"vb": []
+},
+{
+"a": "x18pm",
+"b": "x17u",
+"va": [
+[
+"La batería dura más",
+"23 h 34 min vs 19 h 9 min de uso activo (GSMArena)"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2031 vs 2030"
+],
+[
+"Batería 18% más grande",
+"7.050 vs 6.000 mAh"
+]
+],
+"vb": [
+[
+"11 g más liviano",
+"218 vs 229 g"
+]
+]
+},
+{
+"a": "rn17pm",
+"b": "rn17p",
+"va": [
+[
+"La batería dura más",
+"22 h 31 min vs 17 h 32 min de uso activo (GSMArena)"
+],
+[
+"Carga más rápida",
+"100 W vs 67 W"
+],
+[
+"15% más potente",
+"AnTuTu 11: 1.007.140 vs 876.983"
+],
+[
+"Batería 10% más grande",
+"9.210 vs 8.340 mAh"
+]
+],
+"vb": []
+},
+{
+"a": "rn17p",
+"b": "rn15p",
+"va": [
+[
+"Carga más rápida",
+"67 W vs 45 W"
+],
+[
+"La batería dura más",
+"17 h 32 min vs 15 h 27 min de uso activo (GSMArena)"
+],
+[
+"Batería 27% más grande",
+"8.340 vs 6.580 mAh"
+]
+],
+"vb": [
+[
+"Más delgado",
+"8 vs 8,6 mm"
+],
+[
+"13 g más liviano",
+"210 vs 223 g"
+]
+]
+},
+{
+"a": "rn15p",
+"b": "rn14p",
+"va": [
+[
+"4 años más de actualizaciones",
+"Hasta 2030 vs 2026"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 6,5 vs 5,7"
+],
+[
+"Más brillo máximo en la ficha",
+"3.200 vs 1.150 nits, cifra máxima anunciada"
+],
+[
+"Más delgado",
+"8 vs 8,4 mm"
+],
+[
+"Batería 29% más grande",
+"6.580 vs 5.110 mAh"
+]
+],
+"vb": [
+[
+"20 g más liviano",
+"190 vs 210 g"
+]
+]
+},
+{
+"a": "pf9p",
+"b": "pf8p",
+"va": [
+[
+"Pantalla más fluida",
+"185 Hz vs 120 Hz"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2030 vs 2029"
+]
+],
+"vb": [
+[
+"Más delgado",
+"8 vs 8,8 mm"
+]
+]
+},
+{
+"a": "e70",
+"b": "ef70",
+"va": [
+[
+"24% más potente",
+"AnTuTu 11: 1.426.596 vs 1.149.292"
+],
+[
+"Más delgado",
+"6 vs 7,2 mm"
+],
+[
+"18 g más liviano",
+"159 vs 177 g"
+]
+],
+"vb": [
+[
+"Pantalla más fluida",
+"144 Hz vs 120 Hz"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2030 vs 2029"
+],
+[
+"Batería 8% más grande",
+"5.200 vs 4.800 mAh"
+]
+]
+},
+{
+"a": "ef70",
+"b": "ef60",
+"va": [
+[
+"Pantalla más fluida",
+"144 Hz vs 120 Hz"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 7,0 vs 5,8"
+],
+[
+"2 años más de actualizaciones",
+"Hasta 2030 vs 2028"
+],
+[
+"Mejor pantalla según reseñas",
+"Pantalla 8,6 vs 7,5"
+],
+[
+"13% más potente",
+"Geekbench 6 multinúcleo: 3.421 vs 3.030"
+],
+[
+"Más delgado",
+"7,2 vs 8,3 mm"
+]
+],
+"vb": []
+},
+{
+"a": "e70",
+"b": "a57",
+"va": [
+[
+"Carga más rápida",
+"68 W vs 45 W"
+],
+[
+"Más resistente al agua y polvo",
+"IP68 vs IP67"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 7,0 vs 6,2"
+],
+[
+"Más brillo máximo en la ficha",
+"4.500 vs 7 nits, cifra máxima anunciada"
+],
+[
+"20 g más liviano",
+"159 vs 179 g"
+]
+],
+"vb": [
+[
+"3 años más de actualizaciones",
+"Hasta 2032 vs 2029"
+]
+]
+},
+{
+"a": "ms27",
+"b": "s26u",
+"va": [
+[
+"50% más potente",
+"AnTuTu 12: 5.574.521 vs 3.722.911"
+],
+[
+"Carga más rápida",
+"90 W vs 60 W"
+],
+[
+"Tiene teleobjetivo",
+"Zoom óptico de 5x"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 9,6 vs 8,6"
+],
+[
+"Más resistente al agua y polvo",
+"IP69 vs IP68"
+],
+[
+"Dura más en pruebas reales",
+"Batería 9,4 vs 8,1 según reseñas"
+],
+[
+"Más brillo máximo en la ficha",
+"12.000 vs 2.420 nits, cifra máxima anunciada"
+],
+[
+"Más delgado",
+"7,2 vs 7,9 mm"
+],
+[
+"Batería 40% más grande",
+"7.000 vs 5.000 mAh"
+]
+],
+"vb": [
+[
+"Software muy fluido",
+"One UI: pulido y estable"
+],
+[
+"13 g más liviano",
+"214 vs 227 g"
+]
+]
+},
+{
+"a": "msig",
+"b": "s26",
+"va": [
+[
+"Carga más rápida",
+"90 W vs 25 W"
+],
+[
+"Pantalla más fluida",
+"165 Hz vs 120 Hz"
+],
+[
+"Mejores fotos según reseñas",
+"Cámara 9,1 vs 7,9"
+],
+[
+"Pantalla más grande",
+"6,8\" vs 6,3\""
+],
+[
+"Batería 21% más grande",
+"5.200 vs 4.300 mAh"
+]
+],
+"vb": [
+[
+"Software muy fluido",
+"One UI: pulido y estable"
+],
+[
+"15% más potente",
+"Geekbench 6 multinúcleo: 10.824 vs 9.411"
+],
+[
+"19 g más liviano",
+"167 vs 186 g"
+]
+]
+},
+{
+"a": "g86p",
+"b": "g86",
+"va": [
+[
+"Dura más en pruebas reales",
+"Batería 9,6 vs 8,8 según reseñas"
+],
+[
+"Batería 29% más grande",
+"6.720 vs 5.200 mAh"
+]
+],
+"vb": [
+[
+"Más delgado",
+"7,8 vs 8,7 mm"
+],
+[
+"13 g más liviano",
+"185 vs 198 g"
+]
+]
+},
+{
+"a": "h600",
+"b": "h400",
+"va": [
+[
+"31% más potente",
+"AnTuTu 11: 1.426.281 vs 1.087.525"
+],
+[
+"Dura más en pruebas reales",
+"Batería 8,7 vs 6,8 según reseñas"
+],
+[
+"Más resistente al agua y polvo",
+"IP68 vs IP65"
+],
+[
+"Carga más rápida",
+"80 W vs 66 W"
+],
+[
+"Más brillo máximo en la ficha",
+"8.000 vs 5.000 nits, cifra máxima anunciada"
+],
+[
+"1 año más de actualizaciones",
+"Hasta 2032 vs 2031"
+],
+[
+"Batería 17% más grande",
+"7.000 vs 6.000 mAh"
+]
+],
+"vb": [
+[
+"Más delgado",
+"7,3 vs 7,8 mm"
+]
+]
+},
+{
+"a": "h600p",
+"b": "h600",
+"va": [
+[
+"113% más potente",
+"AnTuTu 11: 3.038.473 vs 1.426.281"
+]
+],
+"vb": [
+[
+"10 g más liviano",
+"190 vs 200 g"
+]
+]
+},
+{
+"a": "np3ap",
+"b": "np3a",
+"va": [
+[
+"Mejores fotos según reseñas",
+"Cámara 7,0 vs 6,4"
+]
+],
+"vb": [
+[
+"10 g más liviano",
+"201 vs 211 g"
+]
+]
+}
+]
