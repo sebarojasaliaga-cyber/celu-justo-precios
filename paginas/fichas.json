@@ -8,6 +8,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 179900,
 "nota": 6.3,
 "notas": [
@@ -153,6 +155,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 199990,
 "nota": 6.4,
 "notas": [
@@ -298,6 +302,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 283990,
 "nota": 6.1,
 "notas": [
@@ -443,6 +449,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 379990,
 "nota": 7,
 "notas": [
@@ -588,6 +596,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 409990,
 "nota": 7.7,
 "notas": [
@@ -733,6 +743,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 448800,
 "nota": 7.5,
 "notas": [
@@ -883,6 +895,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 449990,
 "nota": 7.6,
 "notas": [
@@ -1028,6 +1042,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 479990,
 "nota": 6.9,
 "notas": [
@@ -1168,6 +1184,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 769990,
 "nota": 8.6,
 "notas": [
@@ -1313,6 +1331,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1399990,
 "nota": 8.9,
 "notas": [
@@ -1462,6 +1482,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1299990,
 "nota": 9,
 "notas": [
@@ -1619,6 +1641,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 899990,
 "nota": 8.7,
 "notas": [
@@ -1764,6 +1788,8 @@
 "anio": 2026,
 "imp": true,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1199990,
 "nota": 8.1,
 "notas": [
@@ -1908,6 +1934,8 @@
 "anio": 2026,
 "imp": true,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1649990,
 "nota": 7.8,
 "notas": [
@@ -2052,6 +2080,8 @@
 "anio": 2026,
 "imp": true,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1599990,
 "nota": 9.4,
 "notas": [
@@ -2201,6 +2231,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1549990,
 "nota": 9.2,
 "notas": [
@@ -2349,6 +2381,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1359990,
 "nota": 9.1,
 "notas": [
@@ -2501,6 +2535,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1142991,
 "nota": 8.9,
 "notas": [
@@ -2644,6 +2680,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 881991,
 "nota": 8.7,
 "notas": [
@@ -2792,6 +2830,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 799990,
 "nota": 8.3,
 "notas": [
@@ -2946,6 +2986,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 664991,
 "nota": 8.2,
 "notas": [
@@ -3098,6 +3140,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 436991,
 "nota": 7.4,
 "notas": [
@@ -3251,6 +3295,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 699990,
 "nota": 7.7,
 "notas": [
@@ -3404,6 +3450,8 @@
 "anio": 2023,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 579990,
 "nota": 7.7,
 "notas": [
@@ -3549,6 +3597,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 859990,
 "nota": 8.7,
 "notas": [
@@ -3702,6 +3752,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 679990,
 "nota": 8.6,
 "notas": [
@@ -3847,6 +3899,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 399990,
 "nota": 8.3,
 "notas": [
@@ -3996,6 +4050,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 289990,
 "nota": 7.5,
 "notas": [
@@ -4141,6 +4197,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 269990,
 "nota": 6.5,
 "notas": [
@@ -4294,6 +4352,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 199990,
 "nota": 5.5,
 "notas": [
@@ -4447,6 +4507,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 479990,
 "nota": 7.3,
 "notas": [
@@ -4604,6 +4666,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 229990,
 "nota": 6.9,
 "notas": [
@@ -4757,6 +4821,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 189990,
 "nota": 5.8,
 "notas": [
@@ -4902,6 +4968,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 329990,
 "nota": 6.7,
 "notas": [
@@ -5051,6 +5119,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 455991,
 "nota": 6.6,
 "notas": [
@@ -5196,6 +5266,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 229990,
 "nota": 6.7,
 "notas": [
@@ -5349,6 +5421,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 359990,
 "nota": 6.8,
 "notas": [
@@ -5502,8 +5576,10 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 124990,
-"nota": 4.5,
+"nota": 4.4,
 "notas": [
 {
 "k": "bat",
@@ -5520,8 +5596,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 4.8,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico pero con gran angular."
+"v": 4.3,
+"t": "DXOMARK: 75 puntos en su prueba anterior. Buena luz en las fotos de día y decente de noche para su precio, pero muchas salen desenfocadas y el video se mueve."
 },
 {
 "k": "pan",
@@ -5651,6 +5727,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 104990,
 "nota": 4.9,
 "notas": [
@@ -5670,7 +5748,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 3.8,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Notebookcheck: calidad de foto aceptable para lo poco que cuesta. Sin gran angular."
 },
 {
 "k": "pan",
@@ -5800,6 +5878,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video y pantalla.",
+"estChip": "Algunas notas estimadas",
 "ref": 167992,
 "nota": 5.5,
 "notas": [
@@ -5941,6 +6021,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1599990,
 "nota": 9.4,
 "notas": [
@@ -6090,6 +6172,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1439990,
 "nota": 9.3,
 "notas": [
@@ -6238,6 +6322,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 499990,
 "nota": 7.8,
 "notas": [
@@ -6394,6 +6480,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 279990,
 "nota": 7,
 "notas": [
@@ -6550,6 +6638,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 749990,
 "nota": 8.6,
 "notas": [
@@ -6702,6 +6792,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 499990,
 "nota": 7.8,
 "notas": [
@@ -6855,6 +6947,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 554990,
 "nota": 8,
 "notas": [
@@ -7008,6 +7102,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 299990,
 "nota": 7.7,
 "notas": [
@@ -7161,6 +7257,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 349990,
 "nota": 7.1,
 "notas": [
@@ -7313,6 +7411,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 329990,
 "nota": 6.9,
 "notas": [
@@ -7466,6 +7566,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 249990,
 "nota": 6.7,
 "notas": [
@@ -7618,6 +7720,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 178990,
 "nota": 5.5,
 "notas": [
@@ -7767,6 +7871,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 399990,
 "nota": 7.3,
 "notas": [
@@ -7920,6 +8026,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 229990,
 "nota": 6.3,
 "notas": [
@@ -8069,6 +8177,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 149990,
 "nota": 4.8,
 "notas": [
@@ -8210,6 +8320,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 96990,
 "nota": 4.6,
 "notas": [
@@ -8343,6 +8455,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 129990,
 "nota": 5.6,
 "notas": [
@@ -8483,6 +8597,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 159990,
 "nota": 4.6,
 "notas": [
@@ -8620,6 +8736,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 163990,
 "nota": 5.2,
 "notas": [
@@ -8752,6 +8870,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 129990,
 "nota": 5.1,
 "notas": [
@@ -8893,6 +9013,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 259990,
 "nota": 6.3,
 "notas": [
@@ -9042,6 +9164,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 189990,
 "nota": 5.9,
 "notas": [
@@ -9061,7 +9185,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 4.9,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
+"t": "Notebookcheck destaca que traiga gran angular y macro por este precio. Graba hasta 1080p."
 },
 {
 "k": "pan",
@@ -9187,6 +9311,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 199990,
 "nota": 5.1,
 "notas": [
@@ -9206,7 +9332,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 3.9,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "GSMArena: cumple de día sin destacar y mejoró con poca luz para lo que cuesta. Graba hasta 1080p."
 },
 {
 "k": "pan",
@@ -9332,6 +9458,8 @@
 "anio": 2022,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 464990,
 "nota": 6.7,
 "notas": [
@@ -9481,6 +9609,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 849990,
 "nota": 7,
 "notas": [
@@ -9626,6 +9756,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1979990,
 "nota": 7.5,
 "notas": [
@@ -9778,6 +9910,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 2499990,
 "nota": 8.8,
 "notas": [
@@ -9914,6 +10048,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 999990,
 "nota": 8.3,
 "notas": [
@@ -10063,6 +10199,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 749990,
 "nota": 8,
 "notas": [
@@ -10208,6 +10346,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 399990,
 "nota": 7.2,
 "notas": [
@@ -10360,6 +10500,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 119990,
 "nota": 4.3,
 "notas": [
@@ -10378,7 +10520,7 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 3.2,
+"v": 3,
 "t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
 },
 {
@@ -10489,6 +10631,8 @@
 "anio": 2026,
 "imp": true,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1199990,
 "nota": 7.5,
 "notas": [
@@ -10642,6 +10786,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1399990,
 "nota": 8.1,
 "notas": [
@@ -10795,6 +10941,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 299990,
 "nota": 5.1,
 "notas": [
@@ -10936,6 +11084,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 199990,
 "nota": 5.5,
 "notas": [
@@ -11077,6 +11227,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 249990,
 "nota": 5.7,
 "notas": [
@@ -11222,6 +11374,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 449990,
 "nota": 6.9,
 "notas": [
@@ -11367,6 +11521,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 749990,
 "nota": 8,
 "notas": [
@@ -11511,6 +11667,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1149990,
 "nota": 8.6,
 "notas": [
@@ -11655,6 +11813,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 899990,
 "nota": 8.8,
 "notas": [
@@ -11800,6 +11960,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 799990,
 "nota": 7.6,
 "notas": [
@@ -11944,6 +12106,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 449990,
 "nota": 6.4,
 "notas": [
@@ -12089,6 +12253,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 379990,
 "nota": 6.2,
 "notas": [
@@ -12234,6 +12400,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 279990,
 "nota": 5.8,
 "notas": [
@@ -12379,6 +12547,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 149990,
 "nota": 5.7,
 "notas": [
@@ -12516,6 +12686,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 169990,
 "nota": 5.5,
 "notas": [
@@ -12657,6 +12829,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 99990,
 "nota": 4,
 "notas": [
@@ -12676,7 +12850,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 3.4,
-"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
+"t": "Notebookcheck: la principal sirve para fotos rápidas, sin pedirle mucho."
 },
 {
 "k": "pan",
@@ -12794,6 +12968,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 129990,
 "nota": 5.3,
 "notas": [
@@ -12925,6 +13101,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 299990,
 "nota": 6.4,
 "notas": [
@@ -13060,6 +13238,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 849990,
 "nota": 8.3,
 "notas": [
@@ -13197,6 +13377,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 549990,
 "nota": 7.7,
 "notas": [
@@ -13334,6 +13516,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 1999990,
 "nota": 8.1,
 "notas": [
@@ -13465,6 +13649,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1199990,
 "nota": 8.8,
 "notas": [
@@ -13602,6 +13788,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 119990,
 "nota": 4.9,
 "notas": [
@@ -13729,6 +13917,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 119990,
 "nota": 4.6,
 "notas": [
@@ -13856,6 +14046,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 129990,
 "nota": 5,
 "notas": [
@@ -13875,7 +14067,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 3.8,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Notebookcheck: calidad de cámara moderada, nada más de lo esperable por su precio."
 },
 {
 "k": "pan",
@@ -13999,6 +14191,8 @@
 "anio": 2024,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 99990,
 "nota": 4.2,
 "notas": [
@@ -14128,6 +14322,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 139990,
 "nota": 4.7,
 "notas": [
@@ -14251,8 +14447,10 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 199990,
-"nota": 5,
+"nota": 4.9,
 "notas": [
 {
 "k": "bat",
@@ -14269,8 +14467,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 4,
-"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
+"v": 3.5,
+"t": "Notebookcheck probó la versión 5G: 51,5% en cámara, de las más bajas que probó en un año. Fotos lavadas, con poco detalle, y video borroso."
 },
 {
 "k": "pan",
@@ -14378,8 +14576,10 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 169990,
-"nota": 4.9,
+"nota": 4.7,
 "notas": [
 {
 "k": "bat",
@@ -14396,7 +14596,7 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 4,
+"v": 3.5,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
 {
@@ -14505,6 +14705,8 @@
 "anio": 2024,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 69990,
 "nota": 3.6,
 "notas": [
@@ -14634,8 +14836,10 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 129990,
-"nota": 4.4,
+"nota": 4.3,
 "notas": [
 {
 "k": "bat",
@@ -14652,8 +14856,8 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 3.4,
-"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
+"v": 3,
+"t": "Lowyat: con sol se defiende, pero las fotos salen con grano, le cuesta enfocar y en interiores quedan oscuras."
 },
 {
 "k": "pan",
@@ -14761,6 +14965,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 179990,
 "nota": 5.3,
 "notas": [
@@ -14899,6 +15105,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 399990,
 "nota": 6.6,
 "notas": [
@@ -15036,6 +15244,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 229990,
 "nota": 6,
 "notas": [
@@ -15162,6 +15372,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 449990,
 "nota": 7.4,
 "notas": [
@@ -15295,6 +15507,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 599990,
 "nota": 8.1,
 "notas": [
@@ -15434,6 +15648,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 799990,
 "nota": 8.4,
 "notas": [
@@ -15573,6 +15789,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 519990,
 "nota": 8.3,
 "notas": [
@@ -15714,6 +15932,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 749990,
 "nota": 8.4,
 "notas": [
@@ -15855,6 +16075,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 999990,
 "nota": 8.7,
 "notas": [
@@ -15996,6 +16218,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 399990,
 "nota": 7.2,
 "notas": [
@@ -16133,6 +16357,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 799990,
 "nota": 8.3,
 "notas": [
@@ -16270,6 +16496,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1099990,
 "nota": 8.5,
 "notas": [
@@ -16407,6 +16635,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 249990,
 "nota": 5.3,
 "notas": [
@@ -16534,6 +16764,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 119990,
 "nota": 4.9,
 "notas": [
@@ -16553,7 +16785,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 3.8,
-"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico pero con gran angular."
+"t": "Reseñas reunidas por Notebookcheck: la principal es aceptable; las demás cámaras, mediocres."
 },
 {
 "k": "pan",
@@ -16671,6 +16903,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1649990,
 "nota": 9.4,
 "notas": [
@@ -16806,6 +17040,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1449990,
 "nota": 9.1,
 "notas": [
@@ -16941,6 +17177,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1799990,
 "nota": 9.6,
 "notas": [
@@ -17097,6 +17335,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 999990,
 "nota": 8.9,
 "notas": [
@@ -17238,6 +17478,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1999990,
 "nota": 8.5,
 "notas": [
@@ -17373,6 +17615,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 1299990,
 "nota": 7.6,
 "notas": [
@@ -17512,6 +17756,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 599990,
 "nota": 5.6,
 "notas": [
@@ -17641,6 +17887,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 249990,
 "nota": 6.6,
 "notas": [
@@ -17778,6 +18026,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 79990,
 "nota": 4.1,
 "notas": [
@@ -17797,7 +18047,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 2.8,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Tech Advisor: aceptable de día y floja de noche. El video sale con ruido y se mueve."
 },
 {
 "k": "pan",
@@ -17907,6 +18157,8 @@
 "anio": 2024,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 69990,
 "nota": 3.7,
 "notas": [
@@ -18036,6 +18288,8 @@
 "anio": 2024,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 69990,
 "nota": 3.8,
 "notas": [
@@ -18177,6 +18431,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 219990,
 "nota": 5.5,
 "notas": [
@@ -18316,6 +18572,8 @@
 "anio": 2024,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 199990,
 "nota": 4.4,
 "notas": [
@@ -18445,6 +18703,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 169990,
 "nota": 5,
 "notas": [
@@ -18576,6 +18836,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 149990,
 "nota": 4.6,
 "notas": [
@@ -18699,6 +18961,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 169990,
 "nota": 4.8,
 "notas": [
@@ -18822,6 +19086,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 149990,
 "nota": 4.5,
 "notas": [
@@ -18943,6 +19209,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 89990,
 "nota": 4.1,
 "notas": [
@@ -19038,6 +19306,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 109990,
 "nota": 4.2,
 "notas": [
@@ -19159,6 +19429,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 329990,
 "nota": 6.8,
 "notas": [
@@ -19296,6 +19568,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 279990,
 "nota": 5.9,
 "notas": [
@@ -19433,6 +19707,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 199990,
 "nota": 5.5,
 "notas": [
@@ -19538,6 +19814,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 179990,
 "nota": 5.2,
 "notas": [
@@ -19665,6 +19943,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 599990,
 "nota": 6.7,
 "notas": [
@@ -19794,6 +20074,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 299990,
 "nota": 6.4,
 "notas": [
@@ -19813,7 +20095,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 5.4,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Tiene estabilizador óptico, que ayuda de noche. Sin zoom óptico pero con gran angular."
+"t": "EFTM: buenas fotos con buena luz, con color y detalle; muy cerca de las del Reno13."
 },
 {
 "k": "pan",
@@ -19925,6 +20207,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 349990,
 "nota": 6.5,
 "notas": [
@@ -20054,6 +20338,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 199990,
 "nota": 5.1,
 "notas": [
@@ -20197,6 +20483,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 299990,
 "nota": 6.1,
 "notas": [
@@ -20332,6 +20620,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 179990,
 "nota": 5.1,
 "notas": [
@@ -20463,6 +20753,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 89990,
 "nota": 4.4,
 "notas": [
@@ -20592,6 +20884,8 @@
 "anio": 2024,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 119990,
 "nota": 4.3,
 "notas": [
@@ -20721,6 +21015,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 449990,
 "nota": 7.2,
 "notas": [
@@ -20858,6 +21154,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 279990,
 "nota": 5.8,
 "notas": [
@@ -20993,6 +21291,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 549990,
 "nota": 7.5,
 "notas": [
@@ -21126,6 +21426,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 429990,
 "nota": 6.8,
 "notas": [
@@ -21255,6 +21557,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 329990,
 "nota": 6.3,
 "notas": [
@@ -21383,6 +21687,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 399990,
 "nota": 5.9,
 "notas": [
@@ -21518,6 +21824,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 599990,
 "nota": 6.9,
 "notas": [
@@ -21649,6 +21957,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 349990,
 "nota": 6,
 "notas": [
@@ -21776,6 +22086,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 149990,
 "nota": 4.8,
 "notas": [
@@ -21903,6 +22215,8 @@
 "anio": 2026,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 399990,
 "nota": 7.3,
 "notas": [
@@ -22023,6 +22337,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 299990,
 "nota": 5.8,
 "notas": [
@@ -22042,7 +22358,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 4.2,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "91mobiles: la cámara es de lo más débil del celular. YugaTech: alcanza para el uso diario. Sin gran angular."
 },
 {
 "k": "pan",
@@ -22145,6 +22461,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
 "ref": 229990,
 "nota": 5.5,
 "notas": [
@@ -22275,6 +22593,8 @@
 "anio": 2025,
 "imp": false,
 "est": false,
+"estTxt": "",
+"estChip": "",
 "ref": 279990,
 "nota": 5.8,
 "notas": [
@@ -22408,6 +22728,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 79990,
 "nota": 4.3,
 "notas": [
@@ -22537,6 +22859,8 @@
 "anio": 2026,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 129990,
 "nota": 4.4,
 "notas": [
@@ -22664,6 +22988,8 @@
 "anio": 2025,
 "imp": false,
 "est": true,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
 "ref": 249990,
 "nota": 4.9,
 "notas": [

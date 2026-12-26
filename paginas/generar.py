@@ -310,7 +310,7 @@ def cabeza(c, medio, botones, pie=''):
     """La tarjeta de la izquierda: foto, nombre, precio y botones."""
     n, m = c['nombre'], c['marca']
     n = n[len(m) + 1:] if n.lower().startswith(m.lower() + ' ') else n
-    av = ''.join(f'<span class="chip">{x}</span>' for x in ([] if not c['est'] else ['Notas estimadas']))
+    av = ''.join(f'<span class="chip">{x}</span>' for x in ([c['estChip']] if c['estChip'] else []))
     return (f'<div class="dxcol"><section class="dx"><div class="dxph"><img src="img/{c["id"]}.webp" alt="{e(c["nombre"])}"></div><div class="dxin"><h1><span>{e(m)}</span> {e(n)}</h1>{medio}'
             + (f'<p class="dxchips">{av}</p>' if av else '') + f'<div class="dxact">{botones}</div>{pie}</div></section></div>')
 
@@ -332,7 +332,7 @@ def cuerpo_fijo(c, col):
     return (f'<section class="dc"><h2>Datos clave</h2>{vi["datos"]}</section>'
             + (f'<section class="dc"><h2>Colores disponibles</h2><div class="cols">{"".join(cs.values())}</div></section>' if cs else '')
             + (f'<section class="dc"><h2>Lo bueno y lo malo</h2>{h(vi["pc"])}</section>' if '<li>' in vi['pc'] else '')
-            + f'<section class="dc"><h2>Puntajes</h2>{filas}<p class="cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas.{" Este modelo es estimado por su ficha técnica." if c["est"] else ""}</p>{det}</section>'
+            + f'<section class="dc"><h2>Puntajes</h2>{filas}<p class="cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas.{" " + c["estTxt"] if c["estTxt"] else ""}</p>{det}</section>'
             + f'<details class="dc sxd" open><summary><h2>Especificaciones completas</h2>{FLECHA}</summary>{h(vi["ficha"])}</details>')
 
 
