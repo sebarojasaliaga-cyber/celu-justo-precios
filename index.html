@@ -2394,6 +2394,14 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 .rpn{margin:14px 0 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 .rpn button{border:0;background:none;padding:6px 0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;min-height:0}
 @media (max-width:600px){.rpcard{padding:24px 20px 20px!important}}
+/* 13.27 · Quitar uno de los tres celulares comparados */
+.n3 .vmc{position:relative}
+.vmq{position:absolute;z-index:2;top:-10px;right:-6px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;min-height:0}
+.vmq i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--fg) 8%,var(--surface));transition:background .15s,color .15s}
+.vmq:hover i{background:color-mix(in srgb,var(--fg) 16%,var(--surface));color:var(--fg)}
+.vmq:focus-visible{outline:none}.vmq:focus-visible i{outline:2px solid var(--act);outline-offset:2px}
+.vsund{margin-inline:auto}
+@media (min-width:1024px){html.web .vmq{top:-8px;right:calc(50% - 146px)}html.web .vmq i{width:30px;height:30px}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -4239,7 +4247,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.26';
+const VERSION='13.27';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5347,8 +5355,10 @@ function nosrc(t){
   const razones=empate
     ?`<h2>${cerca.length===n?'Están muy parejos':`Muy parejos: ${cerca.map(sn).join(' y ')}`}</h2><p class="vmi">Elige según lo que más te importa.</p><div class="vmds">${picks.map(r=>{const v=top(r,5);return `<div class="vmd"><h3>A favor del ${sn(r)}</h3>${v.length?lista(v):'<p>Sin ventajas claras.</p>'}</div>`}).join('')}</div>`
     :`<h2>${pt?`Por qué el ${sn(best)} es mejor para ti`:`Por qué gana el ${sn(best)}`}</h2>${(v=>v.length?lista(v):`<p>${lines[0]||'Tiene la nota más alta en el conjunto.'}</p>`)(top(best,6))}${picks.filter(r=>r!==best).map(r=>{const v=top(r,3);return `<div class="vmd">${v.length?`<h3>A favor del ${sn(r)}</h3>${lista(v)}`:nada(r)}</div>`}).join('')}`;
-  const hero=`<section class="vm n${n}"><div class="vmg">${picks.map((r,i)=>`${i&&n===2?'<span class="vmx" aria-hidden="true">VS</span>':''}<div class="vmc${r===best&&!empate?' gana':empate&&cerca.includes(r)?' par':''}">
-      <div class="vmp">${thumbIn(r.p)}</div>
+  /* 13.27 · Con tres, cada uno se puede quitar y seguir con los otros dos */
+  const qt=S.vsq&&S.vsq.quedan===S.picks.join()&&PHONES.find(x=>x.id===S.vsq.id);
+  const hero=`${qt?`<div class="hundo vsund" role="status"><span>Quitaste el ${esc(nomVS(qt))}</span><button class="btn link" data-act="vsund">Deshacer</button></div>`:''}<section class="vm n${n}"><div class="vmg">${picks.map((r,i)=>`${i&&n===2?'<span class="vmx" aria-hidden="true">VS</span>':''}<div class="vmc${r===best&&!empate?' gana':empate&&cerca.includes(r)?' par':''}">
+      ${n>2?`<button class="vmq" data-act="vsquit" data-v="${r.p.id}" aria-label="Quitar el ${esc(nomVS(r.p))} de la comparación" title="Quitar"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></i></button>`:''}<div class="vmp">${thumbIn(r.p)}</div>
       <div class="vmt">${r===best&&!empate?`<span class="vmb">Mejor<i>${pt?' para ti':' en general'}</i></span>`:''}<b class="vmn">${sn(r)}</b>
       <span class="vmo" title="Nota general de las 6 categorías"><b>${n1c(nota(r))}</b><small>/10</small></span>${pt?`<span class="vspct" style="--c:${pctCol(r.pct)}">${r.pct}% para ti</span>`:''}
       <span class="vmr">${r.p.desde?'<small>desde</small> ':''}${fmt(r.p.price)}</span></div>
@@ -5713,6 +5723,8 @@ app.addEventListener('click',e=>{
   if(act==='vibtoggle'){window.__novib=window.__novib?0:1;try{localStorage.setItem('celujusto.vib',window.__novib?'0':'1')}catch(x){}render();if(!window.__novib)vib();return}
   if(act==='exp'){S.exp=S.exp||{};S.exp[v]=!S.exp[v];const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='detail'){if(e.target.closest('a'))return;if(S.view==='results'||S.view==='catalog'||S.view==='ofertas'||S.view==='intro')S.from=S.view;S.det=v;S.view='detail';render();const pp=PHONES.find(x=>x.id===v);if(pp){livePrice(pp);render()}return}
+  if(act==='vsquit'){if(S.picks.length<3)return;const a=S.picks.slice();S.picks=a.filter(x=>x!==v);S.vsq={id:v,antes:a,quedan:S.picks.join()};const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}const b=document.querySelector('.vsund .btn');if(b)b.focus({preventScroll:true});return}
+  if(act==='vsund'){if(S.vsq){S.picks=S.vsq.antes;S.vsq=null}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='unpick'){S.picks=S.picks.filter(x=>x!==v);syncPicks();return}
   if(act==='unpickall'){S.picks=[];syncPicks();return}
   if(act==='vsnew'){abrirBuscador(true);return}
