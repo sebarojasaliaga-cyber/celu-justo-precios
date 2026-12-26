@@ -6550,19 +6550,7 @@
     {
      "store": "Movistar",
      "price": 1399990,
-     "url": "https://catalogo.movistar.cl/tienda/xiaomi-18-pro-5g-512gb-rojo-xiaomi-pad-2-9-7",
-     "date": "2026-12-26"
-    },
-    {
-     "store": "Xiaomi",
-     "price": 1449990,
-     "url": "https://www.mi.com/cl/product/xiaomi-18-pro/",
-     "date": "2026-12-26"
-    },
-    {
-     "store": "ABC",
-     "price": 1449990,
-     "url": "https://www.abc.cl/celular-xiaomi-18-pro-512-gb-639-rojo/29764808.html",
+     "url": "https://catalogo.movistar.cl/tienda/xiaomi-18-pro-5g-512gb-negro-xiaomi-pad-2-9-7",
      "date": "2026-12-26"
     },
     {
@@ -6588,6 +6576,18 @@
      "date": "2026-12-26",
      "card": 1399990,
      "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "ABC",
+     "price": 1449990,
+     "url": "https://www.abc.cl/celular-xiaomi-18-pro-512-gb-639-negro/29764794.html",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Xiaomi",
+     "price": 1449990,
+     "url": "https://www.mi.com/cl/product/xiaomi-18-pro/",
+     "date": "2026-12-26"
     },
     {
      "store": "Entel",
@@ -6707,6 +6707,76 @@
     }
    ],
    "desde": true
+  },
+  "h90pm": {
+   "colores": [
+    "Blush Gold",
+    "Orange Ocean"
+   ],
+   "st_ids": [
+    433321,
+    433495
+   ],
+   "stock": true,
+   "revisado": "2026-12-26",
+   "offers": [
+    {
+     "store": "Entel",
+     "price": 1699990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2810070",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Falabella",
+     "price": 1699990,
+     "url": "https://www.falabella.com/falabella-cl/product/17820704/celular-huawei-pura-90s-pro-max-512gb-dorado/17820704",
+     "date": "2026-12-26",
+     "card": 1399990,
+     "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Huawei",
+     "price": 1699990,
+     "url": "https://consumer.huawei.com/cl/offer/smartphones/pura90s-pro-max-buy/",
+     "date": "2026-12-26"
+    }
+   ],
+   "img": "img/h90pm.png"
+  },
+  "h90p": {
+   "colores": [
+    "Mulberry Black",
+    "Orange Soda"
+   ],
+   "st_ids": [
+    433783,
+    433785
+   ],
+   "stock": true,
+   "revisado": "2026-12-26",
+   "offers": [
+    {
+     "store": "Falabella",
+     "price": 1399990,
+     "url": "https://www.falabella.com/falabella-cl/product/17820706/celular-huawei-pura-90s-pro-512gb-negro/17820706",
+     "date": "2026-12-26",
+     "card": 999990,
+     "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Huawei",
+     "price": 1399990,
+     "url": "https://consumer.huawei.com/cl/offer/smartphones/pura90s-pro-max-buy/",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Entel",
+     "price": 1399990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2810068",
+     "date": "2026-12-26"
+    }
+   ],
+   "img": "img/h90p.png"
   }
  },
  "actualizado": "2026-12-26",
@@ -6731,5 +6801,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-26",
- "hora": "2026-12-26T18:23"
+ "hora": "2026-12-26T19:00"
 }
