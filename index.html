@@ -1911,6 +1911,7 @@ html.web .top .tsrch{margin-left:auto!important}
 .offers li .tst{gap:10px}
 /* 13.32 · En pantallas angostas "Más barato" baja a la línea siguiente en vez de montarse con el precio con tarjeta */
 @media (max-width:480px){.offers li .tst{flex-wrap:wrap;gap:4px 10px}.offers li .tst a{max-width:calc(100% - 36px)}.offers li .tst .chip{white-space:nowrap}}
+@media (max-width:345px){html body .top{gap:4px}html body .top .bw{font-size:17px}html body .top :is(.tsrch,.tthm,.tlog,.tmenu){width:38px;min-width:38px;height:38px;padding:0}}
 @media (max-width:360px){.offers .price small.ocard2{white-space:normal;max-width:96px;margin-left:auto}}
 
 .cempty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:44px 20px;border-radius:24px;border:1.5px dashed var(--line);color:var(--muted)}
@@ -4277,7 +4278,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.32';
+const VERSION='13.33';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4321,6 +4322,12 @@ const SHOW_LOGIN=true;
 if(!S.user){if(IS_APP){S.view='login';S.after='intro'}else{setUser({type:'guest',name:'Invitado'});S.view='intro'}}
 /* Web: un link #vs/a-b abre directo esa comparación */
 function vsDesdeHash(){if(IS_APP)return false;const mh=(location.hash||'').match(/^#vs\/([a-z0-9]+(?:-[a-z0-9]+){1,2})$/i);if(!mh)return false;const ids=mh[1].split('-').filter(id=>PHONES.some(p=>p.id===id));if(ids.length<2)return false;S.picks=ids;S.view='compare';S.from='intro';return true}
+/* 13.33 · Los elegidos para comparar se guardan mientras la pestaña esté abierta: no se pierden al recargar ni al pasar a otra página */
+const PKEY='celujusto.comparar';
+try{const o=JSON.parse(sessionStorage.getItem(PKEY)||'null');if(o&&Array.isArray(o.ids)){S.picks=o.ids.filter(id=>PHONES.some(p=>p.id===id)).slice(0,3);S.visto=o.visto||''}}catch(e){}
+function guardaPicks(){if(S.view==='compare')S.visto=S.picks.join();try{sessionStorage.setItem(PKEY,JSON.stringify({ids:S.picks,visto:S.visto||''}))}catch(e){}}
+/* Elegidos que todavía no se han comparado: el buscador parte con ellos puestos */
+const porComparar=()=>S.picks.length&&S.picks.join()!==S.visto&&S.view!=='compare'?S.picks.map(id=>PHONES.find(p=>p.id===id)).filter(Boolean):[];
 vsDesdeHash();
 /* 13.26 · Celulares que se seguían sin cuenta en la dirección antigua: se copian una sola vez, si aquí todavía no hay ninguno */
 (function(){const m=/^#mover\/(.+)$/.exec(location.hash||'');if(!m||IS_APP)return;
@@ -5156,6 +5163,7 @@ function dockHtml(){
 }
 /* Pone al día casillas y barra sin redibujar la página */
 function syncPicks(){
+  guardaPicks();
   document.querySelectorAll('#app [data-act="cmp"]').forEach(c=>{c.checked=S.picks.includes(c.dataset.v);const lb=c.closest('.rccmp');if(lb)lb.classList.toggle('on',c.checked)});
   const dk=document.querySelector('#app .dock');
   if(dk&&S.view!=='detail')dk.outerHTML=dockHtml();else{const y=window.scrollY;render();window.scrollTo(0,y)}
@@ -5696,8 +5704,8 @@ function detail(){
   <section class="dc"><h3>Puntajes</h3>${rows}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ${estTxt(p)}</p></section>
   ${reviewsHtml(p)}
   <details class="more sxd" open><summary>Especificaciones completas</summary><div class="sxwrap">${sxHtml([p])}</div></details>
-  <div class="dock${n>1?' dos':''}">${n>1?dockPicks():''}<div class="in"><span class="sub">${n<1?'Compáralo con otros':n===1?(picked?'Agrega otro para comparar':'1 en comparación'):n+' en comparación'}</span>
-  ${picked&&n>1?'':`<button class="btn ${n>1?'ghost':'primary'}" data-act="detpick" data-v="${p.id}">${picked?'Quitar de comparar':(n>1?'Agregar':'Agregar a comparar')}</button>`}${n>1?`<button class="btn primary" data-act="gocompare">Comparar (${n})</button>`:''}</div></div>`;
+  <div class="dock${n?' dos':''}">${n?dockPicks():''}<div class="in"><span class="sub">${n<1?'Compáralo con otros':n===1?(picked?'Falta elegir el otro':'1 en comparación'):n+' en comparación'}</span>
+  ${picked?(n<3?`<button class="btn ${n>1?'ghost':'primary'}" data-act="otro">${n>1?'Agregar otro':'Elegir el otro'}</button>`:''):`<button class="btn ${n>1?'ghost':'primary'}" data-act="detpick" data-v="${p.id}">${n===1?'Agregar este':n>1?'Agregar':'Agregar a comparar'}</button>`}${n>1?`<button class="btn primary" data-act="gocompare">Comparar (${n})</button>`:''}</div></div>`;
 }
 
 
@@ -5765,6 +5773,7 @@ function render(){
   if(S.view!=='intro')S.undoW=null;
   if(!IS_APP&&window.__cjArm&&(VW!=='intro'||S.menu))try{window.__cjArm()}catch(e){}
   requestAnimationFrame(()=>requestAnimationFrame(eqCards));
+  guardaPicks();
   const _sv=S.view;if(LGM)S.view=VW;
   anotarNav(S.view);
   app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='ofertas'?ofertas():S.view==='detail'?detail():compare();
@@ -5822,7 +5831,8 @@ app.addEventListener('click',e=>{
   if(act==='vsund'){if(S.vsq){S.picks=S.vsq.antes;S.vsq=null}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='unpick'){S.picks=S.picks.filter(x=>x!==v);syncPicks();return}
   if(act==='unpickall'){S.picks=[];syncPicks();return}
-  if(act==='vsnew'){abrirBuscador(true);return}
+  if(act==='vsnew'){abrirBuscador(true,porComparar());return}
+  if(act==='otro'){abrirBuscador(true,S.picks.map(id=>PHONES.find(p=>p.id===id)).filter(Boolean));return}
   if(act==='detpick'){const i=S.picks.indexOf(v);if(i>=0)S.picks.splice(i,1);else if(S.picks.length<3)S.picks.push(v);else{S.picks.shift();S.picks.push(v)}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(act==='loginback'){S.pendW=null;S.loginMsg='';S.lmail=false;S.lerr='';S.view=S.user?(S.after||'intro'):'intro';if(!S.user)setUser({type:'guest',name:'Invitado'});S.after='intro';render();return}
@@ -6059,13 +6069,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
   function abrirPar(ids){cerrar();S.from=['catalog','ofertas'].includes(S.view)?S.view:'intro';S.picks=ids.slice();S.view='compare';render()}
   function cerrar(){modo=false;if(box){box.remove();box=null;document.body.classList.remove('lgopen')}}
   window.cerrarBuscador=cerrar;
-  window.abrirBuscador=function(varios){
+  window.abrirBuscador=function(varios,puestos){
     if(box&&box.isConnected)return;modo=varios===true;
     box=document.createElement('div');box.className='skbg';
     box.innerHTML=`<div class="skbox" role="dialog" aria-label="Buscar celular"><div class="skin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Busca un celular: S25, iPhone 17, Redmi…" autocomplete="off" spellcheck="false"><button class="skx" aria-label="Cerrar">Esc</button></div><div class="skres"></div></div>`;
     document.body.appendChild(box);document.body.classList.add('lgopen');if(window.__cjArm)try{window.__cjArm()}catch(x){}
     const inp=box.querySelector('input');sel=0;pintar();setTimeout(()=>inp.focus(),30);
     if(modo)inp.placeholder='Escribe el primero: S26 Ultra…';
+    if(modo&&puestos&&puestos.length)escribir(puestos.slice(0,3));
     inp.addEventListener('input',()=>{sel=0;pintar()});
     inp.addEventListener('keydown',e=>{
       if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,lista.length-1);pintar()}
@@ -6075,7 +6086,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
     box.addEventListener('click',e=>{
       const qx=e.target.closest('.skq');if(qx){const l=listos?listos.map(id=>PHONES.find(p=>p.id===id)):fijos.slice();l.splice(+qx.dataset.q,1);return escribir(l)}
       if(e.target.closest('[data-varios]')){modo=true;inp.placeholder='Escribe el primero: S26 Ultra…';pintar();return inp.focus()}
-      const ad=e.target.closest('.skadd');if(ad){if(trozos(inp.value))return tocar(ad.dataset.add);return escribir([PHONES.find(p=>p.id===ad.dataset.add)])}
+      const ad=e.target.closest('.skadd');if(ad){if(trozos(inp.value))return tocar(ad.dataset.add);const nv=PHONES.find(p=>p.id===ad.dataset.add);return escribir([...porComparar().filter(p=>p!==nv),nv].slice(0,3))}
       const it=e.target.closest('.skit');if(it)return it.dataset.par?abrirPar(it.dataset.par.split(',')):tocar(it.dataset.id);if(e.target===box||e.target.closest('.skx'))cerrar()});
   };
   document.addEventListener('keydown',e=>{
