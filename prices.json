@@ -711,20 +711,20 @@
      "date": "2026-12-26"
     },
     {
-     "store": "Ripley",
-     "price": 1499990,
-     "url": "https://simple.ripley.cl/iphone-17-pro-max-256gb-48mp-69-2000408331759",
-     "date": "2026-12-26",
-     "card": 1449990,
-     "cardName": "Tarjeta Ripley"
-    },
-    {
      "store": "Falabella",
      "price": 1499990,
      "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
      "date": "2026-12-26",
      "card": 1449990,
      "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Ripley",
+     "price": 1499990,
+     "url": "https://simple.ripley.cl/iphone-17-pro-max-256gb-48mp-69-2000408331759",
+     "date": "2026-12-26",
+     "card": 1449990,
+     "cardName": "Tarjeta Ripley"
     },
     {
      "store": "Entel",
@@ -6787,5 +6787,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-26",
- "hora": "2026-12-26T13:39"
+ "hora": "2026-12-26T14:20"
 }
