@@ -306,13 +306,19 @@ def tarjeta_ok(o):
     return o.get('card') and o['store'] not in SIN_TARJETA and o['card'] >= o['price'] * .5
 
 
+def HOY():
+    from datetime import datetime, timedelta, timezone
+    return (datetime.now(timezone.utc) - timedelta(hours=3)).date().isoformat()
+
+
 def cabeza(c, medio, botones, pie=''):
     """La tarjeta de la izquierda: foto, nombre, precio y botones."""
     n, m = c['nombre'], c['marca']
     n = n[len(m) + 1:] if n.lower().startswith(m.lower() + ' ') else n
-    av = ''.join(f'<span class="chip">{x}</span>' for x in ([c['estChip']] if c['estChip'] else []))
+    pv = c.get('prev') if c.get('prev') and HOY() <= c['prev']['hasta'] else None
+    av = ''.join(f'<span class="chip{k}">{x}</span>' for x, k in [('En preventa', '')] * bool(pv) + [('Sin Google: sin Play Store', ' warn')] * bool(c.get('nogms')) + [(c['estChip'], '')] * bool(c['estChip']))
     return (f'<div class="dxcol"><section class="dx"><div class="dxph"><img src="img/{c["id"]}.webp" alt="{e(c["nombre"])}"></div><div class="dxin"><h1><span>{e(m)}</span> {e(n)}</h1>{medio}'
-            + (f'<p class="dxchips">{av}</p>' if av else '') + f'<div class="dxact">{botones}</div>{pie}</div></section></div>')
+            + (f'<p class="dxchips">{av}</p>' if av else '') + (f'<p class="sub sconf">{pv["t"]}</p>' if pv else '') + f'<div class="dxact">{botones}</div>{pie}</div></section></div>')
 
 
 def cuerpo_fijo(c, col):

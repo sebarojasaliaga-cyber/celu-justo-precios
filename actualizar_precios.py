@@ -81,6 +81,8 @@ MODELOS = {
     "i18pm": {"manual": True, "q": "iPhone 18 Pro Max", "no": ["note", "xiaomi"], "debe": ["18 pro max"], "ref": 1599990, "desde": True},
     "i18p":  {"manual": True, "q": "iPhone 18 Pro", "debe": ["18 pro"], "no": ["note", "max", "xiaomi"], "ref": 1439990, "desde": True},
     "hm80p": {"manual": True, "st": "mate 80 pro", "q": "Huawei Mate 80 Pro", "debe": ["mate 80 pro"], "no": ["max", "rs", "porsche"], "ref": 999990, "desde": True},
+    "h90pm": {"manual": True, "st": "pura 90s", "q": "Huawei Pura 90s Pro Max 512GB", "debe": ["pura 90s pro max"], "gb": "512", "ref": 1699990},
+    "h90p":  {"manual": True, "st": "pura 90s", "q": "Huawei Pura 90s Pro 512GB", "debe": ["pura 90s pro"], "no": ["max"], "gb": "512", "ref": 1399990},
     "hp80p": {"manual": True, "st": "pura 80 pro", "q": "Huawei Pura 80 Pro", "debe": ["pura 80 pro"], "no": ["+", "plus", "ultra"], "ref": 749990, "desde": True},
     "s26fe": {"manual": True, "q": "Samsung Galaxy S26 FE", "debe": ["s26 fe"], "ref": 499990, "desde": True},
     "a37":   {"manual": True, "q": "Samsung Galaxy A37 5G", "debe": ["a37"], "ref": 279990, "desde": True},

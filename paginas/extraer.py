@@ -11,7 +11,7 @@ JS = r"""(()=>{
  const D={bat:'bat',rend:'rend',cam:'cam',pan:'pan',res:'res',act:'act'};
  return PHONES.map(p=>{const s=scores(p,{}),f=FICHAS[p.id]||{},sm=specMap(p),n=p.notes||{};
   const fu=(p.src||[]).concat(f.fuentes||[]).concat(GSM[p.id]?[{n:GSM[p.id].n||'GSMArena',u:GSM[p.id].u}]:[]).filter((x,i,a)=>a.findIndex(y=>y.u===x.u)===i);
-  return {id:p.id,slug:slug(p),nombre:p.name,corto:nomVS(p),marca:marca(p.name),anio:p.year,imp:!!p.imp,est:!!p.est,estTxt:estTxt(p),estChip:estChip(p).replace(/<[^>]+>/g,''),ref:p.price,
+  return {id:p.id,slug:slug(p),nombre:p.name,corto:nomVS(p),marca:marca(p.name),anio:p.year,imp:!!p.imp,est:!!p.est,nogms:!!p.nogms,prev:PREVENTA[p.id]||null,estTxt:estTxt(p),estChip:estChip(p).replace(/<[^>]+>/g,''),ref:p.price,
    nota:+notaGen(p).toFixed(1),notas:CATS.map(c=>({k:c.k,n:CN[c.k],v:+(+s[c.k]).toFixed(1),t:n[c.k]||(c.k==='rend'?n.rendt:'')||''})),
    mas:(f.mas||[]).slice(0,4),menos:malos(f.menos||[]).slice(0,4),
    specs:GR.map(([g,ks])=>[g,ks.filter(k=>sm[k]&&!/^\s*sin dato/i.test(sm[k])).map(k=>[k,String(sm[k])])]).filter(x=>x[1].length),fuentes:fu}})})()"""
@@ -20,7 +20,7 @@ PAREJAS = """i17-i16 i17-i17e i17-i17p i17-iair i17p-i17pm i18p-i17p i18pm-i17pm
 i17-s26 i17pm-s26u i18pm-s26u i17p-s26p i16-s25 i16e-s25fe
 s26-s25 s26u-s25u s26-s26p s26p-s26u s26fe-s25fe s26-s26fe a57-a55 a57-a37 a37-a36 a27-a26 a27-a17 a17-a16 s25fe-a57
 s26u-x17u s26-x17 s25fe-x15t a37-rn17p a57-rn17p a27-rn15p
-x17-x15 x17tp-x17t x17t-x15t x17u-x15u x18pm-x17u rn17pm-rn17p rn17p-rn15p rn15p-rn14p pf9p-pf8p
+x17-x15 x17tp-x17t x17t-x15t x17u-x15u x18pm-x17u h90pm-h90p h90pm-hpu80 h90pm-x17u rn17pm-rn17p rn17p-rn15p rn15p-rn14p pf9p-pf8p
 e70-ef70 ef70-ef60 e70-a57 ms27-s26u msig-s26 g86p-g86 h600-h400 h600p-h600 np3ap-np3a""".split()
 JS2 = """l=>l.map(x=>{const [a,b]=x.split('-').map(i=>PHONES.find(p=>p.id===i));if(!a||!b)throw 'no existe '+x;const R=p=>({p,s:scores(p,{}),pct:0});
  const f=(u,v)=>ventajas(R(u),[R(v)]).filter(z=>!/más barato/.test(z[0]));const d=document.createElement('div');d.innerHTML=sxHtml([a,b],'');let n=0,i=0;
