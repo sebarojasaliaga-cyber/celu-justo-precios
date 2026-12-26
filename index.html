@@ -3931,7 +3931,7 @@ const shortName=n=>n.replace(/^(Samsung|Xiaomi|Motorola|Google|Apple|Oppo|Vivo|H
 /* Pruebas de cámara de DXOMARK (dic 2026) */
 const DXO={hpu80:[175,6],ms27:[173,6],i18p:[172,6],i18pm:[172,6,'iPhone 18 Pro'],fx10:[169,6],p11p:[168,6,'Pixel 11 Pro XL'],i17p:[168,6],i17pm:[168,6,'iPhone 17 Pro'],x17u:[166,6],msig:[164,6],rzf:[164,6],
   i16pm:[161,6],x15u:[159,6],s26u:[157,6],i17:[157,6],s25u:[151,6],x15tp:[149,6],s26:[146,6],s26p:[146,6,'Galaxy S26'],tc50u:[146,6],zf7:[145,6],iair:[141,6],zfl8:[137,6,'Galaxy Z Flip7'],s25fe:[118,6],
-  hm7p:[148,5],x15:[147,5],i16:[147,5],i15:[145,5],s24u:[144,5],s22u:[135,5],x14t:[134,5],s24p:[133,5],s24fe:[133,5],rn14pp:[118,5],a55:[108,5],rz50:[92,5],a16l:[85,5],rn14:[84,5],a16:[77,5],r14c:[63,5]};
+  hm7p:[148,5],x15:[147,5],i16:[147,5],i15:[145,5],s24u:[144,5],s22u:[135,5],x14t:[134,5],s24p:[133,5],s24fe:[133,5],rn14pp:[118,5],a55:[108,5],rz50:[92,5],a16l:[85,5],g35:[75,5],rn14:[84,5],a16:[77,5],r14c:[63,5]};
 /* 13.28 · La nota mide foto y video juntos. DXOMARK publica las dos partes: [foto, video]. Solo modelos con la prueba actual y el dato encontrado (dic 2026) */
 const DXV={hpu80:[180,166],ms27:[173,173],i18p:[171,176],i18pm:[171,176],fx10:[173,161],p11p:[171,162],i17p:[166,172],i17pm:[166,172],x17u:[170,157],msig:[170,154],rzf:[169,154],
   i16pm:[158,167],x15u:[167,143],s26u:[160,153],i17:[155,162],s25u:[152,150],x15tp:[152,144],s26:[144,151],s26p:[144,151],tc50u:[154,132],iair:[134,155],zfl8:[142,128],s25fe:[130,98]};
@@ -3940,7 +3940,7 @@ const notaDxo=x=>{for(let i=1;i<DXC.length;i++)if(x<=DXC[i][0]||i===DXC.length-1
 const fotoVideo=p=>DXV[p.id]?DXV[p.id].map(notaDxo):null;
 const fvTxt=p=>{const v=fotoVideo(p);return v?`Foto ${n1c(v[0])} · Video ${n1c(v[1])}`:''};
 /* Sin prueba de DXOMARK: ajustadas a la misma escala según reseñas, estabilizador, tamaño del sensor y zoom. */
-const CAM_EST={x18pm:9.3,x18p:9.1,x500:9.3,hp80p:9.1,x17tp:8.4,x17t:8,x17:7.9,s25:7.6,zf8u:8.2,idu:8.5,pf9p:7.4,h600p:7.6,a57:6.2,a37:6.1,a36:5.6,a26:5.2,a27:5.2,a17:4.9,a17l:4.9,
+const CAM_EST={x18pm:9.3,x18p:9.1,x500:9.3,hp80p:9.1,x17tp:8.4,x17t:8,x17:7.9,s25:7.6,zf8u:8.2,idu:8.5,pf9p:7.4,r17l:3.5,rma7:3,h600p:7.6,a57:6.2,a37:6.1,a36:5.6,a26:5.2,a27:5.2,a17:4.9,a17l:4.9,
   nf2:4.2,hx7c:4.2,hx8b:4.3,h600el:4.2,h600e:4.3,vv70fe:5.6};
 function chipsOf(p){
   const f=FICHAS[p.id]||{}, g=GSM[p.id]||{}, o=[];
@@ -4253,7 +4253,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.30';
+const VERSION='13.31';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4536,6 +4536,10 @@ function offersHtml(p){
   }).join('');
   return `<details class="offers pr"><summary>${n>1?'Dónde comprar · '+n+' tiendas':'Dónde comprar'}</summary><ul>${rows}</ul><button type="button" class="rpb" data-rp="abrir" data-id="${p.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4.5c5-3 9 3 14 0v9.5c-5 3-9-3-14 0"/></svg><span>¿Ves un error? <b>Avísanos</b></span></button></details>`;
 }
+/* 13.31 · El aviso dice cuáles notas son estimadas, no "todo el modelo" */
+const estList=p=>[['bat','batería'],['rend','rendimiento'],['cam','foto y video'],['pan','pantalla'],['act','actualizaciones']].filter(([k])=>/^(nota )?estimad|se estima/i.test(String((p.notes||{})[k]||(k==='rend'&&(p.notes||{}).rendt)||''))).map(x=>x[1]);
+const estTxt=p=>{const l=p.est?estList(p):[];return l.length?(l.length>1?'Son estimadas por la ficha técnica: ':'Es estimada por la ficha técnica: ')+(l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0])+'.':''};
+const estChip=p=>{const l=p.est?estList(p):[];return l.length?`<span class="chip plain" title="${estTxt(p)}">${l.length>4?'Notas estimadas':'Algunas notas estimadas'}</span>`:''};
 function reviewChip(p){
   const n=(p.src||[]).length;
   if(p.est)return '<span class="chip plain">Estimado por ficha técnica</span>';
@@ -4731,6 +4735,19 @@ PHONES.forEach(p=>{if(marca(p.name)==='Apple'){p.upd=7;if(p.notes)p.notes.act='E
  c('ih60pp',4.4,'GSMArena la probó: una sola cámara trasera que sirva, con resultados menos parejos que la del Infinix Note 50 Pro.');
  c('hx8b',4.3,'YugaTech: buenas fotos solo con buena luz; el video pierde detalle cuando está oscuro.');
  c('hx7c',4.2,'Unbox: solo la cámara principal aporta; mejoró algo de noche frente al X7b.');
+ /* 13.31 · Tercera tanda: los más baratos */
+ c('r17',3.5,'Notebookcheck probó la versión 5G: 51,5% en cámara, de las más bajas que probó en un año. Fotos lavadas, con poco detalle, y video borroso.');
+ c('ra7p',3,'Lowyat: con sol se defiende, pero las fotos salen con grano, le cuesta enfocar y en interiores quedan oscuras.');
+ c('or13f',5.4,'EFTM: buenas fotos con buena luz, con color y detalle; muy cerca de las del Reno13.');
+ c('a17l',4.9,'Notebookcheck destaca que traiga gran angular y macro por este precio. Graba hasta 1080p.');
+ c('tpc2',4.2,'91mobiles: la cámara es de lo más débil del celular. YugaTech: alcanza para el uso diario. Sin gran angular.');
+ c('a07l',3.9,'GSMArena: cumple de día sin destacar y mejoró con poca luz para lo que cuesta. Graba hasta 1080p.');
+ c('r15c',3.8,'Notebookcheck: calidad de cámara moderada, nada más de lo esperable por su precio.');
+ c('g06',3.8,'Notebookcheck: calidad de foto aceptable para lo poco que cuesta. Sin gran angular.');
+ c('g17',3.8,'Reseñas reunidas por Notebookcheck: la principal es aceptable; las demás cámaras, mediocres.');
+ c('a06',3.4,'Notebookcheck: la principal sirve para fotos rápidas, sin pedirle mucho.');
+ c('e15',2.8,'Tech Advisor: aceptable de día y floja de noche. El video sale con ruido y se mueve.');
+ {const p=PHONES.find(x=>x.id==='g35');if(p)p.notes.cam='Buena luz en las fotos de día y decente de noche para su precio, pero muchas salen desenfocadas y el video se mueve.'}
  const p=PHONES.find(x=>x.id==='s25fe');if(p)p.notes.cam='Lo más flojo es el video. Tom’s Guide: buena principal de día y zoom óptico de 3x útil.';
  const q=PHONES.find(x=>x.id==='zfl8');if(q)q.notes.cam='Tom’s Guide la destaca para grabarse.';
  const mas=(id,a,b)=>{const f=FICHAS[id];if(f&&f.mas)f.mas=f.mas.map(x=>x===a?b:x)},menos=(id,b)=>{const f=FICHAS[id];if(f)(f.menos=f.menos||[]).push(b)};
@@ -5133,7 +5150,7 @@ function results(){
   const shown=ev.list.slice(0,6);
   const cards=shown.map((r,i)=>{
     const rs=reasons(r,w,a), picked=S.picks.includes(r.p.id);
-    const bl=BRL[tint(r.p.name)], warn=(r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(r.p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(r.p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+(r.p.est?'<span class="chip plain" title="Las notas salen de la ficha técnica, no de una reseña completa">Notas estimadas</span>':'')+staleChip(r.p);
+    const bl=BRL[tint(r.p.name)], warn=(r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(r.p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(r.p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+estChip(r.p)+staleChip(r.p);
     const why=porQue(shown,i,w), chg=cambioW(r.p), mejor=(r.p.offers||[])[0], nt=(r.p.offers||[]).length;
     return `<article class="card rc${i===0?' first':''}">
       ${i===0?'<div class="rcbest">★ La mejor para ti</div>':''}
@@ -5620,7 +5637,7 @@ function detail(){
   const order=CATS.map(c=>c.k).sort((x,y)=>w[y]-w[x]);
   const sw=swFluido(p), good0=(f&&f.mas&&f.mas.length)?f.mas:rs.good, good=sw?[...good0.slice(0,3),'Software muy fluido ('+sw.split(':')[0]+')']:good0, bad=malos((f&&f.menos&&f.menos.length)?f.menos:[]).length?malos(f.menos):(rs.ojo?[rs.ojo]:[]);
   const col=r.pct>=80?'#1FA34A':r.pct>=65?'#D97706':'#8A94A6';
-  const warn=(pt&&r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+(p.est?'<span class="chip plain" title="Las notas salen de la ficha técnica, no de una reseña completa">Notas estimadas</span>':'')+staleChip(p);
+  const warn=(pt&&r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+estChip(p)+staleChip(p);
   const rows=order.map(k=>{
     const v=+r.s[k];
     return `<div class="srow"><div class="sl"><span class="ic" style="--a:${ACOL[k]}">${icn(k)}</span><b>${CN[k]}</b>${pt&&w[k]>=2.5?'<span class="imp" title="Es de lo que más te importa según tus respuestas">★ Prioridad</span>':''}<span class="sv" style="--a:${ACOL[k]}">${v.toFixed(1).replace('.',',')}<small>/10</small></span></div><div class="meter"><i style="width:${v*10}%;background:${ACOL[k]}"></i></div><p class="sub">${text(k,p,a)}${k==='cam'&&fvTxt(p)?`. ${fvTxt(p)}`:''}</p></div>`;
@@ -5650,7 +5667,7 @@ function detail(){
   ${coloresHtml(p)}
   <section class="dc"><h3>Lo bueno y lo malo</h3>
     <div class="pc"><div class="up"><h4>Lo bueno</h4><ul>${good.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>${bad.length?`<div class="down"><h4>Lo malo</h4><ul>${bad.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></section>
-  <section class="dc"><h3>Puntajes</h3>${rows}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ${p.est?'Este modelo es estimado por su ficha técnica.':''}</p></section>
+  <section class="dc"><h3>Puntajes</h3>${rows}<p class="sub cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas. ${estTxt(p)}</p></section>
   ${reviewsHtml(p)}
   <details class="more sxd" open><summary>Especificaciones completas</summary><div class="sxwrap">${sxHtml([p])}</div></details>
   <div class="dock${n>1?' dos':''}">${n>1?dockPicks():''}<div class="in"><span class="sub">${n<1?'Compáralo con otros':n===1?(picked?'Agrega otro para comparar':'1 en comparación'):n+' en comparación'}</span>

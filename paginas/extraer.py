@@ -11,7 +11,7 @@ JS = r"""(()=>{
  const D={bat:'bat',rend:'rend',cam:'cam',pan:'pan',res:'res',act:'act'};
  return PHONES.map(p=>{const s=scores(p,{}),f=FICHAS[p.id]||{},sm=specMap(p),n=p.notes||{};
   const fu=(p.src||[]).concat(f.fuentes||[]).concat(GSM[p.id]?[{n:GSM[p.id].n||'GSMArena',u:GSM[p.id].u}]:[]).filter((x,i,a)=>a.findIndex(y=>y.u===x.u)===i);
-  return {id:p.id,slug:slug(p),nombre:p.name,corto:nomVS(p),marca:marca(p.name),anio:p.year,imp:!!p.imp,est:!!p.est,ref:p.price,
+  return {id:p.id,slug:slug(p),nombre:p.name,corto:nomVS(p),marca:marca(p.name),anio:p.year,imp:!!p.imp,est:!!p.est,estTxt:estTxt(p),estChip:estChip(p).replace(/<[^>]+>/g,''),ref:p.price,
    nota:+notaGen(p).toFixed(1),notas:CATS.map(c=>({k:c.k,n:CN[c.k],v:+(+s[c.k]).toFixed(1),t:n[c.k]||(c.k==='rend'?n.rendt:'')||''})),
    mas:(f.mas||[]).slice(0,4),menos:malos(f.menos||[]).slice(0,4),
    specs:GR.map(([g,ks])=>[g,ks.filter(k=>sm[k]&&!/^\s*sin dato/i.test(sm[k])).map(k=>[k,String(sm[k])])]).filter(x=>x[1].length),fuentes:fu}})})()"""
