@@ -71,6 +71,14 @@
      "cardName": "Tarjeta Hites"
     },
     {
+     "store": "Falabella",
+     "price": 509990,
+     "url": "https://www.falabella.com/falabella-cl/product/17684254/celular-samsung-galaxy-a57-256gb/17684257",
+     "date": "2026-12-26",
+     "card": 489990,
+     "cardName": "CMR Falabella"
+    },
+    {
      "store": "ABC",
      "price": 529990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-a57-256-gb-6.7-navy/29186677.html",
@@ -695,20 +703,20 @@
      "date": "2026-12-26"
     },
     {
-     "store": "Falabella",
-     "price": 1499990,
-     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
-     "date": "2026-12-26",
-     "card": 1449990,
-     "cardName": "CMR Falabella"
-    },
-    {
      "store": "Ripley",
      "price": 1499990,
      "url": "https://simple.ripley.cl/iphone-17-pro-max-256gb-48mp-69-2000408331759",
      "date": "2026-12-26",
      "card": 1449990,
      "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Falabella",
+     "price": 1499990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
+     "date": "2026-12-26",
+     "card": 1449990,
+     "cardName": "CMR Falabella"
     },
     {
      "store": "Entel",
@@ -790,6 +798,14 @@
      "price": 1029990,
      "url": "https://www.falabella.com/falabella-cl/product/17564056/apple-iphone-17/17564056",
      "date": "2026-12-26"
+    },
+    {
+     "store": "Paris",
+     "price": 1029990,
+     "url": "https://www.paris.cl/iphone-17-256gb-verde-liberado-278051999.html",
+     "date": "2026-12-26",
+     "card": 999990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Hites",
@@ -1044,6 +1060,14 @@
      "price": 779990,
      "url": "https://catalogo.movistar.cl/tienda/apple-iphone-15-128gb-negro",
      "date": "2026-12-26"
+    },
+    {
+     "store": "Paris",
+     "price": 799990,
+     "url": "https://www.paris.cl/iphone-15-128gb-negro-549926999.html",
+     "date": "2026-12-26",
+     "card": 779990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Ripley",
@@ -1677,6 +1701,14 @@
   "idu": {
    "img": "img/idu.png?v=3",
    "offers": [
+    {
+     "store": "Falabella",
+     "price": 2499990,
+     "url": "https://www.falabella.com/falabella-cl/product/17776888/iphone-duo-256gb-night-sky/17776887",
+     "date": "2026-12-26",
+     "card": 2449990,
+     "cardName": "CMR Falabella"
+    },
     {
      "store": "Ripley",
      "price": 2499990,
@@ -4499,7 +4531,7 @@
     {
      "store": "Ripley",
      "price": 319990,
-     "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-note-17-5g-128gb-6gb-ram-50mp-69-2000413739069",
+     "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-note-17-5g-128gb-6gb-ram-50mp-69-2000412710892",
      "date": "2026-12-26",
      "card": 309990,
      "cardName": "Tarjeta Ripley"
@@ -6481,6 +6513,12 @@
      "date": "2026-12-26"
     },
     {
+     "store": "Falabella",
+     "price": 819990,
+     "url": "https://www.falabella.com/falabella-cl/product/17683635/apple-iphone-17e-256gb/17683635",
+     "date": "2026-12-26"
+    },
+    {
      "store": "Apple",
      "price": 849990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-17e",
@@ -6693,5 +6731,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-26",
- "hora": "2026-12-26T16:23"
+ "hora": "2026-12-26T17:19"
 }
