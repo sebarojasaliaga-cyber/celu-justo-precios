@@ -170,7 +170,7 @@ def dir_vs(a, b):
     return f'{a["slug"]}-vs-{b["slug"]}'
 
 
-ORD_V = [('barato', 'price'), ('foto|zoom|tele', 'cam'), ('pantalla|brillo', 'pan'), ('potente', 'rend'), ('bater|dura', 'bat'), ('carga', 'bat'), ('agua', 'res'), ('liviano', 'peso'), ('delgado', 'peso'), ('software', 'act'), ('actualiz', 'act')]
+ORD_V = [('barato', 'price'), ('foto|video|cámara|zoom|tele', 'cam'), ('pantalla|brillo', 'pan'), ('potente', 'rend'), ('bater|dura', 'bat'), ('carga', 'bat'), ('agua', 'res'), ('liviano', 'peso'), ('delgado', 'peso'), ('software', 'act'), ('actualiz', 'act')]
 VISTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 FLECHA = '<svg class="ptv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 WSP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
@@ -188,6 +188,11 @@ def juntar(v, ra, rb, f):
     return [f(x, y) if z is x else z for z in v if z is not y] if x and y and x is not y else v
 
 
+def llana(x):
+    """Nombre de la categoría dentro de una frase."""
+    return 'cámara' if x['k'] == 'cam' else x['n'].lower()
+
+
 def comparacion(q, a, b, vs, hoy):
     """Página "A vs B" con la misma vista de comparación de la app. a y b traen 'p' (precio) o None si hoy no están a la venta."""
     ico, ka, kb = ICO['ic'], corto(a), corto(b)
@@ -197,7 +202,7 @@ def comparacion(q, a, b, vs, hoy):
     kg, ko = corto(g), corto(o)
     par = abs(dn) < .2
     nv = {x['k']: x['v'] for x in o['notas']}
-    gana = [x['n'].lower() for x in sorted(g['notas'], key=lambda x: nv[x['k']] - x['v']) if x['v'] - nv[x['k']] >= .5][:3]
+    gana = [llana(x) for x in sorted(g['notas'], key=lambda x: nv[x['k']] - x['v']) if x['v'] - nv[x['k']] >= .5][:3]
     en = f' Se nota sobre todo en {" y ".join([", ".join(gana[:-1]), gana[-1]] if len(gana) > 1 else gana)}.' if gana else ''
     if hay:
         d = g['p'] - o['p']
@@ -236,9 +241,14 @@ def comparacion(q, a, b, vs, hoy):
         rz = (f'<h2>Por qué gana el {e(kg)}</h2><p class="vmi">{e(v)}</p>{razones(g, lg, o, 6)}<div class="vmd">'
               + (f'<h3>A favor del {e(ko)}</h3>{ro}' if ro else f'<p>El {e(ko)} no tiene ventajas claras frente al {e(kg)}.</p>') + '</div>')
 
+    # quién graba mejor, si DXOMARK midió a los dos
+    va_, vb_ = VIS[a['id']]['fv'], VIS[b['id']]['fv']
+    dv = round(va_[1] - vb_[1], 1) if va_ and vb_ else 0
+    vid = f'<small>Mejor video: {e(ka if dv > 0 else kb)}</small>' if abs(dv) >= .3 else ''
+
     def fila(k, n, va, vb, w, sub, pre, det):
         cel = lambda x, y: f'<span class="ptn{" pr" if pre else ""}{" w" if y else ""}">{x}</span>'
-        return (f'<details class="ptf"><summary class="ptr"><span class="ptc">{ico[k]}<span><b>{n}</b><small>{e(sub)}</small></span></span>{cel(va, w == 0)}{cel(vb, w == 1)}{FLECHA}</summary><div class="xp">'
+        return (f'<details class="ptf"><summary class="ptr"><span class="ptc">{ico[k]}<span><b>{n}</b><small>{e(sub)}</small>{vid if k == "cam" else ""}</span></span>{cel(va, w == 0)}{cel(vb, w == 1)}{FLECHA}</summary><div class="xp">'
                 + ''.join(f'<p><b>{e(x)}</b>{e(y)}</p>' for x, y in zip((ka, kb), det)) + '</div></details>')
     fl = ''
     if hay:
@@ -333,7 +343,7 @@ def pagina(c, of, h, T, todos, hoy, vs=()):
     t0 = tienda(of[0]['store'])
     res = (f'En Chile, el {k} cuesta desde {pesos(p)} en {t0}'
            + (f', y lo comparamos en {ts} tiendas' if ts > 1 else ', la única tienda donde lo encontramos hoy') + '. '
-           f'En Celu Justo tiene un {num(c["nota"])} de 10. Lo mejor es {alto["n"].lower()} ({num(alto["v"])}) y lo más débil, {bajo["n"].lower()} ({num(bajo["v"])}).')
+           f'En Celu Justo tiene un {num(c["nota"])} de 10. Lo mejor es {llana(alto)} ({num(alto["v"])}) y lo más débil, {llana(bajo)} ({num(bajo["v"])}).')
     filas = ''
     for i, o in enumerate(of):
         u, s = url_ok(o.get('url')), e(tienda(o['store']))

@@ -3930,17 +3930,22 @@ const BRL={hu:'Huawei',ap:'Apple',sm:'Samsung',xi:'Xiaomi',mo:'Motorola',pi:'Goo
 const shortName=n=>n.replace(/^(Samsung|Xiaomi|Motorola|Google|Apple|Oppo|Vivo|Huawei)\s+/i,'');
 /* Pruebas de cámara de DXOMARK (dic 2026) */
 const DXO={hpu80:[175,6],ms27:[173,6],i18p:[172,6],i18pm:[172,6,'iPhone 18 Pro'],fx10:[169,6],p11p:[168,6,'Pixel 11 Pro XL'],i17p:[168,6],i17pm:[168,6,'iPhone 17 Pro'],x17u:[166,6],msig:[164,6],rzf:[164,6],
-  i16pm:[161,6],x15u:[159,6],s26u:[157,6],i17:[157,6],s25u:[151,6],x15tp:[149,6],s26:[146,6],s26p:[146,6,'Galaxy S26'],tc50u:[146,6],zf7:[145,6],
+  i16pm:[161,6],x15u:[159,6],s26u:[157,6],i17:[157,6],s25u:[151,6],x15tp:[149,6],s26:[146,6],s26p:[146,6,'Galaxy S26'],tc50u:[146,6],zf7:[145,6],iair:[141,6],
   hm7p:[148,5],x15:[147,5],i16:[147,5],i15:[145,5],s24u:[144,5],s22u:[135,5],x14t:[134,5],s24p:[133,5],s24fe:[133,5],rn14pp:[118,5],a55:[108,5],rz50:[92,5],a16l:[85,5],rn14:[84,5],a16:[77,5],r14c:[63,5]};
+/* 13.28 · La nota mide foto y video juntos. DXOMARK publica las dos partes: [foto, video]. Solo modelos con la prueba actual y el dato encontrado (dic 2026) */
+const DXV={hpu80:[180,166],ms27:[173,173],i18p:[171,176],i18pm:[171,176],fx10:[173,161],p11p:[171,162],i17p:[166,172],i17pm:[166,172],x17u:[170,157],msig:[170,154],rzf:[169,154],
+  i16pm:[158,167],x15u:[167,143],s26u:[160,153],i17:[155,162],s25u:[152,150],x15tp:[152,144],s26:[144,151],s26p:[144,151],tc50u:[154,132],iair:[134,155]};
 const DXC=[[45,2.6],[68,3.8],[89,4.7],[113,5.9],[123,6.5],[138,7.4],[146,7.9],[151,8.2],[157,8.6],[161,8.9],[168,9.3],[175,9.7]];
 const notaDxo=x=>{for(let i=1;i<DXC.length;i++)if(x<=DXC[i][0]||i===DXC.length-1){const [a,b]=DXC[i-1],[c,d]=DXC[i];return +Math.max(2,Math.min(10,b+(x-a)*(d-b)/(c-a))).toFixed(1)}};
+const fotoVideo=p=>DXV[p.id]?DXV[p.id].map(notaDxo):null;
+const fvTxt=p=>{const v=fotoVideo(p);return v?`Foto ${n1c(v[0])} · Video ${n1c(v[1])}`:''};
 /* Sin prueba de DXOMARK: ajustadas a la misma escala según reseñas, estabilizador, tamaño del sensor y zoom. */
 const CAM_EST={x18pm:9.3,x18p:9.1,x500:9.3,hp80p:9.1,x17tp:8.4,x17t:8,x17:7.9,s25:7.6,zf8u:8.2,idu:8.2,h600p:7.6,a57:6.2,a37:6.1,a36:5.6,a26:5.2,a27:5.2,a17:4.9,a17l:4.9,
   nf2:4.2,hx7c:4.2,hx8b:4.3,h600el:4.2,h600e:4.3,vv70fe:5.6};
 function chipsOf(p){
   const f=FICHAS[p.id]||{}, g=GSM[p.id]||{}, o=[];
   const bm=/[\d.]+\s*mAh/.exec(f.bat||g.bat||''); if(bm)o.push(['bat',bm[0].replace(/\s+/,' '),'Batería']);
-  const cm=/^(\d+)/.exec(g.cam||''); if(p.cam)o.push(['cam',n1c(p.cam),'Nota de cámara, de 0 a 10']);
+  const cm=/^(\d+)/.exec(g.cam||''); if(p.cam)o.push(['cam',n1c(p.cam),'Nota de foto y video, de 0 a 10']);
   o.push(['pan',p.size.toString().replace('.',',')+'"','Pantalla']);
   if(ANTUTU[p.id])o.push(['rend',(ANTUTU[p.id]/1e6).toFixed(1).replace('.',',')+' M','Rendimiento (AnTuTu)']);
   return o.slice(0,4).map(([k,t,l])=>`<span class="ic2" style="--a:${ACOL[k]}" title="${l}">${icn(k)}${t}</span>`).join('');
@@ -3966,7 +3971,7 @@ function specBoard(p){
   const bm=/[\d.]+\s*mAh/.exec(f.bat||g.bat||'');
   add('#30D158','bat','Batería',bm?bm[0]:(f.bat||g.bat),(f.carga||g.carga)?'Carga de '+(f.carga||g.carga):'',nivel(sc.bat,['Excelente',sc.bat>=8?'Muy buena':'Buena','Normal','Justa']));
   const cm=/^(\d+)/.exec(g.cam||'');
-  add('#FF2D78','cam','Cámara',n1c(sc.cam)+' de 10',(DXO[p.id]?'DXOMARK: '+DXO[p.id][0]+' puntos':p.camEst?'Nota estimada':'Según reseñas')+(g.cam?' · lentes '+g.cam:'')+(g.sel?' · selfie '+g.sel:''),nivel(sc.cam));
+  add('#FF2D78','cam','Foto y video',n1c(sc.cam)+' de 10',(fvTxt(p)?fvTxt(p)+' · DXOMARK':DXO[p.id]?'DXOMARK: '+DXO[p.id][0]+' puntos':p.camEst?'Nota estimada':'Según reseñas')+(g.cam?' · lentes '+g.cam:'')+(g.sel?' · selfie '+g.sel:''),nivel(sc.cam));
   add('#14B8A6','ip','Resistencia',p.ip||'Sin certificación',p.ip?ipTxt(p.ip):'Cuídalo del agua',sc.res>=8?['Muy resistente','a']:sc.res>=4?['Salpicaduras','c']:['Frágil al agua','d']);
   const hasta=p.year+p.upd, quedan=hasta-AHORA;
   add('#5E5CE6','sw','Actualizaciones','Hasta '+hasta,(g.os||'')+(marca(p.name)==='Apple'?(g.os?' · ':'')+'estimado':''),quedan>=6?['Largo plazo','a']:quedan>=4?['Bien','b']:quedan>=2?['Corto','c']:['Muy corto','d']);
@@ -3996,7 +4001,7 @@ function tablaFicha(picks){
 const OTHERS=[
 ];
 const CATS=[
- {k:'bat',n:'Batería'},{k:'rend',n:'Rendimiento'},{k:'cam',n:'Cámara'},
+ {k:'bat',n:'Batería'},{k:'rend',n:'Rendimiento'},{k:'cam',n:'Foto y video'},
  {k:'pan',n:'Pantalla'},{k:'res',n:'Resistencia'},{k:'act',n:'Actualizaciones'}
 ];
 const CN=Object.fromEntries(CATS.map(c=>[c.k,c.n]));
@@ -4011,8 +4016,8 @@ const QUESTIONS=[
  {id:'juegos',type:'single',title:'¿Cuánto juegas?',help:'Define cuánta potencia necesitas.',options:[
    {v:'no',t:'No juego'},{v:'casual',t:'Juegos livianos',d:'Candy Crush, cartas, puzzles'},
    {v:'pesado',t:'Juegos exigentes',d:'Free Fire, Genshin, Call of Duty'}]},
- {id:'camara',type:'single',title:'¿Qué tan importante es la cámara para ti?',help:'De día casi todos andan bien; de noche y con zoom está la diferencia.',options:[
-   {v:'poco',t:'Poco importante',d:'Una que otra foto, de día'},{v:'normal',t:'Importante',d:'Que las fotos del día a día salgan bien'},
+ {id:'camara',type:'single',title:'¿Qué tan importante es la cámara para ti?',help:'Cuenta fotos y videos. De día casi todos andan bien; de noche, con zoom y en video está la diferencia.',options:[
+   {v:'poco',t:'Poco importante',d:'Una que otra foto, de día'},{v:'normal',t:'Importante',d:'Que las fotos y videos del día a día salgan bien'},
    {v:'mucho',t:'Muy importante',d:'Fotos de noche, con zoom o video: carretes, conciertos, niños'}]},
  {id:'anios',type:'single',title:'¿Cuántos años piensas usarlo?',help:'Así vemos si sus actualizaciones te alcanzan.',options:[
    {v:'2',t:'2 años',d:'Lo cambio seguido'},{v:'3',t:'3 años'},{v:'5',t:'5 años o más',d:'Que me dure bastante'}]},
@@ -4247,7 +4252,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.27';
+const VERSION='13.28';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4705,7 +4710,9 @@ PHONES.forEach(p=>{
     const v=notaDxo(d[0]+(d[1]===5?5:0)),dif=v-p.cam;
     if(p.camx)Object.keys(p.camx).forEach(k=>p.camx[k]=+Math.max(1,Math.min(10,p.camx[k]+dif)).toFixed(1));
     p.cam=v;
+    if(DXV[p.id]&&p.camx)p.camx.video=notaDxo(DXV[p.id][1]);
     n=/DXOMARK/i.test(n)?n:`DXOMARK: ${d[0]} puntos${d[1]===5?' en su prueba anterior':''}${d[2]?', medidos en el '+d[2]+', que trae las mismas cámaras':''}. `+(est?'':n);
+    if(DXV[p.id]){const [fo,vi]=DXV[p.id];if(!/\d+ puntos/.test(n))n=`DXOMARK: ${d[0]} puntos. `+n;n=n.replace(/(\(?)(\d+) puntos/,(m,q,x)=>q?`(${x} puntos: ${fo} en foto y ${vi} en video`:`${x} puntos (${fo} en foto y ${vi} en video)`)}
   }else{
     if(CAM_EST[p.id]!=null){const dif=CAM_EST[p.id]-p.cam;if(p.camx)Object.keys(p.camx).forEach(k=>p.camx[k]=+Math.max(1,Math.min(10,p.camx[k]+dif)).toFixed(1));p.cam=CAM_EST[p.id]}
     if(est||!n){
@@ -4716,6 +4723,9 @@ PHONES.forEach(p=>{
   }
   p.notes.cam=n;
 });
+/* 13.28 · Lo bueno del video, según DXOMARK */
+{const m=(ids,x,q)=>ids.forEach(i=>{const f=FICHAS[i];if(!f)return;f.mas=(f.mas||[]).filter(y=>y!==q);f.mas.unshift(x)});
+ m(['i18p','i18pm'],'El mejor video, según DXOMARK');m(['i16pm'],'Video de primer nivel','Cámaras de gama alta');m(['i17'],'Muy bueno grabando video');m(['iair'],'Video muy estable');}
 /* Modelos que ya no se venden en Chile: se quitan del catálogo. */
 {const RETIRADOS=['s23u'];for(let i=PHONES.length-1;i>=0;i--)if(RETIRADOS.includes(PHONES[i].id))PHONES.splice(i,1)}
 PHONES.forEach(p=>{if(LOCAL_IMG[p.id]!==undefined){p.imgLoc='img/'+p.id+'.webp';if(!p.img)p.img=p.imgLoc}});
@@ -5191,7 +5201,7 @@ function vsData(r){const p=r.p,m=specMap(p),at=AT(p),gb=String(m['Geekbench 6 (1
   return {gs:GSA[p.id]||null,sw:swFluido(p),price:p.price,mah:vre(m['Batería'],/(\d[\d.]*)\s*mAh/i),w:vre(m['Carga rápida'],/(\d+)\s*W\b/),g:vre(m['Peso'],/(\d+(?:,\d+)?)\s*g\b/),mm:vre(m['Grosor'],/(\d+(?:,\d+)?)\s*mm/),
     nits:vre(m['Pantalla'],/(\d[\d.]*)\s*nits/i),hz:vre(m['Pantalla'],/(\d+)\s*Hz/i),size:+p.size||vre(m['Pantalla'],/(\d+(?:,\d+)?)"/),
     at:at?at.v:null,atn:at?at.n:null,gb:vre(gb,/(\d[\d.]*)/),mp:vre(m['Cámaras traseras'],/(\d+)/),zoom:vre(m['Cámaras traseras'],/zoom\s*(\d+(?:,\d+)?)\s*x/i),
-    ip:ipScore(p.ip),ipt:p.ip||'',upd:vre(m['Actualizaciones'],/(20\d\d)/),s:r.s}}
+    ip:ipScore(p.ip),ipt:p.ip||'',upd:vre(m['Actualizaciones'],/(20\d\d)/),fv:fotoVideo(p),s:r.s}}
 function ventajas(r,others){
   const a=vsData(r),B=others.map(vsData),out=[],add=(sc,t,sub)=>out.push([sc,t,sub]);
   const top=(k,dir)=>{const v=B.map(b=>b[k]).filter(x=>x!=null&&!isNaN(x));if(a[k]==null||isNaN(a[k])||!v.length)return null;return dir==='min'?Math.min(...v):Math.max(...v)};
@@ -5211,7 +5221,12 @@ function ventajas(r,others){
   b=top('g','min');if(b&&b-a.g>=10)add((b-a.g)/b,`${Math.round(b-a.g)} g más liviano`,`${nCL(a.g)} vs ${nCL(b)} g`);
   b=top('mm','min');if(b&&b-a.mm>=0.4)add(0.12,'Más delgado',`${d1(a.mm)} vs ${d1(b)} mm`);
   b=Math.max(0,...B.map(x=>x.zoom||0));if(a.zoom&&a.zoom>=2&&a.zoom>b)add(0.3,b?'Más zoom óptico':'Tiene teleobjetivo',b?`${d1(a.zoom)}x vs ${d1(b)}x`:`Zoom óptico de ${d1(a.zoom)}x`);
-  b=maxS('cam');if(a.s.cam-b>=0.5)add((a.s.cam-b)/10+0.1,'Mejores fotos según reseñas',`Cámara ${n1c(a.s.cam)} vs ${n1c(b)}`);
+  /* 13.28 · Con las dos partes de DXOMARK se dice si gana en foto, en video o en ambas; si no, la nota de foto y video junta */
+  if(a.fv&&B.every(x=>x.fv)){const [bf,bv]=[0,1].map(i=>Math.max(...B.map(x=>x.fv[i]))),df=a.fv[0]-bf,dv=a.fv[1]-bv,tf=`Foto ${n1c(a.fv[0])} vs ${n1c(bf)}`,tv=`Video ${n1c(a.fv[1])} vs ${n1c(bv)}`;
+    if(df>=.45&&dv>=.45)add((df+dv)/20+.15,'Mejores fotos y videos',tf+' · '+tv);
+    else if(df>=.45)add(df/10+.1,'Mejores fotos',tf+', según DXOMARK');
+    else if(dv>=.45)add(dv/10+.1,'Mejores videos',tv+', según DXOMARK')}
+  else{b=maxS('cam');if(a.s.cam-b>=0.5)add((a.s.cam-b)/10+0.1,'Mejor cámara según reseñas',`Foto y video ${n1c(a.s.cam)} vs ${n1c(b)}`)}
   b=maxS('pan');if(a.s.pan-b>=0.6)add((a.s.pan-b)/10+0.05,'Mejor pantalla según reseñas',`Pantalla ${n1c(a.s.pan)} vs ${n1c(b)}`);
   b=Math.max(...B.map(x=>x.ip));if(a.ip>b){const o=B.find(x=>x.ip===b);add(0.2,'Más resistente al agua y polvo',`${a.ipt} vs ${o&&o.ipt?o.ipt:'sin certificación'}`)}
   b=top('upd','max');if(b&&a.upd-b>=1)add((a.upd-b)*0.08,`${a.upd-b} año${a.upd-b>1?'s':''} más de actualizaciones`,`Hasta ${a.upd} vs ${b}`);
@@ -5294,7 +5309,7 @@ function nosrc(t){
     }
     const gana=juicio(picks.map(r=>r.s[ic])).g;
     return `<div class="xp">${picks.map((r,i)=>{const win=gana.includes(i);
-      return `<div class="who${win?' win':''}"><div class="l"><b>${mk(i)} ${esc(nomVS(r.p))}</b><span>${(+r.s[ic]).toFixed(1).replace('.',',')}/10</span></div><div class="meter"><i style="width:${r.s[ic]*10}%"></i></div><p>${nosrc(text(ic,r.p,a))}</p>${nosrc(extra(ic,r.p))}</div>`}).join('')}</div>`;
+      return `<div class="who${win?' win':''}"><div class="l"><b>${mk(i)} ${esc(nomVS(r.p))}</b><span>${(+r.s[ic]).toFixed(1).replace('.',',')}/10</span></div><div class="meter"><i style="width:${r.s[ic]*10}%"></i></div><p>${nosrc(text(ic,r.p,a))}${ic==='cam'&&fvTxt(r.p)?`. ${fvTxt(r.p)}`:''}</p>${nosrc(extra(ic,r.p))}</div>`}).join('')}</div>`;
   };
   const sn=r=>esc(nomVS(r.p));
   /* 13.5 · Tabla limpia: azul solo para el que gana; menos de 0,3 de distancia es "Parejos" y no gana nadie. */
@@ -5307,9 +5322,11 @@ function nosrc(t){
     if(g.length===v.length)return {g:[],t:'Parejos'};
     return {g,t:g.length>1?`Parejos arriba: ${g.map(i=>sn(picks[i])).join(' y ')}`:`Gana el ${sn(picks[g[0]])}`};
   };
+  const mejorVideo=()=>{const v=picks.map(r=>fotoVideo(r.p));if(!v.every(Boolean))return '';const m=Math.max(...v.map(x=>x[1])),g=v.map((x,i)=>m-x[1]<.3?i:-1).filter(i=>i>=0);
+    return g.length===1?`<small>Mejor video: ${sn(picks[g[0]])}</small>`:''};
   const fila=(ic,label,vals,precio,tag)=>{
     const q=juicio(vals,precio),op=!!(S.exp&&S.exp[ic]);
-    return `<div class="ptf${op?' open':''}"><button class="ptr" data-act="exp" data-v="${ic}" aria-expanded="${op}"><span class="ptc">${icn(ic)}<span><b>${label}</b>${tag?'<em title="Es de lo que más te importa según tus respuestas">★ Prioridad</em>':''}<small>${q.t}</small></span></span>${vals.map((v,i)=>`<span class="ptn${precio?' pr':''}${q.g.includes(i)?' w':''}"${q.g.includes(i)?' aria-label="'+(precio?fmt(v):n1c(v))+', el mejor"':''}>${precio?fmt(v):n1c(v)}</span>`).join('')}<svg class="ptv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${op?expl(ic):''}</div>`;
+    return `<div class="ptf${op?' open':''}"><button class="ptr" data-act="exp" data-v="${ic}" aria-expanded="${op}"><span class="ptc">${icn(ic)}<span><b>${label}</b>${tag?'<em title="Es de lo que más te importa según tus respuestas">★ Prioridad</em>':''}<small>${q.t}</small>${ic==='cam'?mejorVideo():''}</span></span>${vals.map((v,i)=>`<span class="ptn${precio?' pr':''}${q.g.includes(i)?' w':''}"${q.g.includes(i)?' aria-label="'+(precio?fmt(v):n1c(v))+', el mejor"':''}>${precio?fmt(v):n1c(v)}</span>`).join('')}<svg class="ptv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${op?expl(ic):''}</div>`;
   };
   const conGana=k=>juicio(picks.map(r=>r.s[k])).g.length>0;
   const rowsMain=`<div class="pth"><span>Puntajes por categoría</span>${picks.map(r=>`<b><i>${thumbIn(r.p)}</i>${sn(r)}</b>`).join('')}<span></span></div>`
@@ -5339,7 +5356,7 @@ function nosrc(t){
   const val=r=>pt?r.pct:Math.round(nota(r)*10)/10;
   const cerca=picks.filter(r=>val(best)-val(r)<(pt?3:.2)), empate=cerca.length>1;
   /* 13.10 · Todas las listas siguen el mismo orden: precio, cámara, pantalla, potencia, batería, carga, resistencia, tamaño y software */
-  const ICV=[[/barato/,'price'],[/foto|zoom|tele/i,'cam'],[/pantalla|brillo/i,'pan'],[/potente/,'rend'],[/bater|dura/i,'bat'],[/carga/i,'bat'],[/agua/,'res'],[/liviano/,'peso'],[/delgado/,'peso'],[/software/i,'act'],[/actualiz/i,'act']];
+  const ICV=[[/barato/,'price'],[/foto|video|cámara|zoom|tele/i,'cam'],[/pantalla|brillo/i,'pan'],[/potente/,'rend'],[/bater|dura/i,'bat'],[/carga/i,'bat'],[/agua/,'res'],[/liviano/,'peso'],[/delgado/,'peso'],[/software/i,'act'],[/actualiz/i,'act']];
   const lugar=t=>{const i=ICV.findIndex(x=>x[0].test(t));return i<0?99:i};
   /* Lo que va junto se dice una sola vez: duración con tamaño de batería, y peso con grosor */
   const juntar=(v,a,b,f)=>{const x=v.find(z=>a.test(z[0])),y=v.find(z=>b.test(z[0]));return x&&y?v.filter(z=>z!==y).map(z=>z===x?f(x,y):z):v};
@@ -5571,7 +5588,7 @@ function detail(){
   const warn=(pt&&r.over?'<span class="chip warn">Sobre tu presupuesto</span>':'')+(p.nogms?'<span class="chip warn">Sin Google: sin Play Store</span>':'')+(p.imp?'<span class="chip warn">Importado · garantía 6 meses</span>':'')+(p.est?'<span class="chip plain" title="Las notas salen de la ficha técnica, no de una reseña completa">Notas estimadas</span>':'')+staleChip(p);
   const rows=order.map(k=>{
     const v=+r.s[k];
-    return `<div class="srow"><div class="sl"><span class="ic" style="--a:${ACOL[k]}">${icn(k)}</span><b>${CN[k]}</b>${pt&&w[k]>=2.5?'<span class="imp" title="Es de lo que más te importa según tus respuestas">★ Prioridad</span>':''}<span class="sv" style="--a:${ACOL[k]}">${v.toFixed(1).replace('.',',')}<small>/10</small></span></div><div class="meter"><i style="width:${v*10}%;background:${ACOL[k]}"></i></div><p class="sub">${text(k,p,a)}</p></div>`;
+    return `<div class="srow"><div class="sl"><span class="ic" style="--a:${ACOL[k]}">${icn(k)}</span><b>${CN[k]}</b>${pt&&w[k]>=2.5?'<span class="imp" title="Es de lo que más te importa según tus respuestas">★ Prioridad</span>':''}<span class="sv" style="--a:${ACOL[k]}">${v.toFixed(1).replace('.',',')}<small>/10</small></span></div><div class="meter"><i style="width:${v*10}%;background:${ACOL[k]}"></i></div><p class="sub">${text(k,p,a)}${k==='cam'&&fvTxt(p)?`. ${fvTxt(p)}`:''}</p></div>`;
   }).join('');
   const sm=specMap(p);
   const GR=[['Diseño y pantalla',['Pantalla','Peso','Grosor']],['Rendimiento',['Procesador','AnTuTu (total)','Geekbench 6 (1 núcleo / varios)','Memoria']],['Cámara',['Cámaras traseras','Cámara frontal']],['Batería',['Batería','Carga rápida']],['Software y resistencia',['Sistema','Resistencia','Actualizaciones']]];
