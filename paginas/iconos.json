@@ -1,0 +1,35 @@
+{
+"ic": {
+"price": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 6.8v10.4M14.7 9.4c-.6-.9-1.6-1.3-2.7-1.3-1.5 0-2.6.8-2.6 2 0 2.8 5.4 1.3 5.4 4.1 0 1.2-1.2 2-2.8 2-1.2 0-2.3-.5-2.9-1.4\"/></svg>",
+"cam": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 8.2h3.2l1.6-2.2h6.4l1.6 2.2H20V19H4z\"/><circle cx=\"12\" cy=\"13.4\" r=\"3.3\"/></svg>",
+"bat": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"16\" height=\"9\" rx=\"2.2\"/><path d=\"M21.5 11v3M12.4 9.6l-2.2 3h3l-2.2 3\"/></svg>",
+"rend": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 16.5a7.5 7.5 0 1 1 15 0\"/><path d=\"M12 16.5l3.6-4.6\"/></svg>",
+"pan": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6.5\" y=\"2.5\" width=\"11\" height=\"19\" rx=\"2.6\"/><path d=\"M10 5.6h4\"/></svg>",
+"act": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4.6h-4.6\"/></svg>",
+"res": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.2s6 6.4 6 10.8a6 6 0 0 1-12 0c0-4.4 6-10.8 6-10.8z\"/></svg>",
+"peso": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 8.5h11l2 11.5h-15z\"/><circle cx=\"12\" cy=\"5.6\" r=\"2.3\"/></svg>"
+},
+"mk": [
+"<svg class=\"mk\" viewBox=\"0 0 12 12\" aria-hidden=\"true\" style=\"fill:var(--c1)\"><circle cx=\"6\" cy=\"6\" r=\"5\"/></svg>",
+"<svg class=\"mk\" viewBox=\"0 0 12 12\" aria-hidden=\"true\" style=\"fill:var(--c2)\"><rect x=\"1\" y=\"1\" width=\"10\" height=\"10\" rx=\"2\"/></svg>"
+],
+"tiendas": {
+"ABC": "<span class=\"tbad tlg\" style=\"--tb:#E4002B;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=abc.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>abc</b></span>",
+"Apple": "<span class=\"tbad tlg\" style=\"--tb:#111;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=apple.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>A</b></span>",
+"Claro": "<span class=\"tbad tlg\" style=\"--tb:#DA291C;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=clarochile.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>C</b></span>",
+"Entel": "<span class=\"tbad tlg\" style=\"--tb:#002EFF;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=entel.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>E</b></span>",
+"Falabella": "<span class=\"tbad tlg\" style=\"--tb:#3A9D23;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=falabella.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>F</b></span>",
+"Hites": "<span class=\"tbad tlg\" style=\"--tb:#E30613;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=hites.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>H</b></span>",
+"Huawei": "<span class=\"tbad tlg\" style=\"--tb:#CF0A2C;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=huawei.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>H</b></span>",
+"Lider": "<span class=\"tbad tlg\" style=\"--tb:#0071CE;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=lider.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>L</b></span>",
+"MercadoLibre": "<span class=\"tbad tlg\" style=\"--tb:#FFE600;--tf:#2D3277\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=mercadolibre.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>ML</b></span>",
+"Motorola": "<span class=\"tbad tlg\" style=\"--tb:#0A4D9C;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=motorola.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>M</b></span>",
+"Movistar": "<span class=\"tbad tlg\" style=\"--tb:#019DF4;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=www.movistar.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>M</b></span>",
+"PC Factory": "<span class=\"tbad tlg\" style=\"--tb:#E30613;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=pcfactory.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>PC</b></span>",
+"Paris": "<span class=\"tbad tlg\" style=\"--tb:#0070D2;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=paris.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>P</b></span>",
+"Ripley": "<span class=\"tbad tlg\" style=\"--tb:#5B2D8E;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=ripley.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>R</b></span>",
+"Samsung": "<span class=\"tbad tlg\" style=\"--tb:#1428A0;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=samsung.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>S</b></span>",
+"Samsung (Mercado Libre)": "<span class=\"tbad tlg\" style=\"--tb:#1428A0;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=samsung.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>S</b></span>",
+"Xiaomi": "<span class=\"tbad tlg\" style=\"--tb:#FF6900;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=mi.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>mi</b></span>"
+}
+}
