@@ -1,6 +1,7 @@
 {
   // Sitio celujusto.cl en Cloudflare (solo archivos, plan gratis). Lo publica .github/workflows/publicar.yml
   "name": "celu-justo",
+  "account_id": "1a3bb419f3d7af572f287038f87cf2f4",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
