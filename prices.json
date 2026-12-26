@@ -563,12 +563,47 @@
   "p11p": {
    "img": "img/p11p.png?v=3",
    "stock": false,
-   "revisado": "2026-12-16"
+   "revisado": "2026-12-26"
   },
   "fold8": {
    "img": "img/fold8.png?v=3",
-   "stock": false,
-   "revisado": "2026-12-16"
+   "stock": true,
+   "revisado": "2026-12-26",
+   "colores": [
+    "Crema",
+    "Grafito",
+    "Lavanda"
+   ],
+   "st_ids": [
+    426424,
+    426426,
+    426427,
+    426428,
+    426429
+   ],
+   "offers": [
+    {
+     "store": "MercadoLibre",
+     "price": 1899990,
+     "url": "https://www.mercadolibre.cl/up/MLCU5820434236?pdp_filters=official_store%3Aall",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 1899990,
+     "url": "https://www.mercadolibre.cl/up/MLCU5820434236?pdp_filters=official_store%3A462",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Falabella",
+     "price": 2049990,
+     "url": "https://www.falabella.com/falabella-cl/product/17805756/celular-samsung-galaxy-z-fold8-256gb/17805757",
+     "date": "2026-12-26",
+     "card": 1949990,
+     "cardName": "CMR Falabella"
+    }
+   ],
+   "desde": true
   },
   "x17": {
    "offers": [
@@ -636,7 +671,7 @@
   "fx10": {
    "img": "img/fx10.png?v=3",
    "stock": false,
-   "revisado": "2026-12-16"
+   "revisado": "2026-12-26"
   },
   "x500": {
    "img": "img/x500.png?v=3",
@@ -651,6 +686,14 @@
     "Gray"
    ],
    "offers": [
+    {
+     "store": "Falabella (vendido por MSF Sale)",
+     "price": 1459990,
+     "card": 1399990,
+     "cardName": "CMR Falabella",
+     "url": "https://www.falabella.com/falabella-cl/product/160230072/vivo-x500-pro-max-512gb-version-global/160230073",
+     "date": "2026-12-26"
+    },
     {
      "store": "Ripley",
      "price": 1749990,
@@ -3381,7 +3424,39 @@
    "img": "img/rma7.png?v=4"
   },
   "zfl8": {
-   "img": "img/zfl8.png?v=4"
+   "img": "img/zfl8.png?v=4",
+   "colores": [
+    "Grafito"
+   ],
+   "st_ids": [
+    426430,
+    426432
+   ],
+   "stock": true,
+   "revisado": "2026-12-26",
+   "offers": [
+    {
+     "store": "MercadoLibre",
+     "price": 1261764,
+     "url": "https://www.mercadolibre.cl/up/MLCU5820446966?pdp_filters=official_store%3Aall",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 1261764,
+     "url": "https://www.mercadolibre.cl/up/MLCU5820446966?pdp_filters=official_store%3A462",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Falabella",
+     "price": 1399990,
+     "url": "https://www.falabella.com/falabella-cl/product/17805753/celular-samsung-galaxy-z-flip8-256gb/17805753",
+     "date": "2026-12-26",
+     "card": 1299990,
+     "cardName": "CMR Falabella"
+    }
+   ],
+   "desde": true
   },
   "g37": {
    "colores": [
@@ -6801,5 +6876,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-26",
- "hora": "2026-12-26T19:18"
+ "hora": "2026-12-26T19:42"
 }
