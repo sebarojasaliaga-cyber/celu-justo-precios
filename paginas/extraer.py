@@ -23,7 +23,13 @@ s26u-x17u s26-x17 s25fe-x15t a37-rn17p a57-rn17p a27-rn15p
 x17-x15 x17tp-x17t x17t-x15t x17u-x15u x18pm-x17u rn17pm-rn17p rn17p-rn15p rn15p-rn14p pf9p-pf8p
 e70-ef70 ef70-ef60 e70-a57 ms27-s26u msig-s26 g86p-g86 h600-h400 h600p-h600 np3ap-np3a""".split()
 JS2 = """l=>l.map(x=>{const [a,b]=x.split('-').map(i=>PHONES.find(p=>p.id===i));if(!a||!b)throw 'no existe '+x;const R=p=>({p,s:scores(p,{}),pct:0});
- const f=(u,v)=>ventajas(R(u),[R(v)]).filter(z=>!/más barato/.test(z[0]));return {a:a.id,b:b.id,va:f(a,b),vb:f(b,a)}})"""
+ const f=(u,v)=>ventajas(R(u),[R(v)]).filter(z=>!/más barato/.test(z[0]));const d=document.createElement('div');d.innerHTML=sxHtml([a,b],'');let n=0,i=0;
+ d.querySelectorAll('.sxr').forEach(z=>{const c=z.querySelector('.sxv').children;n++;if(c[0].textContent===c[1].textContent){z.classList.add('ig');i++}});
+ d.querySelectorAll('.sxsec').forEach(z=>{if(!z.querySelector('.sxr:not(.ig)'))z.classList.add('ig')});
+ return {a:a.id,b:b.id,va:f(a,b),vb:f(b,a),datos:n,dif:n-i,ficha:d.innerHTML}})"""
+# Íconos y logos de tiendas de la app, para que las páginas se vean igual
+JS3 = """l=>({ic:Object.fromEntries(['price','cam','bat','rend','pan','act','res','peso'].map(k=>[k,icn(k)])),mk:[mk(0),mk(1)],
+ tiendas:Object.fromEntries(l.map(s=>[s,tiendaBadge(s).replace('logoMal(this)',"this.parentNode.classList.remove('tlg');this.remove()")]))})"""
 
 
 def main():
@@ -33,9 +39,12 @@ def main():
         g.goto('file://' + R + '/index.html'); g.wait_for_timeout(1200)
         d = g.evaluate(JS)
         c = g.evaluate(JS2, PAREJAS)
+        ti = {o['store'] for x in json.load(open(R + '/prices.json'))['phones'].values() for o in x.get('offers', [])}
+        ico = g.evaluate(JS3, sorted(ti))
     s = [x['slug'] for x in d]; assert len(set(s)) == len(s), 'nombres repetidos'
     json.dump(d, open(R + '/paginas/fichas.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     json.dump(c, open(R + '/paginas/parejas.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    json.dump(ico, open(R + '/paginas/iconos.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     t = open(R + '/index.html', encoding='utf-8').read()
     m = re.search(r"@font-face\{font-family:'Inter'.*?url\(data:font/woff2;base64,([^)]+)\)", t)
     open(R + '/paginas/inter.woff2', 'wb').write(base64.b64decode(m.group(1)))

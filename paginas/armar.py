@@ -29,6 +29,10 @@ for f in ('index.html', 'privacidad.html'):
                f'<h2 style="margin-top:28px">Celulares destacados</h2><ul>{lis(CEL)}</ul><p><a href="/celulares">Todos los celulares</a></p><h2 style="margin-top:28px">Comparaciones</h2><ul>{lis(COM)}</ul><p><a href="/comparaciones">Todas las comparaciones</a></p></main>')
         assert t.count('<div class="wrap" id="app"></div>') == 1
         t = t.replace('<div class="wrap" id="app"></div>', f'<div class="wrap" id="app">{ini}</div>')
+        # los botones de las otras páginas abren directo esa parte de la app
+        ir = "<script>(function(){var a={'#preguntas':'start','#ofertas':'ofertas','#comparar':'vsnew','#buscar':'srch'}[location.hash];if(!a)return;history.replaceState(null,'','/');var b=document.querySelector('#app [data-act='+a+']');if(b)b.click()})()</script>"
+        assert t.count('</body>') == 1
+        t = t.replace('</body>', ir + '</body>')
     open(f'{D}/{f}', 'w', encoding='utf-8').write(t)
 for f in ('prices.json', 'historial.json', 'historial_tiendas.json', 'og.jpg'):
     shutil.copy(f'{R}/{f}', D)

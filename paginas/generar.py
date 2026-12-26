@@ -4,6 +4,7 @@ Lee paginas/fichas.json (datos fijos), prices.json e historial.json (precios).""
 import json, os, re, shutil, sys
 from html import escape as e
 from datetime import date
+from urllib.parse import quote
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://celujusto.cl'
 MES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
@@ -14,6 +15,9 @@ LOGO = ('<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><def
 
 def cargar(n):
     return json.load(open(os.path.join(R, n), encoding='utf-8'))
+
+
+ICO = cargar('paginas/iconos.json')
 
 
 def pesos(n):
@@ -50,17 +54,29 @@ def url_ok(u):
     return u if re.match(r'https?://', u or '') else ''
 
 
+SOL = '<svg class="sol" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>'
+LUNA = '<svg class="luna" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+LUPA = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+# Mismo modo claro u oscuro que se eligió en la app (se guarda en el navegador); va arriba para que no parpadee
+TEMA = "<script>(function(d,t){try{t=localStorage.getItem('celujusto.tema')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})(document.documentElement)</script>"
+
+
 def marco(titulo, desc, ruta, cuerpo, og='og.jpg', extra=''):
     url = f'{BASE}/{ruta}'
+    on = lambda x: ' class="on"' if x else ''
+    vs = ruta == 'comparaciones' or '-vs-' in ruta
     return f'''<!doctype html>
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Celu Justo"><meta property="og:locale" content="es_CL"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/{og}">
 <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="paginas/estilo.css">{extra}</head><body>
-<header><a class="logo" href="./">{LOGO}<span>Celu <em>Justo</em></span></a><nav><a href="celulares.html">Celulares</a><a href="comparaciones.html">Comparaciones</a><a class="cta" href="./">Encontrar mi celular</a></nav></header>
+{TEMA}<link rel="stylesheet" href="paginas/estilo.css"><script src="paginas/pagina.js" defer></script>{extra}</head><body>
+<header><a class="logo" href="./" aria-label="Ir al inicio">{LOGO}<span>Celu<em>Justo</em></span></a><nav><a class="cta" href="./#preguntas">Encontrar mi celular</a><a href="comparaciones.html"{on(vs)}>Comparar</a><a href="./#ofertas">Ofertas</a><a href="celulares.html"{on(not vs)}>Celulares</a></nav><a class="bus" href="./#buscar" aria-label="Buscar celular">{LUPA}<span>Buscar celular</span></a><button class="tem" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro">{SOL}{LUNA}</button></header>
 <main>{cuerpo}</main>
-<footer><p>Precios de tiendas chilenas vía SoloTodo. Confirma precio, stock y garantía en la tienda antes de comprar.</p><p><a href="celulares.html">Todos los celulares</a><a href="comparaciones.html">Comparaciones</a><a href="privacidad.html">Privacidad y contacto</a></p></footer>
+<footer><div class="fa"><div class="fb"><a class="logo" href="./">{LOGO}<span>Celu <em>Justo</em></span></a><p>El celular justo para ti, con reseñas reales y precios de hoy en tiendas chilenas.</p></div>
+<div class="fc"><h4>Explorar</h4><a href="./#preguntas">Encontrar mi celular</a><a href="comparaciones.html">Comparar celulares</a><a href="./#ofertas">Ofertas de hoy</a><a href="celulares.html">Todos los celulares</a></div>
+<div class="fc"><h4>Celu Justo</h4><a href="privacidad.html">Privacidad y contacto</a></div></div>
+<div class="fz"><p>Precios de tiendas chilenas vía SoloTodo. Confirma precio, stock y garantía en la tienda antes de comprar.</p><p>© 2026 Celu Justo · Hecho en Chile</p></div></footer>
 </body></html>'''
 
 
@@ -101,9 +117,27 @@ def dir_vs(a, b):
     return f'{a["slug"]}-vs-{b["slug"]}'
 
 
+ORD_V = [('barato', 'price'), ('foto|zoom|tele', 'cam'), ('pantalla|brillo', 'pan'), ('potente', 'rend'), ('bater|dura', 'bat'), ('carga', 'bat'), ('agua', 'res'), ('liviano', 'peso'), ('delgado', 'peso'), ('software', 'act'), ('actualiz', 'act')]
+VISTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+FLECHA = '<svg class="ptv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+WSP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
+CADENA = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
+
+
+def lugar(t):
+    return next((i for i, (r, _) in enumerate(ORD_V) if re.search(r, t, re.I)), 99)
+
+
+def juntar(v, ra, rb, f):
+    """Lo que va junto se dice una sola vez, igual que en la app."""
+    x = next((z for z in v if re.search(ra, z[0], re.I)), None)
+    y = next((z for z in v if re.search(rb, z[0], re.I)), None)
+    return [f(x, y) if z is x else z for z in v if z is not y] if x and y and x is not y else v
+
+
 def comparacion(q, a, b, vs, hoy):
-    """Página "A vs B": a y b traen 'p' (precio) o None si hoy no están a la venta."""
-    ka, kb = corto(a), corto(b)
+    """Página "A vs B" con la misma vista de comparación de la app. a y b traen 'p' (precio) o None si hoy no están a la venta."""
+    ico, ka, kb = ICO['ic'], corto(a), corto(b)
     hay = a.get('p') and b.get('p')
     dn = round(a['nota'] - b['nota'], 1)
     g, o = (a, b) if dn >= 0 else (b, a)  # mejor nota y el otro
@@ -112,47 +146,87 @@ def comparacion(q, a, b, vs, hoy):
     nv = {x['k']: x['v'] for x in o['notas']}
     gana = [x['n'].lower() for x in sorted(g['notas'], key=lambda x: nv[x['k']] - x['v']) if x['v'] - nv[x['k']] >= .5][:3]
     en = f' Se nota sobre todo en {" y ".join([", ".join(gana[:-1]), gana[-1]] if len(gana) > 1 else gana)}.' if gana else ''
-    res = f'El {ka} tiene un {num(a["nota"])} y el {kb}, un {num(b["nota"])} de 10 en Celu Justo.'
     if hay:
         d = g['p'] - o['p']
-        res += f' Hoy cuestan desde {pesos(a["p"])} y {pesos(b["p"])}.'
         if par and d:
             ba, ca = (g, o) if d < 0 else (o, g)
-            v = f'Están muy parejos en nota. El {corto(ba)} cuesta {pesos(abs(d))} menos, así que conviene ese, a menos que te importe algo puntual del {corto(ca)}.'
+            v = f'El {corto(ba)} cuesta {pesos(abs(d))} menos, así que conviene ese, a menos que te importe algo puntual del {corto(ca)}.'
         elif par:
-            v = 'Están muy parejos en nota y en precio. Elige por lo que más uses.'
+            v = 'También en precio. Elige por lo que más uses.'
         elif d <= 0:
-            v = f'El {kg} tiene mejor nota ' + (f'y además cuesta {pesos(-d)} menos: es la compra más clara.' if d else 'y cuesta lo mismo: es la compra más clara.') + en
+            v = 'Tiene mejor nota ' + (f'y además cuesta {pesos(-d)} menos: es la compra más clara.' if d else 'y cuesta lo mismo: es la compra más clara.') + en
         else:
-            v = f'El {kg} es mejor, pero cuesta {pesos(d)} más ({round(100 * d / o["p"])}%).{en} Si eso no te importa tanto, el {ko} te ahorra esa plata.'
+            v = f'Tiene mejor nota, pero cuesta {pesos(d)} más ({round(100 * d / o["p"])}%).{en} Si eso no te importa tanto, el {ko} te ahorra esa plata.'
     else:
-        v = ('Están muy parejos en nota.' if par else f'El {kg} tiene mejor nota.{en}') + ' Hoy al menos uno no está a la venta en las tiendas que revisamos.'
+        v = ('Elige según lo que más te importa.' if par else f'Tiene mejor nota.{en}') + ' Hoy al menos uno no está a la venta en las tiendas que revisamos.'
 
     def lado(c):
-        pr = f'<p class="pre"><small>Desde</small><b>{pesos(c["p"])}</b><span>en {e(tienda(c["of"][0]["store"]))}</span></p>' if c.get('p') else '<p class="pre"><span>Sin stock hoy</span></p>'
-        return f'<div><a href="{c["slug"]}.html"><img src="img/{c["id"]}.webp" alt="{e(c["nombre"])}"><h2>{e(corto(c))}</h2></a><p class="n"><b>{num(c["nota"])}</b> de 10</p>{pr}</div>'
+        cl = ' par' if par else ' gana' if c is g else ''
+        pr = f'<small>desde</small> {pesos(c["p"])}' if c.get('p') else 'Sin stock hoy'
+        return (f'<div class="vmc{cl}"><a class="vmp" href="{c["slug"]}.html"><img src="img/{c["id"]}.webp" alt="{e(c["nombre"])}"></a><div class="vmt">'
+                + ('<span class="vmb">Mejor<i> en general</i></span>' if c is g and not par else '')
+                + f'<a class="vmn" href="{c["slug"]}.html">{e(corto(c))}</a><span class="vmo"><b>{num(c["nota"])}</b><small>/10</small></span><span class="vmr">{pr}</span></div></div>')
 
-    def razones(c, l, otro):
-        l = list(l)
+    def razones(c, l, otro, k):
+        l = juntar([list(x) for x in l], 'dura más', '^Batería .*más grande', lambda x, y: [x[0], x[1].replace(' de uso activo (GSMArena)', '') + ' · ' + y[1]])
+        l = juntar(l, 'más liviano', 'más delgado', lambda x, y: [x[0] + ' y más delgado', x[1] + ' · ' + y[1]])
         if hay and c['p'] < otro['p']:
-            l = [[f'{pesos(otro["p"] - c["p"])} más barato', f'{pesos(c["p"])} contra {pesos(otro["p"])} hoy']] + l
-        li = ''.join(f'<li><b>{e(x)}</b><small>{e(y)}</small></li>' for x, y in l[:6])
-        return f'<div><h3>Elige el {e(corto(c))} por</h3>' + (f'<ul>{li}</ul>' if li else '<p>No tiene ventajas claras frente al otro.</p>') + '</div>'
-    nb = {x['k']: x for x in b['notas']}
-    notas = ''.join(f'<div class="nv"><h3>{x["n"]}</h3>' + ''.join(f'<p><span>{e(k)}</span><i class="bar"><i style="width:{y["v"] * 10:.0f}%"></i></i><b>{num(y["v"])}</b></p>' for k, y in ((ka, x), (kb, nb[x['k']]))) + '</div>' for x in a['notas'])
-    sa, sb = [dict(z for _, l in c['specs'] for z in l) for c in (a, b)]
-    orden = [k for _, l in a['specs'] for k, _ in l] + [k for _, l in b['specs'] for k, _ in l]
-    filas = ''.join(f'<tr><th scope="row">{k}</th><td>{e(sa.get(k, "—"))}</td><td>{e(sb.get(k, "—"))}</td></tr>' for k in dict.fromkeys(orden))
+            l = l[:k - 1] + [[f'{pesos(otro["p"] - c["p"])} más barato', f'{pesos(c["p"])} vs {pesos(otro["p"])} hoy']]
+        l = sorted(l[:k], key=lambda x: lugar(x[0]))
+        return '<ul>' + ''.join(f'<li>{ico[ORD_V[lugar(x)][1]] if lugar(x) < 99 else VISTO}<span><b>{e(x)}</b><small>{e(y)}</small></span></li>' for x, y in l) + '</ul>' if l else ''
+    if par:
+        lad = lambda c, l, x: f'<div class="vmd"><h3>A favor del {e(corto(c))}</h3>{razones(c, l, x, 5) or "<p>Sin ventajas claras.</p>"}</div>'
+        rz = f'<h2>Están muy parejos</h2><p class="vmi">{e(v)}</p><div class="vmds">{lad(a, q["va"], b)}{lad(b, q["vb"], a)}</div>'
+    else:
+        lg, lo = (q['va'], q['vb']) if g is a else (q['vb'], q['va'])
+        ro = razones(o, lo, g, 3)
+        rz = (f'<h2>Por qué gana el {e(kg)}</h2><p class="vmi">{e(v)}</p>{razones(g, lg, o, 6)}<div class="vmd">'
+              + (f'<h3>A favor del {e(ko)}</h3>{ro}' if ro else f'<p>El {e(ko)} no tiene ventajas claras frente al {e(kg)}.</p>') + '</div>')
+
+    def fila(k, n, va, vb, w, sub, pre, det):
+        cel = lambda x, y: f'<span class="ptn{" pr" if pre else ""}{" w" if y else ""}">{x}</span>'
+        return (f'<details class="ptf"><summary class="ptr"><span class="ptc">{ico[k]}<span><b>{n}</b><small>{e(sub)}</small></span></span>{cel(va, w == 0)}{cel(vb, w == 1)}{FLECHA}</summary><div class="xp">'
+                + ''.join(f'<p><b>{e(x)}</b>{e(y)}</p>' for x, y in zip((ka, kb), det)) + '</div></details>')
+    fl = ''
+    if hay:
+        dp = b['p'] - a['p']
+        def dt(c):
+            m = len(c['of'])
+            return f'Mejor precio en {tienda(c["of"][0]["store"])}.' + (f' Hay {m} tiendas, hasta {pesos(c["of"][-1]["price"])}.' if m > 1 else '')
+        fl = fila('price', 'Precio', pesos(a['p']), pesos(b['p']), -1 if not dp else int(dp < 0), f'{pesos(abs(dp))} de diferencia' if dp else 'Cuestan lo mismo', 1, (dt(a), dt(b)))
+    na, nb = [{x['k']: x for x in c['notas']} for c in (a, b)]
+    cat = []
+    for k in ('cam', 'bat', 'rend', 'pan', 'act', 'res'):
+        x, y = na[k], nb[k]
+        df = round(x['v'] - y['v'], 1)
+        w = -1 if abs(df) < .3 else int(df < 0)
+        cat.append((w < 0, fila(k, x['n'], num(x['v']), num(y['v']), w, 'Parejos' if w < 0 else f'Gana el {(ka, kb)[w]}', 0, [corta(z['t'], 260) or 'Nota según su ficha técnica.' for z in (x, y)])))
+    fl += ''.join(z for _, z in sorted(cat, key=lambda z: z[0]))
+
+    def tiendas(c, i):
+        of = c.get('of') or []
+        li = ''
+        for j, x in enumerate(of[:4]):
+            u, cl = url_ok(x.get('url')), 'vspo vsbar' if j == 0 else 'vspo'
+            ab, ci = (f'<a class="{cl}" href="{e(u)}" target="_blank" rel="noopener nofollow">', '</a>') if u else (f'<div class="{cl}">', '</div>')
+            s = tienda(x['store'])
+            lg = ICO['tiendas'].get(x['store']) or f'<span class="tbad" style="--tb:#5F6068;--tf:#fff" aria-hidden="true"><b>{e(s[0])}</b></span>'
+            li += f'{ab}<span class="tst">{lg}<span>{e(s)}</span></span><b>{pesos(x["price"])}</b>{ci}'
+        mas = f'<a class="vsmore" href="{c["slug"]}.html">Ver las {len(of)} tiendas ›</a>' if len(of) > 4 else ''
+        return f'<div class="vspc"><h3>{ICO["mk"][i]}<span>{e(corto(c))}</span></h3>{li or "<p>Sin precios hoy</p>"}{mas}</div>'
+    cab = lambda c, i: f'<div class="vshd"><img src="img/{c["id"]}.webp" alt="" loading="lazy">{ICO["mk"][i]}<span>{e(corto(c))}</span></div>'
     otras = [(x, y) for x, y in vs if (x['id'], y['id']) != (a['id'], b['id']) and {x['id'], y['id']} & {a['id'], b['id']}][:6]
     ot = ''.join(f'<a href="{dir_vs(x, y)}.html">{e(corto(x))} vs {e(corto(y))}</a>' for x, y in otras)
-    cu = f'''<p class="mig"><a href="./">Inicio</a> › <a href="comparaciones.html">Comparaciones</a></p>
-<h1>{e(ka)} vs {e(kb)}</h1><p class="res">{e(res)}</p>
-<section class="duo">{lado(a)}<span aria-hidden="true">VS</span>{lado(b)}</section>
-<section><h2>¿Cuál conviene?</h2><p class="ver">{e(v)}</p><div class="raz">{razones(a, q["va"], b)}{razones(b, q["vb"], a)}</div></section>
-<section><h2>Notas, una al lado de la otra</h2><div class="nvs">{notas}</div></section>
-<section><h2>Ficha técnica</h2><div class="tab"><table><thead><tr><td></td><th scope="col">{e(ka)}</th><th scope="col">{e(kb)}</th></tr></thead><tbody>{filas}</tbody></table></div></section>
-<section class="fin"><h2>¿Cuál es para ti?</h2><p>Responde 6 preguntas y te decimos cuál calza con lo que necesitas.</p><p class="bot"><a class="cta" href="./">Encontrar mi celular</a><a class="sec" href="./#vs/{a["id"]}-{b["id"]}">Agregar un tercero</a></p></section>
-{f'<section><h2>Otras comparaciones</h2><p class="ind">{ot}</p></section>' if ot else ''}'''
+    link = f'{BASE}/{dir_vs(a, b)}'
+    mini = lambda c: f'<b><i><img src="img/{c["id"]}.webp" alt="" loading="lazy"></i>{e(corto(c))}</b>'
+    cu = f'''<div class="sub"><a class="vol" href="comparaciones.html">‹ Comparaciones</a><h1>{e(ka)} vs {e(kb)}</h1></div>
+<section class="vm"><div class="vmg">{lado(a)}<span class="vmx" aria-hidden="true">VS</span>{lado(b)}</div><div class="vmw">{rz}<p class="vsq">¿Y para ti? <a href="./#preguntas">Responde 6 preguntas y te decimos&nbsp;›</a></p></div></section>
+<div class="vsshare"><a class="btn vsnew" href="./#comparar">Nueva comparación</a><a class="btn" href="https://wa.me/?text={quote(f"{ka} vs {kb}: mira la comparación en Celu Justo {link}")}" target="_blank" rel="noopener">{WSP}Compartir</a><button class="btn" type="button" data-copiar="{link}">{CADENA}<span>Copiar link</span></button></div>
+<section class="ptx"><div class="pth"><h2>Puntajes por categoría</h2>{mini(a)}{mini(b)}<span></span></div>{fl}<p class="ptz">Puntajes de 0 a 10 según reseñas y pruebas. En azul, el que gana. Con menos de 0,3 de diferencia los damos por parejos. Toca una fila para ver el detalle.</p></section>
+<section class="vsps"><h2>Precios de hoy</h2><div class="vsp">{tiendas(a, 0)}{tiendas(b, 1)}</div></section>
+<section class="vsspec"><div class="sxbar" role="group" aria-label="Qué datos mostrar" hidden><button type="button" class="on" aria-pressed="true">Todo <small>{q["datos"]}</small></button><button type="button" aria-pressed="false">Solo diferencias <small>{q["dif"]}</small></button></div><div class="vshead"><h2>Especificaciones</h2><div class="vshg">{cab(a, 0)}{cab(b, 1)}</div></div>{q["ficha"].replace("<h4>", "<h3>").replace("</h4>", "</h3>")}</section>
+<p class="tres"><a href="./#vs/{a["id"]}-{b["id"]}">Agregar un tercer celular ›</a></p>
+{f'<section class="otr"><h2>Otras comparaciones</h2><p class="ind">{ot}</p></section>' if ot else ''}'''
     des = f'{ka} o {kb}: notas {num(a["nota"])} y {num(b["nota"])}' + (f', precios desde {pesos(a["p"])} y {pesos(b["p"])}' if hay else '') + ', en qué gana cada uno y cuál conviene.'
     return marco(f'{ka} vs {kb}: cuál conviene | Celu Justo', des, dir_vs(a, b), cu, f'img/{g["id"]}.png', '' if hay else '<meta name="robots" content="noindex">')
 
@@ -212,7 +286,7 @@ def pagina(c, of, hist, todos, hoy, vs=()):
 {pc}<section><h2>Ficha técnica</h2><div class="esp">{specs}</div></section>
 {f'<section id="comparar"><h2>Otros por un precio parecido</h2><div class="riv">{rv}</div></section>' if rv else ''}
 {f'<section><h2>El {e(k)} frente a otros</h2><p class="ind">{mias}</p></section>' if mias else ''}
-<section class="fin"><h2>¿Es para ti?</h2><p>Responde 6 preguntas y te decimos si te conviene este u otro.</p><a class="cta" href="./">Encontrar mi celular</a></section>
+<section class="fin"><h2>¿Es para ti?</h2><p>Responde 6 preguntas y te decimos si te conviene este u otro.</p><a class="cta" href="./#preguntas">Encontrar mi celular</a></section>
 {('<p class="pie">Fuentes: ' + ', '.join(f'<a href="{e(x["u"])}" target="_blank" rel="noopener">{e(x["n"])}</a>' for x in fu) + '.</p>') if fu else ''}'''
     tit = f'{n}: precio en Chile y notas | Celu Justo'
     des = f'{k} desde {pesos(p)} en {t0}. ' + (f'Compara {ts} tiendas' if ts > 1 else 'Revisa su precio') + f', su nota ({num(c["nota"])} de 10), lo bueno, lo malo y su ficha.'
@@ -271,7 +345,7 @@ def main():
         cu += f'<section id="{m.lower()}"><h2>{e(m)}</h2><div class="riv">' + ''.join(tarjeta(x) for x in sorted(mar[m], key=lambda x: -x['nota'])) + '</div></section>'
     open(S + '/celulares.html', 'w', encoding='utf-8').write(marco('Celulares en Chile: precios y notas | Celu Justo', f'{len(todos)} celulares a la venta en Chile, por marca, con su precio más bajo de hoy y su nota de 0 a 10.', 'celulares', cu))
     if os.path.abspath(S) != R:
-        for f in ('estilo.css', 'inter.woff2'):
+        for f in ('estilo.css', 'pagina.js', 'inter.woff2'):
             shutil.copy(R + '/paginas/' + f, S + '/paginas/' + f)
     urls = ['', 'celulares', 'comparaciones'] + [c['slug'] for c in todos] + [dir_vs(a, b) for a, b in vs]
     open(S + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
