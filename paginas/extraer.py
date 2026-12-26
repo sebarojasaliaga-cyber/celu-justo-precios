@@ -27,8 +27,12 @@ JS2 = """l=>l.map(x=>{const [a,b]=x.split('-').map(i=>PHONES.find(p=>p.id===i));
  d.querySelectorAll('.sxr').forEach(z=>{const c=z.querySelector('.sxv').children;n++;if(c[0].textContent===c[1].textContent){z.classList.add('ig');i++}});
  d.querySelectorAll('.sxsec').forEach(z=>{if(!z.querySelector('.sxr:not(.ig)'))z.classList.add('ig')});
  return {a:a.id,b:b.id,va:f(a,b),vb:f(b,a),datos:n,dif:n-i,ficha:d.innerHTML}})"""
+# Lo que la ficha de la app muestra de cada celular y no depende del precio
+JS4 = """()=>Object.fromEntries(PHONES.map(p=>{S.det=p.id;const d=document.createElement('div');d.innerHTML=detail();const h=s=>{const x=d.querySelector(s);return x?x.outerHTML:''};
+ return [p.id,{datos:h('.kl'),pc:h('.pc'),cortos:Object.fromEntries(CATS.map(c=>[c.k,text(c.k,p,ansV())])),ficha:sxHtml([p])}]}))"""
+JS5 = """l=>Object.fromEntries(l.map(c=>[c,[colorES(c),colHex(c)]]))"""
 # Íconos y logos de tiendas de la app, para que las páginas se vean igual
-JS3 = """l=>({ic:Object.fromEntries(['price','cam','bat','rend','pan','act','res','peso'].map(k=>[k,icn(k)])),mk:[mk(0),mk(1)],
+JS3 = """l=>({aco:ACOL,ic:Object.fromEntries(['price','cam','bat','rend','pan','act','res','peso'].map(k=>[k,icn(k)])),mk:[mk(0),mk(1)],
  tiendas:Object.fromEntries(l.map(s=>[s,tiendaBadge(s).replace('logoMal(this)',"this.parentNode.classList.remove('tlg');this.remove()")]))})"""
 
 
@@ -41,9 +45,12 @@ def main():
         c = g.evaluate(JS2, PAREJAS)
         ti = {o['store'] for x in json.load(open(R + '/prices.json'))['phones'].values() for o in x.get('offers', [])}
         ico = g.evaluate(JS3, sorted(ti))
+        ico['colores'] = g.evaluate(JS5, sorted({c for x in json.load(open(R + '/prices.json'))['phones'].values() for c in x.get('colores') or []}))
+        vis = g.evaluate(JS4)
     s = [x['slug'] for x in d]; assert len(set(s)) == len(s), 'nombres repetidos'
     json.dump(d, open(R + '/paginas/fichas.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     json.dump(c, open(R + '/paginas/parejas.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    json.dump(vis, open(R + '/paginas/vistas.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     json.dump(ico, open(R + '/paginas/iconos.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     t = open(R + '/index.html', encoding='utf-8').read()
     m = re.search(r"@font-face\{font-family:'Inter'.*?url\(data:font/woff2;base64,([^)]+)\)", t)
