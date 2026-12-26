@@ -156,6 +156,15 @@ def pagina(c, of, hist, todos, hoy):
     return marco(tit, des, c['slug'], cuerpo, f'img/{c["id"]}.png', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>')
 
 
+def agotado(c, hoy):
+    """Página para un modelo sin stock hoy: conserva la dirección, pero no se muestra en Google ni en las listas."""
+    k = corto(c)
+    notas = ''.join(f'<div class="nota"><h3>{x["n"]}</h3><b>{num(x["v"])}</b><div class="bar"><i style="width:{x["v"] * 10:.0f}%"></i></div></div>' for x in c['notas'])
+    cu = (f'<p class="mig"><a href="./">Inicio</a> › <a href="celulares.html">Celulares</a></p><h1>{e(c["nombre"])}</h1><p class="res">Hoy no lo encontramos en las tiendas chilenas que revisamos. Los precios se revisan cada hora.</p>'
+          f'<p class="bot"><a class="cta" href="celulares.html">Ver los que sí están</a></p><section><h2>Notas del {e(k)}</h2><div class="notas">{notas}</div></section>')
+    return marco(f'{c["nombre"]}: sin stock hoy | Celu Justo', f'{k}: hoy sin stock en las tiendas chilenas que revisamos.', c['slug'], cu, extra='<meta name="robots" content="noindex">')
+
+
 def main():
     global BASE
     a = sys.argv[1:]
@@ -168,14 +177,19 @@ def main():
     pr, hi = cargar('prices.json'), cargar('historial.json')
     hi = hi.get('phones', hi)
     hoy = (pr.get('actualizado') or date.today().isoformat())[:10]
-    todos = []
+    todos, sin = [], []
     for c in cargar('paginas/fichas.json'):
         q = pr['phones'].get(c['id']) or {}
         of = sorted((o for o in q.get('offers', []) if o.get('price')), key=lambda o: o['price'])
         if of and q.get('stock') is not False and not c['imp']:
             todos.append({**c, 'p': of[0]['price'], 'of': of})
+        else:
+            sin.append(c)
     for c in todos:
         open(f'{S}/{c["slug"]}.html', 'w', encoding='utf-8').write(pagina(c, c['of'], curva(hi.get(c['id']) or {}), todos, hoy))
+    for c in sin:
+        open(f'{S}/{c["slug"]}.html', 'w', encoding='utf-8').write(agotado(c, hoy))
+    open(S + '/404.html', 'w', encoding='utf-8').write(marco('Página no encontrada | Celu Justo', 'Esta página no existe.', '404', '<h1>Esta página no existe</h1><p class="res">Puede que el link esté mal escrito o que haya cambiado.</p><p class="bot"><a class="cta" href="./">Ir al inicio</a><a class="sec" href="celulares.html">Todos los celulares</a></p>', extra='<meta name="robots" content="noindex"><base href="/">'))
     mar = {}
     for c in todos:
         mar.setdefault(c['marca'], []).append(c)
@@ -192,7 +206,7 @@ def main():
     open(S + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                         + ''.join(f'<url><loc>{BASE}/{u}</loc><lastmod>{hoy}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     open(S + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
-    print(len(todos), 'páginas')
+    print(len(todos), 'páginas con precio y', len(sin), 'sin stock')
 
 
 if __name__ == '__main__':
