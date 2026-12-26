@@ -14,6 +14,8 @@ for f in glob.glob(D + '/*.html'):  # direcciones cortas: celujusto.cl/galaxy-s2
 for f in ('index.html', 'privacidad.html'):
     t = open(f'{R}/{f}', encoding='utf-8').read().replace(VIEJA, BASE + '/')
     if f == 'index.html':
+        t, n = re.subn(r'<script>/\*MUDANZA.*?FIN MUDANZA\*/</script>', '', t, flags=re.S)  # solo sirve en la página antigua
+        assert n == 1
         a = '<button data-act="catalog">Todos los celulares</button></nav>'
         assert t.count(a) == 1 and 'github.io' not in t
         t = t.replace(a, a.replace('</nav>', '<a href="/celulares">Precios por modelo</a></nav>'))
