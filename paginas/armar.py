@@ -30,7 +30,7 @@ for f in ('index.html', 'privacidad.html'):
         assert t.count('<div class="wrap" id="app"></div>') == 1
         t = t.replace('<div class="wrap" id="app"></div>', f'<div class="wrap" id="app">{ini}</div>')
         # los botones de las otras páginas abren directo esa parte de la app
-        ir = "<script>(function(){var a={'#preguntas':'start','#ofertas':'ofertas','#comparar':'vsnew','#buscar':'srch'}[location.hash];if(!a)return;history.replaceState(null,'','/');var b=document.querySelector('#app [data-act='+a+']');if(b)b.click()})()</script>"
+        ir = "<script>(function(){var a={'#preguntas':'start','#ofertas':'ofertas','#comparar':'vsnew','#buscar':'srch'}[location.hash],m=/^#(ficha|avisar|error|agregar)\\/([a-z0-9]+)$/.exec(location.hash);if(m&&PHONES.some(function(p){return p.id===m[2]})){history.replaceState(null,'','/');S.from='catalog';S.det=m[2];S.view='detail';render();scrollTo(0,0);var q={avisar:'.dxact .wbtn[aria-pressed=false]',error:'.rpb',agregar:'.dock [data-act=detpick]'}[m[1]],x=q&&document.querySelector(q);if(x)x.click();return}if(!a)return;history.replaceState(null,'','/');var b=document.querySelector('#app [data-act='+a+']');if(b)b.click()})()</script>"
         assert t.count('</body>') == 1
         t = t.replace('</body>', ir + '</body>')
     open(f'{D}/{f}', 'w', encoding='utf-8').write(t)

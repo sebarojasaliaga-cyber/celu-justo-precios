@@ -1,4 +1,14 @@
 {
+"aco": {
+"pan": "#0A84FF",
+"bat": "#30D158",
+"cam": "#FF2D78",
+"rend": "#FF453A",
+"res": "#14B8A6",
+"act": "#5E5CE6",
+"price": "#FF9F0A",
+"peso": "#AF52DE"
+},
 "ic": {
 "price": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 6.8v10.4M14.7 9.4c-.6-.9-1.6-1.3-2.7-1.3-1.5 0-2.6.8-2.6 2 0 2.8 5.4 1.3 5.4 4.1 0 1.2-1.2 2-2.8 2-1.2 0-2.3-.5-2.9-1.4\"/></svg>",
 "cam": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 8.2h3.2l1.6-2.2h6.4l1.6 2.2H20V19H4z\"/><circle cx=\"12\" cy=\"13.4\" r=\"3.3\"/></svg>",
@@ -31,5 +41,471 @@
 "Samsung": "<span class=\"tbad tlg\" style=\"--tb:#1428A0;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=samsung.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>S</b></span>",
 "Samsung (Mercado Libre)": "<span class=\"tbad tlg\" style=\"--tb:#1428A0;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=samsung.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>S</b></span>",
 "Xiaomi": "<span class=\"tbad tlg\" style=\"--tb:#FF6900;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=mi.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>mi</b></span>"
+},
+"colores": {
+"Aurora Green": [
+"Aurora Green",
+"#4f9d69"
+],
+"Authentic Black": [
+"Authentic Black",
+"#1d1d1f"
+],
+"Azul": [
+"Azul",
+"#3d6fb6"
+],
+"Azul marino": [
+"Azul marino",
+"#22396b"
+],
+"Black": [
+"Negro",
+"#1d1d1f"
+],
+"Blackened Blue": [
+"Blackened Blue",
+"#1d1d1f"
+],
+"Blanco": [
+"Blanco",
+"#f4f4f6"
+],
+"Blue": [
+"Azul",
+"#3d6fb6"
+],
+"Brown": [
+"Café",
+"#7a5a43"
+],
+"Burgundy Red": [
+"Burgundy Red",
+"#9e2b35"
+],
+"Celeste": [
+"Celeste",
+"#8cc6ec"
+],
+"Cloud Blush": [
+"Rosado nube",
+"#f4f4f6"
+],
+"Cloud Purple": [
+"Morado nube",
+"#f4f4f6"
+],
+"Cloud White": [
+"Blanco nube",
+"#f4f4f6"
+],
+"Cocoa": [
+"Cocoa",
+"#c7c7cc"
+],
+"Concord Black": [
+"Concord Black",
+"#1d1d1f"
+],
+"Cosmic Orange": [
+"Naranja cósmico",
+"#ee8a3b"
+],
+"Cosmic Sky": [
+"Celeste cósmico",
+"#8cc6ec"
+],
+"Country Air": [
+"Country Air",
+"#c7c7cc"
+],
+"Crema": [
+"Crema",
+"#d6bf8e"
+],
+"Cyan Lake": [
+"Cyan Lake",
+"#2aa3a0"
+],
+"Dark Cherry": [
+"Dark Cherry",
+"#c7c7cc"
+],
+"Deep Blue": [
+"Azul profundo",
+"#22396b"
+],
+"Deep Violet": [
+"Violeta profundo",
+"#9b87c9"
+],
+"Denim Blue": [
+"Denim Blue",
+"#3d6fb6"
+],
+"Desert Gold": [
+"Dorado desierto",
+"#d6bf8e"
+],
+"Desert Titanium": [
+"Titanio desierto",
+"#d6bf8e"
+],
+"Dorado": [
+"Dorado",
+"#d6bf8e"
+],
+"Electro Yellow": [
+"Electro Yellow",
+"#f2d14b"
+],
+"Forest Green": [
+"Verde bosque",
+"#4f9d69"
+],
+"Glazed Black": [
+"Negro brillante",
+"#1d1d1f"
+],
+"Glazed Red": [
+"Rojo brillante",
+"#9e2b35"
+],
+"Glazed White": [
+"Blanco brillante",
+"#f4f4f6"
+],
+"Gold": [
+"Dorado",
+"#d6bf8e"
+],
+"Golden Black": [
+"Negro dorado",
+"#1d1d1f"
+],
+"Golden Hour": [
+"Golden Hour",
+"#d6bf8e"
+],
+"Grafito": [
+"Grafito",
+"#1d1d1f"
+],
+"Graphite": [
+"Grafito",
+"#1d1d1f"
+],
+"Graphite Gray": [
+"Grafito gris",
+"#1d1d1f"
+],
+"Graphite Grey": [
+"Grafito gris",
+"#1d1d1f"
+],
+"Gray": [
+"Gris",
+"#8e8e93"
+],
+"Green": [
+"Verde",
+"#4f9d69"
+],
+"Grey": [
+"Gris",
+"#8e8e93"
+],
+"Gris": [
+"Gris",
+"#8e8e93"
+],
+"Ice Blue": [
+"Azul hielo",
+"#8cc6ec"
+],
+"Iceblue": [
+"Iceblue",
+"#3d6fb6"
+],
+"Ink Black": [
+"Ink Black",
+"#1d1d1f"
+],
+"Jungle Green": [
+"Verde selva",
+"#4f9d69"
+],
+"Lavender": [
+"Lavanda",
+"#9b87c9"
+],
+"Light Gold": [
+"Dorado claro",
+"#d6bf8e"
+],
+"Luminous Green": [
+"Luminous Green",
+"#4f9d69"
+],
+"Lunar shadow Grey": [
+"Gris lunar sombra",
+"#1d1d1f"
+],
+"Meteor SIlver": [
+"Meteor SIlver",
+"#f4f4f6"
+],
+"Meteor Silver": [
+"Meteor Silver",
+"#f4f4f6"
+],
+"Midnight Black": [
+"Negro medianoche",
+"#1d1d1f"
+],
+"Mint Green": [
+"Verde menta",
+"#4f9d69"
+],
+"Mist Blue": [
+"Azul niebla",
+"#8cc6ec"
+],
+"Misty Purple": [
+"Misty Purple",
+"#9b87c9"
+],
+"Mocha Gold": [
+"Mocha Gold",
+"#d6bf8e"
+],
+"Mocha Mousse": [
+"Moca",
+"#7a5a43"
+],
+"Moco Cyber Green": [
+"Moco Cyber Green",
+"#4f9d69"
+],
+"Moonlight Blue": [
+"Moonlight Blue",
+"#8cc6ec"
+],
+"Moonshadow Black": [
+"Moonshadow Black",
+"#1d1d1f"
+],
+"Morado": [
+"Morado",
+"#9b87c9"
+],
+"Muse Purple": [
+"Muse Purple",
+"#9b87c9"
+],
+"Mystic Purple": [
+"Mystic Purple",
+"#9b87c9"
+],
+"Naranja": [
+"Naranja",
+"#ee8a3b"
+],
+"Naranjo": [
+"Naranjo",
+"#ee8a3b"
+],
+"Navy": [
+"Azul marino",
+"#22396b"
+],
+"Navy Blue": [
+"Navy Blue",
+"#22396b"
+],
+"Nebula Titanium": [
+"Nebula Titanium",
+"#8e8e93"
+],
+"Negro": [
+"Negro",
+"#1d1d1f"
+],
+"Obsidian Black": [
+"Negro obsidiana",
+"#1d1d1f"
+],
+"Ocean Blue": [
+"Azul océano",
+"#3d6fb6"
+],
+"Ocean Cyan": [
+"Ocean Cyan",
+"#2aa3a0"
+],
+"Pantone Black Oyster": [
+"Pantone Black Oyster",
+"#1d1d1f"
+],
+"Pantone: Martini Olive": [
+"Pantone: Martini Olive",
+"#4f9d69"
+],
+"Pastel Green": [
+"Pastel Green",
+"#4f9d69"
+],
+"Peach Fuzz": [
+"Durazno",
+"#f0b3c4"
+],
+"Pink": [
+"Rosado",
+"#f0b3c4"
+],
+"Plata": [
+"Plata",
+"#f4f4f6"
+],
+"Plateado": [
+"Plateado",
+"#f4f4f6"
+],
+"Plum Purple": [
+"Plum Purple",
+"#9b87c9"
+],
+"Prestige Gold": [
+"Dorado",
+"#d6bf8e"
+],
+"Purple": [
+"Morado",
+"#9b87c9"
+],
+"Red": [
+"Rojo",
+"#9e2b35"
+],
+"Rosado": [
+"Rosado",
+"#f0b3c4"
+],
+"Sage": [
+"Verde salvia",
+"#4f9d69"
+],
+"Silhouette": [
+"Silhouette",
+"#c7c7cc"
+],
+"Silver": [
+"Plata",
+"#f4f4f6"
+],
+"Silver Chrome": [
+"Silver Chrome",
+"#f4f4f6"
+],
+"Sky Blue": [
+"Celeste",
+"#8cc6ec"
+],
+"Sky Teal": [
+"Sky Teal",
+"#8cc6ec"
+],
+"Sleek Black": [
+"Sleek Black",
+"#1d1d1f"
+],
+"Soft Pink": [
+"Soft Pink",
+"#f0b3c4"
+],
+"Space Black": [
+"Negro espacial",
+"#1d1d1f"
+],
+"Starry Blue": [
+"Starry Blue",
+"#3d6fb6"
+],
+"Stellar Blue": [
+"Stellar Blue",
+"#3d6fb6"
+],
+"Stellar Silver": [
+"Stellar Silver",
+"#f4f4f6"
+],
+"Storm Titanium": [
+"Titanio tormenta",
+"#8e8e93"
+],
+"Sunrise Orange": [
+"Sunrise Orange",
+"#ee8a3b"
+],
+"Sunrise White": [
+"Sunrise White",
+"#f4f4f6"
+],
+"Teal": [
+"Verde azulado",
+"#2aa3a0"
+],
+"Titanium": [
+"Titanio",
+"#8e8e93"
+],
+"Titanium Black": [
+"Negro titanio",
+"#1d1d1f"
+],
+"Titanium Grey": [
+"Titanio gris",
+"#8e8e93"
+],
+"Titanium Purple": [
+"Titanio morado",
+"#9b87c9"
+],
+"Titanium Silver": [
+"Plata titanio",
+"#f4f4f6"
+],
+"Ultramarine": [
+"Azul ultramar",
+"#22396b"
+],
+"Velvet Black": [
+"Velvet Black",
+"#1d1d1f"
+],
+"Velvet Grey": [
+"Velvet Grey",
+"#8e8e93"
+],
+"Venture Green": [
+"Verde aventura",
+"#4f9d69"
+],
+"Verde": [
+"Verde",
+"#4f9d69"
+],
+"Violet": [
+"Violeta",
+"#9b87c9"
+],
+"Violeta": [
+"Violeta",
+"#9b87c9"
+],
+"White": [
+"Blanco",
+"#f4f4f6"
+]
 }
 }

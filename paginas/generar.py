@@ -3,7 +3,7 @@ Uso: python3 paginas/generar.py SALIDA [--base https://celujusto.cl]
 Lee paginas/fichas.json (datos fijos), prices.json e historial.json (precios)."""
 import json, os, re, shutil, sys
 from html import escape as e
-from datetime import date
+from datetime import date, timedelta
 from urllib.parse import quote
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://celujusto.cl'
@@ -18,6 +18,7 @@ def cargar(n):
 
 
 ICO = cargar('paginas/iconos.json')
+VIS = cargar('paginas/vistas.json')
 
 
 def pesos(n):
@@ -80,23 +81,75 @@ def marco(titulo, desc, ruta, cuerpo, og='og.jpg', extra=''):
 </body></html>'''
 
 
-def curva(h):
-    """Línea con el precio más bajo de cada día."""
-    d = sorted(h.items())[-30:]
-    if len(d) < 5:
+def dm(d, anio=True):
+    a, m, x = d.split('-')
+    return f'{int(x)} {MES[int(m) - 1][:3]}' + (f' {a}' if anio else '')
+
+
+def logo(s):
+    n = tienda(s)
+    return ICO['tiendas'].get(s) or f'<span class="tbad" style="--tb:#5F6068;--tf:#fff" aria-hidden="true"><b>{e(n[0])}</b></span>'
+
+
+def juicio(h, p, hoy):
+    """Si el precio de hoy es bueno, normal o conviene esperar, con la misma regla de la app (30 días)."""
+    des = (date.fromisoformat(hoy) - timedelta(days=30)).isoformat()
+    ant = sorted((d, v) for d, v in h.items() if des <= d < hoy and v)
+    if len(ant) < 6:
         return ''
-    v = [x[1] for x in d]
-    lo, hi = min(v), max(v)
-    if hi == lo:
-        return f'<p>El precio más bajo no ha cambiado desde el {fecha(d[0][0])}: <b>{pesos(lo)}</b>.</p>'
-    W, H = 600, 120
-    X = lambda i: round(8 + i * (W - 16) / (len(v) - 1), 1)
-    Y = lambda p: round(12 + (hi - p) * (H - 24) / (hi - lo), 1)
-    pts = f'M{X(0)} {Y(v[0])}' + ''.join(f'H{X(i)}V{Y(v[i])}' for i in range(1, len(v)))
-    dl = [x for x in d if x[1] == lo][-1][0]
-    est = f'Hoy está en su precio más bajo desde el {fecha(d[0][0])}.' if v[-1] == lo else f'Llegó a {pesos(lo)} el {fecha(dl)}. Hoy está {pesos(v[-1] - lo)} más caro.'
-    return (f'<p>{est}</p><svg class="cur" viewBox="0 0 {W} {H}" role="img" aria-label="Precio más bajo de cada día"><path d="{pts}"/><circle cx="{X(len(v) - 1)}" cy="{Y(v[-1])}" r="6"/></svg>'
-            f'<dl class="mm"><div><dt>Más bajo</dt><dd>{pesos(lo)}<small>{fecha(dl)}</small></dd></div><div><dt>Más alto</dt><dd>{pesos(hi)}</dd></div><div><dt>Hoy</dt><dd>{pesos(v[-1])}</dd></div></dl>')
+    v = sorted(x[1] for x in ant)
+    if p <= v[0] * 1.01:
+        return '<p class="pj"><b>Buen precio</b> · El más bajo de los últimos 30 días</p>'
+    if p >= v[len(v) // 2] * 1.05:
+        return f'<p class="pj warn"><b>Esperar</b> · Estuvo a {pesos(v[0])} el {dm(next(d for d, x in ant if x == v[0]))}</p>'
+    return f'<p class="pj"><b>Precio normal</b> · Entre {pesos(v[0])} y {pesos(v[-1])} este mes</p>'
+
+
+def mejor_tienda(pts, mn, T):
+    """Dónde y cuándo se vio el precio más bajo."""
+    G = []
+    for i, (d, v) in enumerate(pts):
+        if v != mn:
+            continue
+        x = T[d][0] if d in T and T[d][1] == mn else None
+        if G and G[-1]['i'] == i - 1 and G[-1]['t'] == x:
+            G[-1].update(b=d, i=i)
+        else:
+            G.append({'t': x, 'a': d, 'b': d, 'i': i})
+    G = [g for g in G if g['t']]
+    if not G:
+        return ''
+    g = G[-1]
+    a, b = g['a'], g['b']
+    cu = f'el {dm(a, 0)}' if a == b else f'del {int(a[8:]) if a[:7] == b[:7] else dm(a, 0)} al {dm(b, 0)}'
+    return f'<div class="phb">{logo(g["t"])}<span><small>Mejor precio registrado</small><b>{pesos(mn)} en {e(tienda(g["t"]))}</b><em>{cu}</em></span></div>'
+
+
+def historial(h, hoy, T):
+    """Gráfico del precio más bajo de cada día, igual al de la app. hoy es None si no está a la venta."""
+    pts = sorted((d, v) for d, v in h.items() if v)
+    if len(pts) < 3:
+        return ''
+    v = [x[1] for x in pts]
+    mn, mx, W, H, u = min(v), max(v), 600, 170, len(v) - 1
+    sp = max(mx - mn, mx * .04)
+    lo, hi = mn - sp * .18, mx + sp * .18
+    X, Y = lambda i: i / u * W, lambda p: H - (p - lo) / (hi - lo) * H
+    ln = ' '.join(f'{"L" if i else "M"}{X(i):.1f} {Y(p):.1f}' for i, p in enumerate(v))
+    im = u - v[::-1].index(mn)
+    pos = lambda i: f'left:{X(i) / W * 100:.2f}%;top:{Y(v[i]) / H * 100:.2f}%'
+    if hoy is None:
+        ve = ''
+    elif hoy <= mn * 1.01:
+        ve = f'<p class="phv ok"><b>Está en su precio más bajo</b> desde el {dm(pts[0][0], 0)}.</p>'
+    else:
+        ve = f'<p class="phv{" warn" if (hoy - mn) / mn > .05 else ""}"><b>Está {pesos(hoy - mn)} sobre su mínimo</b> ({pesos(mn)} el {dm(pts[im][0])}).</p>'
+    f = X(im) / W
+    mi = f'<span class="phdot mn{" izq" if f < .22 else " der" if f > .78 else ""}" style="{pos(im)}"><i></i><em>Mínimo {pesos(mn)} · {dm(pts[im][0])}</em></span><span class="phvl" style="{pos(im)}"></span>' if im != u else ''
+    return (f'<section class="dc phist"><div class="phh"><h2>Historial de precio</h2><span>Desde el {dm(pts[0][0], 0)}</span></div>{ve}{mejor_tienda(pts, mn, T)}'
+            f'<div class="phc"><svg viewBox="0 0 {W} {H}" preserveAspectRatio="none" role="img" aria-label="Precio más bajo de cada día"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A84FF" stop-opacity=".28"/><stop offset="1" stop-color="#0A84FF" stop-opacity="0"/></linearGradient></defs>'
+            f'<line x1="0" x2="{W}" y1="{Y(mn):.1f}" y2="{Y(mn):.1f}" class="phmin"/><path d="{ln} L{W} {H} L0 {H} Z" fill="url(#phg)"/><path d="{ln}" class="phl"/></svg>{mi}<span class="phdot hoy" style="{pos(u)}"><i></i><em>{"Hoy" if hoy else "Último"} {pesos(v[u])}</em></span></div>'
+            f'<div class="phax"><span>{dm(pts[0][0])}</span><span>{dm(pts[u][0])}</span></div><div class="phst"><div><small>{"Hoy" if hoy else "Último"}</small><b>{pesos(hoy or v[u])}</b></div><div><small>Mínimo · {dm(pts[im][0], 0)}</small><b class="g">{pesos(mn)}</b></div><div><small>Máximo</small><b>{pesos(mx)}</b></div></div></section>')
 
 
 def corto(c):
@@ -210,8 +263,7 @@ def comparacion(q, a, b, vs, hoy):
             u, cl = url_ok(x.get('url')), 'vspo vsbar' if j == 0 else 'vspo'
             ab, ci = (f'<a class="{cl}" href="{e(u)}" target="_blank" rel="noopener nofollow">', '</a>') if u else (f'<div class="{cl}">', '</div>')
             s = tienda(x['store'])
-            lg = ICO['tiendas'].get(x['store']) or f'<span class="tbad" style="--tb:#5F6068;--tf:#fff" aria-hidden="true"><b>{e(s[0])}</b></span>'
-            li += f'{ab}<span class="tst">{lg}<span>{e(s)}</span></span><b>{pesos(x["price"])}</b>{ci}'
+            li += f'{ab}<span class="tst">{logo(x["store"])}<span>{e(s)}</span></span><b>{pesos(x["price"])}</b>{ci}'
         mas = f'<a class="vsmore" href="{c["slug"]}.html">Ver las {len(of)} tiendas ›</a>' if len(of) > 4 else ''
         return f'<div class="vspc"><h3>{ICO["mk"][i]}<span>{e(corto(c))}</span></h3>{li or "<p>Sin precios hoy</p>"}{mas}</div>'
     cab = lambda c, i: f'<div class="vshd"><img src="img/{c["id"]}.webp" alt="" loading="lazy">{ICO["mk"][i]}<span>{e(corto(c))}</span></div>'
@@ -231,26 +283,73 @@ def comparacion(q, a, b, vs, hoy):
     return marco(f'{ka} vs {kb}: cuál conviene | Celu Justo', des, dir_vs(a, b), cu, f'img/{g["id"]}.png', '' if hay else '<meta name="robots" content="noindex">')
 
 
-def pagina(c, of, hist, todos, hoy, vs=()):
+CAMP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>'
+BAND = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4.5c5-3 9 3 14 0v9.5c-5 3-9-3-14 0"/></svg>'
+TARJ = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>'
+
+
+def con_tarjeta(n):
+    return 'pagando con transferencia' if n == 'transferencia' else 'con ' + e(n or 'tarjeta')
+
+
+def tarjeta_ok(o):
+    return o.get('card') and o['store'] not in SIN_TARJETA and o['card'] >= o['price'] * .5
+
+
+def cabeza(c, medio, botones, pie=''):
+    """La tarjeta de la izquierda: foto, nombre, precio y botones."""
+    n, m = c['nombre'], c['marca']
+    n = n[len(m) + 1:] if n.lower().startswith(m.lower() + ' ') else n
+    av = ''.join(f'<span class="chip">{x}</span>' for x in ([] if not c['est'] else ['Notas estimadas']))
+    return (f'<div class="dxcol"><section class="dx"><div class="dxph"><img src="img/{c["id"]}.webp" alt="{e(c["nombre"])}"></div><div class="dxin"><h1><span>{e(m)}</span> {e(n)}</h1>{medio}'
+            + (f'<p class="dxchips">{av}</p>' if av else '') + f'<div class="dxact">{botones}</div>{pie}</div></section></div>')
+
+
+def cuerpo_fijo(c, col):
+    """Datos clave, colores, lo bueno y lo malo, puntajes: lo mismo que muestra la ficha de la app."""
+    vi, cs = VIS[c['id']], {}
+    for x in col or []:
+        es, hx = ICO['colores'].get(x) or (x[:1].upper() + x[1:], '#c7c7cc')
+        cs[es.lower()] = f'<span class="col"><i style="background:{hx}"></i>{e(es)}</span>'
+    filas = ''.join(f'<div class="srow"><h3><span class="ic">{ICO["ic"][x["k"]]}</span>{x["n"]}<b>{num(x["v"])}<small>/10</small></b></h3><div class="meter"><i style="width:{x["v"] * 10:.0f}%;background:{ICO["aco"][x["k"]]}"></i></div><p>{vi["cortos"][x["k"]]}</p></div>' for x in c['notas'])
+    pru = ''.join(f'<p><b>{x["n"]}</b>{e(corta(x["t"], 260))}</p>' for x in c['notas'] if x['t'])
+    fu = {}
+    for x in c['fuentes']:
+        fu.setdefault(x['n'], x['u'])
+    fus = '<p class="fue">Fuentes: ' + ', '.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in fu.items()) + '.</p>' if fu else ''
+    det = f'<details class="pru"><summary>Qué dicen las pruebas{FLECHA}</summary><div class="xp">{pru}</div>{fus}</details>' if pru else fus
+    h = lambda x: x.replace('<h4>', '<h3>').replace('</h4>', '</h3>')
+    return (f'<section class="dc"><h2>Datos clave</h2>{vi["datos"]}</section>'
+            + (f'<section class="dc"><h2>Colores disponibles</h2><div class="cols">{"".join(cs.values())}</div></section>' if cs else '')
+            + (f'<section class="dc"><h2>Lo bueno y lo malo</h2>{h(vi["pc"])}</section>' if '<li>' in vi['pc'] else '')
+            + f'<section class="dc"><h2>Puntajes</h2>{filas}<p class="cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas.{" Este modelo es estimado por su ficha técnica." if c["est"] else ""}</p>{det}</section>'
+            + f'<details class="dc sxd" open><summary><h2>Especificaciones completas</h2>{FLECHA}</summary>{h(vi["ficha"])}</details>')
+
+
+def pagina(c, of, h, T, todos, hoy, vs=()):
     n, k, p = c['nombre'], corto(c), of[0]['price']
     ns = sorted(c['notas'], key=lambda x: -x['v'])
     alto, bajo, ts = ns[0], ns[-1], len(of)
-    res = (f'En Chile, el {k} cuesta desde {pesos(p)} en {tienda(of[0]["store"])}'
+    t0 = tienda(of[0]['store'])
+    res = (f'En Chile, el {k} cuesta desde {pesos(p)} en {t0}'
            + (f', y lo comparamos en {ts} tiendas' if ts > 1 else ', la única tienda donde lo encontramos hoy') + '. '
            f'En Celu Justo tiene un {num(c["nota"])} de 10. Lo mejor es {alto["n"].lower()} ({num(alto["v"])}) y lo más débil, {bajo["n"].lower()} ({num(bajo["v"])}).')
     filas = ''
     for i, o in enumerate(of):
-        u, t = url_ok(o.get('url')), e(tienda(o['store']))
-        tar = ''
-        if o.get('card') and o['store'] not in SIN_TARJETA and o['card'] >= o['price'] * .5:
-            tar = f'<small>{pesos(o["card"])} {"pagando con transferencia" if o.get("cardName") == "transferencia" else "con " + e(o.get("cardName") or "tarjeta")}</small>'
-        nom = f'<a href="{e(u)}" target="_blank" rel="noopener nofollow">{t}</a>' if u else t
-        filas += f'<li><span>{nom}{"<i>Más barato</i>" if i == 0 and ts > 1 else ""}</span><b>{pesos(o["price"])}{tar}</b></li>'
-    notas = ''.join(f'<div class="nota"><h3>{x["n"]}</h3><b>{num(x["v"])}</b><div class="bar"><i style="width:{x["v"] * 10:.0f}%"></i></div>'
-                    + (f'<p>{e(corta(x["t"]))}</p>' if x['t'] else '') + '</div>' for x in c['notas'])
-    col = lambda cl, ti, l: f'<div class="{cl}"><h3>{ti}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' if l else ''
-    pc = f'<section><h2>Lo bueno y lo malo</h2><div class="pc">{col("si", "Lo bueno", c["mas"])}{col("no", "Lo malo", c["menos"])}</div></section>' if c['mas'] or c['menos'] else ''
-    specs = ''.join(f'<h3>{g}</h3><dl>{"".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in l)}</dl>' for g, l in c['specs'])
+        u, s = url_ok(o.get('url')), e(tienda(o['store']))
+        nom = f'<a href="{e(u)}" target="_blank" rel="noopener nofollow">{s}</a>' if u else f'<b>{s}</b>'
+        tar = f'<small>{pesos(o["card"])} {con_tarjeta(o.get("cardName"))}</small>' if tarjeta_ok(o) else ''
+        filas += f'<li><span class="tst">{logo(o["store"])}<span>{nom}{"<i>Más barato</i>" if i == 0 and ts > 1 else ""}</span></span><b class="price">{pesos(o["price"])}{tar}</b><small class="fe">{dm(o.get("date") or hoy)}</small></li>'
+    # mejor precio con tarjeta, solo si baja del precio normal
+    mt = min((o for o in of if tarjeta_ok(o) and o['card'] < p), key=lambda o: o['card'], default=None)
+    dc = ''
+    if mt:
+        pc = round((1 - mt['card'] / p) * 100)
+        dc = f'<p class="dxcard">{TARJ}<b>{pesos(mt["card"])}</b><span>{con_tarjeta(mt.get("cardName"))}{"" if mt["store"] == of[0]["store"] else " en " + e(tienda(mt["store"]))}</span>{f"<em>−{pc}%</em>" if pc >= 1 else ""}</p>'
+    u0 = url_ok(of[0].get('url'))
+    ab, ci = (f'<a class="dxwhere" href="{e(u0)}" target="_blank" rel="noopener nofollow">', '</a>') if u0 else ('<p class="dxwhere">', '</p>')
+    cab = cabeza(c, f'{ab}<i></i>Mejor precio hoy en <b>{e(t0)}{"&nbsp;<em>›</em>" if u0 else ""}</b>{ci}<p class="dxpr"><small>desde</small>{pesos(p)}</p>{dc}{juicio(h, p, hoy)}',
+                 f'<a class="btn vsnew" href="#tiendas">Ver precios</a><a class="btn avi" href="./#avisar/{c["id"]}">{CAMP}Avísame si baja</a>', f'<p class="dxres">{e(res)}</p>')
     # rivales: precio parecido, mejor nota primero, y como máximo uno de su misma marca
     cand = sorted((x for x in todos if x['id'] != c['id'] and .75 * p <= x['p'] <= 1.25 * p), key=lambda x: (-x['nota'], abs(x['p'] - p)))
     riv, propia = [], 0
@@ -268,37 +367,24 @@ def pagina(c, of, hist, todos, hoy, vs=()):
     ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': n, 'brand': {'@type': 'Brand', 'name': c['marca']},
           'image': f'{BASE}/img/{c["id"]}.png', 'description': res,
           'offers': {'@type': 'AggregateOffer', 'priceCurrency': 'CLP', 'lowPrice': p, 'highPrice': of[-1]['price'], 'offerCount': ts}}
-    fu = []
-    for x in c['fuentes']:
-        if x['n'] not in [y['n'] for y in fu]:
-            fu.append(x)
-    u0, t0 = url_ok(of[0].get('url')), tienda(of[0]['store'])
-    ver = f'<a class="cta" href="{e(u0)}" target="_blank" rel="noopener nofollow">Ver en {e(donde(t0))}</a>' if u0 else ''
-    cuerpo = f'''<p class="mig"><a href="./">Inicio</a> › <a href="celulares.html">Celulares</a> › <a href="celulares.html#{c["marca"].lower()}">{e(c["marca"])}</a></p>
-<section class="top"><div class="foto"><img src="img/{c["id"]}.webp" alt="{e(n)}"></div><div class="dat">
-<h1>{e(n)}</h1><p class="res">{e(res)}</p>
-<p class="pre"><small>Desde</small><b>{pesos(p)}</b><span>en {e(t0)}, revisado el {fecha(hoy)}</span></p>
-<p class="bot">{ver}{'<a class="sec" href="#comparar">Comparar</a>' if rv else ''}</p></div>
-<div class="gen"><b>{num(c["nota"])}</b><span>Nota general,<br> de 0 a 10</span></div></section>
-<section><h2>Dónde comprarlo</h2><ul class="tie">{filas}</ul></section>
-{f'<section><h2>Cómo se ha movido el precio</h2>{hist}</section>' if hist else ''}
-<section><h2>Notas del {e(k)}</h2><div class="notas">{notas}</div><p class="pie">{'Este modelo tiene pocas pruebas publicadas: varias notas son estimadas según su ficha técnica.' if c['est'] else 'Las notas salen de reseñas y pruebas de expertos. Donde dice “Estimado” todavía no hay una prueba.'}</p></section>
-{pc}<section><h2>Ficha técnica</h2><div class="esp">{specs}</div></section>
-{f'<section id="comparar"><h2>Otros por un precio parecido</h2><div class="riv">{rv}</div></section>' if rv else ''}
-{f'<section><h2>El {e(k)} frente a otros</h2><p class="ind">{mias}</p></section>' if mias else ''}
-<section class="fin"><h2>¿Es para ti?</h2><p>Responde 6 preguntas y te decimos si te conviene este u otro.</p><a class="cta" href="./#preguntas">Encontrar mi celular</a></section>
-{('<p class="pie">Fuentes: ' + ', '.join(f'<a href="{e(x["u"])}" target="_blank" rel="noopener">{e(x["n"])}</a>' for x in fu) + '.</p>') if fu else ''}'''
+    cuerpo = f'''<div class="sub"><a class="vol" href="celulares.html#{c["marca"].lower()}">‹ Celulares</a></div>
+<div class="ficha">{cab}<div class="dxder">
+<details class="dc pr" id="tiendas" open><summary><h2>Dónde comprar{f" · {ts} tiendas" if ts > 1 else ""}</h2>{FLECHA}</summary><ul>{filas}</ul><a class="rpb" href="./#error/{c["id"]}">{BAND}<span>¿Ves un error? <b>Avísanos</b></span></a></details>
+{historial(h, p, T)}{cuerpo_fijo(c, c.get("colores"))}
+{f'<section class="dc"><h2>Otros por un precio parecido</h2><div class="riv">{rv}</div></section>' if rv else ''}
+{f'<section class="dc"><h2>El {e(k)} frente a otros</h2><p class="ind">{mias}</p></section>' if mias else ''}
+</div></div><div class="dock"><span>Compáralo con otros</span><a class="btn vsnew" href="./#agregar/{c["id"]}">Agregar a comparar</a></div>'''
     tit = f'{n}: precio en Chile y notas | Celu Justo'
     des = f'{k} desde {pesos(p)} en {t0}. ' + (f'Compara {ts} tiendas' if ts > 1 else 'Revisa su precio') + f', su nota ({num(c["nota"])} de 10), lo bueno, lo malo y su ficha.'
     return marco(tit, des, c['slug'], cuerpo, f'img/{c["id"]}.png', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>')
 
 
-def agotado(c, hoy):
+def agotado(c, h, T, hoy):
     """Página para un modelo sin stock hoy: conserva la dirección, pero no se muestra en Google ni en las listas."""
     k = corto(c)
-    notas = ''.join(f'<div class="nota"><h3>{x["n"]}</h3><b>{num(x["v"])}</b><div class="bar"><i style="width:{x["v"] * 10:.0f}%"></i></div></div>' for x in c['notas'])
-    cu = (f'<p class="mig"><a href="./">Inicio</a> › <a href="celulares.html">Celulares</a></p><h1>{e(c["nombre"])}</h1><p class="res">Hoy no lo encontramos en las tiendas chilenas que revisamos. Los precios se revisan cada hora.</p>'
-          f'<p class="bot"><a class="cta" href="celulares.html">Ver los que sí están</a></p><section><h2>Notas del {e(k)}</h2><div class="notas">{notas}</div></section>')
+    cab = cabeza(c, '<p class="dxno"><b>Sin stock hoy</b>No lo encontramos en las tiendas chilenas que revisamos. Los precios se revisan cada hora.</p>',
+                 f'<a class="btn vsnew" href="celulares.html">Ver los que sí hay</a><a class="btn avi" href="./#ficha/{c["id"]}">Ver en la app</a>')
+    cu = f'<div class="sub"><a class="vol" href="celulares.html">‹ Celulares</a></div><div class="ficha">{cab}<div class="dxder">{historial(h, None, T)}{cuerpo_fijo(c, None)}</div></div>'
     return marco(f'{c["nombre"]}: sin stock hoy | Celu Justo', f'{k}: hoy sin stock en las tiendas chilenas que revisamos.', c['slug'], cu, extra='<meta name="robots" content="noindex">')
 
 
@@ -311,15 +397,15 @@ def main():
         del a[i:i + 2]
     S = a[0]
     os.makedirs(S + '/paginas', exist_ok=True)
-    pr, hi = cargar('prices.json'), cargar('historial.json')
-    hi = hi.get('phones', hi)
+    pr, hi, ht = cargar('prices.json'), cargar('historial.json'), cargar('historial_tiendas.json')
+    hi, ht = hi.get('phones', hi), ht.get('phones', ht)
     hoy = (pr.get('actualizado') or date.today().isoformat())[:10]
     todos, sin = [], []
     for c in cargar('paginas/fichas.json'):
         q = pr['phones'].get(c['id']) or {}
         of = sorted((o for o in q.get('offers', []) if o.get('price')), key=lambda o: o['price'])
         if of and q.get('stock') is not False and not c['imp']:
-            todos.append({**c, 'p': of[0]['price'], 'of': of})
+            todos.append({**c, 'p': of[0]['price'], 'of': of, 'colores': q.get('colores')})
         else:
             sin.append(c)
     por = {c['id']: c for c in sin + todos}
@@ -331,9 +417,9 @@ def main():
     li = ''.join(f'<a class="cv" href="{dir_vs(a, b)}.html"><span><img src="img/{a["id"]}.webp" alt="" loading="lazy"><img src="img/{b["id"]}.webp" alt="" loading="lazy"></span><b>{e(corto(a))} vs {e(corto(b))}</b></a>' for a, b in vs)
     open(S + '/comparaciones.html', 'w', encoding='utf-8').write(marco('Comparaciones de celulares en Chile | Celu Justo', f'{len(vs)} comparaciones de celulares, con notas, precios de hoy en Chile y cuál conviene.', 'comparaciones', f'<p class="mig"><a href="./">Inicio</a> › Comparaciones</p><h1>Comparaciones</h1><p class="res">Dos celulares frente a frente, con sus notas, sus precios de hoy y cuál conviene. ¿No está la tuya? Compara dos o tres celulares en <a href="./">Celu Justo</a>.</p><section class="cvs">{li}</section>'))
     for c in todos:
-        open(f'{S}/{c["slug"]}.html', 'w', encoding='utf-8').write(pagina(c, c['of'], curva(hi.get(c['id']) or {}), todos, hoy, vs))
+        open(f'{S}/{c["slug"]}.html', 'w', encoding='utf-8').write(pagina(c, c['of'], hi.get(c['id']) or {}, ht.get(c['id']) or {}, todos, hoy, vs))
     for c in sin:
-        open(f'{S}/{c["slug"]}.html', 'w', encoding='utf-8').write(agotado(c, hoy))
+        open(f'{S}/{c["slug"]}.html', 'w', encoding='utf-8').write(agotado(c, hi.get(c['id']) or {}, ht.get(c['id']) or {}, hoy))
     open(S + '/404.html', 'w', encoding='utf-8').write(marco('Página no encontrada | Celu Justo', 'Esta página no existe.', '404', '<h1>Esta página no existe</h1><p class="res">Puede que el link esté mal escrito o que haya cambiado.</p><p class="bot"><a class="cta" href="./">Ir al inicio</a><a class="sec" href="celulares.html">Todos los celulares</a></p>', extra='<meta name="robots" content="noindex"><base href="/">'))
     mar = {}
     for c in todos:
