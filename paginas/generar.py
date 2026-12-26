@@ -145,7 +145,7 @@ def historial(h, hoy, T):
     else:
         ve = f'<p class="phv{" warn" if (hoy - mn) / mn > .05 else ""}"><b>Está {pesos(hoy - mn)} sobre su mínimo</b> ({pesos(mn)} el {dm(pts[im][0])}).</p>'
     f = X(im) / W
-    mi = f'<span class="phdot mn{" izq" if f < .22 else " der" if f > .78 else ""}" style="{pos(im)}"><i></i><em>Mínimo {pesos(mn)} · {dm(pts[im][0])}</em></span><span class="phvl" style="{pos(im)}"></span>' if im != u else ''
+    mi = f'<span class="phdot mn{" izq" if f < .22 else " der" if f > .78 else ""}" style="{pos(im)}"><i></i><em>Mínimo {pesos(mn)}<span> · {dm(pts[im][0])}</span></em></span><span class="phvl" style="{pos(im)}"></span>' if im != u else ''
     return (f'<section class="dc phist"><div class="phh"><h2>Historial de precio</h2><span>Desde el {dm(pts[0][0], 0)}</span></div>{ve}{mejor_tienda(pts, mn, T)}'
             f'<div class="phc"><svg viewBox="0 0 {W} {H}" preserveAspectRatio="none" role="img" aria-label="Precio más bajo de cada día"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A84FF" stop-opacity=".28"/><stop offset="1" stop-color="#0A84FF" stop-opacity="0"/></linearGradient></defs>'
             f'<line x1="0" x2="{W}" y1="{Y(mn):.1f}" y2="{Y(mn):.1f}" class="phmin"/><path d="{ln} L{W} {H} L0 {H} Z" fill="url(#phg)"/><path d="{ln}" class="phl"/></svg>{mi}<span class="phdot hoy" style="{pos(u)}"><i></i><em>{"Hoy" if hoy else "Último"} {pesos(v[u])}</em></span></div>'
