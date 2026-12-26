@@ -6550,7 +6550,19 @@
     {
      "store": "Movistar",
      "price": 1399990,
-     "url": "https://catalogo.movistar.cl/tienda/xiaomi-18-pro-5g-512gb-negro-xiaomi-pad-2-9-7",
+     "url": "https://catalogo.movistar.cl/tienda/xiaomi-18-pro-5g-512gb-rojo-xiaomi-pad-2-9-7",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Xiaomi",
+     "price": 1449990,
+     "url": "https://www.mi.com/cl/product/xiaomi-18-pro/",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "ABC",
+     "price": 1449990,
+     "url": "https://www.abc.cl/celular-xiaomi-18-pro-512-gb-639-rojo/29764808.html",
      "date": "2026-12-26"
     },
     {
@@ -6576,18 +6588,6 @@
      "date": "2026-12-26",
      "card": 1399990,
      "cardName": "Tarjeta Ripley"
-    },
-    {
-     "store": "ABC",
-     "price": 1449990,
-     "url": "https://www.abc.cl/celular-xiaomi-18-pro-512-gb-639-negro/29764794.html",
-     "date": "2026-12-26"
-    },
-    {
-     "store": "Xiaomi",
-     "price": 1449990,
-     "url": "https://www.mi.com/cl/product/xiaomi-18-pro/",
-     "date": "2026-12-26"
     },
     {
      "store": "Entel",
@@ -6801,5 +6801,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-26",
- "hora": "2026-12-26T19:00"
+ "hora": "2026-12-26T19:18"
 }
