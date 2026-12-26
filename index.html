@@ -4100,9 +4100,9 @@ function text(k,p,a){
     if(s>=5)return 'Va bien para el día a día y juegos livianos';
     return 'Básico: puede trabarse con varias apps abiertas';}
   if(k==='cam'){
+    const fr={hn14p:'Muy buena cámara de día y de noche',s25fe:'Buenas fotos, pero video flojo',e50f:'Buenas fotos para su precio; el video, más justo',g86p:'Buena cámara principal; el gran angular flojea de noche'}[p.id];if(fr)return fr;
     if(s>=9)return 'Cámara de gama alta, buena también de noche';
     if(s>=7)return 'Muy buena cámara de día, aceptable de noche';
-    if(p.id==='s25fe')return 'Buenas fotos, pero video flojo';
     if(s>=5)return 'Buena cámara de día, floja de noche';
     return 'Cámara básica, para fotos ocasionales';}
   if(k==='pan'){
@@ -4253,7 +4253,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.29';
+const VERSION='13.30';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4716,6 +4716,21 @@ PHONES.forEach(p=>{if(marca(p.name)==='Apple'){p.upd=7;if(p.notes)p.notes.act='E
  c('vv50',7,'Digital Camera World y GSMArena la destacan entre los de su precio. Sin zoom óptico.');
  c('vv70fe',5.6,'91mobiles: le falta mejorar. YugaTech: buen video de día y aceptable con poca luz.');
  c('pm8',4.6,'GSMArena: cámara básica, aunque de noche cumple para su precio. 91mobiles la ve floja en color y detalle.');
+ /* 13.30 · Segunda tanda: de $200.000 a $399.990 */
+ c('hn14p',7.6,'Notebookcheck: 81,1% en cámara, de las mejores de gama media en sus pruebas de 2026. Muy buena también de noche y con el zoom de 3x.');
+ c('e50f',6.9,'PhoneArena: 135 puntos (144 en foto y 126 en video). Muy buenas fotos para su precio. Sin zoom óptico.');
+ c('ef70',6.7,'TechRadar: 3,5 de 5. Fotos con buen color y luz, pero por debajo de los Galaxy. Sin zoom óptico.');
+ c('g86p',5.8,'Amateur Photographer: 3,5 de 5 para el Moto G86, que trae las mismas cámaras. Buena principal; el gran angular flojea de noche.');
+ c('or14f',5.6,'Absolute Geeks: 3 de 5 en cámara. La principal da fotos nítidas; no graba video con el gran angular.');
+ c('g56',5.2,'TechRadar: 3 de 5. Cumple de día; cuando está muy oscuro las fotos salen borrosas.');
+ c('hm7l',4.8,'Notebookcheck: buenas fotos de día, pero le cuestan las escenas con mucho contraste. El gran angular es flojo.');
+ c('in50s',4.8,'91mobiles y Techweez: cumple de día; con poca luz las fotos salen lavadas. Sin gran angular.');
+ c('rn17',4.6,'Notebookcheck: resultados decentes de día. No tiene gran angular ni estabilizador óptico, y graba hasta 1080p.');
+ c('vv50l',4.4,'YugaTech encuentra mediocre el video. Lowyat: le cuesta con luz artificial.');
+ c('oa6p',4.4,'Las reseñas reunidas por Notebookcheck coinciden en que la cámara no es su fuerte. Sin gran angular.');
+ c('ih60pp',4.4,'GSMArena la probó: una sola cámara trasera que sirva, con resultados menos parejos que la del Infinix Note 50 Pro.');
+ c('hx8b',4.3,'YugaTech: buenas fotos solo con buena luz; el video pierde detalle cuando está oscuro.');
+ c('hx7c',4.2,'Unbox: solo la cámara principal aporta; mejoró algo de noche frente al X7b.');
  const p=PHONES.find(x=>x.id==='s25fe');if(p)p.notes.cam='Lo más flojo es el video. Tom’s Guide: buena principal de día y zoom óptico de 3x útil.';
  const q=PHONES.find(x=>x.id==='zfl8');if(q)q.notes.cam='Tom’s Guide la destaca para grabarse.';
  const mas=(id,a,b)=>{const f=FICHAS[id];if(f&&f.mas)f.mas=f.mas.map(x=>x===a?b:x)},menos=(id,b)=>{const f=FICHAS[id];if(f)(f.menos=f.menos||[]).push(b)};
