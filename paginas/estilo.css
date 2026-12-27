@@ -144,3 +144,10 @@ main:has(.ficha){max-width:1208px}main:has(.ficha)+footer{padding-bottom:120px}
 @media (prefers-reduced-transparency:reduce){:root:root{--g1:linear-gradient(155deg,#FBFCFF,#EFF3FD);--gi:#FAFBFF;--gb:#FFFFFF;--gf:#E6ECFA}:root:root[data-theme=dark]{--g1:linear-gradient(155deg,#1C2135,#131728);--gi:#20263B;--gb:#2C334B;--gf:#0B0F1E}:root:root:root body .dock{background:var(--gh)}}
 @media (prefers-reduced-transparency:reduce) and (prefers-color-scheme:dark){:root:root:not([data-theme]){--g1:linear-gradient(155deg,#1C2135,#131728);--gi:#20263B;--gb:#2C334B;--gf:#0B0F1E}}
 :root:root:root[data-theme=dark] body .pr .tst i{background:rgba(255,255,255,.12)}
+
+/* 13.40 · Botones azules de vidrio, igual que la app. Sin desenfoque: el color es casi opaco y así no pesa */
+:root:root:root body :is(.cta,.btn.vsnew){border:0!important;color:#fff!important;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 44%),linear-gradient(120deg,#095CC8,#0D6EE2)!important;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 0 0 1px rgba(255,255,255,.13) inset,0 -10px 16px -12px rgba(255,255,255,.5) inset,0 12px 22px -13px rgba(0,100,230,.75)!important;transition:filter .18s ease,transform .12s ease}
+@media (hover:hover){:root:root:root body :is(.cta,.btn.vsnew):not(:disabled):hover{filter:brightness(1.08) saturate(1.05)}}
+:root:root:root body :is(.cta,.btn.vsnew):not(:disabled):active{filter:brightness(.92);transform:scale(.985)}
+:root:root:root[data-theme="dark"] body :is(.cta,.btn.vsnew){box-shadow:0 1px 0 rgba(255,255,255,.38) inset,0 0 0 1px rgba(255,255,255,.12) inset,0 -10px 16px -12px rgba(255,255,255,.34) inset,0 12px 24px -12px rgba(0,90,220,.7)!important}
+@media (prefers-reduced-motion:reduce){:root:root:root body :is(.cta,.btn.vsnew){transition:none}:root:root:root body :is(.cta,.btn.vsnew):active{transform:none!important}}
