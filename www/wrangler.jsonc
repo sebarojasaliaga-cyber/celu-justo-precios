@@ -1,0 +1,10 @@
+{
+  // Redirección de www.celujusto.cl a celujusto.cl. La publica .github/workflows/publicar-www.yml
+  "name": "celu-justo-www",
+  "account_id": "1a3bb419f3d7af572f287038f87cf2f4",
+  "main": "redirigir.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "www.celujusto.cl", "custom_domain": true }]
+}
