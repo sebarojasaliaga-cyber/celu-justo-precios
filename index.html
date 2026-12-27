@@ -4191,7 +4191,11 @@ function marca(n){
   if(/nubia|zte/i.test(n))return 'ZTE';
   const w=n.split(' ')[0];return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
 }
-const es4G=p=>/\b4G\b/i.test(p.name)||p.id==='rma7'||p.id==='g06';
+/* 13.35 · Sin 5G: lo dice el nombre o el procesador (estos chips no traen 5G) */
+const CHIP4G=/Helio|Snapdragon 68[05]|Unisoc T(6\d\d|7225|7250)\b/i;
+const es4G=p=>/\b4G\b/i.test(p.name)||CHIP4G.test((SPECX[p.id]||{}).chip||'')||CHIP4G.test((FICHAS[p.id]||{}).chip||'')||p.id==='g06';
+/* En los Huawei no se afirma nada: en Chile suelen venir sin 5G y falta confirmarlo modelo por modelo */
+const con5G=p=>!es4G(p)&&!p.nogms;
 /* Filtros guardados en el teléfono: marcas que no quieres y solo 5G. */
 const FKEY='celujusto.filtros';
 /* Marcas: se eligen las que SÍ se quieren ver (lista vacía = todas). El filtro antiguo de marcas excluidas se descarta. */
@@ -4283,7 +4287,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.34';
+const VERSION='13.35';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5306,6 +5310,7 @@ function ventajas(r,others){
   let b=top('price','min');if(b!=null&&b-a.price>=10000&&(b-a.price)/b>=0.025)add((b-a.price)/b*1.3,`${fmt(b-a.price)} más barato`,`${fmt(a.price)} vs ${fmt(b)} hoy`);
   b=top('mah','max');if(b&&a.mah/b>=1.05)add((a.mah/b-1)*.3,`Batería ${Math.round((a.mah/b-1)*100)}% más grande`,a.gs&&B.every(x=>x.gs)&&a.gs<Math.max(...B.map(x=>x.gs))?`${nCL(a.mah)} vs ${nCL(b)} mAh, aunque en pruebas dura menos`:`${nCL(a.mah)} vs ${nCL(b)} mAh`);
   b=top('gs','max');const dg=b&&a.gs-b>=.75;if(dg)add(a.gs/b-1+.05,'La batería dura más',`${hm(a.gs)} vs ${hm(b)} de uso activo (GSMArena)`);
+  if(con5G(r.p)&&others.some(o=>es4G(o.p)))add(.34,'Tiene 5G',others.length>1?'No todos los que comparas lo tienen':`El ${nomVS(others[0].p)} llega solo a 4G`);
   if(a.sw&&!B.some(x=>x.sw))add(.3,'Software muy fluido',a.sw);
   b=maxS('bat');if(!dg&&a.s.bat-b>=0.6)add((a.s.bat-b)/10+0.05,'Dura más en pruebas reales',`Batería ${n1c(a.s.bat)} vs ${n1c(b)} según reseñas`);
   b=top('w','max');if(b&&a.w/b>=1.2)add((a.w/b-1)*0.6,'Carga más rápida',`${a.w} W vs ${b} W`);

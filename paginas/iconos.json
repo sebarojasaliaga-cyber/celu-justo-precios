@@ -92,10 +92,6 @@
 "Celeste",
 "#8cc6ec"
 ],
-"Champagne Gold": [
-"Champagne Gold",
-"#d6bf8e"
-],
 "Cloud Blush": [
 "Rosado nube",
 "#f4f4f6"
@@ -127,10 +123,6 @@
 "Country Air": [
 "Country Air",
 "#c7c7cc"
-],
-"Cream": [
-"Crema",
-"#d6bf8e"
 ],
 "Crema": [
 "Crema",
@@ -183,10 +175,6 @@
 "Glazed Red": [
 "Rojo brillante",
 "#9e2b35"
-],
-"Glazed White": [
-"Blanco brillante",
-"#f4f4f6"
 ],
 "Gold": [
 "Dorado",
@@ -248,6 +236,10 @@
 "Verde selva",
 "#4f9d69"
 ],
+"Lavanda": [
+"Lavanda",
+"#9b87c9"
+],
 "Lavender": [
 "Lavanda",
 "#9b87c9"
@@ -266,10 +258,6 @@
 ],
 "Meteor SIlver": [
 "Meteor SIlver",
-"#f4f4f6"
-],
-"Meteor Silver": [
-"Meteor Silver",
 "#f4f4f6"
 ],
 "Midnight Black": [
