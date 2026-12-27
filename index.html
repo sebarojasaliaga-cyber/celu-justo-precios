@@ -4038,7 +4038,7 @@ function specBoard(p){
   add('#30D158','bat','Batería',bm?bm[0]:(f.bat||g.bat),(f.carga||g.carga)?'Carga de '+(f.carga||g.carga):'',nivel(sc.bat,['Excelente',sc.bat>=8?'Muy buena':'Buena','Normal','Justa']));
   const cm=/^(\d+)/.exec(g.cam||'');
   add('#FF2D78','cam','Foto y video',n1c(sc.cam)+' de 10',(fvTxt(p)?fvTxt(p)+' · DXOMARK':DXO[p.id]?'DXOMARK: '+DXO[p.id][0]+' puntos':p.camEst?'Nota estimada':'Según reseñas')+(g.cam?' · lentes '+g.cam:'')+(g.sel?' · selfie '+g.sel:''),nivel(sc.cam));
-  add('#14B8A6','ip','Resistencia',p.ip||'Sin dato oficial',p.ip?ipTxt(p.ip):'Cuídalo del agua',!p.ip?['Sin confirmar','c']:sc.res>=8?['Muy resistente','a']:sc.res>=4?['Salpicaduras','c']:['Frágil al agua','d']);
+  add('#14B8A6','ip','Resistencia',p.ip||'Sin dato oficial',p.ip?ipTxt(p.ip):'Cuídalo del agua',!p.ip?['Sin confirmar','c']:p.ip==='IP48'?['Cuida del polvo','c']:sc.res>=8?['Muy resistente','a']:sc.res>=4?['Salpicaduras','c']:['Frágil al agua','d']);
   const hasta=p.year+p.upd, quedan=hasta-AHORA;
   add('#5E5CE6','sw','Actualizaciones','Hasta '+hasta,(g.os||'')+(marca(p.name)==='Apple'?(g.os?' · ':'')+'estimado':''),quedan>=6?['Largo plazo','a']:quedan>=4?['Bien','b']:quedan>=2?['Corto','c']:['Muy corto','d']);
   return `<div class="kl">${T.join('')}</div>`;
@@ -4178,6 +4178,7 @@ function text(k,p,a){
     return 'Pantalla sencilla, se ve justa al sol';}
   if(k==='res'){
     if(s>=8)return 'Resiste agua y polvo ('+p.ip+')';
+    if(p.ip==='IP48')return 'Resiste agua, pero no el polvo fino (IP48)';
     if(s>=4)return 'Aguanta salpicaduras ('+p.ip+'), no lo mojes de más';
     return 'Sin protección real contra agua: ponle funda';}
   if(k==='act'){
