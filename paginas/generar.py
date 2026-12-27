@@ -101,7 +101,7 @@ def juicio(h, p, hoy):
     if p <= v[0] * 1.01:
         return '<p class="pj"><b>Buen precio</b> · El más bajo de los últimos 30 días</p>'
     if p >= v[len(v) // 2] * 1.05:
-        return f'<p class="pj warn"><b>Esperar</b> · Estuvo a {pesos(v[0])} el {dm(next(d for d, x in ant if x == v[0]))}</p>'
+        return f'<p class="pj warn"><b>Esperar</b> · Estuvo a {pesos(v[0])} el {dm(max(d for d, x in ant if x == v[0]))}</p>'
     return f'<p class="pj"><b>Precio normal</b> · Entre {pesos(v[0])} y {pesos(v[-1])} este mes</p>'
 
 
