@@ -3499,17 +3499,9 @@
      "date": "2026-12-26"
     },
     {
-     "store": "Falabella",
-     "price": 199990,
-     "url": "https://www.falabella.com/falabella-cl/product/17807383/celular-motorola-moto-g37-128gb-gris/17807383",
-     "date": "2026-12-26",
-     "card": 189990,
-     "cardName": "CMR Falabella"
-    },
-    {
      "store": "Paris",
      "price": 199990,
-     "url": "https://www.paris.cl/smartphone-moto-g37-5g-128gb-667-gris-liberado-671777999.html",
+     "url": "https://www.paris.cl/smartphone-moto-g37-5g-128gb-667-verde-liberado-671786999.html",
      "date": "2026-12-26",
      "card": 189990,
      "cardName": "Tarjeta Cencosud"
@@ -3519,6 +3511,14 @@
      "price": 199990,
      "url": "https://simple.ripley.cl/smartphone-motorola-moto-g37-128gb-4gb-ram-50mp-66-2000413451541",
      "date": "2026-12-26"
+    },
+    {
+     "store": "Falabella",
+     "price": 199990,
+     "url": "https://www.falabella.com/falabella-cl/product/17807383/celular-motorola-moto-g37-128gb-gris/17807383",
+     "date": "2026-12-26",
+     "card": 189990,
+     "cardName": "CMR Falabella"
     }
    ],
    "desde": true,
@@ -6712,19 +6712,7 @@
     {
      "store": "Movistar",
      "price": 1399990,
-     "url": "https://catalogo.movistar.cl/tienda/xiaomi-18-pro-5g-512gb-rojo-xiaomi-pad-2-9-7",
-     "date": "2026-12-26"
-    },
-    {
-     "store": "Xiaomi",
-     "price": 1449990,
-     "url": "https://www.mi.com/cl/product/xiaomi-18-pro/",
-     "date": "2026-12-26"
-    },
-    {
-     "store": "ABC",
-     "price": 1449990,
-     "url": "https://www.abc.cl/celular-xiaomi-18-pro-512-gb-639-rojo/29764808.html",
+     "url": "https://catalogo.movistar.cl/tienda/xiaomi-18-pro-5g-512gb-negro-xiaomi-pad-2-9-7",
      "date": "2026-12-26"
     },
     {
@@ -6750,6 +6738,18 @@
      "date": "2026-12-26",
      "card": 1399990,
      "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "ABC",
+     "price": 1449990,
+     "url": "https://www.abc.cl/celular-xiaomi-18-pro-512-gb-639-negro/29764794.html",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Xiaomi",
+     "price": 1449990,
+     "url": "https://www.mi.com/cl/product/xiaomi-18-pro/",
+     "date": "2026-12-26"
     },
     {
      "store": "Entel",
@@ -6963,5 +6963,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-26",
- "hora": "2026-12-26T22:27"
+ "hora": "2026-12-26T23:22"
 }
