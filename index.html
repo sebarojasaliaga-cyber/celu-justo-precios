@@ -4287,7 +4287,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.35';
+const VERSION='13.36';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5335,7 +5335,8 @@ function ventajas(r,others){
   return out.sort((x,y)=>y[0]-x[0]).slice(0,9).map(x=>[x[1],x[2]]);
 }
 const nomVS=p=>{const t=shortName(p.name);return /^\d/.test(t)?marca(p.name)+' '+t:t};
-const VS_POP=[['i17','i16'],['s26u','i17pm'],['rn17p','a57'],['s26u','x17u'],['ms27','s26u'],['s25fe','i17e'],['x8p','rn17p'],['i17pm','x17u']];
+/* 13.36 · Mezcla de precios: dos caras, dos medias y dos económicas; el resto es reserva por si a una le falta stock */
+const VS_POP=[['i17','i16'],['s26u','i17pm'],['a57','rn17p'],['ef70','a37'],['a27','rn17'],['a17','r17'],['s26','s25'],['s25fe','i17e']];
 function populares(){
   const L=VS_POP.map(([a,b])=>[PHONES.find(p=>p.id===a),PHONES.find(p=>p.id===b)]).filter(([a,b])=>a&&b&&disponible(a)&&disponible(b)).slice(0,6);
   if(L.length<2)return '';
