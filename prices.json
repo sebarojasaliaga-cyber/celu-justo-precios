@@ -111,6 +111,14 @@
      "date": "2026-12-26"
     },
     {
+     "store": "Paris",
+     "price": 639990,
+     "url": "https://www.paris.cl/smartphone-galaxy-a57-5g-256gb-67-awesome-navy-liberado-424620999.html",
+     "date": "2026-12-26",
+     "card": 629990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "Samsung",
      "price": 749990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzafltl/",
@@ -305,15 +313,15 @@
      "cardName": "CMR Falabella"
     },
     {
-     "store": "Samsung (Mercado Libre)",
-     "price": 961360,
-     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3A462",
-     "date": "2026-12-26"
-    },
-    {
      "store": "MercadoLibre",
      "price": 961360,
      "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 961360,
+     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3A462",
      "date": "2026-12-26"
     },
     {
@@ -831,6 +839,14 @@
      "cardName": "Tarjeta Ripley"
     },
     {
+     "store": "Paris",
+     "price": 1029990,
+     "url": "https://www.paris.cl/iphone-17-256gb-negro-liberado-278046999.html",
+     "date": "2026-12-26",
+     "card": 999990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "MercadoLibre",
      "price": 1029990,
      "url": "https://www.mercadolibre.cl/p/MLC1055308917?pdp_filters=official_store%3Aall",
@@ -841,14 +857,6 @@
      "price": 1029990,
      "url": "https://www.falabella.com/falabella-cl/product/17564056/apple-iphone-17/17564056",
      "date": "2026-12-26"
-    },
-    {
-     "store": "Paris",
-     "price": 1029990,
-     "url": "https://www.paris.cl/iphone-17-256gb-verde-liberado-278051999.html",
-     "date": "2026-12-26",
-     "card": 999990,
-     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Hites",
@@ -974,6 +982,14 @@
      "price": 779990,
      "url": "https://www.lider.cl/ip/iPhone-16-5G-128GB-Black/00780959643474",
      "date": "2026-12-26"
+    },
+    {
+     "store": "Paris",
+     "price": 849990,
+     "url": "https://www.paris.cl/iphone-16-128gb-ultramarino-liberado-837980999.html",
+     "date": "2026-12-26",
+     "card": 819990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Movistar",
@@ -1269,10 +1285,12 @@
    "revisado": "2026-12-26",
    "offers": [
     {
-     "store": "Samsung (Mercado Libre)",
-     "price": 617690,
-     "url": "https://www.mercadolibre.cl/p/MLC45502223?pdp_filters=official_store%3A462",
-     "date": "2026-12-26"
+     "store": "Paris",
+     "price": 599990,
+     "url": "https://www.paris.cl/smartphone-galaxy-s25-256gb-62-navy-liberado-924050999.html",
+     "date": "2026-12-26",
+     "card": 589990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "MercadoLibre",
@@ -1281,18 +1299,16 @@
      "date": "2026-12-26"
     },
     {
+     "store": "Samsung (Mercado Libre)",
+     "price": 617690,
+     "url": "https://www.mercadolibre.cl/p/MLC45502223?pdp_filters=official_store%3A462",
+     "date": "2026-12-26"
+    },
+    {
      "store": "Lider",
      "price": 619990,
      "url": "https://www.lider.cl/ip/Smartphone-Galaxy-S25-5G-256GB-Icyblue/00880609586826",
      "date": "2026-12-26"
-    },
-    {
-     "store": "Falabella",
-     "price": 669990,
-     "url": "https://www.falabella.com/falabella-cl/product/prod129935274/Celular-Samsung-Galaxy-S25-256GB/17354674",
-     "date": "2026-12-26",
-     "card": 639990,
-     "cardName": "CMR Falabella"
     },
     {
      "store": "Ripley",
@@ -1885,7 +1901,7 @@
     {
      "store": "Samsung",
      "price": 299989,
-     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkoltl/",
+     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaoltl/",
      "date": "2026-12-26"
     },
     {
@@ -1930,15 +1946,15 @@
    "revisado": "2026-12-26",
    "offers": [
     {
-     "store": "Hites",
-     "price": 399990,
-     "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-5g-512-gb-gris-liberado-980742001.html",
-     "date": "2026-12-26"
-    },
-    {
      "store": "ABC",
      "price": 399990,
      "url": "https://www.abc.cl/celular-motorola-edge-70-5g-512-gb-667-gris/29632600.html",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Hites",
+     "price": 399990,
+     "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-5g-512-gb-gris-liberado-980742001.html",
      "date": "2026-12-26"
     },
     {
@@ -2046,14 +2062,6 @@
      "price": 319990,
      "url": "https://miportal.entel.cl/personas/producto/prod2680066",
      "date": "2026-12-26"
-    },
-    {
-     "store": "Paris",
-     "price": 319990,
-     "url": "https://www.paris.cl/smartphone-redmi-note-15-pro-5g-256gb-683-negro-liberado-422530999.html",
-     "date": "2026-12-26",
-     "card": 299990,
-     "cardName": "Tarjeta Cencosud"
     }
    ],
    "colores": [
@@ -2686,7 +2694,7 @@
     {
      "store": "Paris",
      "price": 489990,
-     "url": "https://www.paris.cl/smartphone-galaxy-a37-5g-128gb-67-awesome-lavender-liberado-424610999.html",
+     "url": "https://www.paris.cl/smartphone-galaxy-a37-5g-128gb-67-awesome-graygreen-liberado-424601999.html",
      "date": "2026-12-26",
      "card": 469990,
      "cardName": "Tarjeta Cencosud"
@@ -2967,9 +2975,17 @@
      "date": "2026-12-26"
     },
     {
+     "store": "Paris",
+     "price": 649990,
+     "url": "https://www.paris.cl/smartphone-17t-5g-256gb-66-negro-539483999.html",
+     "date": "2026-12-26",
+     "card": 599990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "Falabella",
      "price": 649990,
-     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740633",
+     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740634",
      "date": "2026-12-26",
      "card": 619990,
      "cardName": "CMR Falabella"
@@ -2981,14 +2997,6 @@
      "date": "2026-12-26",
      "card": 629990,
      "cardName": "Tarjeta Ripley"
-    },
-    {
-     "store": "Paris",
-     "price": 649990,
-     "url": "https://www.paris.cl/smartphone-17t-5g-256gb-66-morado-liberado-525193999.html",
-     "date": "2026-12-26",
-     "card": 599990,
-     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Xiaomi",
@@ -3174,6 +3182,12 @@
      "date": "2026-12-26"
     },
     {
+     "store": "Paris",
+     "price": 189990,
+     "url": "https://www.paris.cl/smartphone-galaxy-a17-128gb-67-celeste-liberado-260826999.html",
+     "date": "2026-12-26"
+    },
+    {
      "store": "Ripley",
      "price": 209990,
      "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a17-lte-128gb-2000408483335",
@@ -3340,6 +3354,14 @@
      "date": "2026-12-26"
     },
     {
+     "store": "Paris",
+     "price": 349990,
+     "url": "https://www.paris.cl/smartphone-edge-70-fusion-256gb-678-azul-liberado-516516999.html",
+     "date": "2026-12-26",
+     "card": 329990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "Falabella",
      "price": 359990,
      "url": "https://www.falabella.com/falabella-cl/product/17714325/celular-motorola-edge-70-fusion-256gb/17714325",
@@ -3485,6 +3507,14 @@
      "cardName": "CMR Falabella"
     },
     {
+     "store": "Paris",
+     "price": 199990,
+     "url": "https://www.paris.cl/smartphone-moto-g37-5g-128gb-667-gris-liberado-671777999.html",
+     "date": "2026-12-26",
+     "card": 189990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "Ripley",
      "price": 199990,
      "url": "https://simple.ripley.cl/smartphone-motorola-moto-g37-128gb-4gb-ram-50mp-66-2000413451541",
@@ -3624,7 +3654,7 @@
     {
      "store": "Paris",
      "price": 689990,
-     "url": "https://www.paris.cl/smartphone-honor-600-5g-512gb-66-negro-liberado-498564999.html",
+     "url": "https://www.paris.cl/smartphone-honor-600-5g-512gb-66-negro-liberado-audifonos-bluetooth-clip-2-pro-498572999.html",
      "date": "2026-12-26",
      "card": 649990,
      "cardName": "Tarjeta Cencosud"
@@ -3640,7 +3670,7 @@
     {
      "store": "Ripley",
      "price": 699990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-earbuds-2-pro-2000411774291",
+     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-2000411774215",
      "date": "2026-12-26",
      "card": 679990,
      "cardName": "Tarjeta Ripley"
@@ -3671,6 +3701,14 @@
    "stock": true,
    "revisado": "2026-12-26",
    "offers": [
+    {
+     "store": "Paris",
+     "price": 999990,
+     "url": "https://www.paris.cl/smartphone-honor-600-pro-5g-512gb-66-dorado-liberado-audifonos-bluetooth-clip-2-pro-498574999.html",
+     "date": "2026-12-26",
+     "card": 949990,
+     "cardName": "Tarjeta Cencosud"
+    },
     {
      "store": "MercadoLibre",
      "price": 1027629,
@@ -3756,6 +3794,14 @@
    "stock": true,
    "revisado": "2026-12-26",
    "offers": [
+    {
+     "store": "Paris",
+     "price": 299990,
+     "url": "https://www.paris.cl/smartphone-nothing-phone-3a-pro-256gb-677-gris-liberado-425499999.html",
+     "date": "2026-12-26",
+     "card": 279990,
+     "cardName": "Tarjeta Cencosud"
+    },
     {
      "store": "MercadoLibre",
      "price": 304990,
@@ -3933,6 +3979,14 @@
      "date": "2026-12-26",
      "card": 209990,
      "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Paris",
+     "price": 249990,
+     "url": "https://www.paris.cl/smartphone-galaxy-a08-lte-128gb-67-dark-blue-liberado-660585999.html",
+     "date": "2026-12-26",
+     "card": 229990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "ABC",
@@ -4254,15 +4308,15 @@
      "cardName": "Tarjeta Hites"
     },
     {
-     "store": "Ripley",
-     "price": 229990,
-     "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-17c-5g-128gb-4g-ram-50mp-69-2000412849820",
-     "date": "2026-12-26"
-    },
-    {
      "store": "Xiaomi",
      "price": 229990,
      "url": "https://www.mi.com/cl/product/redmi-17c-5g/",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Ripley",
+     "price": 229990,
+     "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-17c-5g-128gb-4g-ram-50mp-69-2000412849820",
      "date": "2026-12-26"
     },
     {
@@ -4442,6 +4496,7 @@
   "ra7p": {
    "colores": [
     "Azul",
+    "Black",
     "Negro"
    ],
    "st_ids": [
@@ -4492,6 +4547,14 @@
      "price": 139990,
      "url": "https://catalogo.movistar.cl/tienda/xiaomi-redmi-a7-pro-4g-128gb-negro",
      "date": "2026-12-26"
+    },
+    {
+     "store": "Paris",
+     "price": 149990,
+     "url": "https://www.paris.cl/smartphone-redmi-a7-pro-4g-64gb-69-black-liberado-461479999.html",
+     "date": "2026-12-26",
+     "card": 139990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Falabella",
@@ -4586,15 +4649,15 @@
      "date": "2026-12-26"
     },
     {
-     "store": "Hites",
-     "price": 299990,
-     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-5g-128-gb-negro-liberado-984530001.html",
-     "date": "2026-12-26"
-    },
-    {
      "store": "Lider",
      "price": 299990,
      "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-128GB-Negro-Redmi-Buds6-Play/00040005293851",
+     "date": "2026-12-26"
+    },
+    {
+     "store": "Hites",
+     "price": 299990,
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-5g-128-gb-negro-liberado-984530001.html",
      "date": "2026-12-26"
     },
     {
@@ -4606,7 +4669,7 @@
     {
      "store": "Ripley",
      "price": 319990,
-     "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-note-17-5g-128gb-6gb-ram-50mp-69-2000412710892",
+     "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-note-17-5g-128gb-6gb-ram-50mp-69-2000413739069",
      "date": "2026-12-26",
      "card": 309990,
      "cardName": "Tarjeta Ripley"
@@ -4616,6 +4679,14 @@
      "price": 319990,
      "url": "https://www.mercadolibre.cl/p/MLC78993544?pdp_filters=official_store%3Aall",
      "date": "2026-12-26"
+    },
+    {
+     "store": "Paris",
+     "price": 329990,
+     "url": "https://www.paris.cl/smartphone-redmi-note-17-5g-128gb-69-negro-liberado-audifonos-bluetooth-562600999.html",
+     "date": "2026-12-26",
+     "card": 309990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Falabella",
@@ -4951,6 +5022,12 @@
    "revisado": "2026-12-26",
    "offers": [
     {
+     "store": "ABC",
+     "price": 249990,
+     "url": "https://www.abc.cl/celular-motorola-moto-g-max-5g-256-gb-678-gris/29632561.html",
+     "date": "2026-12-26"
+    },
+    {
      "store": "Lider",
      "price": 249990,
      "url": "https://www.lider.cl/ip/Smartphone-Moto-G-Max-Light-256GB-Gris/00084049361521",
@@ -4960,12 +5037,6 @@
      "store": "Ripley",
      "price": 249990,
      "url": "https://simple.ripley.cl/smartphone-motorola-g-max-256gb-8gb-50mp-67-2000411361545",
-     "date": "2026-12-26"
-    },
-    {
-     "store": "ABC",
-     "price": 249990,
-     "url": "https://www.abc.cl/celular-motorola-moto-g-max-5g-256-gb-678-gris/29632561.html",
      "date": "2026-12-26"
     },
     {
@@ -5011,6 +5082,14 @@
      "date": "2026-12-26",
      "card": 129990,
      "cardName": "Tarjeta Hites"
+    },
+    {
+     "store": "Paris",
+     "price": 149990,
+     "url": "https://www.paris.cl/smartphone-g17-128gb-672-azul-liberado-516490999.html",
+     "date": "2026-12-26",
+     "card": 139990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "ABC",
@@ -5390,28 +5469,16 @@
     {
      "store": "Lider",
      "price": 249990,
-     "url": "https://www.lider.cl/ip/Smartphone-Honor-X7e-6GB-256GB-naranjo/00694278510133",
+     "url": "https://www.lider.cl/ip/Smartphone-Honor-X7e-6GB-256GB-negro/00694278510132",
      "date": "2026-12-26"
     },
     {
      "store": "Hites",
      "price": 259990,
-     "url": "https://www.hites.com/smartphone-honor-x7e-256-gb-naranja-liberado-980543001.html",
-     "date": "2026-12-26"
-    },
-    {
-     "store": "Ripley",
-     "price": 269990,
-     "url": "https://simple.ripley.cl/smartphone-honor-x7e-256gb-6gb-ram-50mp-66-2000412633184",
+     "url": "https://www.hites.com/smartphone-honor-x7e-256-gb-negro-liberado-980542001.html",
      "date": "2026-12-26",
-     "card": 249990,
-     "cardName": "Tarjeta Ripley"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 269990,
-     "url": "https://www.mercadolibre.cl/p/MLC75481368?pdp_filters=official_store%3Aall",
-     "date": "2026-12-26"
+     "card": 229990,
+     "cardName": "Tarjeta Hites"
     },
     {
      "store": "Paris",
@@ -5422,12 +5489,26 @@
      "cardName": "Tarjeta Cencosud"
     },
     {
+     "store": "Ripley",
+     "price": 269990,
+     "url": "https://simple.ripley.cl/smartphone-honor-x7e-256gb-6gb-ram-50mp-66-2000412633184",
+     "date": "2026-12-26",
+     "card": 249990,
+     "cardName": "Tarjeta Ripley"
+    },
+    {
      "store": "Falabella",
      "price": 269990,
      "url": "https://www.falabella.com/falabella-cl/product/17757517/celular-honor-x7e-256gb/17757517",
      "date": "2026-12-26",
      "card": 259990,
      "cardName": "CMR Falabella"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 269990,
+     "url": "https://www.mercadolibre.cl/p/MLC75481368?pdp_filters=official_store%3Aall",
+     "date": "2026-12-26"
     }
    ],
    "desde": true,
@@ -5607,16 +5688,24 @@
     {
      "store": "Hites",
      "price": 399990,
-     "url": "https://www.hites.com/smartphone-honor-600-elite-5g-256-gb-negro-liberado-980599001.html",
+     "url": "https://www.hites.com/smartphone-honor-600-elite-5g-256-gb-negro-liberado-earbuds-clip-2-980597001.html",
      "date": "2026-12-26"
     },
     {
      "store": "Falabella",
      "price": 429990,
-     "url": "https://www.falabella.com/falabella-cl/product/17767582/celular-honor-600-elite-negro-8256gb/17767582",
+     "url": "https://www.falabella.com/falabella-cl/product/17767585/celular-honor-600-elite-8256gb-clip-2-pro/17767585",
      "date": "2026-12-26",
      "card": 399990,
      "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Paris",
+     "price": 429990,
+     "url": "https://www.paris.cl/smartphone-honor-600-elite-5g-256gb-68-dorado-liberado-audifonos-585549999.html",
+     "date": "2026-12-26",
+     "card": 399990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Ripley",
@@ -5631,14 +5720,6 @@
      "price": 429990,
      "url": "https://catalogo.movistar.cl/tienda/honor-600-elite-5g-256gb-negro-earbuds-clip2-pro",
      "date": "2026-12-26"
-    },
-    {
-     "store": "Paris",
-     "price": 439990,
-     "url": "https://www.paris.cl/smartphone-honor-600-elite-5g-256gb-68-negro-liberado-585542999.html",
-     "date": "2026-12-26",
-     "card": 409990,
-     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "MercadoLibre",
@@ -5665,7 +5746,7 @@
     {
      "store": "ABC",
      "price": 299990,
-     "url": "https://www.abc.cl/celular-honor-600-smart-5g-256-gb-68-gris/29592667.html",
+     "url": "https://www.abc.cl/celular-honor-600-smart-5g-256-gb-68-morado/29592659.html",
      "date": "2026-12-26"
     },
     {
@@ -5772,7 +5853,7 @@
     {
      "store": "Hites",
      "price": 479990,
-     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-977872001.html",
+     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-supercharge-45w-977870001.html",
      "date": "2026-12-26"
     },
     {
@@ -6149,6 +6230,12 @@
      "date": "2026-12-26",
      "card": 549990,
      "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Paris",
+     "price": 699990,
+     "url": "https://www.paris.cl/smartphone-vivo-v70-fe-5g-256gb-683-muse-purple-liberado-443860999.html",
+     "date": "2026-12-26"
     }
    ],
    "desde": true,
@@ -6876,5 +6963,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-26",
- "hora": "2026-12-26T20:18"
+ "hora": "2026-12-26T21:19"
 }
