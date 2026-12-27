@@ -2432,7 +2432,13 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root:root:root body[data-view=catalog] .cbar.stuck{background:color-mix(in srgb,var(--fbg) 95%,transparent)!important}
 :root:root:root body :is(.card,.crow,.vm,.offers,.dc,.sheet,.sheetbg) .btn.link{background:none!important;border-color:transparent!important;box-shadow:none!important}
 :root:root:root[data-theme="dark"] body :is(.ic2,.cic,.chip:not(.warn)){background:rgba(255,255,255,.1)!important}
-@media (prefers-reduced-transparency:reduce){:root:root{--fon:none;--g1:var(--surface);--gi:color-mix(in srgb,var(--fg) 4%,var(--surface));--gh:var(--surface);--gb:var(--line)}}
+/* 13.38 · Con la transparencia apagada en el equipo (pasa en muchos Windows): mismo fondo de color, tarjetas opacas del mismo tono */
+@media (prefers-reduced-transparency:reduce){:root:root{--g1:linear-gradient(155deg,#FBFCFF,#EFF3FD);--gi:#FAFBFF;--gb:#FFFFFF;--gf:#E6ECFA}:root:root[data-theme="dark"]{--g1:linear-gradient(155deg,#1C2135,#131728);--gi:#20263B;--gb:#2C334B;--gf:#0B0F1E}
+:root:root:root body .top{background:transparent!important}
+:root:root:root.web.bpega:not(.bosc) body .top{background:var(--gh)!important}:root:root:root.web.bpega.bosc body .top{background:#0B1440!important}
+:root:root:root body .dock,:root:root:root body .skbg .skbox{background:var(--gh)!important}
+:root:root:root body[data-view=catalog] .cbar.stuck{background:var(--gh)!important}}
+@media (max-width:319px){html body .top{gap:3px}html body .top .bw{font-size:15px}html body .top :is(.tsrch,.tthm,.tlog,.tmenu){width:33px!important;min-width:33px!important;height:33px!important}.hgo{white-space:nowrap;padding-inline:16px!important}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -4310,7 +4316,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.37';
+const VERSION='13.38';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
