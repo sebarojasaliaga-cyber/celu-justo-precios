@@ -141,5 +141,6 @@ main:has(.ficha){max-width:1208px}main:has(.ficha)+footer{padding-bottom:120px}
 :root:root:root body footer{background:var(--gf)!important;border-top:1px solid var(--gb)!important}
 :root:root:root body .dxph{background:radial-gradient(70% 60% at 50% 40%,color-mix(in srgb,var(--ac) 13%,transparent),transparent 78%),var(--gi)!important}
 :root:root:root body .dc .riv article{box-shadow:none!important}
-@media (prefers-reduced-transparency:reduce){:root:root{--fon:none;--g1:var(--sf);--gi:color-mix(in srgb,var(--fg) 4%,var(--sf));--gh:var(--sf);--gb:var(--li)}}
+@media (prefers-reduced-transparency:reduce){:root:root{--g1:linear-gradient(155deg,#FBFCFF,#EFF3FD);--gi:#FAFBFF;--gb:#FFFFFF;--gf:#E6ECFA}:root:root[data-theme=dark]{--g1:linear-gradient(155deg,#1C2135,#131728);--gi:#20263B;--gb:#2C334B;--gf:#0B0F1E}:root:root:root body .dock{background:var(--gh)}}
+@media (prefers-reduced-transparency:reduce) and (prefers-color-scheme:dark){:root:root:not([data-theme]){--g1:linear-gradient(155deg,#1C2135,#131728);--gi:#20263B;--gb:#2C334B;--gf:#0B0F1E}}
 :root:root:root[data-theme=dark] body .pr .tst i{background:rgba(255,255,255,.12)}
