@@ -1095,8 +1095,6 @@ html body .wbtn.on{color:var(--fg)!important; font-weight:600}
 :root[data-theme="dark"] .rv .stars button{color:rgba(255,255,255,.28)!important}
 :root[data-theme="dark"] .rv .stars button.on{color:#ffc233!important}
 .sw.on{background:var(--accent)!important}
-.rv>div:not(.avg){padding:0 14px 6px}
-.rv>p.sub{padding:0 14px}
 
 /* v9.7: inicio azul y simple */
 html body.onlogin.azul{background:linear-gradient(165deg,#1E8BFF 0%,#2F5BFF 50%,#5A35F0 100%)!important;background-attachment:fixed!important;min-height:100dvh}
@@ -2452,6 +2450,44 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root:root:root body .rcbest{background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 44%),linear-gradient(120deg,#095CC8,#0D6EE2)!important;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 16px -10px rgba(0,100,230,.7)!important}
 .skres{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 26%,transparent) transparent}
 :root:root:not([data-theme="dark"]) .skbg .skbox{--vd:rgba(246,248,255,.92)}
+
+/* 13.42 · Opiniones de usuarios */
+.rvst{--e:color-mix(in srgb,var(--fg) 20%,transparent);display:inline-block;width:80px;height:16px;flex:none;background:linear-gradient(90deg,#F5A300 var(--v),var(--e) var(--v));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 .9l2.1 4.5 4.9.6-3.6 3.4.9 4.9L8 11.9l-4.3 2.4.9-4.9L1 6l4.9-.6z'/%3E%3C/svg%3E") 0 0/16px 16px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 .9l2.1 4.5 4.9.6-3.6 3.4.9 4.9L8 11.9l-4.3 2.4.9-4.9L1 6l4.9-.6z'/%3E%3C/svg%3E") 0 0/16px 16px repeat-x}
+:root[data-theme="dark"] .rvst{background:linear-gradient(90deg,#FFC233 var(--v),var(--e) var(--v))}
+.rvch{display:inline-flex;align-items:center;gap:7px;margin:4px 0 6px;padding:4px 0;min-height:28px;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+.rvch b{color:var(--fg);font-weight:700}.rvch:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+.dc.rv{scroll-margin-top:90px}
+.rvsum{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:4px 0 18px}
+.rvbig{display:grid;justify-items:center;gap:6px;padding-right:28px;border-right:1px solid var(--line)}
+.rvbig>b{font-family:var(--font-display);font-size:40px;line-height:1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rvbig small{color:var(--muted);font-size:14px}
+.rvbars{display:grid;gap:10px;min-width:0}
+.rvbars>div{display:grid;grid-template-columns:96px 1fr 30px;gap:12px;align-items:center;font-size:14px}
+.rvbars i{height:8px;border-radius:8px;background:color-mix(in srgb,var(--fg) 11%,transparent);overflow:hidden}
+.rvbars u{display:block;height:100%;border-radius:8px;background:#F5A300}
+:root[data-theme="dark"] .rvbars u{background:#FFC233}
+.rvbars b{text-align:right;font-variant-numeric:tabular-nums}
+.rvone{display:flex;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.rvone>div{min-width:0;flex:1}
+.rvone p{margin:0}
+.rvav{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(135deg,#0A6EE0,#6D4BE8)}
+.rvq{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:16px}
+.rvq b{overflow-wrap:anywhere}
+.rvtx{font-size:16px;line-height:1.5;margin-top:6px!important;overflow-wrap:anywhere}
+.rvd{color:var(--muted);font-size:14px;margin-top:6px!important}
+.rvnada{display:grid;justify-items:center;text-align:center;gap:6px;padding:14px 0 18px}
+.rvnada .rvst{margin-bottom:4px}.rvnada b{font-size:16px}.rvnada p{margin:0;color:var(--muted);font-size:14px}
+.rvgo{padding-top:16px;border-top:1px solid var(--line)}
+.rvform{padding-top:16px;border-top:1px solid var(--line)}
+.rvform h4{margin:0 0 8px;font-size:16px;font-weight:700}
+.rv .rvform .strow{padding:6px 0;font-size:16px}
+.rv .rvform .stars button{font-size:28px;padding:2px 4px}
+.rv .rvform textarea{display:block;margin:12px 0;min-height:92px;font-size:16px}
+.rvform .err{color:#C62F2F;font-size:14px;margin:0 0 12px}:root[data-theme="dark"] .rvform .err{color:#FF8A8A}
+.rvbt{display:flex;flex-wrap:wrap;gap:10px}
+.rvnt{margin:14px 0 0;color:var(--muted);font-size:12px}
+@media (max-width:480px){.rvsum{gap:16px}.rvbig{padding-right:16px}.rvbars>div{grid-template-columns:82px 1fr 26px;gap:8px}.rvgo .btn{width:100%;justify-content:center}}
+@media (max-width:359px){.rvsum{grid-template-columns:1fr}.rvbig{padding:0;border:0}.rv .rvform .stars{gap:0}.rv .rvform .stars button{font-size:24px;padding:2px;min-width:0;width:30px}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -4330,7 +4366,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.41';
+const VERSION='13.42';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5655,21 +5691,28 @@ function whoLine(){
   return `<p class="who-line">${S.user.type==='guest'?'Sesión:':'Sesión iniciada:'} <b>${esc(t)}</b> · <button class="btn link" data-act="logout">${S.user.type==='guest'?'Iniciar sesión':'Cerrar sesión'}</button></p>`;
 }
 const starsHtml=(id,k,v)=>`<div class="stars" role="group" aria-label="${k}">${[1,2,3,4,5].map(n=>`<button type="button" class="${n<=v?'on':''}" data-act="star" data-v="${id}|${k}|${n}" aria-label="${n} de 5">★</button>`).join('')}</div>`;
+/* 13.42 · Opiniones siempre a la vista: resumen con estrellas y barras, opiniones y formulario que se abre con un botón. */
+const c1=n=>n.toFixed(1).replace('.',',');
+const estr=v=>`<span class="rvst" style="--v:${(v/5*100).toFixed(1)}%" aria-hidden="true"></span>`;
+function rvNota(p){
+  const l=getRv()[p.id]||[];if(!l.length)return null;
+  const m=k=>l.reduce((a,r)=>a+(r[k]||0),0)/l.length,o={n:l.length,bat:m('bat'),cam:m('cam'),rend:m('rend')};
+  o.t=(o.bat+o.cam+o.rend)/3;return o;
+}
+const rvChip=p=>{const o=rvNota(p);return `<button type="button" class="rvch" data-act="rvir" data-v="${p.id}">${o?`${estr(o.t)}<b>${c1(o.t)}</b><span>${o.n} ${o.n===1?'opinión':'opiniones'}</span>`:`${estr(0)}<span>Dar mi opinión</span>`}</button>`};
 function reviewsHtml(p){
-  const list=getRv()[p.id]||[], d=S.draft[p.id]||{}, open=S.openRv[p.id]?' open':'';
-  let avg='<p class="sub">Todavía no hay opiniones de usuarios para este modelo.</p>';
-  if(list.length){
-    const m=k=>list.reduce((a,r)=>a+(r[k]||0),0)/list.length, all=(m('bat')+m('cam')+m('rend'))/3;
-    avg=`<div class="avg"><b>${all.toFixed(1).replace('.',',')}</b><span class="sub">de 5 · ${list.length} ${list.length===1?'opinión':'opiniones'} · Batería ${m('bat').toFixed(1).replace('.',',')} · Cámara ${m('cam').toFixed(1).replace('.',',')} · Rendimiento ${m('rend').toFixed(1).replace('.',',')}</span></div>`;
-  }
-  const form=(S.user&&S.user.type!=='guest')
-    ?`<div>${RA.map(([k,n])=>`<div class="strow"><span>${n}</span>${starsHtml(p.id,k,d[k]||0)}</div>`).join('')}
-       <textarea data-rvtxt="${p.id}" maxlength="400" placeholder="Cuenta cómo te ha resultado el celular (opcional)">${esc(d.txt||'')}</textarea>
-       ${d.err?`<p class="err" style="color:#d64545;font-size:14px">${d.err}</p>`:''}
-       <button class="btn primary" data-act="rvsend" data-v="${p.id}">Publicar mi opinión</button></div>`
-    :`<p class="sub">Para opinar necesitas iniciar sesión (como invitado solo puedes leer).</p><button class="btn" data-act="gologin">Iniciar sesión</button>`;
-  const items=list.slice(0,5).map(r=>`<div class="one"><small>${esc(r.u)} · Batería ${r.bat}/5 · Cámara ${r.cam}/5 · Rendimiento ${r.rend}/5</small>${r.txt?esc(r.txt):''}</div>`).join('');
-  return `<details class="offers rv" data-rv="${p.id}"${open}><summary>Opiniones de usuarios${list.length?` (${list.length})`:''}</summary>${avg}${form}${items}<p class="sub">Prueba: las opiniones se guardan solo en este celular.</p></details>`;
+  const list=getRv()[p.id]||[], d=S.draft[p.id]||{}, open=!!S.openRv[p.id], o=rvNota(p), con=S.user&&S.user.type!=='guest';
+  const res=o?`<div class="rvsum"><div class="rvbig"><b>${c1(o.t)}</b>${estr(o.t)}<small>${o.n} ${o.n===1?'opinión':'opiniones'}</small></div>
+    <div class="rvbars">${RA.map(([k,n])=>`<div><span>${n}</span><i><u style="width:${(o[k]/5*100).toFixed(0)}%"></u></i><b>${c1(o[k])}</b></div>`).join('')}</div></div>`
+   :`<div class="rvnada">${estr(0)}<b>Todavía no hay opiniones</b><p>¿Tienes este celular? Cuenta cómo te ha ido.</p></div>`;
+  const items=list.slice(0,5).map(r=>{const n=String(r.u||'Usuario');return `<article class="rvone"><span class="rvav" aria-hidden="true">${esc(n[0].toUpperCase())}</span><div><p class="rvq"><b>${esc(n)}</b>${estr((r.bat+r.cam+r.rend)/3)}</p>${r.txt?`<p class="rvtx">${esc(r.txt)}</p>`:''}<p class="rvd">${RA.map(([k,m])=>`${m} ${r[k]}`).join(' · ')}</p></div></article>`}).join('');
+  const form=!con?`<div class="rvgo"><button class="btn primary" data-act="gologin">Iniciar sesión para opinar</button></div>`
+   :!open?`<div class="rvgo"><button class="btn primary" data-act="rvabre" data-v="${p.id}">Escribir mi opinión</button></div>`
+   :`<div class="rvform"><h4>Tu opinión</h4>${RA.map(([k,n])=>`<div class="strow"><span>${n}</span>${starsHtml(p.id,k,d[k]||0)}</div>`).join('')}
+      <textarea data-rvtxt="${p.id}" maxlength="400" aria-label="Tu comentario" placeholder="¿Cómo te ha resultado? (opcional)">${esc(d.txt||'')}</textarea>
+      ${d.err?`<p class="err" role="alert">${d.err}</p>`:''}
+      <div class="rvbt"><button class="btn primary" data-act="rvsend" data-v="${p.id}">Guardar mi opinión</button><button class="btn ghost" data-act="rvcierra" data-v="${p.id}">Cancelar</button></div></div>`;
+  return `<section class="dc rv" id="opin" data-rv="${p.id}"><h3>Opiniones de usuarios</h3>${res}${items?`<div class="rvlist">${items}</div>`:''}${form}<p class="rvnt">Por ahora tu opinión se guarda solo en este equipo.</p></section>`;
 }
 
 
@@ -5718,8 +5761,9 @@ function dxPrecio(p){
   const o=(p.offers&&p.offers[0])||null, st=ss(o&&o.store?o.store:p.store).replace(/\s*·\s*desde$/,'');
   const L=LIVE[p.id], vivo=L&&L.ok&&L.n, d=(o&&o.date)||p.date, n=d?daysAgo(d):0, u=linkOf(o,p)||p.url;
   const t=mejorTarjeta(p), pc=t?Math.round((1-t.card/p.price)*100):0;
-  if(!disponible(p))return `<div class="dxprice"><p class="dxno"><b>Sin stock hoy</b>El último precio que vimos fue ${fmt(p.price)} en ${esc(st)}${d?', el '+dm(d):''}.</p></div>`;
+  if(!disponible(p))return `<div class="dxprice">${rvChip(p)}<p class="dxno"><b>Sin stock hoy</b>El último precio que vimos fue ${fmt(p.price)} en ${esc(st)}${d?', el '+dm(d):''}.</p></div>`;
   return `<div class="dxprice">
+    ${rvChip(p)}
     <a class="dxwhere${vivo?' vivo':''}" href="${u}" target="_blank" rel="noopener"><span class="tdot"></span>Mejor precio hoy en <b>${esc(st)}</b>${n>=2&&!p.imp?`<small> · hace ${n} días</small>`:''}<i aria-hidden="true">›</i></a>
     <div class="dxpr">${p.desde?'<small class="dsd">desde</small>':''}${fmt(p.price)}</div>
     ${t?`<div class="dxcard">${ICO_CARD}<b>${fmt(t.card)}</b><span>${conTarjeta(t.cardName)}${t.store!==(o&&o.store)?' en '+esc(ss(t.store)):''}</span>${pc>=1?`<em>−${pc}%</em>`:''}</div>`:''}
@@ -5927,11 +5971,13 @@ app.addEventListener('click',e=>{
     return}
   if(act==='logout'||act==='gologin'){S.menu=false;S.loginMsg='';S.after=S.view==='intro'?'intro':S.view;if(act==='logout'){googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false)}S.view='login';render();return}
   if(act==='star'){const [id,k,n]=v.split('|');const d=S.draft[id]=S.draft[id]||{};
-    const ta=el.closest('details').querySelector('[data-rvtxt]');if(ta)d.txt=ta.value;d[k]=+n;d.err='';S.openRv[id]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
-  if(act==='rvsend'){const d=S.draft[v]=S.draft[v]||{};const ta=el.closest('details').querySelector('[data-rvtxt]');if(ta)d.txt=ta.value;
+    const ta=el.closest('.rv').querySelector('[data-rvtxt]');if(ta)d.txt=ta.value;d[k]=+n;d.err='';S.openRv[id]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(act==='rvsend'){const d=S.draft[v]=S.draft[v]||{};const ta=el.closest('.rv').querySelector('[data-rvtxt]');if(ta)d.txt=ta.value;
     if(!d.bat||!d.cam||!d.rend){d.err='Califica batería, cámara y rendimiento con estrellas.';S.openRv[v]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
     putRv(v,{u:S.user.type==='guest'?'Invitado':S.user.name,bat:d.bat,cam:d.cam,rend:d.rend,txt:(d.txt||'').trim(),t:Date.now()});
-    delete S.draft[v];S.openRv[v]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
+    delete S.draft[v];S.openRv[v]=false;const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(act==='rvabre'||act==='rvcierra'){if(act==='rvcierra')delete S.draft[v];S.openRv[v]=act==='rvabre';const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(act==='rvir'){const s=document.getElementById('opin');if(s){const h=document.querySelector('.top'),off=h&&getComputedStyle(h).position==='sticky'?h.offsetHeight:0;window.scrollTo({top:s.getBoundingClientRect().top+window.scrollY-off-24,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}return}
   if(act==='themeq'){{const q=isDark()?'light':'dark';setTheme(q===(sysDark()?'dark':'light')?'auto':q)}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='theme'){setTheme(v||'auto');if(!IS_APP&&S.menu){ddOpen();return}render();return}
   if(act==='menu'){if(!IS_APP){S.menu?ddClose():ddOpen();return}S.menu=true;render();return}
@@ -5958,7 +6004,6 @@ app.addEventListener('click',e=>{
   else if(act==='home'){S.view='intro';render()}
   else if(act==='csort'){S.sort=v;render()}
 });
-app.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.rv)S.openRv[d.dataset.rv]=d.open},true);
 app.addEventListener('change',e=>{
   const el=e.target;
   if(el.dataset&&el.dataset.act==='imp'){
