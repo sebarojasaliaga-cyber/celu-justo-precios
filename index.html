@@ -5768,9 +5768,11 @@ function rvNota(p){
 const rvN=n=>n>=100?'100 o más':n;
 const rvChip=p=>{const o=rvNota(p),st=(OP[p.id]||{}).st;return `<button type="button" class="rvch" data-act="rvir" data-v="${p.id}">${o?`${estr(o.t)}<b>${c1(o.t)}</b><span>${rvN(o.n)} ${o.n===1?'opinión':'opiniones'}</span>`:`${estr(0)}<span>${st==='ok'?'Dar mi opinión':'Opiniones'}</span>`}</button>`};
 const rvFecha=t=>{const d=new Date(t);return isNaN(d)||!t?'':dm(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))};
+/* Opinión guardada antes en este equipo, solo la de esta misma cuenta */
+const rvVieja=id=>(getRv()[id]||[]).find(r=>S.user&&r.u===S.user.name);
 const rvMia=id=>esCuenta(S.user)?((OP[id]||{}).l||[]).find(r=>r.uid===S.user.uid):null;
 function reviewsHtml(p){
-  const O=OP[p.id]||{}, list=O.l||[], d=S.draft[p.id]||{}, open=!!S.openRv[p.id], o=rvNota(p), con=esCuenta(S.user), mia=rvMia(p.id), vieja=con&&!mia&&(getRv()[p.id]||[])[0];
+  const O=OP[p.id]||{}, list=O.l||[], d=S.draft[p.id]||{}, open=!!S.openRv[p.id], o=rvNota(p), con=esCuenta(S.user), mia=rvMia(p.id), vieja=con&&!mia&&rvVieja(p.id);
   if(S.view==='detail'&&S.det===p.id)setTimeout(()=>opPide(p.id),0);
   const res=o?`<div class="rvsum"><div class="rvbig"><b>${c1(o.t)}</b>${estr(o.t)}<small>${rvN(o.n)} ${o.n===1?'opinión':'opiniones'}</small></div>
     <div class="rvbars">${RA.map(([k,n])=>`<div><span>${n}</span><i><u style="width:${(o[k]/5*100).toFixed(0)}%"></u></i><b>${c1(o[k])}</b></div>`).join('')}</div></div>`
@@ -6047,7 +6049,7 @@ app.addEventListener('click',e=>{
     return}
   if(act==='logout'||act==='gologin'){S.menu=false;S.loginMsg='';S.after=S.view==='intro'?'intro':S.view;if(act==='logout'){S.adm=false;S.admDe='';S.draft={};S.openRv={};googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false)}S.view='login';render();return}
   if(act==='star'){const [id,k,n]=v.split('|');const d=S.draft[id]=S.draft[id]||{};d[k]=+n;d.err='';opPinta(id);return}
-  if(act==='rvabre'){S.rvErr='';const m=rvMia(v)||(getRv()[v]||[])[0];let ap='';try{ap=localStorage.getItem(APODO)||''}catch(e){}
+  if(act==='rvabre'){S.rvErr='';const m=rvMia(v)||rvVieja(v);let ap='';try{ap=localStorage.getItem(APODO)||''}catch(e){}
     S.draft[v]=m?{bat:m.bat,cam:m.cam,rend:m.rend,txt:m.txt||'',n:m.n||ap}:{n:ap};S.openRv[v]=true;opPinta(v);return}
   if(act==='rvcierra'){delete S.draft[v];S.openRv[v]=false;opPinta(v);return}
   if(act==='rvotra'){opPide(v,true);opPinta(v);return}
@@ -6055,7 +6057,7 @@ app.addEventListener('click',e=>{
   if(act==='rvsend'){const d=S.draft[v]=S.draft[v]||{};if(d.busy||!esCuenta(S.user))return;d.err=opRevisa(d);if(d.err){opPinta(v);return}
     const o={tel:v,uid:S.user.uid,n:d.n.trim(),bat:d.bat,cam:d.cam,rend:d.rend,txt:(d.txt||'').trim(),t:Date.now()};d.busy=true;opPinta(v);
     opGuardar(o).then(()=>{const x=OP[v]=OP[v]||{st:'ok',l:[],t:0};x.l=opOrden([{id:v+'_'+o.uid,...o},...x.l.filter(r=>r.uid!==o.uid)]);x.st='ok';x.t=Date.now();
-      try{localStorage.setItem(APODO,o.n);const g=getRv();delete g[v];localStorage.setItem(RKEY,JSON.stringify(g))}catch(e){}
+      try{localStorage.setItem(APODO,o.n);const g=getRv();g[v]=(g[v]||[]).filter(r=>r.u!==S.user.name);if(!g[v].length)delete g[v];localStorage.setItem(RKEY,JSON.stringify(g))}catch(e){}
       delete S.draft[v];S.openRv[v]=false;opPinta(v)}).catch(e=>{d.busy=false;d.err=errOp(e);opPinta(v)});return}
   if(act==='rvborra'){S.rvErr='';S.rvBor=v;opPinta(S.det);return}
   if(act==='rvno'){S.rvBor='';opPinta(S.det);return}
