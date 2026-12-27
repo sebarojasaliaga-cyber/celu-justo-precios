@@ -1899,15 +1899,15 @@
    "revisado": "2026-12-27",
    "offers": [
     {
-     "store": "Hites",
-     "price": 399990,
-     "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-5g-512-gb-gris-liberado-980742001.html",
-     "date": "2026-12-27"
-    },
-    {
      "store": "ABC",
      "price": 399990,
      "url": "https://www.abc.cl/celular-motorola-edge-70-5g-512-gb-667-gris/29632600.html",
+     "date": "2026-12-27"
+    },
+    {
+     "store": "Hites",
+     "price": 399990,
+     "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-5g-512-gb-gris-liberado-980742001.html",
      "date": "2026-12-27"
     },
     {
@@ -3239,20 +3239,20 @@
    "revisado": "2026-12-27",
    "offers": [
     {
-     "store": "Hites",
-     "price": 299990,
-     "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-fusion-5g-256-gb-azul-liberado-980738001.html",
-     "date": "2026-12-27",
-     "card": 279990,
-     "cardName": "Tarjeta Hites"
-    },
-    {
      "store": "Lider",
      "price": 299990,
      "url": "https://www.lider.cl/ip/Smartphone-Edge-70-Fusion-Silhouette-8Gb-256Gb-Azul/00084049361695",
      "date": "2026-12-27",
      "card": 279990,
      "cardName": "Tarjeta Lider BCI"
+    },
+    {
+     "store": "Hites",
+     "price": 299990,
+     "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-fusion-5g-256-gb-azul-liberado-980738001.html",
+     "date": "2026-12-27",
+     "card": 279990,
+     "cardName": "Tarjeta Hites"
     },
     {
      "store": "Movistar",
@@ -4533,7 +4533,7 @@
     {
      "store": "Hites",
      "price": 299990,
-     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-5g-128-gb-negro-liberado-redmi-buds-play-6-980837001.html",
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-5g-128-gb-negro-liberado-984530001.html",
      "date": "2026-12-27"
     },
     {
@@ -4898,6 +4898,12 @@
    "revisado": "2026-12-27",
    "offers": [
     {
+     "store": "ABC",
+     "price": 249990,
+     "url": "https://www.abc.cl/celular-motorola-moto-g-max-5g-256-gb-678-gris/29632561.html",
+     "date": "2026-12-27"
+    },
+    {
      "store": "Lider",
      "price": 249990,
      "url": "https://www.lider.cl/ip/Smartphone-Moto-G-Max-Light-256GB-Gris/00084049361521",
@@ -4907,12 +4913,6 @@
      "store": "Ripley",
      "price": 249990,
      "url": "https://simple.ripley.cl/smartphone-motorola-g-max-256gb-8gb-50mp-67-2000411361545",
-     "date": "2026-12-27"
-    },
-    {
-     "store": "ABC",
-     "price": 249990,
-     "url": "https://www.abc.cl/celular-motorola-moto-g-max-5g-256-gb-678-gris/29632561.html",
      "date": "2026-12-27"
     },
     {
@@ -6699,15 +6699,15 @@
      "cardName": "Tarjeta Cencosud"
     },
     {
-     "store": "Hites",
-     "price": 1799990,
-     "url": "https://www.hites.com/smartphone-motorola-signature-27-5g-512-gb-verde-liberado-985820001.html",
-     "date": "2026-12-27"
-    },
-    {
      "store": "ABC",
      "price": 1799990,
      "url": "https://www.abc.cl/celular-motorola-signature-27-5g-512-gb-68-verde/29762511.html",
+     "date": "2026-12-27"
+    },
+    {
+     "store": "Hites",
+     "price": 1799990,
+     "url": "https://www.hites.com/smartphone-motorola-signature-27-5g-512-gb-verde-liberado-985820001.html",
      "date": "2026-12-27"
     },
     {
@@ -6820,5 +6820,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-27",
- "hora": "2026-12-27T07:23"
+ "hora": "2026-12-27T08:20"
 }
