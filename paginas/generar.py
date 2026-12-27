@@ -70,7 +70,7 @@ def marco(titulo, desc, ruta, cuerpo, og='og.jpg', extra=''):
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Celu Justo"><meta property="og:locale" content="es_CL"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/{og}">
-<meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#CBD8FC" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1638" media="(prefers-color-scheme: dark)">
 {TEMA}<link rel="icon" type="image/png" sizes="192x192" href="/icono.png"><link rel="apple-touch-icon" href="/icono.png"><link rel="stylesheet" href="paginas/estilo.css"><script src="paginas/pagina.js" defer></script>{extra}</head><body>
 <header><a class="logo" href="./" aria-label="Ir al inicio">{LOGO}<span>Celu<em>Justo</em></span></a><nav><a class="cta" href="./#preguntas">Encontrar mi celular</a><a href="comparaciones.html"{on(vs)}>Comparar</a><a href="./#ofertas">Ofertas</a><a href="celulares.html"{on(not vs)}>Celulares</a></nav><a class="bus" href="./#buscar" aria-label="Buscar celular">{LUPA}<span>Buscar celular</span></a><button class="tem" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro">{SOL}{LUNA}</button></header>
 <main>{cuerpo}</main>
