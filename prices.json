@@ -1175,12 +1175,6 @@
      "date": "2026-12-27"
     },
     {
-     "store": "Falabella",
-     "price": 799990,
-     "url": "https://www.falabella.com/falabella-cl/product/17667491/celular-samsung-galaxy-s26-256gb/17667490",
-     "date": "2026-12-27"
-    },
-    {
      "store": "Movistar",
      "price": 799990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-s26-5g-512gb-azul",
@@ -1223,7 +1217,6 @@
    ],
    "desde": true,
    "colores": [
-    "Azul",
     "Black",
     "Blanco",
     "Blue",
@@ -1856,14 +1849,6 @@
      "price": 299989,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaoltl/",
      "date": "2026-12-27"
-    },
-    {
-     "store": "Falabella",
-     "price": 299990,
-     "url": "https://www.falabella.com/falabella-cl/product/17586084/Celular-Samsung-Galaxy-A17-5G-256GB/17586084",
-     "date": "2026-12-27",
-     "card": 279990,
-     "cardName": "CMR Falabella"
     },
     {
      "store": "MercadoLibre",
@@ -2779,7 +2764,6 @@
    "img": "img/rn15p.png?v=3",
    "st_ids": [
     369279,
-    369281,
     369282
    ],
    "stock": true,
@@ -2788,14 +2772,13 @@
     {
      "store": "Lider",
      "price": 270000,
-     "url": "https://www.lider.cl/ip/XIAOMI-NOTE-15-PRO-5G-256GB-GRIS/00693255447027",
+     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-15-pro-256-GB-5G-Negro-Buds-6/00040005123600",
      "date": "2026-12-27"
     }
    ],
    "desde": true,
    "colores": [
-    "Black",
-    "Titanium"
+    "Black"
    ]
   },
   "rn15pp": {
@@ -3151,15 +3134,15 @@
      "date": "2026-12-27"
     },
     {
-     "store": "ABC",
-     "price": 169990,
-     "url": "https://www.abc.cl/celular-samsung-galaxy-a07-lte-4g-128-gb-67-negro/28805187.html",
-     "date": "2026-12-27"
-    },
-    {
      "store": "Movistar",
      "price": 169990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-a07-4g-128gb-negro",
+     "date": "2026-12-27"
+    },
+    {
+     "store": "ABC",
+     "price": 169990,
+     "url": "https://www.abc.cl/celular-samsung-galaxy-a07-lte-4g-128-gb-67-negro/28805187.html",
      "date": "2026-12-27"
     },
     {
@@ -3579,7 +3562,7 @@
     {
      "store": "Ripley",
      "price": 699990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-2000411774215",
+     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-earbuds-2-pro-2000411774291",
      "date": "2026-12-27",
      "card": 679990,
      "cardName": "Tarjeta Ripley"
@@ -3914,7 +3897,7 @@
    "st_ids": [
     238656
    ],
-   "stock": true,
+   "stock": false,
    "revisado": "2026-12-27",
    "offers": [
     {
@@ -4106,11 +4089,9 @@
   "r15c": {
    "colores": [
     "Gray",
-    "Mint Green",
-    "Moonlight Blue"
+    "Mint Green"
    ],
    "st_ids": [
-    355303,
     355304,
     356041
    ],
@@ -4119,8 +4100,8 @@
    "offers": [
     {
      "store": "Lider",
-     "price": 99990,
-     "url": "https://www.lider.cl/ip/Smartphone-Redmi-15C-128GB-Azul/00693255445595",
+     "price": 100000,
+     "url": "https://www.lider.cl/ip/Smartphone-Xiaomi-Redmi-15C-4G-128GB-Negro/00780959643426",
      "date": "2026-12-27"
     },
     {
@@ -5195,12 +5176,10 @@
   },
   "e14": {
    "colores": [
-    "Graphite Gray",
     "Pastel Green"
    ],
    "st_ids": [
-    248330,
-    248505
+    248330
    ],
    "stock": true,
    "revisado": "2026-12-27",
@@ -5208,7 +5187,7 @@
     {
      "store": "Lider",
      "price": 89990,
-     "url": "https://www.lider.cl/ip/Smartphone-Moto-E14-4G-64GB-Gris/00084002327046",
+     "url": "https://www.lider.cl/ip/Smartphone-Moto-E14-4G-64GB-Verde/00084002327047",
      "date": "2026-12-27"
     }
    ],
@@ -5217,12 +5196,10 @@
   },
   "g04": {
    "colores": [
-    "Concord Black",
-    "Sunrise Orange"
+    "Concord Black"
    ],
    "st_ids": [
-    235468,
-    235472
+    235468
    ],
    "stock": true,
    "revisado": "2026-12-27",
@@ -5230,7 +5207,7 @@
     {
      "store": "Lider",
      "price": 109990,
-     "url": "https://www.lider.cl/ip/Smartphone-Moto-G04-4G-128GB-Naranjo/00084002325701",
+     "url": "https://www.lider.cl/ip/Smartphone-Moto-G04-4G-128GB-Negro/00084002325699",
      "date": "2026-12-27"
     }
    ],
@@ -5488,8 +5465,7 @@
   },
   "hm8l": {
    "colores": [
-    "Forest Green",
-    "Midnight Black"
+    "Forest Green"
    ],
    "st_ids": [
     367073,
@@ -5716,7 +5692,7 @@
     {
      "store": "Lider",
      "price": 449990,
-     "url": "https://www.lider.cl/ip/Smartphone-600e-Gris-Terciopelo-8-512GB-Cargador-45W/00040005146919",
+     "url": "https://www.lider.cl/ip/Smartphone-Honor-600e-Gris-Terciopelo-8-512GB/00694278510041",
      "date": "2026-12-27"
     },
     {
@@ -5742,7 +5718,7 @@
     {
      "store": "Paris",
      "price": 499990,
-     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-498559999.html",
+     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-cargador-supercharge-45w-498567999.html",
      "date": "2026-12-27",
      "card": 469990,
      "cardName": "Tarjeta Cencosud"
@@ -5758,7 +5734,7 @@
     {
      "store": "Entel",
      "price": 729990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2750061",
+     "url": "https://miportal.entel.cl/personas/producto/prod2750060",
      "date": "2026-12-27"
     }
    ],
@@ -5831,7 +5807,7 @@
    "st_ids": [
     355428
    ],
-   "stock": false,
+   "stock": true,
    "revisado": "2026-12-27",
    "offers": [
     {
@@ -6820,5 +6796,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-27",
- "hora": "2026-12-27T08:20"
+ "hora": "2026-12-27T09:19"
 }
