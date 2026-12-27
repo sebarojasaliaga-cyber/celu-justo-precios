@@ -2442,6 +2442,16 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root:root:root body .dock,:root:root:root body .skbg .skbox{background:var(--gh)!important}
 :root:root:root body[data-view=catalog] .cbar.stuck{background:var(--gh)!important}}
 @media (max-width:319px){html body .top{gap:3px}html body .top .bw{font-size:15px}html body .top :is(.tsrch,.tthm,.tlog,.tmenu){width:33px!important;min-width:33px!important;height:33px!important}.hgo{white-space:nowrap;padding-inline:16px!important}}
+
+/* 13.40 · Botones azules de vidrio (opción B elegida por Seboshi). Sin desenfoque: el color es casi opaco y así no pesa */
+:root:root:root body :is(.btn.primary,button.skvs.skit,.dgo,.ogo,.dnav button[data-act=start]){border:0!important;color:#fff!important;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 44%),linear-gradient(120deg,#095CC8,#0D6EE2)!important;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 0 0 1px rgba(255,255,255,.13) inset,0 -10px 16px -12px rgba(255,255,255,.5) inset,0 12px 22px -13px rgba(0,100,230,.75)!important;transition:filter .18s ease,transform .12s ease}
+@media (hover:hover){:root:root:root body :is(.btn.primary,button.skvs.skit,.dgo,.ogo,.dnav button[data-act=start]):not(:disabled):hover{filter:brightness(1.08) saturate(1.05)}}
+:root:root:root body :is(.btn.primary,button.skvs.skit,.dgo,.ogo,.dnav button[data-act=start]):not(:disabled):active{filter:brightness(.92);transform:scale(.985)}
+:root:root:root[data-theme="dark"] body :is(.btn.primary,button.skvs.skit,.dgo,.ogo,.dnav button[data-act=start]){box-shadow:0 1px 0 rgba(255,255,255,.38) inset,0 0 0 1px rgba(255,255,255,.12) inset,0 -10px 16px -12px rgba(255,255,255,.34) inset,0 12px 24px -12px rgba(0,90,220,.7)!important}
+@media (prefers-reduced-motion:reduce){:root:root:root body :is(.btn.primary,button.skvs.skit,.dgo,.ogo,.dnav button[data-act=start]){transition:none}:root:root:root body :is(.btn.primary,button.skvs.skit,.dgo,.ogo,.dnav button[data-act=start]):active{transform:none!important}}
+:root:root:root body .rcbest{background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 44%),linear-gradient(120deg,#095CC8,#0D6EE2)!important;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 16px -10px rgba(0,100,230,.7)!important}
+.skres{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 26%,transparent) transparent}
+:root:root:not([data-theme="dark"]) .skbg .skbox{--vd:rgba(246,248,255,.92)}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -4319,7 +4329,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.39';
+const VERSION='13.40';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
