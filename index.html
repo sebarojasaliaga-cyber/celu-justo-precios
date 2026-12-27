@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><script>/*MUDANZA: la página antigua manda a celujusto.cl, con la comparación abierta o los celulares guardados sin cuenta*/
 if(location.hostname==='sebarojasaliaga-cyber.github.io'&&!window.Capacitor){var h=location.hash;if(!/^#vs\//.test(h)){h='';try{var g=localStorage.getItem('celujusto.guardados');if(g&&g.length>2&&g.length<6000)h='#mover/'+encodeURIComponent(g)}catch(e){}}location.replace('https://celujusto.cl/'+h)}
-/*FIN MUDANZA*/</script><title>Celu Justo · Elige tu celular por lo que necesitas</title><meta name="description" content="Responde 6 preguntas y te recomendamos el celular justo para ti, con notas de reseñas reales y precios de hoy en tiendas chilenas."><meta name="theme-color" content="#F5F5F7"><meta property="og:title" content="Celu Justo"><meta property="og:description" content="El celular que de verdad te conviene, en 6 preguntas. Precios de hoy en tiendas chilenas.">
+/*FIN MUDANZA*/</script><title>Celu Justo · Elige tu celular por lo que necesitas</title><meta name="description" content="Responde 6 preguntas y te recomendamos el celular justo para ti, con notas de reseñas reales y precios de hoy en tiendas chilenas."><meta name="theme-color" content="#CBD8FC"><meta property="og:title" content="Celu Justo"><meta property="og:description" content="El celular que de verdad te conviene, en 6 preguntas. Precios de hoy en tiendas chilenas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://celujusto.cl/">
 <meta property="og:site_name" content="Celu Justo">
@@ -2410,6 +2410,29 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 .vmq:focus-visible{outline:none}.vmq:focus-visible i{outline:2px solid var(--act);outline-offset:2px}
 .vsund{margin-inline:auto}
 @media (min-width:1024px){html.web .vmq{top:-8px;right:calc(50% - 146px)}html.web .vmq i{width:30px;height:30px}}
+
+/* 13.37 · Vidrio suave en toda la página: fondo de color y tarjetas semitransparentes. Sin desenfoque en las tarjetas, para que siga rápida en celulares económicos */
+:root{--fbg:#EEF1FA;--fon:radial-gradient(60vmax 46vmax at 8% 6%,rgba(92,140,255,.32),transparent 70%),radial-gradient(52vmax 44vmax at 100% 34%,rgba(168,120,255,.26),transparent 70%),radial-gradient(60vmax 46vmax at 16% 100%,rgba(60,200,220,.22),transparent 70%);--g1:linear-gradient(155deg,rgba(255,255,255,.84),rgba(255,255,255,.52));--gb:rgba(255,255,255,.85);--gs:0 1px 0 rgba(255,255,255,.95) inset,0 0 0 .5px rgba(20,30,70,.09),0 16px 34px -20px rgba(30,40,110,.36);--gi:rgba(255,255,255,.55);--gl:rgba(20,30,70,.08);--gh:#F1F5FE;--gf:rgba(255,255,255,.4)}
+:root[data-theme="dark"]{--fbg:#05070F;--fon:radial-gradient(60vmax 46vmax at 8% 6%,rgba(40,96,255,.34),transparent 70%),radial-gradient(52vmax 44vmax at 100% 34%,rgba(130,72,255,.28),transparent 70%),radial-gradient(60vmax 46vmax at 16% 100%,rgba(0,160,190,.2),transparent 70%);--g1:linear-gradient(155deg,rgba(255,255,255,.125),rgba(255,255,255,.055));--gb:rgba(255,255,255,.14);--gs:0 1px 0 rgba(255,255,255,.16) inset,0 0 0 .5px rgba(0,0,0,.5),0 18px 36px -20px rgba(0,0,0,.8);--gi:rgba(255,255,255,.06);--gl:rgba(255,255,255,.07);--gh:#13182B;--gf:rgba(255,255,255,.045)}
+:root:root:not([data-theme="dark"]){--muted:#50515B}
+:root:root:root{background:var(--fbg)!important}:root:root:root body{background:transparent!important}
+:root:root:root::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--fon);transform:translateZ(0)}
+:root:root:root body :is(.vspi,.hsteps,.dx,.offers,.dc,.more,.filt,.card,.crow,.opt,.btn.link,.btn.ghost,.btn.share,.vm,.ptx,.vsps,.vsspec,.fc:not(.on),.csearch,.wcard){background:var(--g1)!important;border:1px solid var(--gb)!important;box-shadow:var(--gs)!important}
+:root:root:root body :is(.offers.pr li:not(:first-child),.phst>div,.vspo:not(.vsbar),.vshd,.col){background:var(--gi)!important;box-shadow:0 0 0 .5px var(--gl)}
+:root:root:root body :is(.kl,.offers summary,.card .kl,#app){background:transparent!important}
+:root:root:root body :is(.pth,.cmphead){background:var(--gh)!important}
+:root:root:root body .wfoot{background:var(--gf)!important;border-top:1px solid var(--gb)!important}
+:root:root:root body :is(.dxph,.rcph){background:radial-gradient(70% 60% at 50% 40%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 78%),var(--gi)!important}
+:root:root:root body :is(.offers .offers,.dc .btn.link,.filt .fc:not(.on)){box-shadow:none!important}
+:root:root:root body :is(.hcta,.ocard,.htile,.pof,.pma,.dhero){border:1px solid rgba(255,255,255,.3)!important;box-shadow:0 1.5px 0 rgba(255,255,255,.5) inset,0 -1px 0 rgba(255,255,255,.16) inset,0 22px 24px -22px rgba(255,255,255,.5) inset,0 20px 36px -20px rgba(30,40,110,.55)!important}
+:root:root:root[data-theme="dark"] body :is(.hcta,.ocard,.htile,.pof,.pma,.dhero){border-color:rgba(255,255,255,.2)!important;box-shadow:0 1px 0 rgba(255,255,255,.32) inset,0 22px 24px -22px rgba(255,255,255,.28) inset,0 20px 36px -20px #000!important}
+:root:root:root:not(.bosc) body .top :is(.tsrch,.tthm,.tlog:not(.tav),.tmenu){background:var(--g1)!important;border:1px solid var(--gb)!important;box-shadow:0 0 0 .5px var(--gl),0 8px 18px -12px rgba(30,40,110,.4)}
+:root:root:root[data-theme="dark"] body .dock{--vd:rgba(26,29,44,.93)}:root:root:root:not([data-theme="dark"]) body .dock{--vd:rgba(255,255,255,.92)}
+:root:root:root body[data-view=catalog] .cbar:not(.stuck){background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root:root:root body[data-view=catalog] .cbar.stuck{background:color-mix(in srgb,var(--fbg) 95%,transparent)!important}
+:root:root:root body :is(.card,.crow,.vm,.offers,.dc,.sheet,.sheetbg) .btn.link{background:none!important;border-color:transparent!important;box-shadow:none!important}
+:root:root:root[data-theme="dark"] body :is(.ic2,.cic,.chip:not(.warn)){background:rgba(255,255,255,.1)!important}
+@media (prefers-reduced-transparency:reduce){:root:root{--fon:none;--g1:var(--surface);--gi:color-mix(in srgb,var(--fg) 4%,var(--surface));--gh:var(--surface);--gb:var(--line)}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -4287,7 +4310,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.36';
+const VERSION='13.37';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
