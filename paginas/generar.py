@@ -218,6 +218,12 @@ def comparacion(q, a, b, vs, hoy):
     else:
         v = ('Elige según lo que más te importa.' if par else f'Tiene mejor nota.{en}') + ' Hoy al menos uno no está a la venta en las tiendas que revisamos.'
 
+    for x, y in ((a, b), (b, a)):  # uno sin 5G frente a otro que sí tiene
+        if x['s4g'] and y['c5g']:
+            if x is g:
+                v = v.replace(': es la compra más clara.', ': conviene si no necesitas 5G.')
+            v += f' Ojo: el {corto(x)} no tiene 5G.'
+
     def lado(c):
         cl = ' par' if par else ' gana' if c is g else ''
         pr = f'<small>desde</small> {pesos(c["p"])}' if c.get('p') else 'Sin stock hoy'
@@ -435,8 +441,10 @@ def main():
     for q, a, b in pares:
         open(f'{S}/{dir_vs(a, b)}.html', 'w', encoding='utf-8').write(comparacion(q, a, b, vs, hoy))
     open(S + '/_redirects', 'w').write(''.join(f'/{dir_vs(b, a)} /{dir_vs(a, b)} 301\n' for _, a, b in pares))
-    li = ''.join(f'<a class="cv" href="{dir_vs(a, b)}.html"><span><img src="img/{a["id"]}.webp" alt="" loading="lazy"><img src="img/{b["id"]}.webp" alt="" loading="lazy"></span><b>{e(corto(a))} vs {e(corto(b))}</b></a>' for a, b in vs)
-    open(S + '/comparaciones.html', 'w', encoding='utf-8').write(marco('Comparaciones de celulares en Chile | Celu Justo', f'{len(vs)} comparaciones de celulares, con notas, precios de hoy en Chile y cuál conviene.', 'comparaciones', f'<p class="mig"><a href="./">Inicio</a> › Comparaciones</p><h1>Comparaciones</h1><p class="res">Dos celulares frente a frente, con sus notas, sus precios de hoy y cuál conviene. ¿No está la tuya? Compara dos o tres celulares en <a href="./">Celu Justo</a>.</p><section class="cvs">{li}</section>'))
+    tar = lambda l: ''.join(f'<a class="cv" href="{dir_vs(a, b)}.html"><span><img src="img/{a["id"]}.webp" alt="" loading="lazy"><img src="img/{b["id"]}.webp" alt="" loading="lazy"></span><b>{e(corto(a))} vs {e(corto(b))}</b></a>' for a, b in l)
+    gr = [('Hasta $300.000', 0, 300000), ('De $300.000 a $600.000', 300000, 600000), ('Más de $600.000', 600000, 1 << 40)]
+    li = ''.join(f'<section class="cvg"><h2>{n}</h2><div class="cvs">{tar(l)}</div></section>' for n, x, y in gr if (l := [q for q in vs if x < (q[0]["p"] + q[1]["p"]) / 2 <= y]))
+    open(S + '/comparaciones.html', 'w', encoding='utf-8').write(marco('Comparaciones de celulares en Chile | Celu Justo', f'{len(vs)} comparaciones de celulares, con notas, precios de hoy en Chile y cuál conviene.', 'comparaciones', f'<p class="mig"><a href="./">Inicio</a> › Comparaciones</p><h1>Comparaciones</h1><p class="res">Dos celulares frente a frente, con sus notas, sus precios de hoy y cuál conviene. ¿No está la tuya? Compara dos o tres celulares en <a href="./">Celu Justo</a>.</p>{li}'))
     for c in todos:
         open(f'{S}/{c["slug"]}.html', 'w', encoding='utf-8').write(pagina(c, c['of'], hi.get(c['id']) or {}, ht.get(c['id']) or {}, todos, hoy, vs))
     for c in sin:
