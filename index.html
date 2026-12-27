@@ -2427,8 +2427,8 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 /* 13.39 · Tarjetas de color sin línea clara alrededor: sobre lo oscuro se veía como un borde gris */
 :root:root:root body :is(.hcta,.ocard,.htile,.pof,.pma,.dhero){border:0!important;box-shadow:0 22px 40px -24px rgba(30,40,110,.55)!important}
 :root:root:root body :is(.hcta,.ocard:not(.ccard),.htile,.pof,.pma){box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 22px 40px -24px rgba(30,40,110,.55)!important}
-:root:root:root[data-theme="dark"] body :is(.hcta,.ocard,.htile,.pof,.pma){box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 22px 40px -24px #000!important}
-:root:root:root[data-theme="dark"] body .dhero{box-shadow:0 0 0 1px rgba(255,255,255,.07) inset,0 22px 40px -24px #000!important}
+/* En oscuro el borde sí va (le gusta a Seboshi) */
+:root:root:root[data-theme="dark"] body :is(.hcta,.ocard,.ocard:not(.ccard),.htile,.pof,.pma,.dhero){border:1px solid rgba(255,255,255,.2)!important;box-shadow:0 1px 0 rgba(255,255,255,.32) inset,0 22px 24px -22px rgba(255,255,255,.28) inset,0 20px 36px -20px #000!important}
 :root:root:root:not(.bosc) body .top :is(.tsrch,.tthm,.tlog:not(.tav),.tmenu){background:var(--g1)!important;border:1px solid var(--gb)!important;box-shadow:0 0 0 .5px var(--gl),0 8px 18px -12px rgba(30,40,110,.4)}
 :root:root:root[data-theme="dark"] body .dock{--vd:rgba(26,29,44,.93)}:root:root:root:not([data-theme="dark"]) body .dock{--vd:rgba(255,255,255,.92)}
 :root:root:root body[data-view=catalog] .cbar:not(.stuck){background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
