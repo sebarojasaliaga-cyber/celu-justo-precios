@@ -2486,6 +2486,15 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 .rvform .err{color:#C62F2F;font-size:14px;margin:0 0 12px}:root[data-theme="dark"] .rvform .err{color:#FF8A8A}
 .rvbt{display:flex;flex-wrap:wrap;gap:10px}
 .rvnt{margin:14px 0 0;color:var(--muted);font-size:12px}
+.rvq em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px}
+.rvq small{color:var(--muted);font-size:14px}
+.rvac{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:2px!important;font-size:14px;color:var(--muted)}
+.rvac :is(button,a){background:none;border:0;padding:7px 0;min-height:32px;font:inherit;color:var(--muted);text-decoration:none;cursor:pointer}
+.rvac :is(button,a):hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}.rvac .peligro{color:#C62F2F;font-weight:600}:root[data-theme="dark"] .rvac .peligro{color:#FF8A8A}
+.rvl{display:block;margin-top:14px}.rvl>span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.rvl input{width:100%;max-width:320px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:16px}
+.rv .rvform .rvl textarea{margin:0 0 14px}
+.rvv{margin:0 0 12px;font-size:14px;color:var(--muted)}.rvmas{margin:0 0 16px}.rv>.err{color:#C62F2F;font-size:14px}:root[data-theme="dark"] .rv>.err{color:#FF8A8A}
 @media (max-width:480px){.rvsum{gap:16px}.rvbig{padding-right:16px}.rvbars>div{grid-template-columns:82px 1fr 26px;gap:8px}.rvgo .btn{width:100%;justify-content:center}}
 @media (max-width:359px){.rvsum{grid-template-columns:1fr}.rvbig{padding:0;border:0}.rv .rvform .stars{gap:0}.rv .rvform .stars button{font-size:24px;padding:2px;min-width:0;width:30px}}
 </style>
@@ -4366,7 +4375,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.42';
+const VERSION='13.43';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4478,6 +4487,8 @@ function errCorreo(e){
 async function googleLogout(){try{if(NA())await NA().signOut();else if(FBW)await FBW.A.signOut(FBW.auth)}catch(e){}}
 async function borrarCuenta(){
   const u=S.user;if(!esCuenta(u))return;
+  /* Primero sus opiniones: sin la cuenta ya no las podría borrar. Si algo falla, no se sigue. */
+  for(const o of await opLeer('uid',u.uid)){await opBorrar(o.id);if(OP[o.tel])OP[o.tel].l=OP[o.tel].l.filter(x=>x.id!==o.id)}
   if(NA()){try{await NF().deleteDocument({reference:'usuarios/'+u.uid})}catch(e){}await NA().deleteUser();return}
   const w=await fbWeb();try{await w.auth.authStateReady()}catch(e){}
   const cu=w.auth.currentUser;if(!cu)throw {code:'auth/requires-recent-login'};
@@ -4502,6 +4513,61 @@ async function nubeSync(){
     S.nube='ok';
   }catch(e){S.nube='error'}
   try{render()}catch(e){}
+}
+/* 13.43 · Opiniones compartidas (colección "opiniones" de Firestore; las reglas están en firestore.rules).
+   Leer va por la API web, sin cargar el SDK ni pedir cuenta. Escribir y borrar necesita cuenta. */
+const OP_API='https://firestore.googleapis.com/v1/projects/celu-justo/databases/(default)/documents:runQuery', OP={}, APODO='celujusto.apodo';
+const conPlazo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
+async function opLeer(campo,valor){
+  const r=await conPlazo(fetch(OP_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'opiniones'}],where:{fieldFilter:{field:{fieldPath:campo},op:'EQUAL',value:{stringValue:valor}}},limit:100}})}),12000);
+  if(!r.ok)throw new Error('http '+r.status);
+  const S1=x=>String(x&&x.stringValue||''), N1=x=>+(x&&(x.integerValue||x.doubleValue))||0, E1=x=>Math.min(5,Math.max(1,Math.round(N1(x))));
+  return (await r.json()).filter(x=>x.document).map(x=>{const d=x.document.fields||{};return {id:x.document.name.split('/').pop(),tel:S1(d.tel),uid:S1(d.uid),n:S1(d.n).slice(0,20)||'Usuario',bat:E1(d.bat),cam:E1(d.cam),rend:E1(d.rend),txt:S1(d.txt).slice(0,400),t:N1(d.t)}});
+}
+async function opSesion(){const w=await fbWeb();await w.auth.authStateReady();const c=w.auth.currentUser;if(!c||c.uid!==S.user.uid)throw {code:'unauthenticated'};return w}
+async function opGuardar(o){
+  const id=o.tel+'_'+o.uid;
+  if(NF())return conPlazo(NF().setDocument({reference:'opiniones/'+id,data:o,merge:false}),15000);
+  const w=await opSesion();return conPlazo(w.F.setDoc(w.F.doc(w.db,'opiniones',id),o),15000);
+}
+async function opBorrar(id){
+  if(NF())return conPlazo(NF().deleteDocument({reference:'opiniones/'+id}),15000);
+  const w=await opSesion();return conPlazo(w.F.deleteDoc(w.F.doc(w.db,'opiniones',id)),15000);
+}
+/* ¿Esta cuenta puede borrar opiniones ajenas? Solo decide si se ve el botón: lo que manda son las reglas. */
+async function opAdmin(){
+  const u=S.user;if(!esCuenta(u)||S.admDe===u.uid)return;S.admDe=u.uid;S.adm=false;
+  try{
+    if(NF()){const r=await NF().getDocument({reference:'admins/'+u.uid});S.adm=!!(r&&r.snapshot&&r.snapshot.data)}
+    else{const w=await opSesion();S.adm=(await w.F.getDoc(w.F.doc(w.db,'admins',u.uid))).exists()}
+  }catch(e){S.adm=false}
+  if(S.adm)opPinta(S.det);
+}
+const opOrden=l=>l.sort((a,b)=>b.t-a.t);
+/* Redibuja solo las opiniones y las estrellas junto al nombre: así no se pierde lo que se esté escribiendo en otra parte */
+function opPinta(id){
+  if(S.view!=='detail'||S.det!==id)return;const p=PHONES.find(x=>x.id===id),s=document.getElementById('opin'),c=document.querySelector('.rvch');if(!p)return;
+  if(c)c.outerHTML=rvChip(p);
+  if(s){const a=document.activeElement,k=a&&s.contains(a)&&a.dataset?(a.dataset.rvtxt?'[data-rvtxt]':a.dataset.rvnom?'[data-rvnom]':''):'',i=k?a.selectionStart:0;s.outerHTML=reviewsHtml(p);
+    if(k){const n=document.querySelector('#opin '+k);if(n){n.focus({preventScroll:true});try{n.setSelectionRange(i,i)}catch(e){}}}}
+}
+function opPide(id,ya){
+  const o=OP[id]=OP[id]||{st:'',l:[],t:0};if(o.st==='carga'||(!ya&&o.t&&Date.now()-o.t<(o.st==='error'?30e3:5*60e3)))return;
+  const antes=o.st;o.st='carga';
+  opLeer('tel',id).then(l=>{o.l=opOrden(l);o.st='ok'}).catch(()=>{o.st=antes==='ok'?'ok':'error'}).then(()=>{o.t=Date.now();opPinta(id)});
+  opAdmin();
+}
+const errOp=e=>{const m=String(e&&(e.code||'')+' '+(e.message||'')).toLowerCase();
+  return /unauthenticated/.test(m)?'Tu sesión venció. Cierra sesión, vuelve a entrar e inténtalo otra vez.':/permission/.test(m)?'No se pudo publicar. Revisa el nombre y el comentario, o vuelve a iniciar sesión.':'No se pudo conectar. Revisa tu internet e inténtalo de nuevo.'};
+/* Las mismas condiciones que exigen las reglas, para avisar antes de enviar */
+const OPLINK=/https?:|www\.|\.(com|cl|net|org)([^a-z]|$)/i;
+function opRevisa(d){
+  const n=(d.n||'').trim();
+  if(!d.bat||!d.cam||!d.rend)return 'Califica batería, cámara y rendimiento con estrellas.';
+  if(n.length<2)return 'Escribe el nombre que quieres mostrar (2 letras o más).';
+  if(/@|celu *justo/i.test(n)||OPLINK.test(n))return 'Usa otro nombre: sin correos, links ni "Celu Justo".';
+  if(OPLINK.test(d.txt||''))return 'El comentario no puede llevar links.';
+  return '';
 }
 let nubeT=null;
 function nubeLuego(){const u=S.user;if(!esCuenta(u))return;clearTimeout(nubeT);
@@ -5074,7 +5140,7 @@ function menuHtml(){
       <a class="strow stl" href="${PRIV_URL}" target="_blank" rel="noopener"><span class="sti" style="--a:#8E8E93">${I.lock}</span><span class="stx">Política de privacidad</span>${ext}</a>
       <a class="strow stl" href="mailto:${CONTACTO}"><span class="sti" style="--a:#FF375F">${I.mail}</span><span class="stx">Contacto<small>${CONTACTO}</small></span>${ext}</a>
     </div></div>
-    ${SHOW_LOGIN&&g?`<div class="stg"><div class="stbox"><button class="strow stl peligro" data-act="borrarcuenta"><span class="sti" style="--a:#FF3B30">${I.trash}</span><span class="stx">Eliminar mi cuenta<small>${S.delMsg?esc(S.delMsg):'Borra tu cuenta de Celu Justo y tus seguidos. Tu Google no se toca.'}</small></span></button></div></div>`:''}
+    ${SHOW_LOGIN&&g?`<div class="stg"><div class="stbox"><button class="strow stl peligro" data-act="borrarcuenta"><span class="sti" style="--a:#FF3B30">${I.trash}</span><span class="stx">Eliminar mi cuenta<small>${S.delMsg?esc(S.delMsg):'Borra tu cuenta de Celu Justo, tus seguidos y tus opiniones. Tu Google no se toca.'}</small></span></button></div></div>`:''}
     <p class="stver">Celu Justo · versión ${VERSION}</p>
   </div></div>`;
 }
@@ -5695,24 +5761,34 @@ const starsHtml=(id,k,v)=>`<div class="stars" role="group" aria-label="${k}">${[
 const c1=n=>n.toFixed(1).replace('.',',');
 const estr=v=>`<span class="rvst" style="--v:${(v/5*100).toFixed(1)}%" aria-hidden="true"></span>`;
 function rvNota(p){
-  const l=getRv()[p.id]||[];if(!l.length)return null;
-  const m=k=>l.reduce((a,r)=>a+(r[k]||0),0)/l.length,o={n:l.length,bat:m('bat'),cam:m('cam'),rend:m('rend')};
+  const l=(OP[p.id]||{}).l||[];if(!l.length)return null;
+  const m=k=>l.reduce((a,r)=>a+r[k],0)/l.length,o={n:l.length,bat:m('bat'),cam:m('cam'),rend:m('rend')};
   o.t=(o.bat+o.cam+o.rend)/3;return o;
 }
-const rvChip=p=>{const o=rvNota(p);return `<button type="button" class="rvch" data-act="rvir" data-v="${p.id}">${o?`${estr(o.t)}<b>${c1(o.t)}</b><span>${o.n} ${o.n===1?'opinión':'opiniones'}</span>`:`${estr(0)}<span>Dar mi opinión</span>`}</button>`};
+const rvN=n=>n>=100?'100 o más':n;
+const rvChip=p=>{const o=rvNota(p),st=(OP[p.id]||{}).st;return `<button type="button" class="rvch" data-act="rvir" data-v="${p.id}">${o?`${estr(o.t)}<b>${c1(o.t)}</b><span>${rvN(o.n)} ${o.n===1?'opinión':'opiniones'}</span>`:`${estr(0)}<span>${st==='ok'?'Dar mi opinión':'Opiniones'}</span>`}</button>`};
+const rvFecha=t=>{const d=new Date(t);return isNaN(d)||!t?'':dm(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))};
+const rvMia=id=>esCuenta(S.user)?((OP[id]||{}).l||[]).find(r=>r.uid===S.user.uid):null;
 function reviewsHtml(p){
-  const list=getRv()[p.id]||[], d=S.draft[p.id]||{}, open=!!S.openRv[p.id], o=rvNota(p), con=S.user&&S.user.type!=='guest';
-  const res=o?`<div class="rvsum"><div class="rvbig"><b>${c1(o.t)}</b>${estr(o.t)}<small>${o.n} ${o.n===1?'opinión':'opiniones'}</small></div>
+  const O=OP[p.id]||{}, list=O.l||[], d=S.draft[p.id]||{}, open=!!S.openRv[p.id], o=rvNota(p), con=esCuenta(S.user), mia=rvMia(p.id), vieja=con&&!mia&&(getRv()[p.id]||[])[0];
+  if(S.view==='detail'&&S.det===p.id)setTimeout(()=>opPide(p.id),0);
+  const res=o?`<div class="rvsum"><div class="rvbig"><b>${c1(o.t)}</b>${estr(o.t)}<small>${rvN(o.n)} ${o.n===1?'opinión':'opiniones'}</small></div>
     <div class="rvbars">${RA.map(([k,n])=>`<div><span>${n}</span><i><u style="width:${(o[k]/5*100).toFixed(0)}%"></u></i><b>${c1(o[k])}</b></div>`).join('')}</div></div>`
+   :O.st==='error'?`<div class="rvnada"><b>No pudimos cargar las opiniones</b><p>Revisa tu conexión.</p><button class="btn ghost" data-act="rvotra" data-v="${p.id}">Reintentar</button></div>`
+   :O.st!=='ok'?`<div class="rvnada" role="status">${estr(0)}<p>Cargando opiniones…</p></div>`
    :`<div class="rvnada">${estr(0)}<b>Todavía no hay opiniones</b><p>¿Tienes este celular? Cuenta cómo te ha ido.</p></div>`;
-  const items=list.slice(0,5).map(r=>{const n=String(r.u||'Usuario');return `<article class="rvone"><span class="rvav" aria-hidden="true">${esc(n[0].toUpperCase())}</span><div><p class="rvq"><b>${esc(n)}</b>${estr((r.bat+r.cam+r.rend)/3)}</p>${r.txt?`<p class="rvtx">${esc(r.txt)}</p>`:''}<p class="rvd">${RA.map(([k,m])=>`${m} ${r[k]}`).join(' · ')}</p></div></article>`}).join('');
+  const orden=mia?[mia,...list.filter(r=>r!==mia)]:list, tope=S.rvTodas===p.id?100:5;
+  const items=orden.slice(0,tope).map(r=>{const yo=r===mia;return `<article class="rvone"><span class="rvav" aria-hidden="true">${esc([...r.n][0].toUpperCase())}</span><div><p class="rvq"><b>${esc(r.n)}</b>${yo?'<em>Tu opinión</em>':''}${estr((r.bat+r.cam+r.rend)/3)}<small>${rvFecha(r.t)}</small></p>${r.txt?`<p class="rvtx">${esc(r.txt)}</p>`:''}<p class="rvd">${RA.map(([k,m])=>`${m} ${r[k]}`).join(' · ')}</p>
+    <p class="rvac">${S.rvBor===r.id?`<span>¿Borrar esta opinión?</span><button data-act="rvsi" data-v="${r.id}" class="peligro">Sí, borrar</button><button data-act="rvno">No</button>`:`${yo?`<button data-act="rvabre" data-v="${p.id}">Editar</button>`:''}${yo||S.adm?`<button data-act="rvborra" data-v="${r.id}">Borrar</button>`:''}${yo?'':`<a href="mailto:${CONTACTO}?subject=${encodeURIComponent('Reportar una opinión')}&body=${encodeURIComponent('Celular: '+p.name+'\nOpinión de: '+r.n+'\nCódigo: '+r.id+'\n\n¿Qué problema tiene?\n')}">Reportar</a>`}`}</p></div></article>`}).join('');
+  const mas=orden.length>tope?`<button class="btn ghost rvmas" data-act="rvtodas" data-v="${p.id}">Ver las ${orden.length} opiniones</button>`:'';
   const form=!con?`<div class="rvgo"><button class="btn primary" data-act="gologin">Iniciar sesión para opinar</button></div>`
-   :!open?`<div class="rvgo"><button class="btn primary" data-act="rvabre" data-v="${p.id}">Escribir mi opinión</button></div>`
-   :`<div class="rvform"><h4>Tu opinión</h4>${RA.map(([k,n])=>`<div class="strow"><span>${n}</span>${starsHtml(p.id,k,d[k]||0)}</div>`).join('')}
-      <textarea data-rvtxt="${p.id}" maxlength="400" aria-label="Tu comentario" placeholder="¿Cómo te ha resultado? (opcional)">${esc(d.txt||'')}</textarea>
+   :!open?(mia||O.st!=='ok'?'':`<div class="rvgo">${vieja?'<p class="rvv">Tienes una opinión guardada en este equipo. Puedes revisarla y publicarla.</p>':''}<button class="btn primary" data-act="rvabre" data-v="${p.id}">${vieja?'Revisar y publicar':'Escribir mi opinión'}</button></div>`)
+   :`<div class="rvform"><h4>${mia?'Editar tu opinión':'Tu opinión'}</h4>${RA.map(([k,n])=>`<div class="strow"><span>${n}</span>${starsHtml(p.id,k,d[k]||0)}</div>`).join('')}
+      <label class="rvl"><span>Nombre que se verá</span><input type="text" data-rvnom="${p.id}" maxlength="20" autocomplete="off" placeholder="Un apodo, por ejemplo" value="${esc(d.n||'')}"></label>
+      <label class="rvl"><span>Comentario (opcional)</span><textarea data-rvtxt="${p.id}" maxlength="400" placeholder="¿Cómo te ha resultado?">${esc(d.txt||'')}</textarea></label>
       ${d.err?`<p class="err" role="alert">${d.err}</p>`:''}
-      <div class="rvbt"><button class="btn primary" data-act="rvsend" data-v="${p.id}">Guardar mi opinión</button><button class="btn ghost" data-act="rvcierra" data-v="${p.id}">Cancelar</button></div></div>`;
-  return `<section class="dc rv" id="opin" data-rv="${p.id}"><h3>Opiniones de usuarios</h3>${res}${items?`<div class="rvlist">${items}</div>`:''}${form}<p class="rvnt">Por ahora tu opinión se guarda solo en este equipo.</p></section>`;
+      <div class="rvbt"><button class="btn primary" data-act="rvsend" data-v="${p.id}"${d.busy?' disabled':''}>${d.busy?'Publicando…':mia?'Guardar cambios':'Publicar mi opinión'}</button><button class="btn ghost" data-act="rvcierra" data-v="${p.id}"${d.busy?' disabled':''}>Cancelar</button></div></div>`;
+  return `<section class="dc rv" id="opin" data-rv="${p.id}"><h3>Opiniones de usuarios</h3>${res}${S.rvErr?`<p class="err" role="alert">${S.rvErr}</p>`:''}${items?`<div class="rvlist">${items}</div>${mas}`:''}${form}<p class="rvnt">Las escriben personas con cuenta y las puede ver cualquiera. No cambian las notas de Celu Justo.</p></section>`;
 }
 
 
@@ -5964,19 +6040,26 @@ app.addEventListener('click',e=>{
     S.lerr='';setUser({type:'email',name:m.trim().split('@')[0]});S.view=S.after||'intro';S.after='intro';render();return}
   if(act==='guest'){S.lerr='';S.pendW=null;S.loginMsg='';setUser({type:'guest',name:'Invitado'});S.view=S.after||'intro';S.after='intro';render();return}
   if(act==='borrarcuenta'){
-    if(!confirm('¿Eliminar tu cuenta de Celu Justo? Se borran tu cuenta y los celulares que sigues. No se puede deshacer.'))return;
+    if(!confirm('¿Eliminar tu cuenta de Celu Justo? Se borran tu cuenta, los celulares que sigues y tus opiniones. No se puede deshacer.'))return;
     S.delMsg='Eliminando…';render();
     borrarCuenta().then(()=>{S.delMsg='';googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false);S.menu=false;S.loginMsg='';S.after='intro';S.lok='Tu cuenta fue eliminada.';S.view='login';render()})
       .catch(e=>{const m=String(e&&(e.code||'')+' '+(e.message||'')).toLowerCase();S.delMsg=/recent|reauth|credential/.test(m)?'Por seguridad: cierra sesión, vuelve a entrar y repite.':'No se pudo eliminar. Revisa tu conexión e inténtalo de nuevo.';render()});
     return}
-  if(act==='logout'||act==='gologin'){S.menu=false;S.loginMsg='';S.after=S.view==='intro'?'intro':S.view;if(act==='logout'){googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false)}S.view='login';render();return}
-  if(act==='star'){const [id,k,n]=v.split('|');const d=S.draft[id]=S.draft[id]||{};
-    const ta=el.closest('.rv').querySelector('[data-rvtxt]');if(ta)d.txt=ta.value;d[k]=+n;d.err='';S.openRv[id]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
-  if(act==='rvsend'){const d=S.draft[v]=S.draft[v]||{};const ta=el.closest('.rv').querySelector('[data-rvtxt]');if(ta)d.txt=ta.value;
-    if(!d.bat||!d.cam||!d.rend){d.err='Califica batería, cámara y rendimiento con estrellas.';S.openRv[v]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
-    putRv(v,{u:S.user.type==='guest'?'Invitado':S.user.name,bat:d.bat,cam:d.cam,rend:d.rend,txt:(d.txt||'').trim(),t:Date.now()});
-    delete S.draft[v];S.openRv[v]=false;const y=window.scrollY;render();window.scrollTo(0,y);return}
-  if(act==='rvabre'||act==='rvcierra'){if(act==='rvcierra')delete S.draft[v];S.openRv[v]=act==='rvabre';const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(act==='logout'||act==='gologin'){S.menu=false;S.loginMsg='';S.after=S.view==='intro'?'intro':S.view;if(act==='logout'){S.adm=false;S.admDe='';S.draft={};S.openRv={};googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false)}S.view='login';render();return}
+  if(act==='star'){const [id,k,n]=v.split('|');const d=S.draft[id]=S.draft[id]||{};d[k]=+n;d.err='';opPinta(id);return}
+  if(act==='rvabre'){S.rvErr='';const m=rvMia(v)||(getRv()[v]||[])[0];let ap='';try{ap=localStorage.getItem(APODO)||''}catch(e){}
+    S.draft[v]=m?{bat:m.bat,cam:m.cam,rend:m.rend,txt:m.txt||'',n:m.n||ap}:{n:ap};S.openRv[v]=true;opPinta(v);return}
+  if(act==='rvcierra'){delete S.draft[v];S.openRv[v]=false;opPinta(v);return}
+  if(act==='rvotra'){opPide(v,true);opPinta(v);return}
+  if(act==='rvtodas'){S.rvTodas=v;opPinta(v);return}
+  if(act==='rvsend'){const d=S.draft[v]=S.draft[v]||{};if(d.busy||!esCuenta(S.user))return;d.err=opRevisa(d);if(d.err){opPinta(v);return}
+    const o={tel:v,uid:S.user.uid,n:d.n.trim(),bat:d.bat,cam:d.cam,rend:d.rend,txt:(d.txt||'').trim(),t:Date.now()};d.busy=true;opPinta(v);
+    opGuardar(o).then(()=>{const x=OP[v]=OP[v]||{st:'ok',l:[],t:0};x.l=opOrden([{id:v+'_'+o.uid,...o},...x.l.filter(r=>r.uid!==o.uid)]);x.st='ok';x.t=Date.now();
+      try{localStorage.setItem(APODO,o.n);const g=getRv();delete g[v];localStorage.setItem(RKEY,JSON.stringify(g))}catch(e){}
+      delete S.draft[v];S.openRv[v]=false;opPinta(v)}).catch(e=>{d.busy=false;d.err=errOp(e);opPinta(v)});return}
+  if(act==='rvborra'){S.rvErr='';S.rvBor=v;opPinta(S.det);return}
+  if(act==='rvno'){S.rvBor='';opPinta(S.det);return}
+  if(act==='rvsi'){const id=S.det;S.rvBor='';opBorrar(v).then(()=>{const x=OP[id];if(x)x.l=x.l.filter(r=>r.id!==v);S.rvErr=''}).catch(()=>{S.rvErr='No se pudo borrar. Inténtalo de nuevo.'}).then(()=>opPinta(id));opPinta(id);return}
   if(act==='rvir'){const s=document.getElementById('opin');if(s){const h=document.querySelector('.top'),off=h&&getComputedStyle(h).position==='sticky'?h.offsetHeight:0;window.scrollTo({top:s.getBoundingClientRect().top+window.scrollY-off-24,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}return}
   if(act==='themeq'){{const q=isDark()?'light':'dark';setTheme(q===(sysDark()?'dark':'light')?'auto':q)}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='theme'){setTheme(v||'auto');if(!IS_APP&&S.menu){ddOpen();return}render();return}
@@ -6021,6 +6104,7 @@ app.addEventListener('change',e=>{
   }
 });
 app.addEventListener('input',e=>{
+  {const x=e.target.dataset||{},id=x.rvtxt||x.rvnom;if(id){const d=S.draft[id]=S.draft[id]||{};d[x.rvtxt?'txt':'n']=e.target.value;return}}
   if(e.target.id==='q'){S.q=e.target.value;S.cpag=1;const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}if(l){const bar=document.querySelector('.cbar'),h=bar?bar.offsetHeight:0,y=l.getBoundingClientRect().top+window.scrollY-h-8;if(window.scrollY>y)window.scrollTo(0,y)}const c=document.getElementById('ccount');if(c)c.textContent=catList().length+' modelos';return}
   if(e.target.id==='budget'){
     S.ans.budget=+e.target.value;
