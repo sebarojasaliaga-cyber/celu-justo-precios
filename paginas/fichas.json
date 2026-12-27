@@ -11029,7 +11029,7 @@
 [
 [
 "Procesador",
-"Gama media"
+"Snapdragon 7s Gen 3"
 ],
 [
 "Memoria",
@@ -11116,7 +11116,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 119990,
-"nota": 4.3,
+"nota": 4.5,
 "notas": [
 {
 "k": "bat",
@@ -11145,7 +11145,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 4,
 "t": ""
 },
 {
@@ -11220,6 +11220,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP52"
 ]
 ]
 ]
@@ -13664,7 +13668,7 @@
 "k": "rend",
 "n": "Rendimiento",
 "v": 3.4,
-"t": "Estimado: Gama de entrada."
+"t": "Estimado: MediaTek Helio G99."
 },
 {
 "k": "cam",
@@ -13722,7 +13726,7 @@
 [
 [
 "Procesador",
-"Gama de entrada"
+"MediaTek Helio G99"
 ]
 ]
 ],
@@ -14228,7 +14232,7 @@
 "k": "rend",
 "n": "Rendimiento",
 "v": 9.3,
-"t": "Estimado: Gama alta."
+"t": "Estimado: Snapdragon 8 Elite Gen 5."
 },
 {
 "k": "cam",
@@ -14256,7 +14260,7 @@
 }
 ],
 "mas": [
-"Rendimiento de gama alta (Gama alta)",
+"Rendimiento de gama alta (Snapdragon 8 Elite Gen 5)",
 "Cámaras de gama alta",
 "Pantalla de gama alta"
 ],
@@ -14286,7 +14290,7 @@
 [
 [
 "Procesador",
-"Gama alta"
+"Snapdragon 8 Elite Gen 5"
 ]
 ]
 ],
@@ -14629,7 +14633,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 119990,
-"nota": 4.6,
+"nota": 4.9,
 "notas": [
 {
 "k": "bat",
@@ -14641,7 +14645,7 @@
 "k": "rend",
 "n": "Rendimiento",
 "v": 2.8,
-"t": "Estimado: Gama de entrada."
+"t": "Estimado: Unisoc T7250."
 },
 {
 "k": "cam",
@@ -14658,7 +14662,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 5,
 "t": ""
 },
 {
@@ -14699,7 +14703,7 @@
 [
 [
 "Procesador",
-"Gama de entrada"
+"Unisoc T7250"
 ]
 ]
 ],
@@ -14735,6 +14739,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP54"
 ]
 ]
 ]
@@ -15046,7 +15054,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 139990,
-"nota": 4.7,
+"nota": 5.1,
 "notas": [
 {
 "k": "bat",
@@ -15075,7 +15083,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 5.5,
 "t": ""
 },
 {
@@ -15148,6 +15156,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP64"
 ]
 ]
 ]
@@ -15175,7 +15187,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
 "estChip": "Algunas notas estimadas",
 "ref": 199990,
-"nota": 4.9,
+"nota": 5.2,
 "notas": [
 {
 "k": "bat",
@@ -15204,7 +15216,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 5.5,
 "t": ""
 },
 {
@@ -15281,6 +15293,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP64"
 ]
 ]
 ]
@@ -15308,7 +15324,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 169990,
-"nota": 4.7,
+"nota": 5.1,
 "notas": [
 {
 "k": "bat",
@@ -15337,7 +15353,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 5.5,
 "t": ""
 },
 {
@@ -15414,6 +15430,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP64"
 ]
 ]
 ]
@@ -15576,7 +15596,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
 "estChip": "Algunas notas estimadas",
 "ref": 129990,
-"nota": 4.3,
+"nota": 4.5,
 "notas": [
 {
 "k": "bat",
@@ -15605,7 +15625,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 4,
 "t": ""
 },
 {
@@ -15682,6 +15702,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP52"
 ]
 ]
 ]
@@ -17427,7 +17451,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 249990,
-"nota": 5.3,
+"nota": 5.6,
 "notas": [
 {
 "k": "bat",
@@ -17456,7 +17480,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 5.5,
 "t": ""
 },
 {
@@ -17533,6 +17557,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP64"
 ]
 ]
 ]
@@ -18294,7 +18322,7 @@
 "estTxt": "",
 "estChip": "",
 "ref": 1999990,
-"nota": 8.5,
+"nota": 8.7,
 "notas": [
 {
 "k": "bat",
@@ -18306,7 +18334,7 @@
 "k": "rend",
 "n": "Rendimiento",
 "v": 9,
-"t": "Estimado: Gama alta."
+"t": "Estimado: Snapdragon 8 Gen 5."
 },
 {
 "k": "cam",
@@ -18323,7 +18351,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 4,
 "t": ""
 },
 {
@@ -18334,7 +18362,7 @@
 }
 ],
 "mas": [
-"Rendimiento de gama alta (Gama alta)",
+"Rendimiento de gama alta (Snapdragon 8 Gen 5)",
 "Cámaras de gama alta",
 "Pantalla de gama alta"
 ],
@@ -18364,7 +18392,7 @@
 [
 [
 "Procesador",
-"Gama alta"
+"Snapdragon 8 Gen 5"
 ],
 [
 "Memoria",
@@ -18408,6 +18436,10 @@
 [
 "Actualizaciones",
 "hasta 2033"
+],
+[
+"Resistencia",
+"IP48"
 ]
 ]
 ]
@@ -19692,7 +19724,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 149990,
-"nota": 4.6,
+"nota": 5,
 "notas": [
 {
 "k": "bat",
@@ -19721,7 +19753,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 5.5,
 "t": ""
 },
 {
@@ -19794,6 +19826,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP64"
 ]
 ]
 ]
@@ -19821,7 +19857,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 169990,
-"nota": 4.8,
+"nota": 5.5,
 "notas": [
 {
 "k": "bat",
@@ -19833,7 +19869,7 @@
 "k": "rend",
 "n": "Rendimiento",
 "v": 3,
-"t": "Estimado: Gama de entrada."
+"t": "Estimado: Snapdragon 4 Gen 4."
 },
 {
 "k": "cam",
@@ -19850,7 +19886,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 9,
 "t": ""
 },
 {
@@ -19891,7 +19927,7 @@
 [
 [
 "Procesador",
-"Gama de entrada"
+"Snapdragon 4 Gen 4"
 ]
 ]
 ],
@@ -19923,6 +19959,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP68"
 ]
 ]
 ]
@@ -19962,7 +20002,7 @@
 "k": "rend",
 "n": "Rendimiento",
 "v": 3.4,
-"t": "Estimado: Gama de entrada 5G."
+"t": "Estimado: MediaTek Dimensity 6300."
 },
 {
 "k": "cam",
@@ -20018,7 +20058,7 @@
 [
 [
 "Procesador",
-"Gama de entrada 5G"
+"MediaTek Dimensity 6300"
 ]
 ]
 ],
@@ -20982,7 +21022,7 @@
 "k": "rend",
 "n": "Rendimiento",
 "v": 4.4,
-"t": "Estimado: Gama media."
+"t": "Estimado: Snapdragon 6 Gen 1."
 },
 {
 "k": "cam",
@@ -21040,7 +21080,7 @@
 [
 [
 "Procesador",
-"Gama media"
+"Snapdragon 6 Gen 1"
 ]
 ]
 ],
@@ -21403,7 +21443,7 @@
 "k": "rend",
 "n": "Rendimiento",
 "v": 4.2,
-"t": "Estimado: Gama media 5G."
+"t": "Estimado: MediaTek Dimensity 6300."
 },
 {
 "k": "cam",
@@ -21461,7 +21501,7 @@
 [
 [
 "Procesador",
-"Gama media 5G"
+"MediaTek Dimensity 6300"
 ]
 ]
 ],
@@ -22235,7 +22275,7 @@
 "k": "rend",
 "n": "Rendimiento",
 "v": 6.2,
-"t": "Estimado: Gama media alta."
+"t": "Estimado: Snapdragon 7 Gen 4."
 },
 {
 "k": "cam",
@@ -22291,7 +22331,7 @@
 [
 [
 "Procesador",
-"Gama media alta"
+"Snapdragon 7 Gen 4"
 ]
 ]
 ],
@@ -22909,7 +22949,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 349990,
-"nota": 6,
+"nota": 6.3,
 "notas": [
 {
 "k": "bat",
@@ -22938,7 +22978,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 6,
 "t": ""
 },
 {
@@ -23015,6 +23055,10 @@
 [
 "Actualizaciones",
 "hasta 2029"
+],
+[
+"Resistencia",
+"IP65"
 ]
 ]
 ]
@@ -23036,13 +23080,13 @@
 "imp": false,
 "est": true,
 "nogms": false,
-"s4g": false,
-"c5g": true,
+"s4g": true,
+"c5g": false,
 "prev": null,
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 149990,
-"nota": 4.8,
+"nota": 5.1,
 "notas": [
 {
 "k": "bat",
@@ -23054,7 +23098,7 @@
 "k": "rend",
 "n": "Rendimiento",
 "v": 3,
-"t": "Estimado: Gama de entrada."
+"t": "Estimado: MediaTek Helio G81."
 },
 {
 "k": "cam",
@@ -23071,7 +23115,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 5.5,
 "t": ""
 },
 {
@@ -23112,7 +23156,7 @@
 [
 [
 "Procesador",
-"Gama de entrada"
+"MediaTek Helio G81"
 ]
 ]
 ],
@@ -23148,6 +23192,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP64"
 ]
 ]
 ]
@@ -23301,7 +23349,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
 "estChip": "Algunas notas estimadas",
 "ref": 299990,
-"nota": 5.8,
+"nota": 6.1,
 "notas": [
 {
 "k": "bat",
@@ -23330,7 +23378,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 5.5,
 "t": ""
 },
 {
@@ -23402,6 +23450,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP64"
 ]
 ]
 ]
@@ -23839,7 +23891,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 129990,
-"nota": 4.4,
+"nota": 4.8,
 "notas": [
 {
 "k": "bat",
@@ -23868,7 +23920,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 5.5,
 "t": ""
 },
 {
@@ -23945,6 +23997,10 @@
 [
 "Actualizaciones",
 "hasta 2028"
+],
+[
+"Resistencia",
+"IP64"
 ]
 ]
 ]
@@ -23972,7 +24028,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 249990,
-"nota": 4.9,
+"nota": 5.2,
 "notas": [
 {
 "k": "bat",
@@ -24001,7 +24057,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 2,
+"v": 5,
 "t": ""
 },
 {
@@ -24053,6 +24109,10 @@
 [
 "Actualizaciones",
 "hasta 2027"
+],
+[
+"Resistencia",
+"IP54"
 ]
 ]
 ]

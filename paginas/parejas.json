@@ -1948,10 +1948,6 @@
 "Hasta 2031 vs 2028"
 ],
 [
-"Más resistente al agua y polvo",
-"IP54 vs sin certificación"
-],
-[
 "42 g más liviano",
 "190 vs 232 g"
 ],
@@ -1972,6 +1968,10 @@
 [
 "Tiene 5G",
 "El Galaxy A17 4G llega solo a 4G"
+],
+[
+"Más resistente al agua y polvo",
+"IP64 vs IP54"
 ],
 [
 "Batería 50% más grande",
@@ -1999,10 +1999,6 @@
 "Hasta 2032 vs 2028"
 ],
 [
-"Más resistente al agua y polvo",
-"IP54 vs sin certificación"
-],
-[
 "14 g más liviano",
 "197 vs 211 g"
 ]
@@ -2011,6 +2007,10 @@
 [
 "Tiene 5G",
 "El Galaxy A08 4G llega solo a 4G"
+],
+[
+"Más resistente al agua y polvo",
+"IP64 vs IP54"
 ],
 [
 "Carga más rápida",
@@ -2042,10 +2042,6 @@
 "Hasta 2031 vs 2028"
 ],
 [
-"Más resistente al agua y polvo",
-"IP54 vs sin certificación"
-],
-[
 "40 g más liviano",
 "192 vs 232 g"
 ],
@@ -2070,6 +2066,10 @@
 [
 "Dura más en pruebas reales",
 "Batería 8,7 vs 6,7 según reseñas"
+],
+[
+"Más resistente al agua y polvo",
+"IP64 vs IP54"
 ],
 [
 "Batería 50% más grande",
@@ -2161,10 +2161,6 @@
 "b": "r17",
 "va": [
 [
-"Más resistente al agua y polvo",
-"IP64 vs sin certificación"
-],
-[
 "41 g más liviano",
 "191 vs 232 g"
 ],
@@ -2203,10 +2199,6 @@
 "a": "g17",
 "b": "r17c",
 "va": [
-[
-"Más resistente al agua y polvo",
-"IP64 vs sin certificación"
-],
 [
 "21 g más liviano",
 "190 vs 211 g"
@@ -2489,7 +2481,7 @@
 ],
 [
 "Más resistente al agua y polvo",
-"IP65 vs sin certificación"
+"IP65 vs IP64"
 ],
 [
 "2 años más de actualizaciones",
@@ -2537,10 +2529,6 @@
 [
 "Mejor pantalla según reseñas",
 "Pantalla 7,6 vs 5,6"
-],
-[
-"Más resistente al agua y polvo",
-"IP64 vs sin certificación"
 ],
 [
 "Más delgado",
