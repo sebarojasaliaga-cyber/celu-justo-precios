@@ -4366,7 +4366,7 @@
     {
      "store": "Movistar",
      "price": 189990,
-     "url": "https://catalogo.movistar.cl/tienda/xiaomi-redmi-17-5g-128gb-negro",
+     "url": "https://catalogo.movistar.cl/tienda/xiaomi-redmi-17-5g-128gb-azul",
      "date": "2026-12-26"
     },
     {
@@ -4398,7 +4398,7 @@
     {
      "store": "Paris",
      "price": 259990,
-     "url": "https://www.paris.cl/smartphone-redmi-17-5g-128gb-69-negro-liberado-598983999.html",
+     "url": "https://www.paris.cl/smartphone-redmi-17-5g-128gb-69-azul-liberado-598984999.html",
      "date": "2026-12-26",
      "card": 249990,
      "cardName": "Tarjeta Cencosud"
@@ -6963,5 +6963,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-26",
- "hora": "2026-12-26T22:10"
+ "hora": "2026-12-26T22:27"
 }
