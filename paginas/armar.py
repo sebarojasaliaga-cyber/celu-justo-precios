@@ -33,7 +33,17 @@ for f in ('index.html', 'privacidad.html'):
         ir = "<script>(function(){var a={'#preguntas':'start','#ofertas':'ofertas','#comparar':'vsnew','#nueva':'vsnew','#buscar':'srch'}[location.hash],m=/^#(ficha|avisar|error|agregar)\\/([a-z0-9]+)$/.exec(location.hash);if(m&&PHONES.some(function(p){return p.id===m[2]})){history.replaceState(null,'','/');S.from='catalog';S.det=m[2];S.view='detail';render();scrollTo(0,0);var q={avisar:'.dxact .wbtn[aria-pressed=false]',error:'.rpb',agregar:S.picks.indexOf(m[2])<0&&'.dock [data-act=detpick]'}[m[1]],x=q&&document.querySelector(q);if(x)x.click();return}if(!a)return;if(location.hash==='#nueva'){S.picks=[]}history.replaceState(null,'','/');var b=document.querySelector('#app [data-act='+a+']');if(b)b.click()})()</script>"
         assert t.count('</body>') == 1
         t = t.replace('</body>', ir + '</body>')
+    # ícono como archivo aparte (Google no lee el que va dentro del código) y nombre del sitio para el buscador
+    ico = '<link rel="icon" type="image/png" sizes="192x192" href="/icono.png">'
+    if f == 'index.html':
+        t, n = re.subn(r'<link rel="icon"[^>]*href="data:[^"]*"[^>]*>', lambda m: ico, t)
+        assert n == 1
+        ico = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Celu Justo","alternateName":["CeluJusto","celujusto.cl"],"url":"' + BASE + '/"}</script>'
+    assert t.count('</head>') == 1
+    t = t.replace('</head>', ico + '</head>')
     open(f'{D}/{f}', 'w', encoding='utf-8').write(t)
+for f in ('icono.png', 'favicon.ico'):
+    shutil.copy(f'{R}/paginas/{f}', D)
 for f in ('prices.json', 'historial.json', 'historial_tiendas.json', 'og.jpg'):
     shutil.copy(f'{R}/{f}', D)
 shutil.copytree(R + '/img', D + '/img')
