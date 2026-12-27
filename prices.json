@@ -1870,7 +1870,7 @@
     {
      "store": "Falabella",
      "price": 299990,
-     "url": "https://www.falabella.com/falabella-cl/product/17586084/Celular-Samsung-Galaxy-A17-5G-256GB/17586083",
+     "url": "https://www.falabella.com/falabella-cl/product/17586084/Celular-Samsung-Galaxy-A17-5G-256GB/17586084",
      "date": "2026-12-27",
      "card": 279990,
      "cardName": "CMR Falabella"
@@ -3420,9 +3420,17 @@
      "date": "2026-12-27"
     },
     {
+     "store": "Falabella",
+     "price": 199990,
+     "url": "https://www.falabella.com/falabella-cl/product/17807383/celular-motorola-moto-g37-128gb-gris/17807383",
+     "date": "2026-12-27",
+     "card": 189990,
+     "cardName": "CMR Falabella"
+    },
+    {
      "store": "Paris",
      "price": 199990,
-     "url": "https://www.paris.cl/smartphone-moto-g37-5g-128gb-667-verde-liberado-671786999.html",
+     "url": "https://www.paris.cl/smartphone-moto-g37-5g-128gb-667-gris-liberado-671777999.html",
      "date": "2026-12-27",
      "card": 189990,
      "cardName": "Tarjeta Cencosud"
@@ -3432,14 +3440,6 @@
      "price": 199990,
      "url": "https://simple.ripley.cl/smartphone-motorola-moto-g37-128gb-4gb-ram-50mp-66-2000413451541",
      "date": "2026-12-27"
-    },
-    {
-     "store": "Falabella",
-     "price": 199990,
-     "url": "https://www.falabella.com/falabella-cl/product/17807383/celular-motorola-moto-g37-128gb-gris/17807383",
-     "date": "2026-12-27",
-     "card": 189990,
-     "cardName": "CMR Falabella"
     }
    ],
    "desde": true,
@@ -6831,5 +6831,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-27",
- "hora": "2026-12-27T10:23"
+ "hora": "2026-12-27T11:23"
 }
