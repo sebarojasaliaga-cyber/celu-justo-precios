@@ -2308,7 +2308,7 @@ html.web .clist .orow .cinfo{flex:1}html.web .clist .orow .cfoot{margin-top:auto
 :root{--vd:rgba(255,255,255,.76);--vb:rgba(255,255,255,.85);--vs:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 1px rgba(255,255,255,.35) inset,0 0 0 .5px rgba(10,20,50,.12),0 14px 34px -14px rgba(10,20,50,.35);--vf:blur(14px) saturate(190%)}
 :root[data-theme="dark"]{--vd:rgba(34,35,42,.66);--vb:rgba(255,255,255,.16);--vs:0 1px 0 rgba(255,255,255,.2) inset,0 -1px 1px rgba(255,255,255,.06) inset,0 0 0 .5px rgba(0,0,0,.6),0 16px 36px -14px rgba(0,0,0,.8)}
 @media (min-width:1024px){
-html.web .top{top:12px;margin:4px calc(50% - min(50vw - 56px,580px)) 16px!important;padding:8px 10px 8px 20px!important;border:1px solid var(--vb)!important;border-radius:99px;background:var(--vd)!important;box-shadow:var(--vs);-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--lente,) var(--vf)}
+html.web .top{top:12px;margin:4px calc(50% - min(50vw - 56px,580px)) 16px!important;padding:8px 10px 8px 20px!important;border:1px solid var(--vb)!important;border-radius:99px;background:var(--vd)!important;box-shadow:var(--vs);-webkit-backdrop-filter:var(--vf) var(--vluz,);backdrop-filter:var(--lente,) var(--vf) var(--vluz,)}
 html.web .top .dnav button:not([data-act=start]),html.web body[data-view=intro] .top .dnav button[data-act=start]{color:var(--fg)}html.web body:not([data-view=intro]) .top .dnav button[data-act=start]{color:#fff}
 html.web .dd{top:84px}html.web .pth{top:78px}
 html.web .top .tsrch,html.web .top .tthm,html.web .top .tmenu,html.web .top .tlog:not(.tav){background:color-mix(in srgb,var(--surface) 60%,transparent);border-color:color-mix(in srgb,var(--fg) 9%,transparent)}
@@ -2446,20 +2446,25 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root:root:root.web.bpega:not(.bosc) body .top{background:var(--gh)!important}:root:root:root.web.bpega.bosc body .top{background:#0B1440!important}
 :root:root:root body .dock,:root:root:root body .skbg .skbox{background:var(--gh)!important}
 :root:root:root body[data-view=catalog] .cbar.stuck{background:var(--gh)!important}}
-/* 13.43 · "Ver las 5" y "Ver todos" se ven como botones: blancos, con flecha en un círculo del color de su tarjeta */
+/* 13.43 · "Ver las 5" y "Ver todos" se ven como botones: blancos, con flechita fina (13.44) */
 :root body :is(.pver,.ptod){background:#fff!important;border:0!important;box-shadow:0 1px 0 #fff inset,0 8px 18px -8px rgba(0,0,20,.55),0 1px 2px rgba(0,0,20,.25)!important;cursor:pointer;text-decoration:none!important;transition:transform .16s ease,box-shadow .2s ease!important}
-:root body .pver{display:inline-flex;align-items:center;gap:10px;flex:none;min-height:44px;padding:0 8px 0 18px!important;border-radius:99px;color:#A81543!important;font-size:16px;font-weight:700;white-space:nowrap}
-:root body .ptod{color:#0B5F63!important;padding-right:8px!important}:root body .ptod b{color:inherit!important;font-weight:700}
-:root body :is(.pver,.ptod) i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;font-style:normal;font-size:16px;line-height:1;color:#fff!important;background:#C2184B;transition:transform .2s ease}
-:root body .ptod i{background:#0C6E72}
+:root body .pver{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:0 14px 0 20px!important;border-radius:99px;color:#A81543!important;font-size:16px;font-weight:700;white-space:nowrap}
+:root body .ptod{color:#0B5F63!important;padding-right:12px!important}:root body .ptod b{color:inherit!important;font-weight:700}
+:root body :is(.pver,.ptod) i{display:block;flex:none;width:15px;height:15px;font-size:0;background:currentColor;color:inherit!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s ease}
 :root body :is(.pver,.ptod):active{transform:scale(.97)!important}
 @media (hover:hover){:root body :is(.pver,.ptod):hover{transform:translateY(-2px);box-shadow:0 1px 0 #fff inset,0 14px 26px -10px rgba(0,0,20,.7),0 1px 2px rgba(0,0,20,.25)!important}:root body :is(.pver,.ptod):hover i{transform:translateX(2px)}}
 @media (prefers-reduced-motion:reduce){:root body :is(.pver,.ptod),:root body :is(.pver,.ptod) i{transition:none!important;transform:none!important}}
 /* 13.43 · Barra con el color de lo que pasa por detrás */
 :root:root:root.web.btin.bpega body .top{background:transparent!important;isolation:isolate}
-:root.btin body .top::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--tinte);opacity:.8;pointer-events:none}
-@media (prefers-reduced-transparency:reduce){:root.btin body .top::before{opacity:1}}
+:root.btin body .top::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--tinte);opacity:.5;pointer-events:none}
+:root.btin body .top{--vluz:brightness(1.12)}:root.btin.bosc body .top{--vluz:brightness(.46)}
+/* Reflejo: brillo suave arriba y canto de luz que rodea el vidrio */
+:root.btin body .top::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.05) 38%,transparent 60%,rgba(255,255,255,.12));box-shadow:inset 0 1.5px 1px -.5px rgba(255,255,255,.95),inset 1.5px 0 1.5px -1px rgba(255,255,255,.7),inset -1.5px 0 1.5px -1px rgba(255,255,255,.5),inset 0 -1.5px 2px -1px rgba(255,255,255,.6),inset 0 -10px 18px -14px rgba(20,30,90,.3);z-index:-1}
+:root.btin.bosc body .top::after{background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.02) 40%,transparent 62%,rgba(255,255,255,.07));box-shadow:inset 0 1.5px 1px -.5px rgba(255,255,255,.62),inset 1.5px 0 1.5px -1px rgba(255,255,255,.4),inset -1.5px 0 1.5px -1px rgba(255,255,255,.3),inset 0 -1.5px 2px -1px rgba(255,255,255,.32)}
+@media (prefers-reduced-transparency:reduce){:root.btin:not(.vidrio) body .top::before{opacity:1}
+:root:root.web.vidrio body .top{-webkit-backdrop-filter:var(--vf) var(--vluz,)!important;backdrop-filter:var(--lente,) var(--vf) var(--vluz,)!important}:root:root.web.vidrio:not(.bpega) body .top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root.btin body .top::before{opacity:1}}
+.ddsw{flex:none;width:36px;height:22px;border-radius:99px;background:color-mix(in srgb,var(--fg) 24%,transparent);position:relative;transition:background .2s}.ddsw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}.ddsw.on{background:#1FA34A}.ddsw.on::after{transform:translateX(14px)}
 @media (max-width:319px){html body .top{gap:3px}html body .top .bw{font-size:15px}html body .top :is(.tsrch,.tthm,.tlog,.tmenu){width:33px!important;min-width:33px!important;height:33px!important}.hgo{white-space:nowrap;padding-inline:16px!important}}
 
 /* 13.40 · Botones azules de vidrio (opción B elegida por Seboshi). Sin desenfoque: el color es casi opaco y así no pesa */
@@ -4396,7 +4401,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.43';
+const VERSION='13.44';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5138,6 +5143,7 @@ const ctaHtml=()=>`<div class="cta"><button class="ctab" data-act="ctano">‹ Vo
   <div class="ctax"><b>Eliminar mi cuenta</b><p>Borra tu cuenta de Celu Justo, los celulares que sigues y tus opiniones. No se puede deshacer. Tu cuenta de Google o tu correo no se tocan.</p>
   <button class="btn ghost" data-act="borrarcuenta">Eliminar mi cuenta</button>${S.delMsg?`<p class="ctae" role="status">${esc(S.delMsg)}</p>`:''}<p class="ctap">¿No puedes borrarla? <a href="mailto:${CONTACTO}?subject=${encodeURIComponent('Eliminar mi cuenta de Celu Justo')}">Escríbenos</a> y lo hacemos por ti.</p></div></div>`;
 /* Web: menú desplegable bajo el botón de la cuenta (la app usa el panel de abajo). */
+const VKEY='celujusto.vidrio', menosT=()=>matchMedia('(prefers-reduced-transparency:reduce)').matches, vidrioOn=()=>{let v=null;try{v=localStorage.getItem(VKEY)}catch(e){}return v?v==='1':/Windows/.test(navigator.userAgent)};
 function ddHtml(){
   const g=esCuenta(S.user), nm=g?(S.user.name||S.user.email||'Tu cuenta'):'';
   const ic=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -5152,6 +5158,7 @@ function ddHtml(){
       <a class="ddi" href="https://www.solotodo.cl" target="_blank" rel="noopener">${ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>')}<span>Precios y stock · SoloTodo</span>${ext}</a>
       <a class="ddi" href="${PRIV_URL}" target="_blank" rel="noopener">${ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>')}<span>Política de privacidad</span>${ext}</a>
       <a class="ddi" href="mailto:${CONTACTO}">${ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>')}<span>Contacto</span>${ext}</a>
+      ${menosT()?`<button class="ddi" data-act="vidrio" role="menuitemcheckbox" aria-checked="${vidrioOn()}">${ic('<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9.5 14.5A2.6 2.6 0 0 0 12 17"/>')}<span>Efecto vidrio en la barra</span><i class="ddsw${vidrioOn()?' on':''}" aria-hidden="true"></i></button>`:''}
     </div>
     ${SHOW_LOGIN&&g?`<div class="ddlist ddend"><button class="ddi sale" data-act="logout">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>')}<span>Cerrar sesión</span></button></div>`:''}
     <p class="ddv">Celu Justo · versión ${VERSION}</p>
@@ -6117,6 +6124,7 @@ app.addEventListener('click',e=>{
   if(act==='theme'){setTheme(v||'auto');if(!IS_APP&&S.menu){ddOpen();return}render();return}
   if(act==='menu'){if(!IS_APP){S.menu?ddClose():ddOpen();return}S.menu=true;render();return}
   if(act==='menuclose'){if(el.classList&&el.classList.contains('sheetbg')&&e.target!==el)return;if(!IS_APP){ddClose();return}S.menu=false;S.cta=false;render();return}
+  if(act==='vidrio'){try{localStorage.setItem(VKEY,vidrioOn()?'0':'1');sessionStorage.setItem('cj.y',String(window.scrollY))}catch(e){}location.reload();return}
   if(act==='ctasi'||act==='ctano'){S.cta=act==='ctasi';S.delMsg='';if(!IS_APP)ddOpen();else render();return}
   if(act==='start'){S.ans=blank();S.fine=false;S.step=0;S.view='quiz';S.picks=[];render()}
   else if(act==='resume'){S.view='results';S.picks=[];render()}
@@ -6340,16 +6348,19 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
   });
 })();
 
+/* 13.44 · Efecto vidrio: si el equipo pide menos transparencia (Windows con "Efectos de transparencia" apagado) la barra va lisa,
+   salvo en Windows, donde viene encendido (ahí se apaga muchas veces solo por rendimiento). Siempre se puede cambiar en el menú. */
+if(menosT()&&vidrioOn())document.documentElement.classList.add('vidrio');
 /* 13.21 · Borde de lente (como Liquid Glass): dobla lo que pasa por detrás. Solo Chrome y parecidos lo permiten; en el resto queda el vidrio esmerilado.
    No se usa en equipos con poca memoria ni si la persona pide menos transparencia. */
 (()=>{
   const chromium=!!(navigator.userAgentData&&navigator.userAgentData.brands||[]).some(b=>/Chromium/.test(b.brand))||/Chrome\/\d+/.test(navigator.userAgent)&&!/Edg[AiW]|Firefox/.test(navigator.userAgent);
-  if(!chromium||(navigator.deviceMemory||8)<4||matchMedia('(prefers-reduced-transparency:reduce)').matches||!window.ResizeObserver)return;
+  if(!chromium||(navigator.deviceMemory||8)<4||(menosT()&&!vidrioOn())||!window.ResizeObserver)return;
   const NS='http://www.w3.org/2000/svg',hechos=new Map();
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');svg.style.cssText='position:absolute;pointer-events:none';document.body.appendChild(svg);
   function filtro(w,h,rad){
     const k=w+'x'+h+'x'+rad;if(hechos.has(k))return hechos.get(k);
-    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data,B=Math.min(22,h/2.4);
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data,B=Math.min(26,h/2.2);
     for(let j=0;j<h;j++)for(let i=0;i<w;i++){
       const px=i+.5-w/2,py=j+.5-h/2,qx=Math.abs(px)-(w/2-rad),qy=Math.abs(py)-(h/2-rad),mx=Math.max(qx,0),my=Math.max(qy,0),l=Math.hypot(mx,my);
       const dist=-(l+Math.min(Math.max(qx,qy),0)-rad);let nx,ny;
@@ -6364,17 +6375,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
     svg.appendChild(f);hechos.set(k,id);return id}
   const poner=el=>{const cs=getComputedStyle(el);if(cs.position!=='sticky'&&cs.position!=='fixed'){el.style.removeProperty('--lente');return}
     const w=el.offsetWidth,h=el.offsetHeight;if(w<60||h<30||h>260)return;
-    const rad=Math.round(Math.min(parseFloat(cs.borderTopLeftRadius)||0,h/2));el.style.setProperty('--lente',`url(#${filtro(w,h,rad)})`);el.style.setProperty('--vf','blur(9px) saturate(190%)')};
+    const rad=Math.round(Math.min(parseFloat(cs.borderTopLeftRadius)||0,h/2));el.style.setProperty('--lente',`url(#${filtro(w,h,rad)})`);el.style.setProperty('--vf',el.classList.contains('top')?'blur(5px) saturate(180%)':'blur(9px) saturate(190%)')};
   const ro=new ResizeObserver(es=>es.forEach(e=>poner(e.target))),ya=new WeakSet();let pend=0;
   const buscar=()=>{pend=0;document.querySelectorAll('#app .top,#app .dock').forEach(el=>{if(!ya.has(el)){ya.add(el);ro.observe(el)}})};
   new MutationObserver(()=>{if(!pend)pend=requestAnimationFrame(buscar)}).observe(document.getElementById('app'),{childList:true,subtree:true});buscar();
 })();
 
 /* 13.43 · La barra toma el color de lo que pasa por detrás (web, cuando va pegada arriba).
-   Se mira el color en 9 puntos bajo la barra, se suaviza cuadro a cuadro y se ajusta para que las letras siempre se lean. */
+   Se mira el color en 26 puntos bajo la barra (tarjetas, fotos y dibujos), se suaviza cuadro a cuadro y se ajusta para que las letras siempre se lean. */
 (()=>{
   if(IS_APP)return;
-  const N=9,R=document.documentElement,quieto=matchMedia('(prefers-reduced-motion:reduce)');let meta=null,hoy=null,raf=0,osc=null;
+  const N=26,R=document.documentElement,quieto=matchMedia('(prefers-reduced-motion:reduce)');let meta=null,hoy=null,raf=0,osc=null;
   const col=s=>{const m=/rgba?\(([^)]+)\)/.exec(s);if(m){const v=m[1].split(/[\s,\/]+/).map(parseFloat);return [v[0],v[1],v[2],v.length>3?v[3]:1]}
     const q=/color\(srgb ([^)]+)\)/.exec(s);if(q){const v=q[1].split(/[\s\/]+/).map(parseFloat);return [v[0]*255,v[1]*255,v[2]*255,v.length>3?v[3]:1]}return null};
   const RE=/rgba?\([^)]+\)|color\(srgb [^)]+\)/g, cache=new WeakMap();
@@ -6383,13 +6394,26 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
     const s=getComputedStyle(el),l=[],bg=s.backgroundImage;
     if(bg&&bg!=='none'&&s.webkitBackgroundClip!=='text')bg.split(/,\s*(?=(?:repeating-)?(?:linear|radial|conic)-gradient|url)/).forEach(g=>{if(/^linear/.test(g)){const k=(g.match(RE)||[]).map(col).filter(Boolean);if(k.length)l.push(k)}});
     const b=col(s.backgroundColor);if(b&&b[3]>.01)l.push([b]);cache.set(el,{th:R.dataset.theme,l});return l};
+  /* Fotos: una miniatura de 24 x 24 basta para saber qué color hay en cada parte. Si no se puede leer (otra dirección), se ignora. */
+  const mini=new WeakMap(),lz=document.createElement('canvas').getContext('2d',{willReadFrequently:true});lz.canvas.width=lz.canvas.height=24;
+  const foto=(im,x,y,q)=>{if(!im.complete||!im.naturalWidth)return null;let d=mini.get(im);
+    if(!d||d.s!==im.currentSrc){d={s:im.currentSrc,p:null};try{lz.clearRect(0,0,24,24);lz.drawImage(im,0,0,24,24);d.p=lz.getImageData(0,0,24,24).data}catch(e){}mini.set(im,d)}
+    if(!d.p)return null;const e=Math.min(q.width/im.naturalWidth,q.height/im.naturalHeight),w=im.naturalWidth*e,h=im.naturalHeight*e,u=(x-q.left-(q.width-w)/2)/w,v=(y-q.top-(q.height-h)/2)/h;
+    const c=[0,0,0],X=Math.round(u*23),Y=Math.round(v*23);let a=0,n=0,s=0;
+    for(let j=Y-4;j<=Y+4;j++)for(let i=X-3;i<=X+3;i++){n++;if(i<0||j<0||i>23||j>23)continue;const k=(j*24+i)*4,o=d.p[k+3]/255,A=d.p[k],B=d.p[k+1],C=d.p[k+2],z=o*(.12+(Math.max(A,B,C)-Math.min(A,B,C))/255);a+=o;s+=z;c[0]+=A*z;c[1]+=B*z;c[2]+=C*z}
+    return s?[c[0]/s,c[1]/s,c[2]/s,a/n]:null};
+  /* Dibujos (los teléfonos de la portada): su relleno, liso o degradado */
+  const relleno=el=>{let c=cache.get(el);if(c&&c.svg)return c.l;const s=getComputedStyle(el),m=/url\("?#([^")]+)/.exec(s.fill);let l=[];
+    if(m){const g=document.getElementById(m[1]);if(g)l=[...g.querySelectorAll('stop')].map(z=>{const q=getComputedStyle(z),k=col(q.stopColor);return k&&[k[0],k[1],k[2],k[3]*(+q.stopOpacity)]}).filter(Boolean)}else{const k=col(s.fill);if(k&&k[3])l=[k]}
+    const o=(+s.opacity)*(+s.fillOpacity);l=l.length?[l.map(k=>[k[0],k[1],k[2],k[3]*o])]:[];cache.set(el,{svg:1,l});return l};
   const en=(k,f)=>{if(k.length===1)return k[0];const x=f*(k.length-1),i=Math.min(k.length-2,Math.floor(x)),u=x-i;return k[i].map((v,n)=>v+(k[i+1][n]-v)*u)};
   const lum=c=>{const g=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*g(c[0])+.7152*g(c[1])+.0722*g(c[2])};
   const mez=(a,b,u)=>[0,1,2].map(i=>a[i]+(b[i]-a[i])*u);
   const punto=(x,y,t,base)=>{let r=[0,0,0],a=0;
     for(const el of document.elementsFromPoint(x,y)){if(a>.97)break;if(t.contains(el)||el===R||el===document.body||el.closest('.dock,.ddbg,.skbg,.infomod,.wlc'))continue;
       const q=el.getBoundingClientRect(),f=q.width?Math.min(1,Math.max(0,(x-q.left)/q.width)):0;
-      for(const k of capas(el)){const c=en(k,f),w=(1-a)*c[3];r=r.map((v,i)=>v+c[i]*w);a+=w;if(a>.97)break}}
+      if(el.tagName==='IMG'){const c=foto(el,x,y,q);if(c){const w=(1-a)*c[3];r=r.map((v,i)=>v+c[i]*w);a+=w}}
+      for(const k of el instanceof SVGGeometryElement?relleno(el):capas(el)){const c=en(k,f),w=(1-a)*c[3];r=r.map((v,i)=>v+c[i]*w);a+=w;if(a>.97)break}}
     return r.map((v,i)=>v+base[i]*(1-a))};
   const pinta=t=>{const c=hoy.map((k,i)=>`rgb(${k.map(Math.round).join(' ')}) ${(i/(N-1)*100).toFixed(1)}%`).join(',');t.style.setProperty('--tinte',`linear-gradient(90deg,${c})`)};
   const paso=()=>{raf=0;const t=document.querySelector('#app .top');if(!t||!meta)return;let d=0;
@@ -6398,9 +6422,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
   const mira=(t,a)=>{
     const th=R.dataset.theme==='dark',base=th?[8,12,26]:[236,240,251],y=a.top+a.height/2,v=[];
     for(let i=0;i<N;i++)v.push(punto(a.left+a.width*(i+.5)/N,y,t,base));
+    /* En claro mandan los colores vivos: lo gris o negro se vuelve neutro, para que la barra no se vea sucia */
+    const limpio=k=>{const M=Math.max(...k),z=M?(M-Math.min(...k))/M:0,g=(k[0]+k[1]+k[2])/3,u=Math.min(1,z*1.7);return mez([244,247,255],k.map(x=>Math.min(255,Math.max(0,g+(x-g)*1.35+(M<150?40:0)))),u)};
+    /* Mezcla con los vecinos, como el desenfoque del vidrio */
+    for(let z=0;z<2;z++){const w=v.map(k=>k.slice());for(let i=0;i<N;i++){const A=w[Math.max(0,i-1)],B=w[Math.min(N-1,i+1)];v[i]=w[i].map((k,n)=>(A[n]+2*k+B[n])/4)}}
     const m=v.reduce((s,k)=>s+lum(k),0)/N;osc=th||(osc?m<.42:m<.3);
-    /* Letras blancas: fondo con luminancia de hasta 0,17 (contraste 4,8). Letras oscuras: desde 0,62. */
-    meta=v.map(k=>{let c=mez(k,osc?[10,14,34]:[255,255,255],osc?.16:.3),n=0;while(n++<14&&(osc?lum(c)>.17:lum(c)<.62))c=mez(c,osc?[10,14,34]:[255,255,255],.14);return c});
+    if(!osc)for(let i=0;i<N;i++)v[i]=limpio(v[i]);
+    /* Letras blancas: fondo con luminancia de hasta 0,17 (contraste 4,8). Letras oscuras: desde 0,56. */
+    meta=v.map(k=>{let c=mez(k,osc?[10,14,34]:[255,255,255],osc?.16:.1),n=0;while(n++<14&&(osc?lum(c)>.17:lum(c)<.56))c=mez(c,osc?[10,14,34]:[255,255,255],.14);return c});
     if(!raf)raf=requestAnimationFrame(paso);
   };
   let p=0;const ver=()=>{p=0;const t=document.querySelector('#app .top');if(!t)return;
