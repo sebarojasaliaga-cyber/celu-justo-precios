@@ -10463,6 +10463,1981 @@
 ]
 },
 {
+"id": "g67",
+"slug": "motorola-moto-g67",
+"nombre": "Motorola Moto G67",
+"corto": "Moto G67",
+"marca": "Motorola",
+"anio": 2026,
+"imp": false,
+"est": true,
+"nogms": false,
+"s4g": false,
+"c5g": true,
+"prev": null,
+"estTxt": "Son estimadas por la ficha técnica: batería, foto y video, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
+"ref": 199990,
+"nota": 5.6,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 7.3,
+"t": "Estimado: 5.200 mAh, carga de 33 W. Sin prueba de autonomía propia todavía."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 3.4,
+"t": "Dimensity 6300 con 4 GB de RAM: 571.355 puntos en AnTuTu 11. Alcanza para lo diario; no es para juegos pesados."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 4.8,
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico pero con gran angular."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 8.2,
+"t": "Estimado: 6,8\" AMOLED de resolución 1.5K a 120 Hz, con hasta 5.000 nits de pico (cifra del fabricante). Lo mejor del equipo."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 5.5,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 5,
+"t": "Estimado: unas 2 versiones de Android; confírmalo en la tienda."
+}
+],
+"mas": [
+"Pantalla AMOLED muy nítida, rara en este precio",
+"Trae 256 GB de almacenamiento",
+"Liviano y delgado (179 g y 7,3 mm)"
+],
+"menos": [
+"Rendimiento básico con 4 GB de RAM",
+"Graba video hasta 1080p"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,8\" AMOLED 1.5K 120 Hz"
+],
+[
+"Peso",
+"179 g"
+],
+[
+"Grosor",
+"7,3 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"MediaTek Dimensity 6300"
+],
+[
+"Memoria",
+"4 GB RAM · 256 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"50 + 8 MP"
+],
+[
+"Cámara frontal",
+"32 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"5.200 mAh"
+],
+[
+"Carga rápida",
+"33 W"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"Android 16"
+],
+[
+"Actualizaciones",
+"hasta 2028"
+],
+[
+"Resistencia",
+"IP64"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "Motorola Chile",
+"u": "https://www.motorola.cl/moto-g67/p"
+},
+{
+"n": "NanoReview",
+"u": "https://nanoreview.net/en/phone/motorola-moto-g67"
+}
+]
+},
+{
+"id": "g47",
+"slug": "motorola-moto-g47",
+"nombre": "Motorola Moto G47",
+"corto": "Moto G47",
+"marca": "Motorola",
+"anio": 2026,
+"imp": false,
+"est": true,
+"nogms": false,
+"s4g": false,
+"c5g": true,
+"prev": null,
+"estTxt": "Son estimadas por la ficha técnica: batería, foto y video, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
+"ref": 199990,
+"nota": 5.2,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 7.3,
+"t": "Estimado: 5.200 mAh, carga de 20 W. Sin prueba de autonomía propia todavía."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 3.4,
+"t": "Dimensity 6300 con 4 GB de RAM: 596.952 puntos en AnTuTu 11. Alcanza para lo diario; no es para juegos pesados."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 4.8,
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico pero con gran angular."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 5.6,
+"t": "Estimado: 6,7\" LCD Full HD+."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 5.5,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 5,
+"t": "Estimado: unas 2 versiones de Android; confírmalo en la tienda."
+}
+],
+"mas": [
+"Trae gran angular y cámara frontal de 32 MP",
+"Entrada de audífonos de 3,5 mm",
+"Ranura microSD hasta 1 TB"
+],
+"menos": [
+"Rendimiento básico con 4 GB de RAM",
+"Carga lenta de 20 W",
+"Al mismo precio, el Moto G67 trae mejor pantalla"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,7\" LCD Full HD+"
+],
+[
+"Peso",
+"191 g"
+],
+[
+"Grosor",
+"7,9 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"MediaTek Dimensity 6300"
+],
+[
+"Memoria",
+"4 GB RAM · 128 o 256 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"50 + 8 MP"
+],
+[
+"Cámara frontal",
+"32 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"5.200 mAh"
+],
+[
+"Carga rápida",
+"20 W"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"Android 16"
+],
+[
+"Actualizaciones",
+"hasta 2028"
+],
+[
+"Resistencia",
+"IP64"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "Motorola Chile",
+"u": "https://www.motorola.cl/moto-g47/p"
+},
+{
+"n": "NanoReview",
+"u": "https://nanoreview.net/en/phone/motorola-moto-g47"
+}
+]
+},
+{
+"id": "rz70",
+"slug": "motorola-razr-70",
+"nombre": "Motorola Razr 70",
+"corto": "Razr 70",
+"marca": "Motorola",
+"anio": 2026,
+"imp": false,
+"est": false,
+"nogms": false,
+"s4g": false,
+"c5g": true,
+"prev": null,
+"estTxt": "",
+"estChip": "",
+"ref": 729990,
+"nota": 6.5,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 7.6,
+"t": "4.800 mAh, más que el Razr anterior. Notebookcheck habla de una duración confiable; falta una medición de horas comparable."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 5.6,
+"t": "Android Central: Geekbench 6 de 1.102 y 3.055 puntos. PhoneArena lo encuentra muy promedio para lo que cuesta."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 6,
+"t": "PhoneArena: 126 puntos (133 en foto y 119 en video). Mejor que la del Razr anterior, pero sin zoom óptico."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 8.8,
+"t": "6,9\" OLED plegable a 120 Hz con hasta 3.000 nits (cifra del fabricante), más una exterior de 3,6\"."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 4,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 6,
+"t": "Estimado: unas 3 versiones de Android; confírmalo en la tienda."
+}
+],
+"mas": [
+"Plegable que cabe en cualquier bolsillo",
+"512 GB y 12 GB de RAM",
+"Pantalla exterior de 3,6\" para lo rápido"
+],
+"menos": [
+"Menos potente que otros de su precio",
+"Sin zoom óptico",
+"Su IP48 no protege del polvo fino"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,9\" OLED plegable 120 Hz + 3,6\" externa"
+],
+[
+"Peso",
+"188 g"
+],
+[
+"Grosor",
+"7,3 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"MediaTek Dimensity 7450X"
+],
+[
+"Memoria",
+"12 GB RAM · 512 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"50 + 50 MP"
+],
+[
+"Cámara frontal",
+"32 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"4.800 mAh"
+],
+[
+"Carga rápida",
+"30 W (15 W inalámbrica)"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"Android 16"
+],
+[
+"Actualizaciones",
+"hasta 2029"
+],
+[
+"Resistencia",
+"IP48"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "PhoneArena",
+"u": "https://www.phonearena.com/reviews/motorola-razr-2026-review_id7946"
+},
+{
+"n": "Notebookcheck",
+"u": "https://www.notebookcheck.net/This-foldable-attracts-everyone-s-attention-Motorola-Razr-2026-Razr-70-smartphone-review.1308599.0.html"
+},
+{
+"n": "Android Central",
+"u": "https://www.androidcentral.com/phones/motorola/motorola-razr-2026-review"
+},
+{
+"n": "Motorola Chile",
+"u": "https://www.motorola.cl/motorola-razr-70/p"
+},
+{
+"n": "NanoReview",
+"u": "https://nanoreview.net/en/phone/motorola-razr-2026"
+}
+]
+},
+{
+"id": "hp20a",
+"slug": "honor-play-20a",
+"nombre": "Honor Play 20A",
+"corto": "Honor Play 20A",
+"marca": "Honor",
+"anio": 2026,
+"imp": false,
+"est": true,
+"nogms": false,
+"s4g": true,
+"c5g": false,
+"prev": null,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
+"ref": 159990,
+"nota": 4.2,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 7.9,
+"t": "Estimado: 6.000 mAh, carga de 15 W. Sin prueba de autonomía propia todavía."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 2.6,
+"t": "Estimado: MediaTek Helio G81."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 2.9,
+"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 4.6,
+"t": "Estimado: 6,9\" LCD HD+ 90 Hz."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 2,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 5,
+"t": "Estimado: unas 2 versiones de Android; confírmalo en la tienda."
+}
+],
+"mas": [
+"Pantalla muy grande para ver videos",
+"Pantallita trasera para selfies con la cámara principal",
+"Batería grande de 6.000 mAh"
+],
+"menos": [
+"Solo 4G",
+"Cámara muy básica",
+"Rendimiento básico: solo para WhatsApp y redes"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,9\" LCD HD+ 90 Hz + pantallita trasera"
+],
+[
+"Peso",
+"207 g"
+],
+[
+"Grosor",
+"8,4 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"MediaTek Helio G81"
+],
+[
+"Memoria",
+"4 GB RAM · 128 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"13 MP"
+],
+[
+"Cámara frontal",
+"5 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"6.000 mAh"
+],
+[
+"Carga rápida",
+"15 W"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"Android 15"
+],
+[
+"Actualizaciones",
+"hasta 2028"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "Notebookcheck",
+"u": "https://www.notebookcheck.net/Honor-Play-20A-Reviews-and-Specs.1477887.0.html"
+},
+{
+"n": "Gizmochina",
+"u": "https://www.gizmochina.com/2026/08/24/honor-play-20a-launched-specs-price/"
+}
+]
+},
+{
+"id": "vy05",
+"slug": "vivo-y05",
+"nombre": "vivo Y05",
+"corto": "Y05",
+"marca": "Vivo",
+"anio": 2026,
+"imp": false,
+"est": true,
+"nogms": false,
+"s4g": true,
+"c5g": false,
+"prev": null,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
+"ref": 179990,
+"nota": 4.5,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 8.2,
+"t": "Estimado: 6.500 mAh, carga de 15 W. Sin prueba de autonomía propia todavía."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 2.3,
+"t": "Estimado: Unisoc T7225."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 2.5,
+"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 4.8,
+"t": "Estimado: 6,74\" LCD HD+ 120 Hz, hasta 1.200 nits (cifra del fabricante)."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 6,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 5,
+"t": "Estimado: unas 2 versiones de Android; confírmalo en la tienda."
+}
+],
+"mas": [
+"Batería muy grande: 6.500 mAh",
+"Resiste chorros de agua (IP65)",
+"Entrada de audífonos de 3,5 mm"
+],
+"menos": [
+"Solo 4G",
+"Cámara muy básica",
+"Rendimiento muy básico",
+"Carga lenta de 15 W"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,74\" LCD HD+ 120 Hz"
+],
+[
+"Peso",
+"209 g"
+],
+[
+"Grosor",
+"8,4 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"Unisoc T7225"
+],
+[
+"Memoria",
+"4 GB RAM · 128 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"8 MP"
+],
+[
+"Cámara frontal",
+"5 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"6.500 mAh"
+],
+[
+"Carga rápida",
+"15 W"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"Android 16"
+],
+[
+"Actualizaciones",
+"hasta 2028"
+],
+[
+"Resistencia",
+"IP65"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "GSMArena",
+"u": "https://www.gsmarena.com/device-14510.php"
+},
+{
+"n": "Notebookcheck",
+"u": "https://notebookcheck.net/Vivo-Y05-Reviews-and-Specs.1330991.0.html"
+}
+]
+},
+{
+"id": "vy11d",
+"slug": "vivo-y11d",
+"nombre": "vivo Y11d",
+"corto": "Y11d",
+"marca": "Vivo",
+"anio": 2026,
+"imp": false,
+"est": true,
+"nogms": false,
+"s4g": true,
+"c5g": false,
+"prev": null,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
+"ref": 219990,
+"nota": 4.7,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 8.2,
+"t": "Estimado: 6.500 mAh, carga de 44 W. Sin prueba de autonomía propia todavía."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 2.3,
+"t": "Estimado: Unisoc T7225."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 3.2,
+"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 4.8,
+"t": "Estimado: 6,74\" LCD HD+ 120 Hz, hasta 1.200 nits (cifra del fabricante)."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 6,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 5,
+"t": "Estimado: unas 2 versiones de Android; confírmalo en la tienda."
+}
+],
+"mas": [
+"Batería muy grande: 6.500 mAh",
+"Carga rápida de 44 W para su precio",
+"Trae 256 GB de almacenamiento"
+],
+"menos": [
+"Solo 4G",
+"Rendimiento muy básico",
+"Pantalla de baja resolución (HD+)"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,74\" LCD HD+ 120 Hz"
+],
+[
+"Peso",
+"209 g"
+],
+[
+"Grosor",
+"8,4 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"Unisoc T7225"
+],
+[
+"Memoria",
+"4 GB RAM · 256 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"50 MP"
+],
+[
+"Cámara frontal",
+"5 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"6.500 mAh"
+],
+[
+"Carga rápida",
+"44 W"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"Android 16"
+],
+[
+"Actualizaciones",
+"hasta 2028"
+],
+[
+"Resistencia",
+"IP65"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "GSMArena",
+"u": "https://www.gsmarena.com/device-14945.php"
+},
+{
+"n": "vivo",
+"u": "https://www.vivo.com/my/products/y11d"
+}
+]
+},
+{
+"id": "vy31",
+"slug": "vivo-y31-5g",
+"nombre": "vivo Y31 5G",
+"corto": "Y31 5G",
+"marca": "Vivo",
+"anio": 2025,
+"imp": false,
+"est": true,
+"nogms": false,
+"s4g": false,
+"c5g": true,
+"prev": null,
+"estTxt": "Son estimadas por la ficha técnica: batería, foto y video, pantalla y actualizaciones.",
+"estChip": "Algunas notas estimadas",
+"ref": 349990,
+"nota": 5.4,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 8.2,
+"t": "Estimado: 6.500 mAh, carga de 44 W. Sin prueba de autonomía propia todavía."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 3.4,
+"t": "Snapdragon 4 Gen 2: 531.619 puntos en AnTuTu 11. Básico para lo que cuesta."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 3.8,
+"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 5.2,
+"t": "Estimado: 6,68\" LCD HD+ 120 Hz, 1.000 nits (cifra del fabricante)."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 9,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 4,
+"t": "Estimado: unas 2 versiones de Android; confírmalo en la tienda."
+}
+],
+"mas": [
+"Batería muy grande: 6.500 mAh",
+"Resiste agua y polvo (IP68)",
+"Tiene 5G y 256 GB"
+],
+"menos": [
+"Básico para lo que cuesta",
+"Pantalla de baja resolución (HD+)",
+"No tiene NFC para pagar"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,68\" LCD HD+ 120 Hz"
+],
+[
+"Peso",
+"209 g"
+],
+[
+"Grosor",
+"8,4 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"Snapdragon 4 Gen 2"
+],
+[
+"Memoria",
+"6 GB RAM · 256 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"50 MP + auxiliar"
+],
+[
+"Cámara frontal",
+"8 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"6.500 mAh"
+],
+[
+"Carga rápida",
+"44 W"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"Android 15"
+],
+[
+"Actualizaciones",
+"hasta 2027"
+],
+[
+"Resistencia",
+"IP68"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "NanoReview",
+"u": "https://nanoreview.net/en/phone/vivo-y31-5g"
+}
+]
+},
+{
+"id": "hny74",
+"slug": "huawei-nova-y74",
+"nombre": "Huawei Nova Y74",
+"corto": "Nova Y74",
+"marca": "Huawei",
+"anio": 2026,
+"imp": false,
+"est": true,
+"nogms": true,
+"s4g": false,
+"c5g": false,
+"prev": null,
+"estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
+"estChip": "Notas estimadas",
+"ref": 249990,
+"nota": 5,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 8.3,
+"t": "Estimado: 6.620 mAh, carga de 40 W. Sin prueba de autonomía propia todavía."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 4.4,
+"t": "Estimado: Kirin 8000. Sin pruebas de rendimiento todavía."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 4,
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 4.6,
+"t": "Estimado: 6,67\" LCD HD+ 90 Hz, 850 nits (cifra del fabricante)."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 2,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 6,
+"t": "Huawei no promete años de actualizaciones; se estiman unos 3."
+}
+],
+"mas": [
+"Batería muy grande: 6.620 mAh",
+"Carga rápida: 53% en 30 minutos",
+"8 GB de RAM y 256 GB"
+],
+"menos": [
+"Sin Google: no trae Play Store, YouTube ni Gmail",
+"Pantalla de baja resolución (HD+)",
+"Sin ranura para microSD"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,67\" LCD HD+ 90 Hz"
+],
+[
+"Peso",
+"210 g"
+],
+[
+"Grosor",
+"8,3 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"Kirin 8000"
+],
+[
+"Memoria",
+"8 GB RAM · 256 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"50 MP"
+],
+[
+"Cámara frontal",
+"8 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"6.620 mAh"
+],
+[
+"Carga rápida",
+"40 W"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"EMUI"
+],
+[
+"Actualizaciones",
+"hasta 2029"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "NanoReview",
+"u": "https://nanoreview.net/en/phone/huawei-nova-y74"
+},
+{
+"n": "Huawei Chile",
+"u": "https://consumer.huawei.com/cl/offer/smartphones/nova-y74-buy/"
+}
+]
+},
+{
+"id": "hp80",
+"slug": "huawei-pura-80",
+"nombre": "Huawei Pura 80",
+"corto": "Pura 80",
+"marca": "Huawei",
+"anio": 2025,
+"imp": false,
+"est": false,
+"nogms": true,
+"s4g": false,
+"c5g": false,
+"prev": null,
+"estTxt": "",
+"estChip": "",
+"ref": 549990,
+"nota": 7.6,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 7.2,
+"t": "Estimado: 5.170 mAh, la misma capacidad del Pura 80 Pro, que dura bajo el promedio."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 6.6,
+"t": "Kirin 9010S: Geekbench 6 de 1.434 y 4.183 puntos (NanoReview). Rápido en lo diario, bajo para juegos exigentes."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 8.3,
+"t": "Las reseñas reunidas por Notebookcheck destacan su cámara. Tiene zoom óptico de 5x. Nota puesta comparando con el Pura 80 Pro, que trae mejores sensores."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 9,
+"t": "Estimado: 6,6\" LTPO OLED a 120 Hz, hasta 2.800 nits (cifra del fabricante)."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 9.5,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 5,
+"t": "Huawei no promete años de actualizaciones; se estiman unos 3."
+}
+],
+"mas": [
+"Muy buena cámara para su precio, con zoom óptico de 5x",
+"Carga rápida con cable e inalámbrica",
+"Resiste chorros de agua a presión (IP69)"
+],
+"menos": [
+"Sin Google: no trae Play Store, YouTube ni Gmail",
+"En Chile se vende como 4G, sin 5G",
+"Menos potente que otros de su precio"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,6\" LTPO OLED 120 Hz"
+],
+[
+"Peso",
+"211 g"
+],
+[
+"Grosor",
+"8,2 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"Kirin 9010S"
+],
+[
+"Memoria",
+"12 GB RAM · 256 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"50 + 12 + 13 MP"
+],
+[
+"Cámara frontal",
+"13 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"5.170 mAh"
+],
+[
+"Carga rápida",
+"66 W (50 W inalámbrica)"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"EMUI 15"
+],
+[
+"Actualizaciones",
+"hasta 2028"
+],
+[
+"Resistencia",
+"IP69"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "NanoReview",
+"u": "https://nanoreview.net/en/phone/huawei-pura-80"
+},
+{
+"n": "Notebookcheck",
+"u": "https://www.notebookcheck.net/Huawei-Pura-80.1175036.0.html"
+}
+]
+},
+{
+"id": "nn5gt",
+"slug": "zte-nubia-neo-5-gt",
+"nombre": "ZTE nubia Neo 5 GT",
+"corto": "ZTE nubia Neo 5 GT",
+"marca": "ZTE",
+"anio": 2026,
+"imp": false,
+"est": false,
+"nogms": false,
+"s4g": false,
+"c5g": true,
+"prev": null,
+"estTxt": "",
+"estChip": "",
+"ref": 309290,
+"nota": 6.1,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 8.2,
+"t": "Las reseñas reunidas por Notebookcheck destacan su batería de 6.210 mAh. Falta una medición de horas comparable."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 5.7,
+"t": "YugaTech: 1.071.457 puntos en AnTuTu 11. Trae ventilador, que ayuda a no bajar el ritmo en partidas largas."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 4.3,
+"t": "Unbox: solo una cámara trasera que sirva; necesita buena luz para sacar fotos y videos decentes."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 8.2,
+"t": "Estimado: 6,8\" AMOLED 1.5K a 144 Hz, hasta 4.500 nits (cifra del fabricante)."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 5.5,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 5,
+"t": "Estimado: unas 2 versiones de Android; confírmalo en la tienda."
+}
+],
+"mas": [
+"Hecho para jugar: ventilador y gatillos laterales",
+"Pantalla AMOLED fluida de 144 Hz",
+"Carga muy rápida: 80 W"
+],
+"menos": [
+"Cámara floja: una sola que sirva",
+"El ventilador se escucha",
+"Pocas tiendas lo venden"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,8\" AMOLED 1.5K 144 Hz"
+],
+[
+"Peso",
+"210 g"
+],
+[
+"Grosor",
+"8,2 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"MediaTek Dimensity 7400"
+],
+[
+"Memoria",
+"8 GB RAM · 256 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"50 + 2 MP"
+],
+[
+"Cámara frontal",
+"16 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"6.210 mAh"
+],
+[
+"Carga rápida",
+"80 W"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"Android 16"
+],
+[
+"Actualizaciones",
+"hasta 2028"
+],
+[
+"Resistencia",
+"IP64"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "Unbox",
+"u": "https://unbox.ph/gadget/nubia-neo-5-gt-review-philippines/"
+},
+{
+"n": "YugaTech",
+"u": "https://www.yugatech.com/gadget-reviews/nubia-neo-5-gt-5g-review/"
+},
+{
+"n": "Notebookcheck",
+"u": "https://notebookcheck.net/Nubia-Neo-5-GT-5G.1305708.0.html"
+},
+{
+"n": "GSMArena",
+"u": "https://www.gsmarena.com/device-14524.php"
+}
+]
+},
+{
+"id": "oa5p",
+"slug": "oppo-a5-pro-5g",
+"nombre": "Oppo A5 Pro 5G",
+"corto": "A5 Pro 5G",
+"marca": "Oppo",
+"anio": 2025,
+"imp": false,
+"est": false,
+"nogms": false,
+"s4g": false,
+"c5g": true,
+"prev": null,
+"estTxt": "",
+"estChip": "",
+"ref": 279990,
+"nota": 5.6,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 8.3,
+"t": "Estimado: 5.800 mAh, carga de 45 W: 50% en 35 minutos según GSMArena. Falta una medición de horas."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 3.4,
+"t": "YugaTech: el Dimensity 6300 rinde poco para lo que cuesta."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 4,
+"t": "EFTM: buenas fotos de día y también con poca luz, pero se echa de menos un gran angular. YugaTech la encuentra a medio camino."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 5.2,
+"t": "Estimado: 6,67\" LCD HD+ 120 Hz, 1.000 nits (cifra del fabricante)."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 9.5,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 5,
+"t": "EFTM: Oppo promete 3 versiones de Android y 6 años de seguridad."
+}
+],
+"mas": [
+"Muy resistente al agua (IP68 e IP69)",
+"8 GB de RAM y 256 GB",
+"Carga rápida de 45 W"
+],
+"menos": [
+"Rendimiento bajo para su precio",
+"Pantalla de baja resolución (HD+)",
+"Sin gran angular"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,67\" LCD HD+ 120 Hz"
+],
+[
+"Peso",
+"194 g"
+],
+[
+"Grosor",
+"7,8 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"MediaTek Dimensity 6300"
+],
+[
+"Memoria",
+"8 GB RAM · 256 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"50 + 2 MP"
+],
+[
+"Cámara frontal",
+"8 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"5.800 mAh"
+],
+[
+"Carga rápida",
+"45 W"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"Android 15"
+],
+[
+"Actualizaciones",
+"hasta 2028"
+],
+[
+"Resistencia",
+"IP69"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "EFTM",
+"u": "https://eftm.com/2025/07/oppo-a5-pro-5g-review-up-for-anything-and-looking-good-doing-it-264334"
+},
+{
+"n": "YugaTech",
+"u": "https://www.yugatech.com/gadget-reviews/oppo-a5-pro-5g-review"
+},
+{
+"n": "GSMArena",
+"u": "https://m.gsmarena.com/oppo_a5_pro-13675.php"
+}
+]
+},
+{
+"id": "i16p",
+"slug": "iphone-16-pro",
+"nombre": "iPhone 16 Pro",
+"corto": "iPhone 16 Pro",
+"marca": "Apple",
+"anio": 2024,
+"imp": false,
+"est": false,
+"nogms": false,
+"s4g": false,
+"c5g": true,
+"prev": null,
+"estTxt": "",
+"estChip": "",
+"ref": 1379990,
+"nota": 8.5,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 7.4,
+"t": "NanoReview: 11 h 41 min navegando y 17 h 46 min de video. Dura menos que el 16 Pro Max."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 9,
+"t": "Apple A18 Pro: Geekbench 6 de 3.591 y 9.090 puntos (NanoReview)."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 8.6,
+"t": "DXOMARK: 157 puntos. "
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 9.3,
+"t": "6,3\" LTPO OLED a 120 Hz, con 1.747 nits medidos (NanoReview)."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 9,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 8,
+"t": "Estimado en 7 años: el iPhone 11, de 2019, recibió iOS 27 en 2026. Apple solo garantiza 5 de seguridad."
+}
+],
+"mas": [
+"Cámaras de gama alta con zoom óptico de 5x",
+"Muy rápido: Apple A18 Pro",
+"Tamaño cómodo con pantalla de 120 Hz"
+],
+"menos": [
+"Hoy cuesta más que el 16 Pro Max y casi lo mismo que el 17 Pro",
+"La batería dura menos que la del 16 Pro Max",
+"Queda en una sola tienda"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"6,3\" LTPO OLED 120 Hz, 1.747 nits medidos"
+],
+[
+"Peso",
+"199 g"
+],
+[
+"Grosor",
+"8,3 mm"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"Apple A18 Pro"
+],
+[
+"Memoria",
+"8 GB RAM · 128 GB a 1 TB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"48 + 48 + 12 MP"
+],
+[
+"Cámara frontal",
+"12 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"3.582 mAh"
+],
+[
+"Carga rápida",
+"30 W"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"iOS 18"
+],
+[
+"Actualizaciones",
+"hasta 2031"
+],
+[
+"Resistencia",
+"IP68"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "NanoReview",
+"u": "https://nanoreview.net/en/phone/apple-iphone-16-pro"
+}
+]
+},
+{
+"id": "hmx7",
+"slug": "huawei-mate-x7",
+"nombre": "Huawei Mate X7",
+"corto": "Mate X7",
+"marca": "Huawei",
+"anio": 2026,
+"imp": false,
+"est": false,
+"nogms": true,
+"s4g": false,
+"c5g": false,
+"prev": null,
+"estTxt": "",
+"estChip": "",
+"ref": 1599990,
+"nota": 8.2,
+"notas": [
+{
+"k": "bat",
+"n": "Batería",
+"v": 8.6,
+"t": "GSMArena y PhoneArena: muy buena duración, mejor que la mayoría de los plegables. 5.600 mAh."
+},
+{
+"k": "rend",
+"n": "Rendimiento",
+"v": 7.6,
+"t": "Notebookcheck: el Kirin 9030 Pro cumple en lo diario, pero queda lejos de los Snapdragon de gama alta."
+},
+{
+"k": "cam",
+"n": "Foto y video",
+"v": 8.6,
+"t": "GSMArena: fotos y videos impresionantes, de día y de noche. Notebookcheck califica de excelente la principal. Nota puesta comparando con otros plegables; todavía no hay puntaje de DXOMARK."
+},
+{
+"k": "pan",
+"n": "Pantalla",
+"v": 9.1,
+"t": "GSMArena midió 1.152 nits en la interior de 8\" y 1.205 en la exterior."
+},
+{
+"k": "res",
+"n": "Resistencia",
+"v": 8,
+"t": ""
+},
+{
+"k": "act",
+"n": "Actualizaciones",
+"v": 6,
+"t": "Huawei no promete años de actualizaciones; se estiman unos 3."
+}
+],
+"mas": [
+"De las mejores cámaras en un plegable",
+"Muy buena batería para ser plegable",
+"Resiste agua y chorros a presión (IP58 e IP59)"
+],
+"menos": [
+"Sin Google: no trae Play Store, YouTube ni Gmail",
+"Sin 5G, según Notebookcheck",
+"Menos potente que otros plegables"
+],
+"specs": [
+[
+"Pantalla y diseño",
+[
+[
+"Pantalla",
+"8\" OLED plegable 120 Hz, 1.152 nits medidos + 6,5\" externa"
+],
+[
+"Peso",
+"236 g"
+]
+]
+],
+[
+"Rendimiento",
+[
+[
+"Procesador",
+"Kirin 9030 Pro"
+],
+[
+"Memoria",
+"16 GB RAM · 512 GB"
+]
+]
+],
+[
+"Cámara",
+[
+[
+"Cámaras traseras",
+"50 + 48 + 40 MP"
+],
+[
+"Cámara frontal",
+"8 + 8 MP"
+]
+]
+],
+[
+"Batería",
+[
+[
+"Batería",
+"5.600 mAh"
+],
+[
+"Carga rápida",
+"66 W (50 W inalámbrica)"
+]
+]
+],
+[
+"Software y resistencia",
+[
+[
+"Sistema",
+"EMUI 15"
+],
+[
+"Actualizaciones",
+"hasta 2029"
+],
+[
+"Resistencia",
+"IP58"
+]
+]
+]
+],
+"fuentes": [
+{
+"n": "GSMArena",
+"u": "https://www.gsmarena.com/huawei_mate_x7-review-2914.php"
+},
+{
+"n": "PhoneArena",
+"u": "https://www.phonearena.com/reviews/huawei-mate-x7-review_id7817"
+},
+{
+"n": "Notebookcheck",
+"u": "https://www.notebookcheck.net/Slim-Android-smartphone-impresses-with-excellent-cameras-Huawei-Mate-X7-review.1250817.0.html"
+},
+{
+"n": "Android Headlines",
+"u": "https://www.androidheadlines.com/2026/01/huawei-mate-x7-review-the-toughest-foldable-with-the-best-camera.html"
+}
+]
+},
+{
 "id": "h90pm",
 "slug": "huawei-pura-90s-pro-max",
 "nombre": "Huawei Pura 90s Pro Max",

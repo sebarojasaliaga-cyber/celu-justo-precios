@@ -82,6 +82,20 @@ MODELOS = {
     "i18pm": {"manual": True, "q": "iPhone 18 Pro Max", "no": ["note", "xiaomi"], "debe": ["18 pro max"], "ref": 1599990, "desde": True},
     "i18p":  {"manual": True, "q": "iPhone 18 Pro", "debe": ["18 pro"], "no": ["note", "max", "xiaomi"], "ref": 1439990, "desde": True},
     "hm80p": {"manual": True, "st": "mate 80 pro", "q": "Huawei Mate 80 Pro", "debe": ["mate 80 pro"], "no": ["max", "rs", "porsche"], "ref": 999990, "desde": True},
+    # Agregados en la 13.59 (28 dic 2026)
+    "g67":   {"st": "moto g67", "q": "Motorola Moto G67 256GB", "debe": ["g67"], "no": ["power", "g47"], "gb": "256", "ref": 249990, "desde": True},
+    "g47":   {"st": "moto g47", "q": "Motorola Moto G47", "debe": ["g47"], "ref": 229990, "desde": True},
+    "rz70":  {"st": "razr 70", "q": "Motorola Razr 70 512GB", "debe": ["razr 70"], "no": ["ultra", "plus", "+", "swarovski"], "gb": "512", "ref": 799990, "desde": True, "plegable": True},
+    "hp20a": {"st": "honor play 20a", "q": "Honor Play 20A 128GB", "debe": ["play 20a"], "gb": "128", "ref": 169990, "desde": True},
+    "vy05":  {"st": "vivo y05", "q": "vivo Y05 128GB", "debe": ["y05"], "gb": "128", "ref": 189990, "desde": True},
+    "vy11d": {"st": "vivo y11d", "q": "vivo Y11d 256GB", "debe": ["y11d"], "gb": "256", "ref": 249990, "desde": True},
+    "vy31":  {"st": "vivo y31", "q": "vivo Y31 5G 256GB", "debe": ["vivo y31"], "no": ["y31d", "y31 pro", "y31s"], "gb": "256", "ref": 379990, "desde": True},
+    "hny74": {"st": "nova y74", "q": "Huawei Nova Y74 256GB", "debe": ["nova y74"], "gb": "256", "ref": 249990, "desde": True},
+    "hp80":  {"st": "pura 80", "q": "Huawei Pura 80 256GB", "debe": ["pura 80"], "no": ["pro", "ultra", "+"], "gb": "256", "ref": 599990, "desde": True},
+    "nn5gt": {"st": "neo 5 gt", "q": "ZTE nubia Neo 5 GT 256GB", "debe": ["neo 5 gt"], "gb": "256", "ref": 349990, "desde": True},
+    "oa5p":  {"st": "oppo a5 pro", "q": "Oppo A5 Pro 5G 256GB", "debe": ["a5 pro"], "gb": "256", "ref": 279990, "desde": True},
+    "i16p":  {"st": "iphone 16 pro", "q": "iPhone 16 Pro", "debe": ["iphone 16 pro"], "no": ["max"], "ref": 1379990, "desde": True},
+    "hmx7":  {"st": "mate x7", "q": "Huawei Mate X7 512GB", "debe": ["mate x7"], "gb": "512", "ref": 1699990, "desde": True, "plegable": True},
     "h90pm": {"manual": True, "st": "pura 90s", "q": "Huawei Pura 90s Pro Max 512GB", "debe": ["pura 90s pro max"], "gb": "512", "ref": 1699990},
     "h90p":  {"manual": True, "st": "pura 90s", "q": "Huawei Pura 90s Pro 512GB", "debe": ["pura 90s pro"], "no": ["max"], "gb": "512", "ref": 1399990},
     "hp80p": {"manual": True, "st": "pura 80 pro", "q": "Huawei Pura 80 Pro", "debe": ["pura 80 pro"], "no": ["+", "plus", "ultra"], "ref": 749990, "desde": True},
@@ -262,8 +276,10 @@ def rango_ok(precio, m):
 
 
 # Publicaciones que SoloTodo da como disponibles, pero la tienda muestra "Agotado" (revisadas a mano).
+# 00019594977104: iPhone 16 Pro en Lider, no está a la venta según Seboshi (28 dic 2026).
+# 00693216936385: Oppo A5 Pro en Lider a $170.000 redondos (28 dic 2026), sin poder comprobar que quede.
 # 00040005109155: Xiaomi 15T con reloj en Lider, agotado el 25 dic 2026.
-PUBLICACIONES_MALAS = ("00040005109155", "00693255444898")
+PUBLICACIONES_MALAS = ("00040005109155", "00693255444898", "00693216936385", "00019594977104")
 
 
 def ofertas_de(data, m, hoy):
@@ -504,7 +520,8 @@ FOTOS_A_MANO = {"g06", "s25u", "iair", "pm8p", "rn15", "a07", "g35", "s22p", "rm
                "x8p", "nn3gt", "zv80m", "is10", "in50s", "ih60pp", "tpc2", "tc50u", "ts50",
                "px8pm",
                "h600s", "rn17p", "s24u",
-               "x18p", "x18pm", "ms27", "msig", "g17", "e15"}
+               "x18p", "x18pm", "ms27", "msig", "g17", "e15",
+               "g67", "g47", "rz70", "hp20a", "vy05", "vy11d", "vy31", "hny74", "hp80", "nn5gt", "oa5p", "i16p", "hmx7"}
 
 
 # MSF Sale (importadora). Desde diciembre de 2026 su sitio y su publicación en Falabella rechazan la revisión
