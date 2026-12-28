@@ -2431,7 +2431,7 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root:root:not([data-theme="dark"]){--muted:#50515B}
 :root:root:root{background:var(--fbg)!important}:root:root:root body{background:transparent!important}
 :root:root:root::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--fon);transform:translateZ(0)}
-:root:root:root body :is(.vspi,.hsteps,.dx,.offers,.dc,.more,.filt,.card,.crow,.opt,.btn.link,.btn.ghost,.btn.share,.vm,.ptx,.vsps,.vsspec,.fc:not(.on),.csearch,.wcard){background:var(--g1)!important;border:1px solid var(--gb)!important;box-shadow:var(--gs)!important}
+:root:root:root body :is(.vspi,.hsteps,.dx,.offers,.dc,.more,.filt,.card,.crow,.opt,.budget,.btn.link,.btn.ghost,.btn.share,.vm,.ptx,.vsps,.vsspec,.fc:not(.on),.csearch,.wcard){background:var(--g1)!important;border:1px solid var(--gb)!important;box-shadow:var(--gs)!important}
 :root:root:root body :is(.offers.pr li:not(:first-child),.phst>div,.vspo:not(.vsbar),.vshd,.col){background:var(--gi)!important;box-shadow:0 0 0 .5px var(--gl)}
 :root:root:root body :is(.kl,.offers summary,.card .kl,#app){background:transparent!important}
 :root:root:root body :is(.pth,.cmphead){background:var(--gh)!important}
@@ -2499,6 +2499,16 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 .msjn{margin-left:auto;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#E11D48;color:#fff;font-size:13px;font-weight:700;font-style:normal;line-height:22px;text-align:center}
 .msj{padding:14px 0;border-top:1px solid var(--line)}.msj:first-child{border-top:0;padding-top:0}.msj.nv .msjh b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#E11D48;vertical-align:1px}.msjh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0}.msjh small{color:var(--muted)}.msjt{margin:6px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.msja{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0;font-size:14px;color:var(--muted)}.msja a,.msja button{border:0;background:none;padding:6px 0;min-height:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;overflow-wrap:anywhere}.msja .peligro{color:#D92D20}
 .poi .ptj{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;max-width:100%;white-space:nowrap;margin:2px 0 1px;padding:2px 8px 2px 6px;border-radius:99px;background:color-mix(in srgb,#6D28D9 13%,transparent);color:#5B21B6;font-size:12px;font-weight:700;line-height:1.3}.poi .ptj svg{flex:none;width:13px;height:13px}:root[data-theme="dark"] .poi .ptj{background:color-mix(in srgb,#8B5CF6 24%,var(--surface));color:#C4B5FD}
+/* 13.51 · Preguntas con vidrio: barra del presupuesto, respuesta elegida y avance */
+:root:root:root body .budget input{-webkit-appearance:none;appearance:none;height:36px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.budget input::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%),linear-gradient(90deg,#0C66D3 var(--f,0%),color-mix(in srgb,var(--fg) 13%,transparent) var(--f,0%));box-shadow:0 1px 2px rgba(0,0,30,.22) inset,0 0 0 .5px var(--gl)}
+.budget input::-moz-range-track{height:10px;border-radius:99px;background:color-mix(in srgb,var(--fg) 13%,transparent);box-shadow:0 1px 2px rgba(0,0,30,.22) inset}.budget input::-moz-range-progress{height:10px;border-radius:99px;background:#0C66D3}
+.budget input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;border:0;background:linear-gradient(180deg,#fff,#E9EEFA);box-shadow:0 1px 0 #fff inset,0 0 0 .5px rgba(20,30,70,.18),0 6px 14px -4px rgba(0,20,70,.55);transition:transform .15s ease}
+.budget input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;border:0;background:linear-gradient(180deg,#fff,#E9EEFA);box-shadow:0 0 0 .5px rgba(20,30,70,.18),0 6px 14px -4px rgba(0,20,70,.55)}
+.budget input:active::-webkit-slider-thumb{transform:scale(1.12)}.budget input:focus-visible{outline:0}.budget input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--act);outline-offset:3px}.budget input:focus-visible::-moz-range-thumb{outline:3px solid var(--act);outline-offset:3px}
+:root:root:root body .opt.on{background:linear-gradient(155deg,color-mix(in srgb,#0C66D3 20%,var(--gi)),color-mix(in srgb,#0C66D3 11%,var(--gi)))!important;border-color:color-mix(in srgb,#2F86F0 80%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,#2F86F0 80%,transparent),var(--gs)!important}
+body[data-view=quiz] .bar b{background:linear-gradient(90deg,#0C66D3,#3B93FF)!important}
+html.web:root:root body[data-view=quiz] .subnav{width:100%;max-width:760px!important;margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box}
 /* 13.45 · Todos los botones de acción con la misma forma (cápsula) y el mismo azul */
 :root:root:root body :is(.btn.primary,.dxact .btn,.dxact .wbtn,.vsshare .btn,.ddlog,.rccmp,.rcact .wbtn.rcw,.rcgo){border-radius:99px!important}
 @media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
@@ -4454,7 +4464,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.50';
+const VERSION='13.51';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5413,7 +5423,7 @@ function quiz(){
   let body='';
   if(q.type==='range'){
     body=`<div class="budget"><output id="budgetOut" for="budget">${fmtB(a.budget)}</output>
-      <input id="budget" type="range" min="150000" max="1700000" step="50000" value="${a.budget}" aria-label="Presupuesto máximo en pesos">
+      <input id="budget" type="range" min="150000" max="1700000" step="50000" value="${a.budget}" style="--f:${((a.budget-150000)/15500).toFixed(1)}%" aria-label="Presupuesto máximo en pesos">
       <div class="scale"><span>$150.000</span><span>Sin límite</span></div></div>`;
   }else{
     body='<div class="opts">'+q.options.map(o=>{
@@ -6301,6 +6311,7 @@ app.addEventListener('input',e=>{
   if(e.target.id==='q'){S.q=e.target.value;S.cpag=1;const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}if(l){const bar=document.querySelector('.cbar'),h=bar?bar.offsetHeight:0,y=l.getBoundingClientRect().top+window.scrollY-h-8;if(window.scrollY>y)window.scrollTo(0,y)}const c=document.getElementById('ccount');if(c)c.textContent=catList().length+' modelos';return}
   if(e.target.id==='budget'){
     S.ans.budget=+e.target.value;
+    e.target.style.setProperty('--f',((+e.target.value-150000)/15500).toFixed(1)+'%');
     const o=document.getElementById('budgetOut');if(o)o.textContent=fmtB(S.ans.budget);
   }
 });
