@@ -248,14 +248,6 @@
      "date": "2026-12-28"
     },
     {
-     "store": "Falabella",
-     "price": 449990,
-     "url": "https://www.falabella.com/falabella-cl/product/17765258/celular-redmi-note-17-pro-5g-256gb/17767411",
-     "date": "2026-12-28",
-     "card": 429990,
-     "cardName": "CMR Falabella"
-    },
-    {
      "store": "Paris",
      "price": 449990,
      "url": "https://www.paris.cl/smartphone-redmi-note-17-pro-5g-256gb-683-negro-liberado-audifonos-bluetooth-562602999.html",
@@ -6148,6 +6140,12 @@
      "date": "2026-12-28"
     },
     {
+     "store": "Hites",
+     "price": 699990,
+     "url": "https://www.hites.com/smartphone-vivo-v80-lite-256-gb-negro-liberado-parlante-985075001.html",
+     "date": "2026-12-28"
+    },
+    {
      "store": "Paris",
      "price": 699990,
      "url": "https://www.paris.cl/smartphone-vivo-v80-lite-5g-256gb-683-negro-liberado-parlante-660217999.html",
@@ -6528,12 +6526,6 @@
      "date": "2026-12-28"
     },
     {
-     "store": "Falabella",
-     "price": 819990,
-     "url": "https://www.falabella.com/falabella-cl/product/17683635/apple-iphone-17e-256gb/17683635",
-     "date": "2026-12-28"
-    },
-    {
      "store": "Apple",
      "price": 849990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-17e",
@@ -6810,5 +6802,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-28",
- "hora": "2026-12-28T04:15"
+ "hora": "2026-12-28T04:31"
 }
