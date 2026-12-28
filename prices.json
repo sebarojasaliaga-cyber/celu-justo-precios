@@ -620,15 +620,15 @@
      "date": "2026-12-28"
     },
     {
-     "store": "Movistar",
-     "price": 999990,
-     "url": "https://catalogo.movistar.cl/tienda/xiaomi-17-512gb-negro-mas-power-bank-cargador-90w",
-     "date": "2026-12-28"
-    },
-    {
      "store": "MercadoLibre",
      "price": 999990,
      "url": "https://www.mercadolibre.cl/p/MLC67975968?pdp_filters=official_store%3Aall",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Movistar",
+     "price": 999990,
+     "url": "https://catalogo.movistar.cl/tienda/xiaomi-17-512gb-negro-mas-power-bank-cargador-90w",
      "date": "2026-12-28"
     },
     {
@@ -2924,7 +2924,7 @@
     {
      "store": "Paris",
      "price": 649990,
-     "url": "https://www.paris.cl/smartphone-xiaomi-17t-5g-256gb-66-negro-parlante-sound-outdoor-30w-negro-489416999.html",
+     "url": "https://www.paris.cl/smartphone-17t-5g-256gb-66-negro-liberado-525192999.html",
      "date": "2026-12-28",
      "card": 599990,
      "cardName": "Tarjeta Cencosud"
@@ -2932,7 +2932,7 @@
     {
      "store": "Falabella",
      "price": 649990,
-     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740634",
+     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740633",
      "date": "2026-12-28",
      "card": 619990,
      "cardName": "CMR Falabella"
@@ -2948,7 +2948,7 @@
     {
      "store": "MercadoLibre",
      "price": 649990,
-     "url": "https://www.mercadolibre.cl/up/MLCU4051379396?pdp_filters=official_store%3Aall",
+     "url": "https://www.mercadolibre.cl/up/MLCU4191591057?pdp_filters=official_store%3Aall",
      "date": "2026-12-28"
     },
     {
@@ -3041,16 +3041,19 @@
   "r15": {
    "img": "img/r15.png?v=6",
    "st_ids": [
-    353826
+    353826,
+    385458
    ],
-   "stock": false,
+   "stock": true,
    "revisado": "2026-12-28",
    "offers": [
     {
-     "store": "Entel",
-     "price": 249990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2650045",
-     "date": "2026-12-26"
+     "store": "Paris",
+     "price": 219990,
+     "url": "https://www.paris.cl/smartphone-redmi-15-5g-128gb-69-negro-liberado-431015999.html",
+     "date": "2026-12-28",
+     "card": 199990,
+     "cardName": "Tarjeta Cencosud"
     }
    ],
    "desde": true,
@@ -5528,7 +5531,7 @@
     {
      "store": "Lider",
      "price": 300000,
-     "url": "https://www.lider.cl/ip/Smartphone-Honor-Magic-8-lite-256-GB-5G-Forest-green/00693652088530",
+     "url": "https://www.lider.cl/ip/Smartphone-Honor-Magic-8-Lite-256-GB-5G-Midnight-Black/00693652088529",
      "date": "2026-12-28"
     }
    ],
@@ -5590,18 +5593,10 @@
     {
      "store": "Falabella",
      "price": 429990,
-     "url": "https://www.falabella.com/falabella-cl/product/17767585/celular-honor-600-elite-8256gb-clip-2-pro/17767585",
+     "url": "https://www.falabella.com/falabella-cl/product/17767582/celular-honor-600-elite-negro-8256gb/17767582",
      "date": "2026-12-28",
      "card": 399990,
      "cardName": "CMR Falabella"
-    },
-    {
-     "store": "Ripley",
-     "price": 429990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600-elite-256gb-8gb-ram-108mp-68-2000412709797",
-     "date": "2026-12-28",
-     "card": 419990,
-     "cardName": "Tarjeta Ripley"
     },
     {
      "store": "Movistar",
@@ -5616,6 +5611,14 @@
      "date": "2026-12-28",
      "card": 419990,
      "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "Ripley",
+     "price": 449990,
+     "url": "https://simple.ripley.cl/smartphone-honor-600-elite-256gb-8gb-ram-108mp-68-2000412709797",
+     "date": "2026-12-28",
+     "card": 429990,
+     "cardName": "Tarjeta Ripley"
     }
    ],
    "desde": true,
@@ -5753,14 +5756,6 @@
      "cardName": "CMR Falabella"
     },
     {
-     "store": "Ripley",
-     "price": 499990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-2000411774185",
-     "date": "2026-12-28",
-     "card": 479990,
-     "cardName": "Tarjeta Ripley"
-    },
-    {
      "store": "PC Factory",
      "price": 515490,
      "url": "https://www.pcfactory.cl/producto/57334-honor-celular-honor-600e-512gb-8gb-5g-gris-liberado",
@@ -5777,9 +5772,17 @@
      "cardName": "Tarjeta Cencosud"
     },
     {
+     "store": "Ripley",
+     "price": 549990,
+     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-2000411774185",
+     "date": "2026-12-28",
+     "card": 529990,
+     "cardName": "Tarjeta Ripley"
+    },
+    {
      "store": "Entel",
      "price": 729990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2750060",
+     "url": "https://miportal.entel.cl/personas/producto/prod2750061",
      "date": "2026-12-28"
     }
    ],
@@ -6124,7 +6127,7 @@
     {
      "store": "Paris",
      "price": 699990,
-     "url": "https://www.paris.cl/smartphone-vivo-v70-fe-5g-256gb-683-muse-purple-liberado-443860999.html",
+     "url": "https://www.paris.cl/smartphone-vivo-v70-fe-5g-256gb-683-azul-oceano-liberado-443838999.html",
      "date": "2026-12-28"
     }
    ],
@@ -6858,5 +6861,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-28",
- "hora": "2026-12-28T11:23"
+ "hora": "2026-12-28T12:19"
 }
