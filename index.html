@@ -2532,8 +2532,11 @@ html.web:root:root body[data-view=quiz] .subnav{width:100%;max-width:760px!impor
 /* 13.55 · Precio con tarjeta en el historial */
 .phle{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 20px;font-size:13px;color:var(--muted)}.phle span{display:inline-flex;align-items:center;gap:7px}.phle i{width:18px;height:3px;border-radius:9px;background:var(--accent)}.phle .t i{background:#7C3AED}
 .phl.t{stroke:#7C3AED}.phdot.tj i{background:#7C3AED}.phdot.tj em{background:#6D28D9;color:#fff}.phdot.tj.ab em{bottom:auto;top:16px}
-.phst .tj{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}.phst .tj small{display:inline-flex;align-items:center;gap:7px;text-transform:none;letter-spacing:0;font-size:14px;white-space:normal}.phst .tj small svg{flex:none;width:16px;height:16px;color:#6D28D9}.phst .tj b{color:#5B21B6}
-:root[data-theme="dark"] :is(.phl.t){stroke:#A78BFA}:root[data-theme="dark"] :is(.phle .t i,.phdot.tj i){background:#A78BFA}:root[data-theme="dark"] :is(.phst .tj b,.phst .tj small svg){color:#C4B5FD}
+.phfr{fill:#7C3AED;opacity:.13}.phc:has(.phdot.tj){margin-bottom:44px!important}
+.phba{position:absolute;width:0;pointer-events:none}.phba i{position:absolute;left:-1px;top:5px;bottom:9px;width:2px;background:#7C3AED;border-radius:2px}.phba i::after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid #7C3AED;border-bottom:0}
+.phba em{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);white-space:nowrap;padding:5px 11px;border-radius:99px;background:#6D28D9;color:#fff;font-style:normal;font-size:13px;font-weight:600;box-shadow:0 4px 12px -4px rgba(76,29,149,.6)}.phba em b{font-weight:800;font-size:14px;margin-left:3px}.phba.der em{left:auto;right:-10px;transform:translateY(-50%)}.phba.izq em{left:-10px;transform:translateY(-50%)}
+.phv.tj{background:color-mix(in srgb,#7C3AED 12%,var(--surface))}.phv.tj b{color:#5B21B6}
+:root[data-theme="dark"] :is(.phl.t){stroke:#A78BFA}:root[data-theme="dark"] :is(.phle .t i,.phdot.tj i){background:#A78BFA}:root[data-theme="dark"] .phv.tj b{color:#C4B5FD}:root[data-theme="dark"] .phfr{fill:#A78BFA;opacity:.2}:root[data-theme="dark"] .phba i{background:#A78BFA}:root[data-theme="dark"] .phba i::after{border-top-color:#A78BFA}
 /* 13.45 · Todos los botones de acción con la misma forma (cápsula) y el mismo azul */
 :root:root:root body :is(.btn.primary,.dxact .btn,.dxact .wbtn,.vsshare .btn,.ddlog,.rccmp,.rcact .wbtn.rcw,.rcgo){border-radius:99px!important}
 @media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
@@ -6055,21 +6058,27 @@ function histHtml(p){
   const line=pts.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(+x[1]).toFixed(1)).join(' ');
   const area=line+` L${W} ${H} L0 ${H} Z`;
   const lineT=ct.map((x,i)=>!x?'':(i&&ct[i-1]?'L':'M')+X(i).toFixed(1)+' '+Y(+x[1]).toFixed(1)+(!(i&&ct[i-1])&&!ct[i+1]?'h.01':'')).filter(Boolean).join(' ');
-  const iMin=vals.lastIndexOf(mn), last=n-1, tHoy=ct[last], sep=tHoy?Y(+tHoy[1])-Y(vals[last]):0;
+  const iMin=vals.lastIndexOf(mn), last=n-1, tHoy=ct[last];
+  /* La baja con tarjeta: franja entre los dos precios y una flecha con lo que se ahorra */
+  const tramos=[];ct.forEach((x,i)=>{if(!x)return;const g=tramos[tramos.length-1];if(g&&g[1]===i-1)g[1]=i;else tramos.push([i,i])});
+  const franja=tramos.filter(g=>g[1]>g[0]).map(([a,b])=>{let d='';for(let i=a;i<=b;i++)d+=(i===a?'M':'L')+X(i).toFixed(1)+' '+Y(vals[i]).toFixed(1);for(let i=b;i>=a;i--)d+='L'+X(i).toFixed(1)+' '+Y(+ct[i][1]).toFixed(1);return d+'Z'}).join('');
+  const aho=tHoy?vals[last]-+tHoy[1]:0, apc=tHoy?Math.round(aho/vals[last]*100):0, iF=tHoy?Math.floor((tramos[tramos.length-1][0]+last)/2):0;
+  const yA=tHoy?Y(vals[iF]):0, yB=tHoy?Y(+ct[iF][1]):0, fx=X(iF)/W, baja=tHoy&&yB-yA>40&&tramos[tramos.length-1][0]<last
+    ?`<span class="phba${fx>.74?' der':fx<.26?' izq':''}" style="left:${(fx*100).toFixed(2)}%;top:${(yA/H*100).toFixed(2)}%;height:${((yB-yA)/H*100).toFixed(2)}%"><i></i><em>Baja ${fmt(aho)} <b>−${apc}%</b></em></span>`:'';
   const dot=(i,cls,lab)=>`<span class="phdot ${cls}" style="left:${(X(i)/W*100).toFixed(2)}%;top:${(Y(vals[i])/H*100).toFixed(2)}%"><i></i>${lab?`<em>${lab}</em>`:''}</span>`;
   const sobre=hoy-mn, enMin=hoy<=mn*1.01, plano=enMin&&mx<=mn*1.01;
-  const veredicto=plano?`<div class="phv plain"><b>Sin cambios</b> desde el ${dm(pts[0][0]).replace(/ \d{4}$/,'')}.</div>`:enMin?`<div class="phv ok"><b>Está en su precio más bajo</b> desde el ${dm(pts[0][0]).replace(/ \d{4}$/,'')}.</div>`
+  const veredicto=tHoy?`<div class="phv tj"><b>Baja a ${fmt(+tHoy[1])} ${conTarjeta(tHoy[0])}</b>: ${fmt(vals[last]-+tHoy[1])} menos (−${Math.round((1-+tHoy[1]/vals[last])*100)}%). El precio normal ${plano?'sigue igual desde el '+dm(pts[0][0]).replace(/ \d{4}$/,''):enMin?'está en su punto más bajo desde el '+dm(pts[0][0]).replace(/ \d{4}$/,''):`está ${fmt(sobre)} sobre su mínimo`}.</div>`:plano?`<div class="phv plain"><b>Sin cambios</b> desde el ${dm(pts[0][0]).replace(/ \d{4}$/,'')}.</div>`:enMin?`<div class="phv ok"><b>Está en su precio más bajo</b> desde el ${dm(pts[0][0]).replace(/ \d{4}$/,'')}.</div>`
     :`<div class="phv ${sobre/mn>.05?'warn':'plain'}"><b>Está ${fmt(sobre)} sobre su mínimo</b> (${fmt(mn)} el ${dm(pts[iMin][0])}).${conImp?' Sin contar el importado.':''}</div>`;
   return `<section class="dc phist"><div class="phh"><h3>Historial de precio</h3><span class="sub">Desde el ${dm(pts[0][0]).replace(/ \d{4}$/,'')}</span></div>
     ${veredicto}
     ${mejorTienda(p,pts,mn)}
     ${hayT?`<p class="phle"><span><i></i>Precio normal</span><span class="t"><i></i>Con tarjeta de la tienda</span></p>`:''}
     <div class="phc"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
-      <line x1="0" x2="${W}" y1="${Y(mn).toFixed(1)}" y2="${Y(mn).toFixed(1)}" class="phmin"/><path d="${area}" fill="url(#phg)"/><path d="${line}" class="phl"/>${hayT?`<path d="${lineT}" class="phl t"/>`:''}</svg>
-      ${iMin!==last?dot(iMin,'mn'+(X(iMin)/W<.22?' izq':X(iMin)/W>.78?' der':''),'Mínimo '+fmt(mn)+' · '+dm(pts[iMin][0])):''}${iMin!==last?`<span class="phvl" style="left:${(X(iMin)/W*100).toFixed(2)}%;top:${(Y(mn)/H*100).toFixed(2)}%"></span>`:''}${dot(last,'hoy','Hoy '+fmt(vals[last]))}${tHoy?`<span class="phdot hoy tj${sep>62?'':' ab'}" style="left:100%;top:${(Y(+tHoy[1])/H*100).toFixed(2)}%"><i></i><em>${conTarjeta(tHoy[0]).replace(/^./,x=>x.toUpperCase())} ${fmt(+tHoy[1])}</em></span>`:''}
+      <line x1="0" x2="${W}" y1="${Y(mn).toFixed(1)}" y2="${Y(mn).toFixed(1)}" class="phmin"/>${hayT?`<path d="${franja}" class="phfr"/>`:`<path d="${area}" fill="url(#phg)"/>`}<path d="${line}" class="phl"/>${hayT?`<path d="${lineT}" class="phl t"/>`:''}</svg>
+      ${iMin!==last?dot(iMin,'mn'+(X(iMin)/W<.22?' izq':X(iMin)/W>.78?' der':''),'Mínimo '+fmt(mn)+' · '+dm(pts[iMin][0])):''}${iMin!==last?`<span class="phvl" style="left:${(X(iMin)/W*100).toFixed(2)}%;top:${(Y(mn)/H*100).toFixed(2)}%"></span>`:''}${dot(last,'hoy','Hoy '+fmt(vals[last]))}${tHoy?`<span class="phdot hoy tj ab" style="left:100%;top:${(Y(+tHoy[1])/H*100).toFixed(2)}%"><i></i><em>${conTarjeta(tHoy[0]).replace(/^./,x=>x.toUpperCase())} ${fmt(+tHoy[1])}</em></span>`:''}${baja}
     </div>
     <div class="phax"><span>${dm(pts[0][0])}</span><span>${dm(pts[last][0])}</span></div>
-    <div class="phst"><div><small>Hoy</small><b>${fmt(hoy)}</b></div><div><small>Mínimo · ${dm(pts[iMin][0]).replace(/ \d{4}$/,'')}</small><b class="g">${fmt(mn)}</b></div><div><small>Máximo</small><b>${fmt(mx)}</b></div>${tHoy?`<div class="tj"><small>${ICO_CARD}Hoy ${conTarjeta(tHoy[0])}</small><b>${fmt(+tHoy[1])}</b></div>`:''}</div>
+    <div class="phst"><div><small>Hoy</small><b>${fmt(hoy)}</b></div><div><small>Mínimo · ${dm(pts[iMin][0]).replace(/ \d{4}$/,'')}</small><b class="g">${fmt(mn)}</b></div><div><small>Máximo</small><b>${fmt(mx)}</b></div></div>
   </section>`;
 }
 const ICO_CHART='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>';

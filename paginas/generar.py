@@ -140,6 +140,24 @@ def historial(h, hoy, T, con_imp=False, C=None):
     ln = ' '.join(f'{"L" if i else "M"}{X(i):.1f} {Y(p):.1f}' for i, p in enumerate(v))
     lt = ' '.join(f'{"L" if i and ct[i - 1] else "M"}{X(i):.1f} {Y(x[1]):.1f}{"" if (i and ct[i - 1]) or (i < u and ct[i + 1]) else "h.01"}' for i, x in enumerate(ct) if x)
     th = ct[u] if hoy else None
+    # La baja con tarjeta: franja entre los dos precios y una flecha con lo que se ahorra
+    tr = []
+    for i, x in enumerate(ct):
+        if x and tr and tr[-1][1] == i - 1:
+            tr[-1][1] = i
+        elif x:
+            tr.append([i, i])
+    fr = ''.join('M' + 'L'.join([f'{X(i):.1f} {Y(v[i]):.1f}' for i in range(a, b + 1)] + [f'{X(i):.1f} {Y(ct[i][1]):.1f}' for i in range(b, a - 1, -1)]) + 'Z' for a, b in tr if b > a)
+    ba = ''
+    if th:
+        ah, k = v[u] - th[1], (tr[-1][0] + u) // 2
+        pc = int((1 - th[1] / v[u]) * 100 + .5)
+        ya, yb, fx = Y(v[k]), Y(ct[k][1]), X(k) / W
+        if yb - ya > 40 and tr[-1][0] < u:
+            ba = f'<span class="phba{" der" if fx > .74 else " izq" if fx < .26 else ""}" style="left:{fx * 100:.2f}%;top:{ya / H * 100:.2f}%;height:{(yb - ya) / H * 100:.2f}%"><i></i><em>Baja {pesos(ah)} <b>−{pc}%</b></em></span>'
+        nor = f'sigue igual desde el {dm(pts[0][0], 0)}' if hoy <= mn * 1.01 and mx <= mn * 1.01 else f'está en su punto más bajo desde el {dm(pts[0][0], 0)}' if hoy <= mn * 1.01 else f'está {pesos(hoy - mn)} sobre su mínimo'
+        vt = f'<p class="phv tj"><b>Baja a {pesos(th[1])} {con_tarjeta(th[0])}</b>: {pesos(ah)} menos (−{pc}%). El precio normal {nor}.</p>'
+    ar = f'<path d="{fr}" class="phfr"/>' if lt else f'<path d="{ln} L{W} {H} L0 {H} Z" fill="url(#phg)"/>'
     ley = '<p class="phle"><span><i></i>Precio normal</span><span class="t"><i></i>Con tarjeta de la tienda</span></p>' if lt else ''
     im = u - v[::-1].index(mn)
     pos = lambda i: f'left:{X(i) / W * 100:.2f}%;top:{Y(v[i]) / H * 100:.2f}%'
@@ -151,13 +169,15 @@ def historial(h, hoy, T, con_imp=False, C=None):
         ve = f'<p class="phv ok"><b>Está en su precio más bajo</b> desde el {dm(pts[0][0], 0)}.</p>'
     else:
         ve = f'<p class="phv{" warn" if (hoy - mn) / mn > .05 else ""}"><b>Está {pesos(hoy - mn)} sobre su mínimo</b> ({pesos(mn)} el {dm(pts[im][0])}).{" Sin contar el importado." if con_imp else ""}</p>'
+    if th:
+        ve = vt
     f = X(im) / W
     mi = f'<span class="phdot mn{" izq" if f < .22 else " der" if f > .78 else ""}" style="{pos(im)}"><i></i><em>Mínimo {pesos(mn)}<span> · {dm(pts[im][0])}</span></em></span><span class="phvl" style="{pos(im)}"></span>' if im != u else ''
     return (f'<section class="dc phist"><div class="phh"><h2>Historial de precio</h2><span>Desde el {dm(pts[0][0], 0)}</span></div>{ve}{mejor_tienda(pts, mn, T)}'
             f'{ley}<div class="phc"><svg viewBox="0 0 {W} {H}" preserveAspectRatio="none" role="img" aria-label="Precio más bajo de cada día"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A84FF" stop-opacity=".28"/><stop offset="1" stop-color="#0A84FF" stop-opacity="0"/></linearGradient></defs>'
-            f'<line x1="0" x2="{W}" y1="{Y(mn):.1f}" y2="{Y(mn):.1f}" class="phmin"/><path d="{ln} L{W} {H} L0 {H} Z" fill="url(#phg)"/><path d="{ln}" class="phl"/>' + (f'<path d="{lt}" class="phl t"/>' if lt else '') + f'</svg>{mi}<span class="phdot hoy" style="{pos(u)}"><i></i><em>{"Hoy" if hoy else "Último"} {pesos(v[u])}</em></span>'
-            + (f'<span class="phdot hoy tj{"" if Y(th[1]) - Y(v[u]) > 62 else " ab"}" style="left:100%;top:{Y(th[1]) / H * 100:.2f}%"><i></i><em>{con_tarjeta(th[0])[:1].upper() + con_tarjeta(th[0])[1:]} {pesos(th[1])}</em></span>' if th else '') + '</div>'
-            f'<div class="phax"><span>{dm(pts[0][0])}</span><span>{dm(pts[u][0])}</span></div><div class="phst"><div><small>{"Hoy" if hoy else "Último"}</small><b>{pesos(hoy or v[u])}</b></div><div><small>Mínimo · {dm(pts[im][0], 0)}</small><b class="g">{pesos(mn)}</b></div><div><small>Máximo</small><b>{pesos(mx)}</b></div>' + (f'<div class="tj"><small>{TARJ}Hoy {con_tarjeta(th[0])}</small><b>{pesos(th[1])}</b></div>' if th else '') + '</div></section>')
+            f'<line x1="0" x2="{W}" y1="{Y(mn):.1f}" y2="{Y(mn):.1f}" class="phmin"/>{ar}<path d="{ln}" class="phl"/>' + (f'<path d="{lt}" class="phl t"/>' if lt else '') + f'</svg>{mi}<span class="phdot hoy" style="{pos(u)}"><i></i><em>{"Hoy" if hoy else "Último"} {pesos(v[u])}</em></span>'
+            + (f'<span class="phdot hoy tj ab" style="left:100%;top:{Y(th[1]) / H * 100:.2f}%"><i></i><em>{con_tarjeta(th[0])[:1].upper() + con_tarjeta(th[0])[1:]} {pesos(th[1])}</em></span>' if th else '') + ba + '</div>'
+            f'<div class="phax"><span>{dm(pts[0][0])}</span><span>{dm(pts[u][0])}</span></div><div class="phst"><div><small>{"Hoy" if hoy else "Último"}</small><b>{pesos(hoy or v[u])}</b></div><div><small>Mínimo · {dm(pts[im][0], 0)}</small><b class="g">{pesos(mn)}</b></div><div><small>Máximo</small><b>{pesos(mx)}</b></div>' + '</div></section>')
 
 
 def corto(c):
