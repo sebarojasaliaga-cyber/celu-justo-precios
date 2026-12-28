@@ -4496,7 +4496,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.57';
+const VERSION='13.58';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -4687,11 +4687,14 @@ async function opAdmin(){
   if(S.adm)opPinta(S.det);
 }
 /* 13.49 · Formulario de contacto (colección "mensajes" de Firestore). Cualquiera puede escribir; leer y borrar, solo el administrador. */
-/* 13.57 · Responder: en computador abre Gmail en la web (ahí se elige la cuenta de Celu Justo); en el teléfono, la app de correo */
+/* 13.57 · Responder: en computador abre Gmail en la web; en el teléfono, la app de correo.
+   13.58 · Siempre con la cuenta que abrió la bandeja: AccountChooser va directo si está abierta en el navegador y, si no, pide entrar. Con "authuser" solo, Gmail usaba otra cuenta sin avisar. */
+const respG=()=>!IS_APP&&S.user&&S.user.type==='google'&&S.user.email&&matchMedia('(min-width:1024px) and (pointer:fine)').matches?S.user.email:'';
 function respA(x){
   const a=encodeURIComponent(x.correo).replace('%40','@'),su=encodeURIComponent('Tu mensaje a Celu Justo'),cu=encodeURIComponent('Hola:\r\n\r\n\r\n\r\nEquipo de Celu Justo\r\nhttps://celujusto.cl\r\n\r\nTu mensaje fue:\r\n“'+String(x.txt||'').slice(0,600)+'”');
-  return !IS_APP&&matchMedia('(min-width:1024px) and (pointer:fine)').matches
-    ?`href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${a}&amp;su=${su}&amp;body=${cu}" target="_blank" rel="noopener noreferrer"`
+  const yo=respG();
+  return yo
+    ?`href="https://accounts.google.com/AccountChooser?Email=${encodeURIComponent(yo)}&amp;continue=${encodeURIComponent(`https://mail.google.com/mail/?authuser=${encodeURIComponent(yo)}&view=cm&fs=1&to=${a}&su=${su}&body=${cu}`)}" target="_blank" rel="noopener noreferrer"`
     :`href="mailto:${a}?subject=${su}&amp;body=${cu}"`;
 }
 const MSJ_T=[['error','Un precio o dato malo'],['idea','Una sugerencia'],['cuenta','Mi cuenta'],['opinion','Una opinión'],['otro','Otra cosa']], MSJ_K='celujusto.msj', MSJ_V='celujusto.msjv';
@@ -4746,7 +4749,7 @@ function bandejaPinta(){
 }
 function bandejaAbre(){
   let v=0;try{v=+localStorage.getItem(MSJ_V)||0}catch(e){}
-  modalAbre(`<div class="lgmod infomod" role="dialog" aria-modal="true" aria-label="Mensajes"><div class="ifcard rpcard"><button class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button><h2>Mensajes</h2><p class="rpm">Solo tú los puedes ver. Antes de enviar una respuesta, revisa que el remitente sea el correo de Celu Justo.</p><div class="msjl" data-v="${v}"></div></div></div>`);
+  modalAbre(`<div class="lgmod infomod" role="dialog" aria-modal="true" aria-label="Mensajes"><div class="ifcard rpcard"><button class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button><h2>Mensajes</h2><p class="rpm">Solo tú los puedes ver. ${respG()?`Respondes desde <b>${esc(respG())}</b>.`:'Antes de enviar una respuesta, revisa desde qué correo sale.'}</p><div class="msjl" data-v="${v}"></div></div></div>`);
   MSJ.st='carga';bandejaPinta();msjPide().then(()=>{bandejaPinta();if(MSJ.l[0])try{localStorage.setItem(MSJ_V,String(MSJ.l[0].t))}catch(e){}});
 }
 /* Al abrir el menú con la cuenta del administrador se revisa si llegó algo */
