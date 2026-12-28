@@ -94,7 +94,7 @@ MODELOS = {
     "hp80":  {"st": "pura 80", "q": "Huawei Pura 80 256GB", "debe": ["pura 80"], "no": ["pro", "ultra", "+"], "gb": "256", "ref": 599990, "desde": True},
     "nn5gt": {"st": "neo 5 gt", "q": "ZTE nubia Neo 5 GT 256GB", "debe": ["neo 5 gt"], "gb": "256", "ref": 349990, "desde": True},
     "oa5p":  {"st": "oppo a5 pro", "q": "Oppo A5 Pro 5G 256GB", "debe": ["a5 pro"], "gb": "256", "ref": 279990, "desde": True},
-    "i16p":  {"st": "iphone 16 pro", "q": "iPhone 16 Pro", "debe": ["iphone 16 pro"], "no": ["max"], "ref": 1329990, "desde": True},
+    "i16p":  {"st": "iphone 16 pro", "q": "iPhone 16 Pro", "debe": ["iphone 16 pro"], "no": ["max"], "ref": 1379990, "desde": True},
     "hmx7":  {"st": "mate x7", "q": "Huawei Mate X7 512GB", "debe": ["mate x7"], "gb": "512", "ref": 1699990, "desde": True, "plegable": True},
     "h90pm": {"manual": True, "st": "pura 90s", "q": "Huawei Pura 90s Pro Max 512GB", "debe": ["pura 90s pro max"], "gb": "512", "ref": 1699990},
     "h90p":  {"manual": True, "st": "pura 90s", "q": "Huawei Pura 90s Pro 512GB", "debe": ["pura 90s pro"], "no": ["max"], "gb": "512", "ref": 1399990},
@@ -276,9 +276,10 @@ def rango_ok(precio, m):
 
 
 # Publicaciones que SoloTodo da como disponibles, pero la tienda muestra "Agotado" (revisadas a mano).
+# 00019594977104: iPhone 16 Pro en Lider, no está a la venta según Seboshi (28 dic 2026).
 # 00693216936385: Oppo A5 Pro en Lider a $170.000 redondos (28 dic 2026), sin poder comprobar que quede.
 # 00040005109155: Xiaomi 15T con reloj en Lider, agotado el 25 dic 2026.
-PUBLICACIONES_MALAS = ("00040005109155", "00693255444898", "00693216936385")
+PUBLICACIONES_MALAS = ("00040005109155", "00693255444898", "00693216936385", "00019594977104")
 
 
 def ofertas_de(data, m, hoy):
