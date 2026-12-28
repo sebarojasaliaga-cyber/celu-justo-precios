@@ -4496,7 +4496,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.56';
+const VERSION='13.57';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -4687,6 +4687,13 @@ async function opAdmin(){
   if(S.adm)opPinta(S.det);
 }
 /* 13.49 · Formulario de contacto (colección "mensajes" de Firestore). Cualquiera puede escribir; leer y borrar, solo el administrador. */
+/* 13.57 · Responder: en computador abre Gmail en la web (ahí se elige la cuenta de Celu Justo); en el teléfono, la app de correo */
+function respA(x){
+  const a=encodeURIComponent(x.correo).replace('%40','@'),su=encodeURIComponent('Tu mensaje a Celu Justo'),cu=encodeURIComponent('Hola:\r\n\r\n\r\n\r\nEquipo de Celu Justo\r\nhttps://celujusto.cl\r\n\r\nTu mensaje fue:\r\n“'+String(x.txt||'').slice(0,600)+'”');
+  return !IS_APP&&matchMedia('(min-width:1024px) and (pointer:fine)').matches
+    ?`href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${a}&amp;su=${su}&amp;body=${cu}" target="_blank" rel="noopener noreferrer"`
+    :`href="mailto:${a}?subject=${su}&amp;body=${cu}"`;
+}
 const MSJ_T=[['error','Un precio o dato malo'],['idea','Una sugerencia'],['cuenta','Mi cuenta'],['opinion','Una opinión'],['otro','Otra cosa']], MSJ_K='celujusto.msj', MSJ_V='celujusto.msjv';
 const correoVale=c=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(c)&&c.length<=100;
 async function msjEnviar(o){
@@ -4735,11 +4742,11 @@ async function msjPide(){
 async function msjBorra(id){if(NF())return conPlazo(NF().deleteDocument({reference:'mensajes/'+id}),15000);const w=await opSesion();return conPlazo(w.F.deleteDoc(w.F.doc(w.db,'mensajes',id)),15000)}
 function bandejaPinta(){
   const c=document.querySelector('.msjl');if(!c)return;let v=+c.dataset.v||0;
-  c.innerHTML=MSJ.st==='carga'?'<p class="note">Cargando…</p>':MSJ.st==='error'?'<p class="note">No se pudieron cargar. <button class="lnk" data-act="bandeja">Intentar de nuevo</button></p>':!MSJ.l.length?'<p class="note">Todavía no hay mensajes.</p>':MSJ.l.map(x=>`<article class="msj${x.t>v?' nv':''}"><p class="msjh"><b>${(MSJ_T.find(k=>k[0]===x.tipo)||['','Mensaje'])[1]}</b><small>${new Date(x.t).toLocaleString('es-CL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(x.v)}</small></p><p class="msjt">${esc(x.txt)}</p><p class="msja">${correoVale(x.correo)?`<a href="mailto:${encodeURIComponent(x.correo).replace('%40','@')}?subject=${encodeURIComponent('Tu mensaje a Celu Justo')}">Responder a ${esc(x.correo)}</a>`:'<span>No dejó su correo: no se puede responder</span>'}${MSJ.bor===x.id?`<button class="peligro" data-act="msjsi" data-v="${esc(x.id)}">Sí, borrar</button><button data-act="msjno">No</button>`:`<button data-act="msjbor" data-v="${esc(x.id)}">Borrar</button>`}</p></article>`).join('');
+  c.innerHTML=MSJ.st==='carga'?'<p class="note">Cargando…</p>':MSJ.st==='error'?'<p class="note">No se pudieron cargar. <button class="lnk" data-act="bandeja">Intentar de nuevo</button></p>':!MSJ.l.length?'<p class="note">Todavía no hay mensajes.</p>':MSJ.l.map(x=>`<article class="msj${x.t>v?' nv':''}"><p class="msjh"><b>${(MSJ_T.find(k=>k[0]===x.tipo)||['','Mensaje'])[1]}</b><small>${new Date(x.t).toLocaleString('es-CL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(x.v)}</small></p><p class="msjt">${esc(x.txt)}</p><p class="msja">${correoVale(x.correo)?`<a ${respA(x)}>Responder a ${esc(x.correo)}</a>`:'<span>No dejó su correo: no se puede responder</span>'}${MSJ.bor===x.id?`<button class="peligro" data-act="msjsi" data-v="${esc(x.id)}">Sí, borrar</button><button data-act="msjno">No</button>`:`<button data-act="msjbor" data-v="${esc(x.id)}">Borrar</button>`}</p></article>`).join('');
 }
 function bandejaAbre(){
   let v=0;try{v=+localStorage.getItem(MSJ_V)||0}catch(e){}
-  modalAbre(`<div class="lgmod infomod" role="dialog" aria-modal="true" aria-label="Mensajes"><div class="ifcard rpcard"><button class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button><h2>Mensajes</h2><p class="rpm">Solo tú los puedes ver.</p><div class="msjl" data-v="${v}"></div></div></div>`);
+  modalAbre(`<div class="lgmod infomod" role="dialog" aria-modal="true" aria-label="Mensajes"><div class="ifcard rpcard"><button class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button><h2>Mensajes</h2><p class="rpm">Solo tú los puedes ver. Antes de enviar una respuesta, revisa que el remitente sea el correo de Celu Justo.</p><div class="msjl" data-v="${v}"></div></div></div>`);
   MSJ.st='carga';bandejaPinta();msjPide().then(()=>{bandejaPinta();if(MSJ.l[0])try{localStorage.setItem(MSJ_V,String(MSJ.l[0].t))}catch(e){}});
 }
 /* Al abrir el menú con la cuenta del administrador se revisa si llegó algo */
