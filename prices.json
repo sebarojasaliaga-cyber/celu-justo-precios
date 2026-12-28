@@ -908,7 +908,7 @@
     {
      "store": "Movistar",
      "price": 1069990,
-     "url": "https://catalogo.movistar.cl/tienda/apple-iphone-air-256gb-negro-espacial",
+     "url": "https://catalogo.movistar.cl/tienda/apple-iphone-air-256gb-azul-cielo",
      "date": "2026-12-28"
     },
     {
@@ -1488,6 +1488,12 @@
      "date": "2026-12-28",
      "card": 339990,
      "cardName": "transferencia"
+    },
+    {
+     "store": "Lider",
+     "price": 369990,
+     "url": "https://www.lider.cl/ip/Smartphone-Galaxy-A27-5G-256-GB-Awesome-Black/00880609936122",
+     "date": "2026-12-28"
     },
     {
      "store": "Samsung",
@@ -6808,5 +6814,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-28",
- "hora": "2026-12-28T17:24"
+ "hora": "2026-12-28T18:07"
 }
