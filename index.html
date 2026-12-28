@@ -1745,6 +1745,8 @@ html.web .sheetbg.ddbg{position:fixed!important;inset:0!important;z-index:70!imp
 .ddi svg{flex:none;color:var(--muted)}
 .ddi span{flex:1}
 .ddx{font-style:normal;color:var(--muted);font-size:14px}
+.ddi.sale,.ddi.sale svg,.stbtn.sale.sale{color:#D3222F}.ddi.sale{font-weight:600}.ddi.sale:hover{background:color-mix(in srgb,#D3222F 8%,transparent)}
+:root[data-theme="dark"] :is(.ddi.sale,.ddi.sale svg,.stbtn.sale.sale){color:#FF7B78}
 .cta{padding:6px 8px 10px}.sheet .cta{padding:0 4px 8px}
 .ctab{background:none;border:0;padding:8px 0;min-height:36px;font:inherit;font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
 .cta h3{margin:4px 0 2px;font-size:18px;font-weight:700}.ctam{margin:0 0 16px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
@@ -4479,7 +4481,7 @@ function errCorreo(e){
   if(/email-already-in-use|already in use|already exists/.test(m))return 'Ese correo ya tiene cuenta. Toca "Ya tengo cuenta" y entra con tu contraseña.';
   if(/wrong-password|invalid-credential|invalid_login|incorrect|malformed or has expired|password is invalid/.test(m))return 'El correo o la contraseña no son correctos.';
   if(/user-not-found|no user record|user_not_found/.test(m))return 'No hay una cuenta con ese correo. Toca "Crear cuenta".';
-  if(/weak-password|at least 6|weak_password/.test(m))return 'La contraseña debe tener al menos 6 caracteres.';
+  if(/weak-password|at least \d|weak_password|password-does-not-meet|password_does_not_meet/.test(m))return 'La contraseña debe tener al menos 8 caracteres.';
   if(/invalid-email|badly formatted|invalid_email/.test(m))return 'Ese correo no parece válido. Revísalo.';
   if(/too-many-requests|blocked|too_many/.test(m))return 'Demasiados intentos. Espera unos minutos y vuelve a intentar.';
   if(/network|offline|unavailable|timeout/.test(m))return 'Sin conexión. Revisa tu internet e inténtalo de nuevo.';
@@ -4526,6 +4528,18 @@ async function opLeer(campo,valor){
   return (await r.json()).filter(x=>x.document).map(x=>{const d=x.document.fields||{};return {id:x.document.name.split('/').pop(),tel:S1(d.tel),uid:S1(d.uid),n:S1(d.n).slice(0,20)||'Usuario',bat:E1(d.bat),cam:E1(d.cam),rend:E1(d.rend),txt:S1(d.txt).slice(0,400),t:N1(d.t)}});
 }
 async function opSesion(){const w=await fbWeb();await w.auth.authStateReady();const c=w.auth.currentUser;if(!c||c.uid!==S.user.uid)throw {code:'unauthenticated'};return w}
+/* Opinar exige un correo confirmado (también lo exigen las reglas). Con Google ya viene confirmado. */
+async function correoOk(){
+  if(S.user.type==='google'||S.verOk===S.user.uid)return true;
+  let si=false;
+  if(NA()){await conPlazo(NA().reload(),12000);const r=await NA().getCurrentUser();si=!!(r&&r.user&&r.user.emailVerified);if(si)await NA().getIdToken({forceRefresh:true})}
+  else{const w=await conPlazo(opSesion(),15000),c=w.auth.currentUser;await conPlazo(w.A.reload(c),12000);si=!!c.emailVerified;if(si)await c.getIdToken(true)}
+  if(si)S.verOk=S.user.uid;return si;
+}
+async function correoConfirmar(){
+  if(NA()){try{await NA().setLanguageCode({languageCode:'es'})}catch(e){}return conPlazo(NA().sendEmailVerification(),15000)}
+  const w=await conPlazo(opSesion(),15000);w.auth.languageCode='es';return conPlazo(w.A.sendEmailVerification(w.auth.currentUser),15000);
+}
 async function opGuardar(o){
   const id=o.tel+'_'+o.uid;
   if(NF())return conPlazo(NF().setDocument({reference:'opiniones/'+id,data:o,merge:false}),15000);
@@ -5121,7 +5135,7 @@ function ddHtml(){
       <a class="ddi" href="${PRIV_URL}" target="_blank" rel="noopener">${ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>')}<span>Política de privacidad</span>${ext}</a>
       <a class="ddi" href="mailto:${CONTACTO}">${ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>')}<span>Contacto</span>${ext}</a>
     </div>
-    ${SHOW_LOGIN&&g?`<div class="ddlist ddend"><button class="ddi" data-act="logout">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>')}<span>Cerrar sesión</span></button></div>`:''}
+    ${SHOW_LOGIN&&g?`<div class="ddlist ddend"><button class="ddi sale" data-act="logout">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>')}<span>Cerrar sesión</span></button></div>`:''}
     <p class="ddv">Celu Justo · versión ${VERSION}</p>
   </div></div>`;
 }
@@ -5135,7 +5149,7 @@ function menuHtml(){
   const I={info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),tag:ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'),lock:ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>'),mail:ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>'),moon:ic('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),vib:ic('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9v6M21 9v6"/>'),trash:ic('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')};
   const ext=`<i class="stch" aria-hidden="true">↗</i>`, chev=`<i class="stch" aria-hidden="true">›</i>`;
   const cuenta=!SHOW_LOGIN?'':g
-    ?`<div class="stacc"><span class="stav">${esc(String(nm).trim().charAt(0).toUpperCase())}</span><span class="stai"><b>${esc(nm)}</b><small>${esc(S.user.email||'')}</small><em class="stsync ${S.nube==='error'?'err':'ok'}">${S.nube==='error'?'Sin conexión con la nube':'Seguidos guardados en tu cuenta'}</em></span><button class="btn ghost stbtn" data-act="logout">Cerrar sesión</button></div>`
+    ?`<div class="stacc"><span class="stav">${esc(String(nm).trim().charAt(0).toUpperCase())}</span><span class="stai"><b>${esc(nm)}</b><small>${esc(S.user.email||'')}</small><em class="stsync ${S.nube==='error'?'err':'ok'}">${S.nube==='error'?'Sin conexión con la nube':'Seguidos guardados en tu cuenta'}</em></span><button class="btn ghost stbtn sale" data-act="logout">Cerrar sesión</button></div>`
     :`<div class="stacc"><span class="stav g">${I.user}</span><span class="stai"><b>Sin cuenta</b><small class="stw">Lo que sigues queda solo en este ${IS_APP?'teléfono':'navegador'}</small></span><button class="btn primary stbtn" data-act="logout">Iniciar sesión</button></div>`;
   if(g&&S.cta)return `<div class="sheetbg" data-act="menuclose"><div class="sheet st2" role="dialog" aria-label="Administrar cuenta">${ctaHtml()}</div></div>`;
   return `<div class="sheetbg" data-act="menuclose"><div class="sheet st2" role="dialog" aria-label="Ajustes">
@@ -5748,7 +5762,7 @@ function loginView(){
     <div class="l3bot">
       ${S.lmail?`<div class="l3mail">
         <input type="email" id="lmail" placeholder="tu@correo.cl" autocomplete="email" inputmode="email" value="${esc(S.lmailv||'')}">
-        <input type="password" id="lpass" placeholder="${S.lcrear?'Crea una contraseña (6+ caracteres)':'Contraseña'}" autocomplete="${S.lcrear?'new-password':'current-password'}">
+        <input type="password" id="lpass" placeholder="${S.lcrear?'Crea una contraseña (8 o más caracteres)':'Contraseña'}" autocomplete="${S.lcrear?'new-password':'current-password'}">
         <button class="l3b blanco" data-act="mailgo"${S.lbusy?' disabled':''}>${S.lbusy?'Un momento…':S.lcrear?'Crear cuenta':'Entrar'}</button>
         <div class="l3row"><button data-act="mailmodo">${S.lcrear?'Ya tengo cuenta':'Crear cuenta'}</button>${S.lcrear?'':'<button data-act="mailreset">¿Olvidaste tu contraseña?</button>'}</div>
       </div>`:`<button class="l3b blanco" data-act="google"${ok&&!S.lbusy?'':' disabled'}><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.7l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>${S.lbusy?'Conectando…':'Continuar con Google'}</span></button>
@@ -5778,9 +5792,15 @@ const rvChip=p=>{const o=rvNota(p),st=(OP[p.id]||{}).st;return `<button type="bu
 const rvFecha=t=>{const d=new Date(t);return isNaN(d)||!t?'':dm(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))};
 /* Opinión guardada antes en este equipo, solo la de esta misma cuenta */
 const rvVieja=id=>(getRv()[id]||[]).find(r=>S.user&&r.u===S.user.name);
+function rvForm(id){const m=rvMia(id)||rvVieja(id);let ap='';try{ap=localStorage.getItem(APODO)||''}catch(e){}
+  S.draft[id]=m?{bat:m.bat,cam:m.cam,rend:m.rend,txt:m.txt||'',n:m.n||ap}:{n:ap};S.openRv[id]=true}
+const verHtml=id=>{const x=S.ver||{};return x.busy?`<div class="rvform"><p class="rvv" role="status">Un momento…</p></div>`:`<div class="rvform"><h4>Confirma tu correo para opinar</h4>
+  <p class="rvv">${x.env?`Te enviamos un correo a <b>${esc(S.user.email||'tu dirección')}</b>. Abre el link y vuelve aquí. Si no lo ves, revisa el spam.`:`Así evitamos cuentas falsas. Te enviamos un link a <b>${esc(S.user.email||'tu dirección')}</b> y solo se hace una vez.`}</p>
+  ${x.msg?`<p class="err" role="alert">${x.msg}</p>`:''}
+  <div class="rvbt">${x.env?`<button class="btn primary" data-act="verya" data-v="${id}">Ya lo confirmé</button><button class="btn ghost" data-act="vermail" data-v="${id}">Enviar de nuevo</button>`:`<button class="btn primary" data-act="vermail" data-v="${id}">Enviarme el correo</button><button class="btn ghost" data-act="verya" data-v="${id}">Ya lo confirmé</button>`}<button class="btn ghost" data-act="rvcierra" data-v="${id}">Cancelar</button></div></div>`};
 const rvMia=id=>esCuenta(S.user)?((OP[id]||{}).l||[]).find(r=>r.uid===S.user.uid):null;
 function reviewsHtml(p){
-  const O=OP[p.id]||{}, list=O.l||[], d=S.draft[p.id]||{}, open=!!S.openRv[p.id], o=rvNota(p), con=esCuenta(S.user), mia=rvMia(p.id), vieja=con&&!mia&&rvVieja(p.id);
+  const O=OP[p.id]||{}, list=O.l||[], d=S.draft[p.id]||{}, open=S.openRv[p.id]||false, o=rvNota(p), con=esCuenta(S.user), mia=rvMia(p.id), vieja=con&&!mia&&rvVieja(p.id);
   if(S.view==='detail'&&S.det===p.id)setTimeout(()=>opPide(p.id),0);
   const res=o?`<div class="rvsum"><div class="rvbig"><b>${c1(o.t)}</b>${estr(o.t)}<small>${rvN(o.n)} ${o.n===1?'opinión':'opiniones'}</small></div>
     <div class="rvbars">${RA.map(([k,n])=>`<div><span>${n}</span><i><u style="width:${(o[k]/5*100).toFixed(0)}%"></u></i><b>${c1(o[k])}</b></div>`).join('')}</div></div>`
@@ -5793,7 +5813,7 @@ function reviewsHtml(p){
   const mas=orden.length>tope?`<button class="btn ghost rvmas" data-act="rvtodas" data-v="${p.id}">Ver las ${orden.length} opiniones</button>`:'';
   const form=!con?`<div class="rvgo"><button class="btn primary" data-act="gologin">Iniciar sesión para opinar</button></div>`
    :!open?(mia||O.st!=='ok'?'':`<div class="rvgo">${vieja?'<p class="rvv">Tienes una opinión guardada en este equipo. Puedes revisarla y publicarla.</p>':''}<button class="btn primary" data-act="rvabre" data-v="${p.id}">${vieja?'Revisar y publicar':'Escribir mi opinión'}</button></div>`)
-   :`<div class="rvform"><h4>${mia?'Editar tu opinión':'Tu opinión'}</h4>${RA.map(([k,n])=>`<div class="strow"><span>${n}</span>${starsHtml(p.id,k,d[k]||0)}</div>`).join('')}
+   :open==='ver'?verHtml(p.id):`<div class="rvform"><h4>${mia?'Editar tu opinión':'Tu opinión'}</h4>${RA.map(([k,n])=>`<div class="strow"><span>${n}</span>${starsHtml(p.id,k,d[k]||0)}</div>`).join('')}
       <label class="rvl"><span>Nombre que se verá</span><input type="text" data-rvnom="${p.id}" maxlength="20" autocomplete="off" placeholder="Un apodo, por ejemplo" value="${esc(d.n||'')}"></label>
       <label class="rvl"><span>Comentario (opcional)</span><textarea data-rvtxt="${p.id}" maxlength="400" placeholder="¿Cómo te ha resultado?">${esc(d.txt||'')}</textarea></label>
       ${d.err?`<p class="err" role="alert">${d.err}</p>`:''}
@@ -6038,7 +6058,8 @@ app.addEventListener('click',e=>{
       .catch(e=>{S.lbusy=false;S.lerr=errCorreo(e);render()});return}
   if(act==='mailgo'){if(S.lbusy)return;const m=((document.getElementById('lmail')||{}).value||'').trim(),pw=(document.getElementById('lpass')||{}).value||'';S.lmailv=m;S.lok='';
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){S.lerr='Ese correo no parece válido. Revísalo.';render();return}
-    if(pw.length<6){S.lerr='La contraseña debe tener al menos 6 caracteres.';render();return}
+    if(S.lcrear&&pw.length<8){S.lerr='La contraseña debe tener al menos 8 caracteres.';render();return}
+    if(!pw){S.lerr='Escribe tu contraseña.';render();return}
     S.lbusy=true;S.lerr='';render();
     correoEntrar(m,pw,!!S.lcrear).then(u=>{S.lbusy=false;S.lmail=false;S.lcrear=false;trasEntrar(u)})
       .catch(e=>{S.lbusy=false;S.lerr=errCorreo(e);render()});return}
@@ -6055,10 +6076,13 @@ app.addEventListener('click',e=>{
     borrarCuenta().then(()=>{S.delMsg='';googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false);S.menu=false;S.cta=false;S.loginMsg='';S.after='intro';S.lok='Tu cuenta fue eliminada.';S.view='login';render()})
       .catch(e=>{const m=String(e&&(e.code||'')+' '+(e.message||'')).toLowerCase();S.delMsg=/recent|reauth|credential/.test(m)?'Por seguridad: cierra sesión, vuelve a entrar y repite.':'No se pudo eliminar. Revisa tu conexión e inténtalo de nuevo.';render()});
     return}
-  if(act==='logout'||act==='gologin'){S.menu=false;S.cta=false;S.loginMsg='';S.after=S.view==='intro'?'intro':S.view;if(act==='logout'){S.adm=false;S.admDe='';S.draft={};S.openRv={};googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false)}S.view='login';render();return}
+  if(act==='logout'||act==='gologin'){S.menu=false;S.cta=false;S.loginMsg='';S.after=S.view==='intro'?'intro':S.view;if(act==='logout'){S.adm=false;S.admDe='';S.verOk='';S.ver=null;S.draft={};S.openRv={};googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false)}S.view='login';render();return}
   if(act==='star'){const [id,k,n]=v.split('|');const d=S.draft[id]=S.draft[id]||{};d[k]=+n;d.err='';opPinta(id);return}
-  if(act==='rvabre'){S.rvErr='';const m=rvMia(v)||rvVieja(v);let ap='';try{ap=localStorage.getItem(APODO)||''}catch(e){}
-    S.draft[v]=m?{bat:m.bat,cam:m.cam,rend:m.rend,txt:m.txt||'',n:m.n||ap}:{n:ap};S.openRv[v]=true;opPinta(v);return}
+  if(act==='rvabre'||act==='verya'){if(!esCuenta(S.user))return;S.rvErr='';S.ver={busy:true,ya:act==='verya',env:S.ver&&S.ver.env};S.openRv[v]='ver';opPinta(v);const u=S.user.uid;
+    correoOk().then(si=>{if(!S.user||S.user.uid!==u||S.openRv[v]!=='ver')return;if(si){S.ver=null;rvForm(v)}else S.ver={env:S.ver.env,msg:S.ver.ya?'Todavía no aparece confirmado. Abre el link del correo y vuelve a tocar aquí.':''}})
+      .catch(e=>{S.ver={env:S.ver&&S.ver.env,msg:errOp(e)}}).then(()=>opPinta(v));return}
+  if(act==='vermail'){if(S.ver&&S.ver.busy)return;S.ver={busy:true};opPinta(v);
+    correoConfirmar().then(()=>{S.ver={env:true}}).catch(e=>{S.ver={msg:/too-many|too_many|blocked/i.test(String(e&&(e.code||'')+' '+(e.message||'')))?'Ya pediste varios correos. Espera unos minutos y revisa también el spam.':errOp(e)}}).then(()=>opPinta(v));return}
   if(act==='rvcierra'){delete S.draft[v];S.openRv[v]=false;opPinta(v);return}
   if(act==='rvotra'){opPide(v,true);opPinta(v);return}
   if(act==='rvtodas'){S.rvTodas=v;opPinta(v);return}

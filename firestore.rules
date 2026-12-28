@@ -3,6 +3,8 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function entro() { return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    // Correo confirmado: con Google ya viene así; con correo y contraseña hay que abrir el link que se envía
+    function confirmado() { return entro() && request.auth.token.email_verified == true; }
     function admin() { return entro() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
 
     // Celulares que sigue cada persona: solo su dueño
@@ -34,7 +36,7 @@ service cloud.firestore {
       }
       allow get: if true;
       allow list: if request.query.limit <= 100;
-      allow create, update: if entro() && valida();
+      allow create, update: if confirmado() && valida();
       allow delete: if entro() && (resource.data.uid == request.auth.uid || admin());
     }
 
