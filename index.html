@@ -2446,6 +2446,11 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root:root:root.web.bpega:not(.bosc) body .top{background:var(--gh)!important}:root:root:root.web.bpega.bosc body .top{background:#0B1440!important}
 :root:root:root body .dock,:root:root:root body .skbg .skbox{background:var(--gh)!important}
 :root:root:root body[data-view=catalog] .cbar.stuck{background:var(--gh)!important}}
+/* 13.43 · Barra con el color de lo que pasa por detrás */
+:root:root:root.web.btin.bpega body .top{background:transparent!important;isolation:isolate}
+:root.btin body .top::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--tinte);opacity:.8;pointer-events:none}
+@media (prefers-reduced-transparency:reduce){:root.btin body .top::before{opacity:1}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root.btin body .top::before{opacity:1}}
 @media (max-width:319px){html body .top{gap:3px}html body .top .bw{font-size:15px}html body .top :is(.tsrch,.tthm,.tlog,.tmenu){width:33px!important;min-width:33px!important;height:33px!important}.hgo{white-space:nowrap;padding-inline:16px!important}}
 
 /* 13.40 · Botones azules de vidrio (opción B elegida por Seboshi). Sin desenfoque: el color es casi opaco y así no pesa */
@@ -6356,10 +6361,49 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
   new MutationObserver(()=>{if(!pend)pend=requestAnimationFrame(buscar)}).observe(document.getElementById('app'),{childList:true,subtree:true});buscar();
 })();
 
-/* 13.22 · Avisa a la barra de arriba si está pasando sobre el bloque azul de la portada */
-(()=>{let p=0;const ver=()=>{p=0;const t=document.querySelector('#app .top');if(!t)return;const h=document.querySelector('#app .dhero'),a=t.getBoundingClientRect(),b=h&&h.offsetWidth?h.getBoundingClientRect():null,m=a.top+a.height/2;const D=document.documentElement.classList;D.toggle('bosc',!!b&&b.top<a.bottom-6&&b.bottom>m);D.toggle('bmed',!!b&&(b.top>a.top||b.bottom<a.bottom));D.toggle('bpega',b?b.top<a.bottom-6:scrollY>14)};
+/* 13.43 · La barra toma el color de lo que pasa por detrás (web, cuando va pegada arriba).
+   Se mira el color en 9 puntos bajo la barra, se suaviza cuadro a cuadro y se ajusta para que las letras siempre se lean. */
+(()=>{
+  if(IS_APP)return;
+  const N=9,R=document.documentElement,quieto=matchMedia('(prefers-reduced-motion:reduce)');let meta=null,hoy=null,raf=0,osc=null;
+  const col=s=>{const m=/rgba?\(([^)]+)\)/.exec(s);if(m){const v=m[1].split(/[\s,\/]+/).map(parseFloat);return [v[0],v[1],v[2],v.length>3?v[3]:1]}
+    const q=/color\(srgb ([^)]+)\)/.exec(s);if(q){const v=q[1].split(/[\s\/]+/).map(parseFloat);return [v[0]*255,v[1]*255,v[2]*255,v.length>3?v[3]:1]}return null};
+  const RE=/rgba?\([^)]+\)|color\(srgb [^)]+\)/g, cache=new WeakMap();
+  /* Colores de fondo de un elemento, de adelante hacia atrás. De un degradado se toma el color que cae en esa posición. */
+  const capas=el=>{let c=cache.get(el);if(c&&c.th===R.dataset.theme)return c.l;
+    const s=getComputedStyle(el),l=[],bg=s.backgroundImage;
+    if(bg&&bg!=='none'&&s.webkitBackgroundClip!=='text')bg.split(/,\s*(?=(?:repeating-)?(?:linear|radial|conic)-gradient|url)/).forEach(g=>{if(/^linear/.test(g)){const k=(g.match(RE)||[]).map(col).filter(Boolean);if(k.length)l.push(k)}});
+    const b=col(s.backgroundColor);if(b&&b[3]>.01)l.push([b]);cache.set(el,{th:R.dataset.theme,l});return l};
+  const en=(k,f)=>{if(k.length===1)return k[0];const x=f*(k.length-1),i=Math.min(k.length-2,Math.floor(x)),u=x-i;return k[i].map((v,n)=>v+(k[i+1][n]-v)*u)};
+  const lum=c=>{const g=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*g(c[0])+.7152*g(c[1])+.0722*g(c[2])};
+  const mez=(a,b,u)=>[0,1,2].map(i=>a[i]+(b[i]-a[i])*u);
+  const punto=(x,y,t,base)=>{let r=[0,0,0],a=0;
+    for(const el of document.elementsFromPoint(x,y)){if(a>.97)break;if(t.contains(el)||el===R||el===document.body||el.closest('.dock,.ddbg,.skbg,.infomod,.wlc'))continue;
+      const q=el.getBoundingClientRect(),f=q.width?Math.min(1,Math.max(0,(x-q.left)/q.width)):0;
+      for(const k of capas(el)){const c=en(k,f),w=(1-a)*c[3];r=r.map((v,i)=>v+c[i]*w);a+=w;if(a>.97)break}}
+    return r.map((v,i)=>v+base[i]*(1-a))};
+  const pinta=t=>{const c=hoy.map((k,i)=>`rgb(${k.map(Math.round).join(' ')}) ${(i/(N-1)*100).toFixed(1)}%`).join(',');t.style.setProperty('--tinte',`linear-gradient(90deg,${c})`)};
+  const paso=()=>{raf=0;const t=document.querySelector('#app .top');if(!t||!meta)return;let d=0;
+    hoy=hoy?hoy.map((k,i)=>k.map((v,n)=>{const e=meta[i][n]-v;d=Math.max(d,Math.abs(e));return quieto.matches?meta[i][n]:v+e*.22})):meta.map(k=>k.slice());
+    if(d<1)hoy=meta.map(k=>k.slice());pinta(t);if(d>=1&&!quieto.matches)raf=requestAnimationFrame(paso)};
+  const mira=(t,a)=>{
+    const th=R.dataset.theme==='dark',base=th?[8,12,26]:[236,240,251],y=a.top+a.height/2,v=[];
+    for(let i=0;i<N;i++)v.push(punto(a.left+a.width*(i+.5)/N,y,t,base));
+    const m=v.reduce((s,k)=>s+lum(k),0)/N;osc=th||(osc?m<.42:m<.3);
+    /* Letras blancas: fondo con luminancia de hasta 0,17 (contraste 4,8). Letras oscuras: desde 0,62. */
+    meta=v.map(k=>{let c=mez(k,osc?[10,14,34]:[255,255,255],osc?.16:.3),n=0;while(n++<14&&(osc?lum(c)>.17:lum(c)<.62))c=mez(c,osc?[10,14,34]:[255,255,255],.14);return c});
+    if(!raf)raf=requestAnimationFrame(paso);
+  };
+  let p=0;const ver=()=>{p=0;const t=document.querySelector('#app .top');if(!t)return;
+    const a=t.getBoundingClientRect(),h=document.querySelector('#app .dhero'),b=h&&h.offsetWidth?h.getBoundingClientRect():null,D=R.classList;
+    const pega=b?b.top<a.bottom-6:scrollY>14;D.toggle('bpega',pega);
+    if(pega&&getComputedStyle(t).position==='sticky'&&!document.body.classList.contains('lgopen')){mira(t,a);D.add('btin');D.toggle('bosc',osc);D.remove('bmed')}
+    else{meta=null;hoy=null;osc=null;D.remove('btin');D.toggle('bosc',!!b&&b.top<a.bottom-6&&b.bottom>a.top+a.height/2)}
+  };
   const pide=()=>{if(!p)p=requestAnimationFrame(ver)};
-  addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);new MutationObserver(pide).observe(document.getElementById('app'),{childList:true,subtree:true});pide()})();
+  addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);new MutationObserver(pide).observe(document.getElementById('app'),{childList:true,subtree:true});
+  new MutationObserver(pide).observe(R,{attributes:true,attributeFilter:['data-theme']});pide()
+})();
 /* 13.25 · ¿Ves un error?: arma el correo; lo envía la propia persona desde su correo */
 (function(){
   const TIPOS=[['precio','El precio está mal',1],['agotado','Está agotado',1],['dato','Un dato está mal',0],['otro','Otra cosa',0]];
