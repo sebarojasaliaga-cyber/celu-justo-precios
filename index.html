@@ -2509,6 +2509,7 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root:root:root body .opt.on{background:linear-gradient(155deg,color-mix(in srgb,#0C66D3 20%,var(--gi)),color-mix(in srgb,#0C66D3 11%,var(--gi)))!important;border-color:color-mix(in srgb,#2F86F0 80%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,#2F86F0 80%,transparent),var(--gs)!important}
 body[data-view=quiz] .bar b{background:linear-gradient(90deg,#0C66D3,#3B93FF)!important}
 html.web:root:root body[data-view=quiz] .subnav{width:100%;max-width:760px!important;margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box}
+:root:root:root body .fc.fpue.fpue{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid color-mix(in srgb,#2F86F0 70%,transparent)!important;background:color-mix(in srgb,#0C66D3 14%,var(--gi))!important;color:var(--fg);font-weight:600}.fpue span{font-size:12px;opacity:.75}
 /* 13.45 · Todos los botones de acción con la misma forma (cápsula) y el mismo azul */
 :root:root:root body :is(.btn.primary,.dxact .btn,.dxact .wbtn,.vsshare .btn,.ddlog,.rccmp,.rcact .wbtn.rcw,.rcgo){border-radius:99px!important}
 @media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
@@ -4464,7 +4465,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.51';
+const VERSION='13.52';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -4965,6 +4966,8 @@ function ofertaTarj(p){const t=mejorTarjeta(p);if(!t)return null;const baja=p.pr
 function ofertasTarj(ya){const s=new Set(ya.map(x=>x.p.id));
   return PHONES.filter(p=>!s.has(p.id)&&disponible(p)&&!porConfirmar(p)&&(S.imp||!p.imp)&&pasaFiltro(p)).map(p=>({p,o:ofertaTarj(p)})).filter(x=>x.o).sort((a,b)=>b.o.pct-a.o.pct)}
 /* La lista completa, igual en Ofertas y en el inicio (13.50) */
+/* El inicio muestra siempre todo: los filtros guardados solo valen en las listas (13.52) */
+function sinFiltro(fn){const f=S.f;S.f=null;try{return fn()}finally{S.f=f}}
 function ofertasTodas(){const r=ofertasHoy();return r.concat(ofertasTarj(r)).sort((a,b)=>b.o.pct-a.o.pct)}
 function ofTxt(l){const t=l.filter(x=>x.o.tarj).length,b=l.length-t;return [b?`${b} ${b>1?'bajaron':'bajó'} de precio`:'',t?`${t} ${t>1?'más baratos':'más barato'} con tarjeta`:''].filter(Boolean).join(' y ')}
 function diasHist(){let n=0;if(S.hist)Object.values(S.hist).forEach(h=>{n=Math.max(n,Object.keys(h).length)});return n}
@@ -4987,10 +4990,10 @@ function ofertas(){
     </div></div>`};
   const rows=l.map(fila).join('');
   return `${topbar('<button class="btn link" data-act="home">‹ Inicio</button>')}
-  <div class="ohero"><h1 class="ctitle">Ofertas de hoy</h1><p>${reales.length?`${reales.length} ${reales.length>1?'bajas reales':'baja real'} de precio`:tarj.length?'Sin bajas reales hoy':'Sin bajas hoy'}${tarj.length?` y ${tarj.length} con tarjeta`:''}${S.pricesDate?`<span><i> · </i>Revisado ${cuandoAct()}</span>`:''}</p></div>
+  <div class="ohero"><h1 class="ctitle">Ofertas de hoy</h1><p>${todas.length?ofTxt(todas):hayF()?'Ninguna oferta con este filtro':'Sin ofertas hoy'}${S.pricesDate?`<span><i> · </i>Revisado ${cuandoAct()}</span>`:''}</p></div>
   <p class="note">Las bajas se comparan con lo que cada celular costó de verdad en los últimos ${Math.min(30,Math.max(n-1,1))} días.${tarj.length?' Las que dicen <b>Solo con tarjeta</b>, con el precio más barato de hoy sin tarjeta.':''}</p>
   <div class="obar">${todas.length>3?OF_TR.filter(t=>todas.some(x=>en(x,t))).map(t=>`<button class="fc${t===tr?' on':''}" data-act="ofp" data-v="${t[0]}" aria-pressed="${t===tr}">${t[1]} <small>${todas.filter(x=>en(x,t)).length}</small></button>`).join(''):''}${filtHtml()}</div>
-  <div class="clist">${rows||`<p class="note">Hoy no hay bajas reales de precio${n<8?' (el historial de precios recién empieza y se llena solo cada día)':''}. Vuelve mañana o activa “Avísame si baja” en el celular que te interese.</p>`}</div>`;
+  <div class="clist">${rows||`<p class="note">${hayF()?'Quita el filtro para ver todas las ofertas de hoy.':`Hoy no hay ofertas${n<8?' (el historial de precios recién empieza y se llena solo cada día)':''}. Vuelve mañana o activa “Avísame si baja” en el celular que te interese.`}</p>`}</div>`;
 }
 const pjHtml=p=>{const j=precioJusto(p);return j?`<div class="pj ${j.k}"><b>${j.t}</b> · ${j.d}</div>`:''};
 /* Fotos de tienda que traen letras o gráficos de especificaciones: se muestra el contorno limpio en su lugar. */
@@ -5328,7 +5331,7 @@ function menuHtml(){
 }
 
 function ofertaCard(){
-  const l=ofertasTodas(), n=l.length;
+  const l=sinFiltro(ofertasTodas), n=l.length;
   const top=l.slice(0,3).map(({p})=>`<span class="oth">${thumbIn(p)}</span>`).join('');
   const max=n?Math.round(l[0].o.pct*100):0;
   return `<button class="ocard${n?'':' cero'}" data-act="ofertas">
@@ -5339,8 +5342,8 @@ function ofertaCard(){
 }
 /* 13.24 · Portada en el computador: las tarjetas muestran las 3 mejores rebajas y las marcas, no solo un link repetido del menú */
 function portadaPC(){
-  const l=ofertasTodas(), n=l.length, top=l.slice(0,3), c={};
-  PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)&&pasaFiltro(p)).forEach(p=>{const m=marca(p.name);c[m]=(c[m]||0)+1});
+  const l=sinFiltro(ofertasTodas), n=l.length, top=l.slice(0,3), c={};
+  PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)).forEach(p=>{const m=marca(p.name);c[m]=(c[m]||0)+1});
   const tot=Object.values(c).reduce((a,b)=>a+b,0), ms=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5);
   return `<section class="pof${n?'':' cero'}"><div class="ph2"><div><h2>Ofertas de hoy</h2><p>${n?ofTxt(l):'Hoy no hay ofertas. Se revisa cada día.'}</p></div>${n>3?`<button class="pver" data-act="ofertas">Ver las ${n} <i aria-hidden="true">→</i></button>`:n?'<button class="pver" data-act="ofertas">Ver detalle <i aria-hidden="true">→</i></button>':''}</div>
     ${n?`<div class="pol">${top.map(({p,o})=>`<button class="poi" data-act="detail" data-v="${p.id}"><span class="pfo">${thumbIn(p)}</span><span class="pot"><small>${marca(p.name)}</small><b>${esc(sinMarca(p))}</b><strong>${fmt(o.hoy)}</strong>${o.tarj?`<span class="ptj">${ICO_CARD}${esc(o.tarj==='CMR Falabella'?'Tarjeta CMR':o.tarj.replace(/^./,x=>x.toUpperCase()))}</span>`:''}<span class="pop"><s>${fmt(o.antes)}</s><em>−${Math.round(o.pct*100)}%</em></span></span></button>`).join('')}</div>`:''}</section>
@@ -5448,13 +5451,16 @@ function others(){
   const rows=OTHERS.filter(o=>S.imp||!/MSF/.test(o.store)).map(o=>`<li><a href="${o.url}" target="_blank" rel="noopener">${o.name}</a> <span class="sub">${fmt(o.price)} · ${o.store}</span></li>`).join('');
   return `<details class="more"><summary>También encontrados, aún sin evaluar (${OTHERS.filter(o=>S.imp||!/MSF/.test(o.store)).length})</summary><p class="sub">Tienen precio en tienda, pero falta su ficha técnica para puntuarlos.</p><ul>${rows}</ul></details>`;
 }
+/* Lo que se está filtrando, a la vista y con un toque para quitarlo */
+function fTxt(){const m=S.f.si;return [m.length?(m.length>2?m.length+' marcas':m.join(' y ')):'',S.f.g5?'5G':'',S.imp?'':'con garantía chilena'].filter(Boolean).join(' · ')}
+const hayF=()=>!!(S.f&&(S.f.si.length||S.f.g5)||!S.imp);
 function filtHtml(){const marcas=[...new Set(PHONES.filter(p=>disponible(p)&&(S.imp||!p.imp)).map(p=>marca(p.name)))].sort();
       const n=(S.f.si.length?1:0)+(S.f.g5?1:0)+(S.imp?0:1);
-      return `<details class="filt"${S.fopen?' open':''}><summary data-act="fopen">Filtrar${n?` · ${n} activo${n>1?'s':''}`:''}</summary>
+      return `<details class="filt"${S.fopen?' open':''}><summary data-act="fopen">Filtrar</summary>
         <p class="fl">Marcas que quieres ver <small>${S.f.si.length?'':'(sin marcar, se muestran todas)'}</small></p><div class="fchips">${marcas.map(m=>`<button class="fc${S.f.si.includes(m)?' on':''}" data-act="fbrand" data-v="${m}" aria-pressed="${S.f.si.includes(m)}">${m}</button>`).join('')}</div>
         <div class="frow"><button class="fc${S.f.g5?' on':''}" data-act="fg5" aria-pressed="${S.f.g5}">Solo 5G</button><button class="fc${S.imp?'':' on'}" data-act="fcl" aria-pressed="${!S.imp}">Solo con garantía chilena</button></div>
         ${n?'<button class="btn link fclr" data-act="fclear">Quitar filtros</button>':''}
-      </details>`}
+      </details>${n?`<button class="fc fpue" data-act="fclear" aria-label="Quitar filtros">Solo ${esc(fTxt())} <span aria-hidden="true">✕</span></button>`:''}`}
 /* Catálogo: todos los celulares a la venta, sin hacer el test. Buscador, orden y los mismos filtros. */
 const normTxt=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 /* Nota general: no todas las categorías pesan igual. La cámara es lo que más separa a un tope de gama; resistencia y actualizaciones pesan menos. */
