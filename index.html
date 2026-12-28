@@ -5143,7 +5143,7 @@ const ctaHtml=()=>`<div class="cta"><button class="ctab" data-act="ctano">‹ Vo
   <div class="ctax"><b>Eliminar mi cuenta</b><p>Borra tu cuenta de Celu Justo, los celulares que sigues y tus opiniones. No se puede deshacer. Tu cuenta de Google o tu correo no se tocan.</p>
   <button class="btn ghost" data-act="borrarcuenta">Eliminar mi cuenta</button>${S.delMsg?`<p class="ctae" role="status">${esc(S.delMsg)}</p>`:''}<p class="ctap">¿No puedes borrarla? <a href="mailto:${CONTACTO}?subject=${encodeURIComponent('Eliminar mi cuenta de Celu Justo')}">Escríbenos</a> y lo hacemos por ti.</p></div></div>`;
 /* Web: menú desplegable bajo el botón de la cuenta (la app usa el panel de abajo). */
-const VKEY='celujusto.vidrio', menosT=()=>matchMedia('(prefers-reduced-transparency:reduce)').matches, vidrioOn=()=>{try{return localStorage.getItem(VKEY)==='1'}catch(e){return false}};
+const VKEY='celujusto.vidrio', menosT=()=>matchMedia('(prefers-reduced-transparency:reduce)').matches, vidrioOn=()=>{let v=null;try{v=localStorage.getItem(VKEY)}catch(e){}return v?v==='1':/Windows/.test(navigator.userAgent)};
 function ddHtml(){
   const g=esCuenta(S.user), nm=g?(S.user.name||S.user.email||'Tu cuenta'):'';
   const ic=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -6349,7 +6349,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
 })();
 
 /* 13.44 · Efecto vidrio: si el equipo pide menos transparencia (Windows con "Efectos de transparencia" apagado) la barra va lisa,
-   salvo que la persona lo encienda en el menú. */
+   salvo en Windows, donde viene encendido (ahí se apaga muchas veces solo por rendimiento). Siempre se puede cambiar en el menú. */
 if(menosT()&&vidrioOn())document.documentElement.classList.add('vidrio');
 /* 13.21 · Borde de lente (como Liquid Glass): dobla lo que pasa por detrás. Solo Chrome y parecidos lo permiten; en el resto queda el vidrio esmerilado.
    No se usa en equipos con poca memoria ni si la persona pide menos transparencia. */
