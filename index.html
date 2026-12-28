@@ -2459,7 +2459,7 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root body :is(.pver,.ptod){background:#fff!important;border:0!important;box-shadow:0 1px 0 #fff inset,0 8px 18px -8px rgba(0,0,20,.55),0 1px 2px rgba(0,0,20,.25)!important;cursor:pointer;text-decoration:none!important;transition:transform .16s ease,box-shadow .2s ease!important}
 :root body .pver{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:0 14px 0 20px!important;border-radius:99px;color:#A81543!important;font-size:16px;font-weight:700;white-space:nowrap}
 :root body .ptod{color:#0B5F63!important;padding-right:12px!important}:root body .ptod b{color:inherit!important;font-weight:700}
-:root body :is(.pver,.ptod,.dgo) i{display:block;flex:none;width:15px;height:15px;font-size:0;background:currentColor;color:inherit!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s ease}
+:root body :is(.pver,.ptod,.dgo,.hgo) i{display:block;flex:none;width:15px;height:15px;font-size:0;background:currentColor;color:inherit!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s ease}
 :root body :is(.pver,.ptod):active{transform:scale(.97)!important}
 @media (hover:hover){:root body :is(.pver,.ptod):hover{transform:translateY(-2px);box-shadow:0 1px 0 #fff inset,0 14px 26px -10px rgba(0,0,20,.7),0 1px 2px rgba(0,0,20,.25)!important}:root body :is(.pver,.ptod):hover i{transform:translateX(2px)}}
 @media (prefers-reduced-motion:reduce){:root body :is(.pver,.ptod),:root body :is(.pver,.ptod) i{transition:none!important;transform:none!important}}
@@ -2513,6 +2513,22 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 body[data-view=quiz] .bar b{background:linear-gradient(90deg,#0C66D3,#3B93FF)!important}
 html.web:root:root body[data-view=quiz] .subnav{width:100%;max-width:760px!important;margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box}
 :root:root:root body .fc.fpue.fpue{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid color-mix(in srgb,#2F86F0 70%,transparent)!important;background:color-mix(in srgb,#0C66D3 14%,var(--gi))!important;color:var(--fg);font-weight:600}.fpue span{font-size:12px;opacity:.75}
+:root body .hgo{display:inline-flex;align-items:center;gap:8px}:root body .hgo i{margin:0 -4px 0 0}
+/* 13.54 · Ajustes de la app con el fondo y el vidrio de Celu Justo */
+:root:root:root body .sheet.st2{background:var(--fon),var(--fbg)!important;background-attachment:local;border:0!important;box-shadow:0 1px 0 var(--gb) inset,0 -18px 50px -10px rgba(0,0,20,.35)!important}
+:root:root:root body .sheet.st2:has(.cta){padding-top:18px}
+:root:root:root body .sheet.st2{max-height:calc(100% - var(--sat,0px) - 14px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding-top:0;scrollbar-width:none}.sheet.st2::-webkit-scrollbar{display:none}
+.st2 .shh{position:sticky;top:0;z-index:2;margin:0 -20px!important;padding:16px 20px 12px!important;background:none!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.sheet.st2>*{flex:none}
+.st2 .stbox{background:var(--g1);border:1px solid var(--gb);box-shadow:var(--gs);border-radius:20px}
+.st2 .stacc{background:none;border:0;border-radius:0;padding:16px 14px;gap:14px}.st2 .stai{gap:2px}.st2 .stai b{font-size:17px;font-weight:600}
+.st2 .strow{gap:14px;min-height:56px;padding:10px 14px;border-top:0;position:relative}
+.st2 .strow+.strow::before,.st2 .stacc+.strow::before{content:"";position:absolute;top:0;left:60px;right:0;height:1px;background:var(--gl)}
+.st2 .sti{width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,#0C66D3 11%,transparent);color:#0C5FC4}:root[data-theme="dark"] .st2 .sti{background:color-mix(in srgb,#4C9BFF 17%,transparent);color:#8CC0FF}
+.st2 .sti svg{width:18px;height:18px}.st2 .stx small{font-size:13px}.st2 .stfl{flex:none;color:var(--muted);opacity:.75}
+.st2 .stgt{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;margin:0 6px 8px}
+.st2 .stent{padding:0 14px 14px}.st2 .stent .btn{width:100%}
+.st2 .stsal{justify-content:center;color:#C81E2B;font-weight:600}:root[data-theme="dark"] .st2 .stsal{color:#FF8A86}
+.st2 .sw{flex:none}.st2 .sw:not(.on){background:color-mix(in srgb,var(--fg) 20%,transparent)}.st2 .msjn{margin:0}
 /* 13.45 · Todos los botones de acción con la misma forma (cápsula) y el mismo azul */
 :root:root:root body :is(.btn.primary,.dxact .btn,.dxact .wbtn,.vsshare .btn,.ddlog,.rccmp,.rcact .wbtn.rcw,.rcgo){border-radius:99px!important}
 @media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
@@ -4468,7 +4484,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.53';
+const VERSION='13.54';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5312,23 +5328,31 @@ function menuHtml(){
   if(!IS_APP)return ddHtml();
   const g=esCuenta(S.user), nm=g?(S.user.name||S.user.email||'Tu cuenta'):'';
   const ic=d=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const I={info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),tag:ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'),lock:ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>'),mail:ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>'),moon:ic('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),vib:ic('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9v6M21 9v6"/>'),trash:ic('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')};
-  const ext=`<i class="stch" aria-hidden="true">↗</i>`, chev=`<i class="stch" aria-hidden="true">›</i>`;
+  const I={msj:ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.9A8 8 0 1 1 21 12z"/>'),env:ic('<path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/>'),info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),tag:ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'),lock:ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>'),mail:ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>'),moon:ic('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),vib:ic('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9v6M21 9v6"/>'),trash:ic('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')};
+  /* 13.54 · Ajustes ordenados: cuenta, preferencias, ayuda y, al final, cerrar sesión. Todos los íconos del mismo tono. */
+  const fl=d=>`<svg class="stfl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`, ext=fl('<path d="M8 16 16 8M9.5 8H16v6.5"/>'), chev=fl('<path d="m9 5 7 7-7 7"/>');
+  const fila=(act,ico,txt,fin)=>`<button class="strow stl" data-act="${act}"><span class="sti">${ico}</span><span class="stx">${txt}</span>${fin||chev}</button>`;
+  const enl=(url,ico,txt)=>`<a class="strow stl" href="${url}" target="_blank" rel="noopener"><span class="sti">${ico}</span><span class="stx">${txt}</span>${ext}</a>`;
+  const inter=(act,on,ico,txt,sub)=>`<div class="strow"><span class="sti">${ico}</span><span class="stx">${txt}${sub?`<small>${sub}</small>`:''}</span><button class="sw${on?' on':''}" data-act="${act}" role="switch" aria-checked="${on}" aria-label="${txt}"><i></i></button></div>`;
   const cuenta=!SHOW_LOGIN?'':g
-    ?`<div class="stacc"><span class="stav">${esc(String(nm).trim().charAt(0).toUpperCase())}</span><span class="stai"><b>${esc(nm)}</b><small>${esc(S.user.email||'')}</small><em class="stsync ${S.nube==='error'?'err':'ok'}">${S.nube==='error'?'Sin conexión con la nube':'Seguidos guardados en tu cuenta'}</em></span><button class="btn ghost stbtn sale" data-act="logout">Cerrar sesión</button></div>`
-    :`<div class="stacc"><span class="stav g">${I.user}</span><span class="stai"><b>Sin cuenta</b><small class="stw">Lo que sigues queda solo en este ${IS_APP?'teléfono':'navegador'}</small></span><button class="btn primary stbtn" data-act="logout">Iniciar sesión</button></div>`;
+    ?`<div class="stbox"><div class="stacc"><span class="stav">${esc(String(nm).trim().charAt(0).toUpperCase())}</span><span class="stai"><b>${esc(nm)}</b><small>${esc(S.user.email||'')}</small>${S.nube==='error'?'<em class="stsync err">Sin conexión con la nube</em>':''}</span></div>${fila('ctasi',I.user,'Administrar cuenta')}${S.adm?fila('bandeja',I.mail,'Mensajes',msjNum()+chev):''}</div>`
+    :`<div class="stbox"><div class="stacc"><span class="stav g">${I.user}</span><span class="stai"><b>Sin cuenta</b><small class="stw">Entra para no perder los celulares que sigues</small></span></div><div class="stent"><button class="btn primary" data-act="logout">Iniciar sesión</button></div></div>`;
   if(g&&S.cta)return `<div class="sheetbg" data-act="menuclose"><div class="sheet st2" role="dialog" aria-label="Administrar cuenta">${ctaHtml()}</div></div>`;
   return `<div class="sheetbg" data-act="menuclose"><div class="sheet st2" role="dialog" aria-label="Ajustes">
     <div class="shh"><b>Ajustes</b><button class="btn link" data-act="menuclose">Listo</button></div>
     ${cuenta}
-    ${IS_APP?`<div class="stg"><div class="stgt">General</div><div class="stbox"><div class="strow"><span class="sti" style="--a:#FF9F0A">${I.vib}</span><span class="stx">Vibración al tocar</span><button class="sw${window.__novib?'':' on'}" data-act="vibtoggle" role="switch" aria-checked="${!window.__novib}" aria-label="Vibración al tocar"><i></i></button></div>${runnerApp()?`<div class="strow"><span class="sti" style="--a:#E5304F">${BELL}</span><span class="stx">Avisos de ofertas<small class="stsb">${S.ofMsg||'Uno al día como máximo, con bajas de 10% o más'}</small></span><button class="sw${ofAv()?' on':''}" data-act="ofav" role="switch" aria-checked="${ofAv()}" aria-label="Avisos de ofertas"><i></i></button></div>`:''}${S.adm&&runnerApp()?`<button class="strow stprb" data-act="avprueba"><span class="sti" style="--a:#0A84FF">${BELL}</span><span class="stx">Probar aviso</span></button>`:''}</div></div>`:''}
-    <div class="stg"><div class="stgt">Información</div><div class="stbox">
-      ${SHOW_LOGIN&&g?`<button class="strow stl" data-act="ctasi"><span class="sti" style="--a:#5E5CE6">${I.user}</span><span class="stx">Administrar cuenta</span>${chev}</button>`:''}
-      <button class="strow stl" data-act="info"><span class="sti" style="--a:#0A84FF">${I.info}</span><span class="stx">Cómo calculamos los puntajes</span>${chev}</button>
-      <a class="strow stl" href="https://www.solotodo.cl" target="_blank" rel="noopener"><span class="sti" style="--a:#30D158">${I.tag}</span><span class="stx">Precios y stock<small>Datos de SoloTodo.cl</small></span>${ext}</a>
-      <a class="strow stl" href="${PRIV_URL}" target="_blank" rel="noopener"><span class="sti" style="--a:#8E8E93">${I.lock}</span><span class="stx">Política de privacidad</span>${ext}</a>
-      <button class="strow stl" data-act="contacto"><span class="sti" style="--a:#FF375F">${I.mail}</span><span class="stx">Contacto</span>${chev}</button>${S.adm?`<button class="strow stl" data-act="bandeja"><span class="sti" style="--a:#5856D6">${I.mail}</span><span class="stx">Mensajes</span>${msjNum()}${chev}</button>`:''}
+    <div class="stg"><div class="stgt">Preferencias</div><div class="stbox">
+      ${runnerApp()?inter('ofav',ofAv(),BELL,'Avisos de ofertas',S.ofMsg||'Uno al día como máximo'):''}
+      ${inter('vibtoggle',!window.__novib,I.vib,'Vibración al tocar')}
+      ${S.adm&&runnerApp()?fila('avprueba',I.env,'Probar aviso',' '):''}
     </div></div>
+    <div class="stg"><div class="stgt">Ayuda</div><div class="stbox">
+      ${fila('contacto',I.msj,'Contacto')}
+      ${fila('info',I.info,'Cómo ponemos las notas')}
+      ${enl(PRIV_URL,I.lock,'Política de privacidad')}
+      ${enl('https://www.solotodo.cl',I.tag,'Precios de SoloTodo.cl')}
+    </div></div>
+    ${SHOW_LOGIN&&g?'<div class="stbox"><button class="strow stl stsal" data-act="logout">Cerrar sesión</button></div>':''}
     <p class="stver">Celu Justo · versión ${VERSION}</p>
   </div></div>`;
 }
@@ -6157,6 +6181,7 @@ function render(){
   const _sv=S.view;if(LGM)S.view=VW;
   anotarNav(S.view);
   /* 13.49 · Una ventana abierta (contacto, aviso de error, mensajes) sobrevive al redibujo, con lo que se lleva escrito */
+  const hoja=document.querySelector('.sheet.st2'),hojaY=hoja?hoja.scrollTop:0;
   const abierta=document.querySelector('#app>.infomod'),foco=abierta&&abierta.contains(document.activeElement)?document.activeElement:null;
   app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='ofertas'?ofertas():S.view==='detail'?detail():compare();
   if(!IS_APP&&VW!=='quiz')app.insertAdjacentHTML('beforeend',webFooter());
@@ -6165,6 +6190,7 @@ function render(){
   if(abierta){app.appendChild(abierta);if(foco)foco.focus({preventScroll:true})}
   document.body.classList.toggle('onlogin',S.view==='login'&&!LGM);document.body.classList.toggle('azul',S.view==='login'&&!LGM);bars(S.view==='login'&&!LGM?'dark':document.documentElement.getAttribute('data-theme'));
   if(S.menu&&S.view!=='login')app.insertAdjacentHTML('beforeend',menuHtml());
+  if(hojaY&&S.menu&&!S.cta){const x=document.querySelector('.sheet.st2');if(x)x.scrollTop=hojaY}
   const key=VW+':'+(S.view==='quiz'?S.step:'');
   if(_last&&_last.key!==key){
     const fwd=VO[VW]>VO[_last.v]||(VW===_last.v&&S.step>_last.s);
