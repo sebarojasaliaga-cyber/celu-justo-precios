@@ -1748,7 +1748,7 @@ html.web .sheetbg.ddbg{position:fixed!important;inset:0!important;z-index:70!imp
 .cta{padding:6px 8px 10px}.sheet .cta{padding:0 4px 8px}
 .ctab{background:none;border:0;padding:8px 0;min-height:36px;font:inherit;font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
 .cta h3{margin:4px 0 2px;font-size:18px;font-weight:700}.ctam{margin:0 0 16px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
-.ctax{border-top:1px solid var(--line);padding-top:14px}.ctax b{font-size:14px}.ctax p{margin:4px 0 14px;font-size:14px;line-height:1.45;color:var(--muted)}.ctax .btn{font-size:14px}.ctax .ctae{margin:12px 0 0;color:var(--fg)}
+.ctax{border-top:1px solid var(--line);padding-top:14px}.ctax b{font-size:14px}.ctax p{margin:4px 0 14px;font-size:14px;line-height:1.45;color:var(--muted)}.ctax .btn{font-size:14px}.ctax .ctae{margin:12px 0 0;color:var(--fg)}.ctax .ctap{margin:14px 0 0}.ctap a{color:var(--accent);font-weight:600}
 .ddv{margin:2px 0 0;text-align:center;font-size:12px;color:var(--muted)}
 
 .dd{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -5038,7 +5038,7 @@ const topbar=(extra)=>`<div class="top"><button class="brand" data-act="home" ar
 /* 13.42.1 · Eliminar la cuenta va en su propia vista, lejos de "Cerrar sesión", para que nadie lo toque por error */
 const ctaHtml=()=>`<div class="cta"><button class="ctab" data-act="ctano">‹ Volver</button><h3>Administrar cuenta</h3><p class="ctam">${esc(S.user.email||S.user.name||'')}</p>
   <div class="ctax"><b>Eliminar mi cuenta</b><p>Borra tu cuenta de Celu Justo y los celulares que sigues. No se puede deshacer. Tu cuenta de Google o tu correo no se tocan.</p>
-  <button class="btn ghost" data-act="borrarcuenta">Eliminar mi cuenta</button>${S.delMsg?`<p class="ctae" role="status">${esc(S.delMsg)}</p>`:''}</div></div>`;
+  <button class="btn ghost" data-act="borrarcuenta">Eliminar mi cuenta</button>${S.delMsg?`<p class="ctae" role="status">${esc(S.delMsg)}</p>`:''}<p class="ctap">¿No puedes borrarla? <a href="mailto:${CONTACTO}?subject=${encodeURIComponent('Eliminar mi cuenta de Celu Justo')}">Escríbenos</a> y lo hacemos por ti.</p></div></div>`;
 /* Web: menú desplegable bajo el botón de la cuenta (la app usa el panel de abajo). */
 function ddHtml(){
   const g=esCuenta(S.user), nm=g?(S.user.name||S.user.email||'Tu cuenta'):'';
