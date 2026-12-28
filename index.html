@@ -2484,6 +2484,14 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root:root:root body #app .vshd.vab{appearance:none;border:0!important;background:none!important;box-shadow:none!important;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:14px;padding:4px 8px 4px 0;transition:background .15s ease}
 @media (max-width:420px){:root:root:root body #app .vshd.vab{text-align:center;padding:4px}}
 @media (hover:hover){:root:root:root body #app .vshd.vab:hover{background:none!important}:root:root:root body #app .vshd.vab:hover .vshn{color:var(--accent)}}
+.stx .stsb{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted);font-weight:400}
+.stprb{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.oh2{margin:34px 0 4px;font-size:24px;letter-spacing:-.02em}
+.otjc{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin:6px 0 2px;padding:4px 10px 4px 8px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.25;background:color-mix(in srgb,#6D28D9 13%,transparent);color:#5B21B6}.otjc svg,.otjl svg{flex:none;width:15px;height:15px}
+.otjl{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:2px 0 2px;font-size:13px;color:var(--muted)}.crow .otjl b{display:inline;font-size:14px;color:#5B21B6}.otjl svg{color:#5B21B6}
+.orow.otarj .oprice b{color:#5B21B6}.onor{flex-basis:100%;font-size:13px;color:var(--muted)}
+.orow.otarj .opct{background:color-mix(in srgb,#6D28D9 13%,var(--surface));color:#5B21B6}
+:root[data-theme="dark"] :is(.otjc,.otjl svg,.crow .otjl b),:root[data-theme="dark"] .orow.otarj :is(.oprice b,.opct){color:#C4B5FD}:root[data-theme="dark"] .otjc,:root[data-theme="dark"] .orow.otarj .opct{background:color-mix(in srgb,#8B5CF6 24%,var(--surface))}
 /* 13.45 · Todos los botones de acción con la misma forma (cápsula) y el mismo azul */
 :root:root:root body :is(.btn.primary,.dxact .btn,.dxact .wbtn,.vsshare .btn,.ddlog,.rccmp,.rcact .wbtn.rcw,.rcgo){border-radius:99px!important}
 @media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
@@ -4339,11 +4347,34 @@ function toggleW(id){const o=getW();const p=PHONES.find(x=>x.id===id);if(!p)retu
 /* En la app de Android, la lista se le pasa a la revisión en segundo plano (runners/precios.js), que manda una
    notificación si baja el precio. La primera vez que sigues un celular, la app pide permiso para notificar. */
 const RUNNER='cl.celujusto.app.precios';
+/* 13.46 · En Android el complemento se llama CapacitorBackgroundRunner; con el nombre corto no existía y los avisos nunca salían */
+function runnerApp(){const P=IS_APP&&window.Capacitor&&Capacitor.Plugins;return P&&(P.CapacitorBackgroundRunner||P.BackgroundRunner)||null}
 function syncRunner(pedir){
-  const b=IS_APP&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BackgroundRunner;if(!b)return;
+  const b=runnerApp();if(!b)return;
   const w=getW(),g={};Object.keys(w).forEach(id=>{const p=PHONES.find(x=>x.id===id);g[id]={price:w[id].price,name:p?nomVS(p):id}});
-  try{Promise.resolve(b.dispatchEvent({label:RUNNER,event:'guardar',details:{guardados:g}})).catch(()=>{})}catch(e){}
+  const det={guardados:g,ofertas:ofAv(),nombres:{}};
+  /* Con los avisos de ofertas encendidos se manda también el nombre de cada celular (sin importados ni agotados) */
+  if(det.ofertas)PHONES.forEach(p=>{if(!p.imp&&!(AGOTADOS.includes(p.id)&&cuantasT(p)<2))det.nombres[p.id]=nomVS(p)});
+  try{Promise.resolve(b.dispatchEvent({label:RUNNER,event:'guardar',details:det})).catch(()=>{})}catch(e){}
   if(pedir){try{Promise.resolve(b.checkPermissions()).then(st=>{if(!st||st.notifications!=='granted')return b.requestPermissions({apis:['notifications']})}).catch(()=>{})}catch(e){}}
+}
+/* 13.46 · Avisos de ofertas: apagados de entrada, uno al día como máximo y solo con bajas de 10% o más */
+const OFAV='celujusto.ofav';
+function ofAv(){try{return localStorage.getItem(OFAV)==='1'}catch(e){return false}}
+async function ofAvCambia(){
+  const on=!ofAv();S.ofMsg='';
+  if(on){const b=runnerApp();let ok=false;
+    try{let s=await b.checkPermissions();if(!s||s.notifications!=='granted')s=await b.requestPermissions({apis:['notifications']});ok=!!s&&s.notifications==='granted'}catch(e){}
+    if(!ok){S.ofMsg='Faltan los permisos: actívalos en los ajustes del teléfono, en Notificaciones.';return}}
+  try{localStorage.setItem(OFAV,on?'1':'0')}catch(e){}
+  syncRunner(false);
+}
+/* Aviso de prueba, solo para el administrador y dentro de la app */
+async function avisoPrueba(){
+  const b=runnerApp();if(!b)return 'Solo funciona en la app';
+  try{let s=await b.checkPermissions();if(!s||s.notifications!=='granted')s=await b.requestPermissions({apis:['notifications']});
+    if(!s||s.notifications!=='granted')return 'Falta el permiso';
+    await b.dispatchEvent({label:RUNNER,event:'probar',details:{}});return 'Aviso enviado'}catch(e){return 'No se pudo enviar'}
 }
 function cambioW(p){const w=getW()[p.id];if(!w)return null;const d=p.price-w.price;
   return d<0?{k:'ok',t:'Bajó '+fmt(-d)}:d>0?{k:'warn',t:'Subió '+fmt(d)}:{k:'plain',t:'Mismo precio'}}
@@ -4416,7 +4447,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.45';
+const VERSION='13.47';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -4475,7 +4506,7 @@ vsDesdeHash();
   try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
 })();
 window.addEventListener('hashchange',()=>{if(vsDesdeHash())render()});
-setTimeout(()=>syncRunner(false),1500);
+setTimeout(()=>syncRunner(Object.keys(getW()).length>0),1500);
 /* ---------- Firebase: cuenta de Google y celulares seguidos en la nube ----------
    App Android: plugins nativos (FirebaseAuthentication y FirebaseFirestore) con google-services.json.
    Web: el SDK de Firebase desde gstatic, con FB_CFG. Si FB_CFG está vacío, la web muestra Google como no disponible. */
@@ -4849,28 +4880,36 @@ function ofertaDe(p){
 function ofertasHoy(){
   return PHONES.filter(p=>disponible(p)&&!porConfirmar(p)&&(S.imp||!p.imp)&&pasaFiltro(p)).map(p=>({p,o:ofertaDe(p)})).filter(x=>x.o).sort((a,b)=>b.o.pct-a.o.pct);
 }
+/* 13.47 · Rebajas que solo valen pagando con la tarjeta de la tienda: al menos 5% bajo el precio normal más barato de hoy.
+   Van aparte de las bajas reales, con su propia etiqueta. El que ya está en Ofertas muestra ahí mismo su precio con tarjeta. */
+function ofertaTarj(p){const t=mejorTarjeta(p);if(!t)return null;const baja=p.price-t.card,pct=baja/p.price;
+  return pct<0.05||baja<5000?null:{antes:p.price,hoy:t.card,baja,pct,tarj:t.cardName,store:t.store,url:t.url}}
+function ofertasTarj(ya){const s=new Set(ya.map(x=>x.p.id));
+  return PHONES.filter(p=>!s.has(p.id)&&disponible(p)&&!porConfirmar(p)&&(S.imp||!p.imp)&&pasaFiltro(p)).map(p=>({p,o:ofertaTarj(p)})).filter(x=>x.o).sort((a,b)=>b.o.pct-a.o.pct)}
 function diasHist(){let n=0;if(S.hist)Object.values(S.hist).forEach(h=>{n=Math.max(n,Object.keys(h).length)});return n}
 /* 13.16 · Tramos de precio de Ofertas, nombre sin repetir la marca y tienda en el botón */
 const OF_TR=[['','Todas',0,1/0],['a','Hasta $300 mil',0,300000],['b','$300 a $800 mil',300001,800000],['c','Más de $800 mil',800001,1/0]];
 const sinMarca=p=>{const t=shortName(p.name),m=marca(p.name)+' ';return t.toLowerCase().startsWith(m.toLowerCase())?t.slice(m.length):t};
 function ofertas(){
-  const todas=ofertasHoy(), n=diasHist(), en=(x,t)=>x.o.hoy>=t[2]&&x.o.hoy<=t[3];
+  const reales=ofertasHoy(), tarj=ofertasTarj(reales), todas=reales.concat(tarj), n=diasHist(), en=(x,t)=>x.o.hoy>=t[2]&&x.o.hoy<=t[3];
   let tr=OF_TR.find(t=>t[0]===(S.ofp||''))||OF_TR[0];if(!todas.some(x=>en(x,tr)))tr=OF_TR[0];
-  const l=todas.filter(x=>en(x,tr));
-  const rows=l.map(({p,o})=>{const g=o.pct>=.0995,v=notaGen(p),ml=/^(.+) \(Mercado Libre\)$/.exec(o.store),ti=ml?'Mercado Libre':ss(o.store);
-    return `<div class="crow orow${g?' ofuerte':''}"><span class="opct">−${Math.round(o.pct*100)}%</span>
+  const l=todas.filter(x=>en(x,tr)), lr=l.filter(x=>!x.o.tarj), lt=l.filter(x=>x.o.tarj);
+  const fila=({p,o})=>{const g=o.pct>=.0995,v=notaGen(p),ml=/^(.+) \(Mercado Libre\)$/.exec(o.store),ti=ml?'Mercado Libre':ss(o.store);
+    const ct=o.tarj?null:mejorTarjeta(p);
+    return `<div class="crow orow${o.tarj?' otarj':g?' ofuerte':''}"><span class="opct">−${Math.round(o.pct*100)}%</span>
     <button class="cimg" data-act="detail" data-v="${p.id}" aria-label="Ver ficha de ${esc(p.name)}">${thumb(p)}</button>
     <div class="cinfo"><span class="ombr"><span class="cbrand">${marca(p.name)}</span><span class="onota" style="--c:${notaCol(v)}" title="Nota general, de 0 a 10"><b>${n1c(v)}</b>/10</span></span><b class="onom">${esc(sinMarca(p))}</b>
-      <span class="oprice"><b>${fmt(o.hoy)}</b> <s>${fmt(o.antes)}</s></span>
-      <span class="otags"><span class="oahorro">Ahorras ${fmt(o.baja)}</span>${o.minimo?`<span class="omin">↓ ${o.dias>=14?'El más bajo del mes':'El más bajo registrado'}</span>`:''}</span>
+      ${o.tarj?`<span class="otjc">${ICO_CARD}Solo ${conTarjeta(o.tarj)}</span>`:''}<span class="oprice"><b>${fmt(o.hoy)}</b> ${o.tarj?`<small class="onor">Sin la tarjeta: ${fmt(o.antes)}</small>`:`<s>${fmt(o.antes)}</s>`}</span>
+      ${ct&&ct.card<o.hoy?`<span class="otjl">${ICO_CARD}<b>${fmt(ct.card)}</b> ${conTarjeta(ct.cardName)}</span>`:''}<span class="otags"><span class="oahorro">Ahorras ${fmt(o.baja)}</span>${o.minimo?`<span class="omin">↓ ${o.dias>=14?'El más bajo del mes':'El más bajo registrado'}</span>`:''}</span>
       ${ml?`<small class="osub">Vendido por ${esc(ml[1])}</small>`:''}
       <div class="cfoot">${o.url?`<a class="ogo" href="${o.url}" target="_blank" rel="noopener">Ver en ${esc(ti)}</a>`:`<small class="osub">En ${esc(ti)}</small>`}<button class="btn link" data-act="detail" data-v="${p.id}">Ver ficha</button></div>
-    </div></div>`}).join('');
+    </div></div>`};
+  const rows=lr.map(fila).join(''), rowsT=lt.map(fila).join('');
   return `${topbar('<button class="btn link" data-act="home">‹ Inicio</button>')}
-  <div class="ohero"><h1 class="ctitle">Ofertas de hoy</h1><p>${todas.length?`${todas.length} ${todas.length>1?'bajas reales':'baja real'} de precio`:'Sin bajas hoy'}${S.pricesDate?`<span><i> · </i>Revisado ${cuandoAct()}</span>`:''}</p></div>
+  <div class="ohero"><h1 class="ctitle">Ofertas de hoy</h1><p>${reales.length?`${reales.length} ${reales.length>1?'bajas reales':'baja real'} de precio`:tarj.length?'Sin bajas reales hoy':'Sin bajas hoy'}${tarj.length?` y ${tarj.length} con tarjeta`:''}${S.pricesDate?`<span><i> · </i>Revisado ${cuandoAct()}</span>`:''}</p></div>
   <p class="note">Más baratos que su precio habitual de los últimos ${Math.min(30,Math.max(n-1,1))} días. Comparamos contra lo que realmente costaron, no contra un "precio normal" inventado.</p>
   <div class="obar">${todas.length>3?OF_TR.filter(t=>todas.some(x=>en(x,t))).map(t=>`<button class="fc${t===tr?' on':''}" data-act="ofp" data-v="${t[0]}" aria-pressed="${t===tr}">${t[1]} <small>${todas.filter(x=>en(x,t)).length}</small></button>`).join(''):''}${filtHtml()}</div>
-  <div class="clist">${rows||`<p class="note">Hoy no hay bajas reales de precio${n<8?' (el historial de precios recién empieza y se llena solo cada día)':''}. Vuelve mañana o activa “Avísame si baja” en el celular que te interese.</p>`}</div>`;
+  <div class="clist">${rows||`<p class="note">Hoy no hay bajas reales de precio${n<8?' (el historial de precios recién empieza y se llena solo cada día)':''}. Vuelve mañana o activa “Avísame si baja” en el celular que te interese.</p>`}</div>${rowsT?`<h2 class="oh2" id="oftarj">Más baratos con tarjeta</h2><p class="note">Este precio es solo si pagas con la tarjeta de la tienda. Se compara con el precio más barato de hoy sin tarjeta. Revisa en la tienda las condiciones antes de comprar.</p><div class="clist">${rowsT}</div>`:''}`;
 }
 const pjHtml=p=>{const j=precioJusto(p);return j?`<div class="pj ${j.k}"><b>${j.t}</b> · ${j.d}</div>`:''};
 /* Fotos de tienda que traen letras o gráficos de especificaciones: se muestra el contorno limpio en su lugar. */
@@ -5195,7 +5234,7 @@ function menuHtml(){
   return `<div class="sheetbg" data-act="menuclose"><div class="sheet st2" role="dialog" aria-label="Ajustes">
     <div class="shh"><b>Ajustes</b><button class="btn link" data-act="menuclose">Listo</button></div>
     ${cuenta}
-    ${IS_APP?`<div class="stg"><div class="stgt">General</div><div class="stbox"><div class="strow"><span class="sti" style="--a:#FF9F0A">${I.vib}</span><span class="stx">Vibración al tocar</span><button class="sw${window.__novib?'':' on'}" data-act="vibtoggle" role="switch" aria-checked="${!window.__novib}" aria-label="Vibración al tocar"><i></i></button></div></div></div>`:''}
+    ${IS_APP?`<div class="stg"><div class="stgt">General</div><div class="stbox"><div class="strow"><span class="sti" style="--a:#FF9F0A">${I.vib}</span><span class="stx">Vibración al tocar</span><button class="sw${window.__novib?'':' on'}" data-act="vibtoggle" role="switch" aria-checked="${!window.__novib}" aria-label="Vibración al tocar"><i></i></button></div>${runnerApp()?`<div class="strow"><span class="sti" style="--a:#E5304F">${BELL}</span><span class="stx">Avisos de ofertas<small class="stsb">${S.ofMsg||'Uno al día como máximo, con bajas de 10% o más'}</small></span><button class="sw${ofAv()?' on':''}" data-act="ofav" role="switch" aria-checked="${ofAv()}" aria-label="Avisos de ofertas"><i></i></button></div>`:''}${S.adm&&runnerApp()?`<button class="strow stprb" data-act="avprueba"><span class="sti" style="--a:#0A84FF">${BELL}</span><span class="stx">Probar aviso</span></button>`:''}</div></div>`:''}
     <div class="stg"><div class="stgt">Información</div><div class="stbox">
       ${SHOW_LOGIN&&g?`<button class="strow stl" data-act="ctasi"><span class="sti" style="--a:#5E5CE6">${I.user}</span><span class="stx">Administrar cuenta</span>${chev}</button>`:''}
       <button class="strow stl" data-act="info"><span class="sti" style="--a:#0A84FF">${I.info}</span><span class="stx">Cómo calculamos los puntajes</span>${chev}</button>
@@ -6139,6 +6178,8 @@ app.addEventListener('click',e=>{
   if(act==='theme'){setTheme(v||'auto');if(!IS_APP&&S.menu){ddOpen();return}render();return}
   if(act==='menu'){if(!IS_APP){S.menu?ddClose():ddOpen();return}S.menu=true;render();return}
   if(act==='menuclose'){if(el.classList&&el.classList.contains('sheetbg')&&e.target!==el)return;if(!IS_APP){ddClose();return}S.menu=false;S.cta=false;render();return}
+  if(act==='ofav'){ofAvCambia().then(()=>render());return}
+  if(act==='avprueba'){avisoPrueba().then(x=>{const s=el.querySelector('.stx');if(s)s.textContent=x});return}
   if(act==='ctasi'||act==='ctano'){S.cta=act==='ctasi';S.delMsg='';if(!IS_APP)ddOpen();else render();return}
   if(act==='start'){S.ans=blank();S.fine=false;S.step=0;S.view='quiz';S.picks=[];render()}
   else if(act==='resume'){S.view='results';S.picks=[];render()}
@@ -6202,6 +6243,12 @@ function irAtras(){
   if(S.view==='login'&&S.user&&S.after&&!['intro','login'].includes(S.after)){S.pendW=null;S.loginMsg='';S.view=S.after;S.after='intro';render();return true}
   return false;
 }
+/* Al tocar un aviso con la app abierta por detrás: el de ofertas lleva a Ofertas y el de un celular, a su ficha */
+try{const R=runnerApp();
+  if(R&&R.addListener)R.addListener('backgroundRunnerNotificationReceived',n=>{const a=String(n&&n.actionTypeId||'');
+    if(a==='ofertas'){S.menu=false;S.view='ofertas';render();scrollTo(0,0)}
+    else if(a.startsWith('cel:')&&PHONES.some(p=>p.id===a.slice(4))){S.menu=false;S.from='intro';S.det=a.slice(4);S.view='detail';render();scrollTo(0,0)}});
+}catch(e){}
 /* Botón y gesto atrás de Android */
 try{
   const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
