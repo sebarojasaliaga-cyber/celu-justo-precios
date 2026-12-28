@@ -908,7 +908,7 @@
     {
      "store": "Movistar",
      "price": 1069990,
-     "url": "https://catalogo.movistar.cl/tienda/apple-iphone-air-256gb-azul-cielo",
+     "url": "https://catalogo.movistar.cl/tienda/apple-iphone-air-256gb-negro-espacial",
      "date": "2026-12-28"
     },
     {
@@ -1488,12 +1488,6 @@
      "date": "2026-12-28",
      "card": 339990,
      "cardName": "transferencia"
-    },
-    {
-     "store": "Lider",
-     "price": 369990,
-     "url": "https://www.lider.cl/ip/Smartphone-Galaxy-A27-5G-256-GB-Awesome-Black/00880609936122",
-     "date": "2026-12-28"
     },
     {
      "store": "Samsung",
@@ -6790,6 +6784,661 @@
     }
    ],
    "img": "img/h90p.png"
+  },
+  "g67": {
+   "colores": [
+    "Gris",
+    "Verde"
+   ],
+   "st_ids": [
+    391048,
+    391049
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "Lider",
+     "price": 199990,
+     "url": "https://www.lider.cl/ip/Smartphone-Moto-G67-Lima-4Gb-256Gb-Ds/00084049361678",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "PC Factory",
+     "price": 226790,
+     "url": "https://www.pcfactory.cl/producto/56515-motorola-ceular-motorola-g67-256gb-4gb-5g-gris-liberado",
+     "date": "2026-12-28",
+     "card": 219990,
+     "cardName": "transferencia"
+    },
+    {
+     "store": "ABC",
+     "price": 229990,
+     "url": "https://www.abc.cl/smartphone-moto-g67-5g-256-gb-678-verde-lima/29478406.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Hites",
+     "price": 229990,
+     "url": "https://www.hites.com/smartphone-motorola-moto-g67-5g-256-gb-gris-liberado-978938001.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Ripley",
+     "price": 249990,
+     "url": "https://simple.ripley.cl/smartphone-motorola-g67-256gb-4gb-50mp-67-2000411361514",
+     "date": "2026-12-28",
+     "card": 229990,
+     "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Falabella",
+     "price": 249990,
+     "url": "https://www.falabella.com/falabella-cl/product/17714322/celular-motorola-g67-4256gb-gris/17714323",
+     "date": "2026-12-28",
+     "card": 239990,
+     "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Movistar",
+     "price": 249990,
+     "url": "https://catalogo.movistar.cl/tienda/motorola-moto-g67-5g-256gb-verde-lima",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Paris",
+     "price": 249990,
+     "url": "https://www.paris.cl/smartphone-g67-5g-256gb-678-gris-liberado-516498999.html",
+     "date": "2026-12-28",
+     "card": 239990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 293992,
+     "url": "https://www.mercadolibre.cl/p/MLC80772675?pdp_filters=official_store%3Aall",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Entel",
+     "price": 319990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2730045",
+     "date": "2026-12-28"
+    }
+   ],
+   "desde": true,
+   "img": "img/g67.png"
+  },
+  "g47": {
+   "colores": [
+    "Azul",
+    "Gris",
+    "PANTONE Impenetrable",
+    "PANTONE Nautical Blue"
+   ],
+   "st_ids": [
+    396240,
+    396241,
+    427942,
+    428384,
+    432562,
+    432563
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "Lider",
+     "price": 199990,
+     "url": "https://www.lider.cl/ip/MOTOROLA-MOTO-G47-4-256GB-GRIS/00084049363742",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Movistar",
+     "price": 199990,
+     "url": "https://catalogo.movistar.cl/tienda/motorola-moto-g47-5g-128gb-gris",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "ABC",
+     "price": 199990,
+     "url": "https://www.abc.cl/smartphone-moto-g47-5g-128-gb-672-gris/29478031.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Paris",
+     "price": 229990,
+     "url": "https://www.paris.cl/smartphone-moto-g47-5g-256gb-67-gris-liberado-671793999.html",
+     "date": "2026-12-28",
+     "card": 219990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "Ripley",
+     "price": 229990,
+     "url": "https://simple.ripley.cl/smartphone-motorola-moto-g47-256gb-4gb-ram-50mp-67-2000413451572",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Entel",
+     "price": 299990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2760054",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 399990,
+     "url": "https://www.mercadolibre.cl/p/MLC68697601?pdp_filters=official_store%3Aall",
+     "date": "2026-12-28"
+    }
+   ],
+   "desde": true,
+   "img": "img/g47.png"
+  },
+  "rz70": {
+   "colores": [
+    "Blanco",
+    "Gris"
+   ],
+   "st_ids": [
+    392953,
+    392956
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "Lider",
+     "price": 729990,
+     "url": "https://www.lider.cl/ip/Smartphone-Motorola-Razr-70-Gris-12Gb-512Gb-Ds/00084049361154",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Ripley",
+     "price": 749990,
+     "url": "https://simple.ripley.cl/smartphone-motorola-razr-70-512gb-12gb-50mp-69-2000411361682",
+     "date": "2026-12-28",
+     "card": 699990,
+     "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Falabella",
+     "price": 799990,
+     "url": "https://www.falabella.com/falabella-cl/product/17807382/celular-motorola-razr-70-512gb-gris/17807382",
+     "date": "2026-12-28",
+     "card": 769990,
+     "cardName": "CMR Falabella"
+    },
+    {
+     "store": "ABC",
+     "price": 799990,
+     "url": "https://www.abc.cl/celular-motorola-razr-70-5g-512-gb-69-gris/29632626.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Motorola",
+     "price": 899990,
+     "url": "https://www.motorola.cl/motorola-razr-70/p?skuId=435",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 899990,
+     "url": "https://www.mercadolibre.cl/p/MLC70514432?pdp_filters=official_store%3Aall",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Paris",
+     "price": 899990,
+     "url": "https://www.paris.cl/smartphone-razr-70-5g-512gb-69-blanco-liberado-516519999.html",
+     "date": "2026-12-28",
+     "card": 849990,
+     "cardName": "Tarjeta Cencosud"
+    }
+   ],
+   "desde": true,
+   "img": "img/rz70.png"
+  },
+  "hp20a": {
+   "colores": [
+    "Light Blue",
+    "Midnight Black"
+   ],
+   "st_ids": [
+    408034,
+    408035
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "Lider",
+     "price": 159990,
+     "url": "https://www.lider.cl/ip/Smartphone-Play-20A-Negro-Medianoche-4-128GB/00694278510944",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 169310,
+     "url": "https://www.mercadolibre.cl/p/MLC80551546?pdp_filters=official_store%3Aall",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Hites",
+     "price": 169990,
+     "url": "https://www.hites.com/smartphone-honor-play-20a-128-gb-negro-liberado-980602001.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "ABC",
+     "price": 169990,
+     "url": "https://www.abc.cl/celular-honor-play-20a-4g-128-gb-69-azul/29592730.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "PC Factory",
+     "price": 175290,
+     "url": "https://www.pcfactory.cl/producto/58492-honor-celular-honor-play-20a-128gb-4gb-4g-negro-medianoche-liberado",
+     "date": "2026-12-28",
+     "card": 169990,
+     "cardName": "transferencia"
+    },
+    {
+     "store": "Falabella",
+     "price": 179990,
+     "url": "https://www.falabella.com/falabella-cl/product/17794106/honor-play-20a-negro-128gb-earbuds-x10-play/17794106",
+     "date": "2026-12-28",
+     "card": 169990,
+     "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Paris",
+     "price": 199990,
+     "url": "https://www.paris.cl/smartphone-honor-play-20a-128gb-69-negro-liberado-601446999.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Ripley",
+     "price": 199990,
+     "url": "https://simple.ripley.cl/smartphone-honor-play-20a-4128gb-2000412949278",
+     "date": "2026-12-28"
+    }
+   ],
+   "desde": true,
+   "img": "img/hp20a.png"
+  },
+  "vy05": {
+   "colores": [
+    "Haze Blue",
+    "Voyage Black"
+   ],
+   "st_ids": [
+    392951,
+    393656
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "ABC",
+     "price": 179990,
+     "url": "https://www.abc.cl/celular-vivo-y05-4g-128-gb-674-negro/29417512.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Falabella",
+     "price": 189990,
+     "url": "https://www.falabella.com/falabella-cl/product/17722121/vivo-y05-4-gb-128-gb/17722120",
+     "date": "2026-12-28",
+     "card": 179990,
+     "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Hites",
+     "price": 189990,
+     "url": "https://www.hites.com/smartphone-vivo-y05-128-gb-negro-liberado-977505001.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Lider",
+     "price": 189990,
+     "url": "https://www.lider.cl/ip/Smartphone-Vivo-Y05-4GB-RAM-128GB-Liberado-Negro/00693220452095",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Ripley",
+     "price": 199990,
+     "url": "https://simple.ripley.cl/smartphone-vivo-y05-128gb-4gb-ram-8mp-67-2000411485593",
+     "date": "2026-12-28",
+     "card": 189990,
+     "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Paris",
+     "price": 199990,
+     "url": "https://www.paris.cl/smartphone-vivo-y05-128gb-675-negro-liberado-477049999.html",
+     "date": "2026-12-28"
+    }
+   ],
+   "desde": true,
+   "img": "img/vy05.png"
+  },
+  "vy11d": {
+   "colores": [
+    "Platinum",
+    "Voyage Black"
+   ],
+   "st_ids": [
+    392942,
+    392943
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "ABC",
+     "price": 219990,
+     "url": "https://www.abc.cl/celular-vivo-y11d-4g-256-gb-674-plata/29445303.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Hites",
+     "price": 229990,
+     "url": "https://www.hites.com/smartphone-vivo-y11d-256-gb-plata-liberado-976592001.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Paris",
+     "price": 249990,
+     "url": "https://www.paris.cl/smartphone-vivo-y11d-256gb-675-silver-liberado-443883999.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Falabella",
+     "price": 279990,
+     "url": "https://www.falabella.com/falabella-cl/product/17711671/celular-vivo-y11d-4256gb-negro/17711672",
+     "date": "2026-12-28",
+     "card": 269990,
+     "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Ripley",
+     "price": 299990,
+     "url": "https://simple.ripley.cl/smartphone-vivo-y11d-256gb-4gb-ram-50mp-67-2000410677135",
+     "date": "2026-12-28",
+     "card": 279990,
+     "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Lider",
+     "price": 299990,
+     "url": "https://www.lider.cl/ip/Smartphone-Vivo-Y11d-4GB-RAM-256GB-Liberado-Plata/00693220452354",
+     "date": "2026-12-28"
+    }
+   ],
+   "desde": true,
+   "img": "img/vy11d.png"
+  },
+  "vy31": {
+   "colores": [
+    "Black",
+    "White"
+   ],
+   "st_ids": [
+    382026,
+    382027
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "ABC",
+     "price": 349990,
+     "url": "https://www.abc.cl/smartphone-vivo-y31-5g-256gb-668-negro-libre/29174318.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Falabella",
+     "price": 369990,
+     "url": "https://www.falabella.com/falabella-cl/product/17673032/celular-vivo-y31-5g-6256gb-negro-luminoso/17673032",
+     "date": "2026-12-28",
+     "card": 349990,
+     "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Ripley",
+     "price": 379990,
+     "url": "https://simple.ripley.cl/smartphone-vivo-y31-5g-256gb-6gb-ram-50mp-66-2000410187900",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Hites",
+     "price": 389990,
+     "url": "https://www.hites.com/smartphone-vivo-y31-5g-256-gb-negro-liberado-974240001.html",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Paris",
+     "price": 399990,
+     "url": "https://www.paris.cl/smartphone-vivo-y31-5g-256gb-5g-67-negro-liberado-418800999.html",
+     "date": "2026-12-28"
+    }
+   ],
+   "desde": true,
+   "img": "img/vy31.png"
+  },
+  "hny74": {
+   "colores": [
+    "Black",
+    "Blue"
+   ],
+   "st_ids": [
+    401231,
+    401232
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "Paris",
+     "price": 249990,
+     "url": "https://www.paris.cl/smartphone-nova-y74-256gb-667-azul-liberado-619488999.html",
+     "date": "2026-12-28",
+     "card": 229990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "Huawei",
+     "price": 249990,
+     "url": "https://consumer.huawei.com/cl/offer/smartphones/nova-y74-buy/",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Ripley",
+     "price": 249990,
+     "url": "https://simple.ripley.cl/smartphone-huawei-nova-y74-256gb-8gb-ram-50mp-67-2000412633252",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Falabella",
+     "price": 259990,
+     "url": "https://www.falabella.com/falabella-cl/product/17755915/celular-huawei-nova-y74-8256gb/17755910",
+     "date": "2026-12-28",
+     "card": 249990,
+     "cardName": "CMR Falabella"
+    }
+   ],
+   "desde": true,
+   "img": "img/hny74.png"
+  },
+  "hp80": {
+   "colores": [
+    "Frosted Black",
+    "Frosted Gold",
+    "Frosted White"
+   ],
+   "st_ids": [
+    354623,
+    354624,
+    354625
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "Lider",
+     "price": 549990,
+     "url": "https://www.lider.cl/ip/Smartphone-Pura-80-256-GB-4G-Negro/00694210316913",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Falabella",
+     "price": 599990,
+     "url": "https://www.falabella.com/falabella-cl/product/17548859/Celular-Huawei-Pura-80-256GB/17548859",
+     "date": "2026-12-28",
+     "card": 569990,
+     "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Huawei",
+     "price": 649990,
+     "url": "https://consumer.huawei.com/cl/offer/smartphones/pura-80-series-buy/",
+     "date": "2026-12-28"
+    }
+   ],
+   "desde": true,
+   "img": "img/hp80.png"
+  },
+  "nn5gt": {
+   "colores": [
+    "Gray"
+   ],
+   "st_ids": [
+    393048
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "PC Factory",
+     "price": 309290,
+     "url": "https://www.pcfactory.cl/producto/58040-zte-celular-zte-nubia-neo-5gt-256gb-8gb-5g-negro-liberado-gamepad",
+     "date": "2026-12-28",
+     "card": 299990,
+     "cardName": "transferencia"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 376290,
+     "url": "https://www.mercadolibre.cl/p/MLC70063845?pdp_filters=official_store%3Aall",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Falabella",
+     "price": 389990,
+     "url": "https://www.falabella.com/falabella-cl/product/17719865/celular-zte-nubia-neo-5-gt-5g-8256gb-bundle/17719865",
+     "date": "2026-12-28",
+     "card": 369990,
+     "cardName": "CMR Falabella"
+    }
+   ],
+   "desde": true,
+   "img": "img/nn5gt.png"
+  },
+  "oa5p": {
+   "colores": [
+    "Flower Pink",
+    "Mocha Brown"
+   ],
+   "st_ids": [
+    277963,
+    361454
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "Lider",
+     "price": 239990,
+     "url": "https://www.lider.cl/ip/Smartphone-A5-Pro-5G-Rosado/00693216936386",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Movistar",
+     "price": 279990,
+     "url": "https://catalogo.movistar.cl/tienda/oppo-a5-pro-5g-256gb-marron",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "ABC",
+     "price": 299990,
+     "url": "https://www.abc.cl/celular-oppo-a5-pro-5g-256-gb-667-brown/29444773.html",
+     "date": "2026-12-28"
+    }
+   ],
+   "desde": true,
+   "img": "img/oa5p.png"
+  },
+  "i16p": {
+   "colores": [
+    "Black Titanium"
+   ],
+   "st_ids": [
+    254426,
+    254427,
+    254428,
+    254429,
+    254430,
+    254431,
+    254433,
+    254435,
+    254436,
+    254438,
+    254439,
+    254440
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "ABC",
+     "price": 1379990,
+     "url": "https://www.abc.cl/apple-iphone-16-pro-128gb-negro-titanio-63/28017928.html",
+     "date": "2026-12-28"
+    }
+   ],
+   "desde": true,
+   "img": "img/i16p.png"
+  },
+  "hmx7": {
+   "colores": [
+    "Black",
+    "Nebula Red"
+   ],
+   "st_ids": [
+    369290,
+    369291
+   ],
+   "stock": true,
+   "revisado": "2026-12-28",
+   "offers": [
+    {
+     "store": "Huawei",
+     "price": 1599990,
+     "url": "https://consumer.huawei.com/cl/offer/smartphones/mate-x7-buy/",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Falabella",
+     "price": 1799990,
+     "url": "https://www.falabella.com/falabella-cl/product/17647243/celular-huawei-mate-x7-512gb/17647243",
+     "date": "2026-12-28",
+     "card": 1699990,
+     "cardName": "CMR Falabella"
+    }
+   ],
+   "desde": true,
+   "img": "img/hmx7.png"
   }
  },
  "actualizado": "2026-12-28",
@@ -6814,5 +7463,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-28",
- "hora": "2026-12-28T18:21"
+ "hora": "2026-12-28T19:07"
 }
