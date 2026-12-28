@@ -2708,19 +2708,15 @@
     {
      "store": "Hites",
      "price": 699990,
-     "url": "https://www.hites.com/smartphone-samsung-galaxy-s26-fe-5g-256-gb-blueberry-liberado-980541001.html",
-     "date": "2026-12-28"
+     "url": "https://www.hites.com/smartphone-samsung-galaxy-s26-fe-5g-256-gb-graphite-liberado-980539001.html",
+     "date": "2026-12-28",
+     "card": 689990,
+     "cardName": "Tarjeta Hites"
     },
     {
      "store": "ABC",
      "price": 699990,
-     "url": "https://www.abc.cl/celular-samsung-galaxy-s26-fe-5g-256-gb-67-blueberry/29607729.html",
-     "date": "2026-12-28"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 725833,
-     "url": "https://www.mercadolibre.cl/p/MLC78799595?pdp_filters=official_store%3Aall",
+     "url": "https://www.abc.cl/celular-samsung-galaxy-s26-fe-5g-256-gb-67-grafito/29607702.html",
      "date": "2026-12-28"
     },
     {
@@ -2730,20 +2726,26 @@
      "date": "2026-12-28"
     },
     {
-     "store": "Paris",
-     "price": 749990,
-     "url": "https://www.paris.cl/smartphone-galaxy-s26-fe-5g-256gb-67-blueberry-liberado-578615999.html",
-     "date": "2026-12-28",
-     "card": 719990,
-     "cardName": "Tarjeta Cencosud"
+     "store": "MercadoLibre",
+     "price": 725833,
+     "url": "https://www.mercadolibre.cl/p/MLC78799595?pdp_filters=official_store%3Aall",
+     "date": "2026-12-28"
     },
     {
      "store": "Falabella",
      "price": 749990,
-     "url": "https://www.falabella.com/falabella-cl/product/17765907/celular-samsung-galaxy-s26-fe-256-gb/17765908",
+     "url": "https://www.falabella.com/falabella-cl/product/17765907/celular-samsung-galaxy-s26-fe-256-gb/17765907",
      "date": "2026-12-28",
      "card": 719990,
      "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Paris",
+     "price": 749990,
+     "url": "https://www.paris.cl/smartphone-galaxy-s26-fe-5g-256gb-67-graphite-liberado-578614999.html",
+     "date": "2026-12-28",
+     "card": 719990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Entel",
@@ -6856,5 +6858,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-28",
- "hora": "2026-12-28T10:23"
+ "hora": "2026-12-28T11:23"
 }
