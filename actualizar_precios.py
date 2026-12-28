@@ -891,6 +891,7 @@ def ofertas_ml(m, hoy):
 
 # ---------------------------------------------------------------- historial
 HIST_TIENDAS = "historial_tiendas.json"
+HIST_TARJETA = "historial_tarjeta.json"  # precio con tarjeta más bajo de cada día: [tarjeta, precio, tienda]
 
 
 def guardar_historial(salida, hoy):
@@ -906,6 +907,11 @@ def guardar_historial(salida, hoy):
             tiendas = json.load(f)
     except Exception:
         tiendas = {}
+    try:
+        with open(HIST_TARJETA, encoding="utf-8") as f:
+            tarj = json.load(f)
+    except Exception:
+        tarj = {}
     h = hoy.isoformat()
     for pid, ent in salida["phones"].items():
         de_hoy = [o for o in ent.get("offers") or [] if o.get("date") == h and o.get("price")]
@@ -914,6 +920,14 @@ def guardar_historial(salida, hoy):
             mejor = min(de_hoy, key=lambda o: o["price"])
             hist.setdefault(pid, {})[h] = mejor["price"]
             tiendas.setdefault(pid, {})[h] = [mejor["store"], mejor["price"]]
+            # Con tarjeta: solo si queda bajo el precio normal más barato del día
+            ct = [o for o in de_hoy if o.get("card") and o.get("cardName") and o["store"] not in SIN_OFERTA
+                  and o["price"] * 0.5 <= o["card"] < mejor["price"]]
+            if ct:
+                t = min(ct, key=lambda o: o["card"])
+                tarj.setdefault(pid, {})[h] = [t["cardName"], t["card"], t["store"]]
+            else:
+                tarj.get(pid, {}).pop(h, None)
     corte = date.fromordinal(hoy.toordinal() - DIAS_HIST).isoformat()
     hist = {pid: {d: p for d, p in dias.items() if d >= corte} for pid, dias in hist.items()}
     hist = {pid: dias for pid, dias in hist.items() if dias}
@@ -923,6 +937,9 @@ def guardar_historial(salida, hoy):
     tiendas = {pid: {d: x for d, x in dias.items() if d >= corte} for pid, dias in tiendas.items()}
     with open(HIST_TIENDAS, "w", encoding="utf-8") as f:
         json.dump({pid: dias for pid, dias in tiendas.items() if dias}, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    tarj = {pid: {d: x for d, x in dias.items() if d >= corte} for pid, dias in tarj.items()}
+    with open(HIST_TARJETA, "w", encoding="utf-8") as f:
+        json.dump({pid: dias for pid, dias in tarj.items() if dias}, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
 
 # ---------------------------------------------------------------- principal
