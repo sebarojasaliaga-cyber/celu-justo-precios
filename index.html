@@ -2484,6 +2484,7 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root:root:root body #app .vshd.vab{appearance:none;border:0!important;background:none!important;box-shadow:none!important;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:14px;padding:4px 8px 4px 0;transition:background .15s ease}
 @media (max-width:420px){:root:root:root body #app .vshd.vab{text-align:center;padding:4px}}
 @media (hover:hover){:root:root:root body #app .vshd.vab:hover{background:none!important}:root:root:root body #app .vshd.vab:hover .vshn{color:var(--accent)}}
+.stprb{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 /* 13.45 · Todos los botones de acción con la misma forma (cápsula) y el mismo azul */
 :root:root:root body :is(.btn.primary,.dxact .btn,.dxact .wbtn,.vsshare .btn,.ddlog,.rccmp,.rcact .wbtn.rcw,.rcgo){border-radius:99px!important}
 @media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
@@ -5183,7 +5184,6 @@ function ddHtml(){
       <a class="ddi" href="https://www.solotodo.cl" target="_blank" rel="noopener">${ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>')}<span>Precios y stock · SoloTodo</span>${ext}</a>
       <a class="ddi" href="${PRIV_URL}" target="_blank" rel="noopener">${ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>')}<span>Política de privacidad</span>${ext}</a>
       <a class="ddi" href="mailto:${CONTACTO}">${ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>')}<span>Contacto</span>${ext}</a>
-      ${S.adm&&runnerApp()?`<button class="ddi" data-act="avprueba" role="menuitem">${ic('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>')}<span>Probar aviso</span></button>`:''}
     </div>
     ${SHOW_LOGIN&&g?`<div class="ddlist ddend"><button class="ddi sale" data-act="logout">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>')}<span>Cerrar sesión</span></button></div>`:''}
     <p class="ddv">Celu Justo · versión ${VERSION}</p>
@@ -5205,7 +5205,7 @@ function menuHtml(){
   return `<div class="sheetbg" data-act="menuclose"><div class="sheet st2" role="dialog" aria-label="Ajustes">
     <div class="shh"><b>Ajustes</b><button class="btn link" data-act="menuclose">Listo</button></div>
     ${cuenta}
-    ${IS_APP?`<div class="stg"><div class="stgt">General</div><div class="stbox"><div class="strow"><span class="sti" style="--a:#FF9F0A">${I.vib}</span><span class="stx">Vibración al tocar</span><button class="sw${window.__novib?'':' on'}" data-act="vibtoggle" role="switch" aria-checked="${!window.__novib}" aria-label="Vibración al tocar"><i></i></button></div></div></div>`:''}
+    ${IS_APP?`<div class="stg"><div class="stgt">General</div><div class="stbox"><div class="strow"><span class="sti" style="--a:#FF9F0A">${I.vib}</span><span class="stx">Vibración al tocar</span><button class="sw${window.__novib?'':' on'}" data-act="vibtoggle" role="switch" aria-checked="${!window.__novib}" aria-label="Vibración al tocar"><i></i></button></div>${S.adm&&runnerApp()?`<button class="strow stprb" data-act="avprueba"><span class="sti" style="--a:#0A84FF">${BELL}</span><span class="stx">Probar aviso</span></button>`:''}</div></div>`:''}
     <div class="stg"><div class="stgt">Información</div><div class="stbox">
       ${SHOW_LOGIN&&g?`<button class="strow stl" data-act="ctasi"><span class="sti" style="--a:#5E5CE6">${I.user}</span><span class="stx">Administrar cuenta</span>${chev}</button>`:''}
       <button class="strow stl" data-act="info"><span class="sti" style="--a:#0A84FF">${I.info}</span><span class="stx">Cómo calculamos los puntajes</span>${chev}</button>
@@ -6149,7 +6149,7 @@ app.addEventListener('click',e=>{
   if(act==='theme'){setTheme(v||'auto');if(!IS_APP&&S.menu){ddOpen();return}render();return}
   if(act==='menu'){if(!IS_APP){S.menu?ddClose():ddOpen();return}S.menu=true;render();return}
   if(act==='menuclose'){if(el.classList&&el.classList.contains('sheetbg')&&e.target!==el)return;if(!IS_APP){ddClose();return}S.menu=false;S.cta=false;render();return}
-  if(act==='avprueba'){avisoPrueba().then(x=>{const s=el.querySelector('span');if(s)s.textContent=x});return}
+  if(act==='avprueba'){avisoPrueba().then(x=>{const s=el.querySelector('.stx');if(s)s.textContent=x});return}
   if(act==='ctasi'||act==='ctano'){S.cta=act==='ctasi';S.delMsg='';if(!IS_APP)ddOpen();else render();return}
   if(act==='start'){S.ans=blank();S.fine=false;S.step=0;S.view='quiz';S.picks=[];render()}
   else if(act==='resume'){S.view='results';S.picks=[];render()}
