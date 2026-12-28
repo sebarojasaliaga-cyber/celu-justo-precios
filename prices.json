@@ -3093,13 +3093,13 @@
     {
      "store": "Lider",
      "price": 219990,
-     "url": "https://www.lider.cl/ip/Smartphone-Galaxy-A17-128-GB-4G-LTE-Negro/00880609769631",
+     "url": "https://www.lider.cl/ip/Smartphone-Samsung-Galaxy-A17-128-GB-4G-LTE-Gris/00880609769636",
      "date": "2026-12-27"
     },
     {
      "store": "Samsung",
      "price": 259990,
-     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkfltl/",
+     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-gray-128gb-sm-a175fzafltl/",
      "date": "2026-12-27"
     }
    ],
@@ -6807,5 +6807,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-27",
- "hora": "2026-12-27T21:18"
+ "hora": "2026-12-27T22:18"
 }
