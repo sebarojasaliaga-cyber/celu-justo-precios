@@ -2498,6 +2498,7 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 .msjok{text-align:center;padding:18px 0 4px}.msjok span{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:50%;background:color-mix(in srgb,#1FA34A 16%,transparent);color:#1FA34A}.msjok h2{margin:14px 0 6px!important;outline:0}.msjok p{margin:0 0 20px;color:var(--muted);overflow-wrap:anywhere}.msjok .btn{min-width:160px}
 .msjn{margin-left:auto;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#E11D48;color:#fff;font-size:13px;font-weight:700;font-style:normal;line-height:22px;text-align:center}
 .msj{padding:14px 0;border-top:1px solid var(--line)}.msj:first-child{border-top:0;padding-top:0}.msj.nv .msjh b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#E11D48;vertical-align:1px}.msjh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0}.msjh small{color:var(--muted)}.msjt{margin:6px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.msja{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0;font-size:14px;color:var(--muted)}.msja a,.msja button{border:0;background:none;padding:6px 0;min-height:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;overflow-wrap:anywhere}.msja .peligro{color:#D92D20}
+.poi .ptj{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;max-width:100%;white-space:nowrap;margin:2px 0 1px;padding:2px 8px 2px 6px;border-radius:99px;background:color-mix(in srgb,#6D28D9 13%,transparent);color:#5B21B6;font-size:12px;font-weight:700;line-height:1.3}.poi .ptj svg{flex:none;width:13px;height:13px}:root[data-theme="dark"] .poi .ptj{background:color-mix(in srgb,#8B5CF6 24%,var(--surface));color:#C4B5FD}
 /* 13.45 · Todos los botones de acción con la misma forma (cápsula) y el mismo azul */
 :root:root:root body :is(.btn.primary,.dxact .btn,.dxact .wbtn,.vsshare .btn,.ddlog,.rccmp,.rcact .wbtn.rcw,.rcgo){border-radius:99px!important}
 @media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
@@ -4453,7 +4454,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.49';
+const VERSION='13.50';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -4685,7 +4686,7 @@ async function msjPide(){
 async function msjBorra(id){if(NF())return conPlazo(NF().deleteDocument({reference:'mensajes/'+id}),15000);const w=await opSesion();return conPlazo(w.F.deleteDoc(w.F.doc(w.db,'mensajes',id)),15000)}
 function bandejaPinta(){
   const c=document.querySelector('.msjl');if(!c)return;let v=+c.dataset.v||0;
-  c.innerHTML=MSJ.st==='carga'?'<p class="note">Cargando…</p>':MSJ.st==='error'?'<p class="note">No se pudieron cargar. <button class="lnk" data-act="bandeja">Intentar de nuevo</button></p>':!MSJ.l.length?'<p class="note">Todavía no hay mensajes.</p>':MSJ.l.map(x=>`<article class="msj${x.t>v?' nv':''}"><p class="msjh"><b>${(MSJ_T.find(k=>k[0]===x.tipo)||['','Mensaje'])[1]}</b><small>${new Date(x.t).toLocaleString('es-CL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(x.v)}</small></p><p class="msjt">${esc(x.txt)}</p><p class="msja">${correoVale(x.correo)?`<a href="mailto:${encodeURIComponent(x.correo).replace('%40','@')}?subject=${encodeURIComponent('Tu mensaje a Celu Justo')}">Responder a ${esc(x.correo)}</a>`:'<span>Sin correo</span>'}${MSJ.bor===x.id?`<button class="peligro" data-act="msjsi" data-v="${esc(x.id)}">Sí, borrar</button><button data-act="msjno">No</button>`:`<button data-act="msjbor" data-v="${esc(x.id)}">Borrar</button>`}</p></article>`).join('');
+  c.innerHTML=MSJ.st==='carga'?'<p class="note">Cargando…</p>':MSJ.st==='error'?'<p class="note">No se pudieron cargar. <button class="lnk" data-act="bandeja">Intentar de nuevo</button></p>':!MSJ.l.length?'<p class="note">Todavía no hay mensajes.</p>':MSJ.l.map(x=>`<article class="msj${x.t>v?' nv':''}"><p class="msjh"><b>${(MSJ_T.find(k=>k[0]===x.tipo)||['','Mensaje'])[1]}</b><small>${new Date(x.t).toLocaleString('es-CL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(x.v)}</small></p><p class="msjt">${esc(x.txt)}</p><p class="msja">${correoVale(x.correo)?`<a href="mailto:${encodeURIComponent(x.correo).replace('%40','@')}?subject=${encodeURIComponent('Tu mensaje a Celu Justo')}">Responder a ${esc(x.correo)}</a>`:'<span>No dejó su correo: no se puede responder</span>'}${MSJ.bor===x.id?`<button class="peligro" data-act="msjsi" data-v="${esc(x.id)}">Sí, borrar</button><button data-act="msjno">No</button>`:`<button data-act="msjbor" data-v="${esc(x.id)}">Borrar</button>`}</p></article>`).join('');
 }
 function bandejaAbre(){
   let v=0;try{v=+localStorage.getItem(MSJ_V)||0}catch(e){}
@@ -4953,6 +4954,9 @@ function ofertaTarj(p){const t=mejorTarjeta(p);if(!t)return null;const baja=p.pr
   return pct<0.05||baja<5000?null:{antes:p.price,hoy:t.card,baja,pct,tarj:t.cardName,store:t.store,url:t.url}}
 function ofertasTarj(ya){const s=new Set(ya.map(x=>x.p.id));
   return PHONES.filter(p=>!s.has(p.id)&&disponible(p)&&!porConfirmar(p)&&(S.imp||!p.imp)&&pasaFiltro(p)).map(p=>({p,o:ofertaTarj(p)})).filter(x=>x.o).sort((a,b)=>b.o.pct-a.o.pct)}
+/* La lista completa, igual en Ofertas y en el inicio (13.50) */
+function ofertasTodas(){const r=ofertasHoy();return r.concat(ofertasTarj(r)).sort((a,b)=>b.o.pct-a.o.pct)}
+function ofTxt(l){const t=l.filter(x=>x.o.tarj).length,b=l.length-t;return [b?`${b} ${b>1?'bajaron':'bajó'} de precio`:'',t?`${t} ${t>1?'más baratos':'más barato'} con tarjeta`:''].filter(Boolean).join(' y ')}
 function diasHist(){let n=0;if(S.hist)Object.values(S.hist).forEach(h=>{n=Math.max(n,Object.keys(h).length)});return n}
 /* 13.16 · Tramos de precio de Ofertas, nombre sin repetir la marca y tienda en el botón */
 const OF_TR=[['','Todas',0,1/0],['a','Hasta $300 mil',0,300000],['b','$300 a $800 mil',300001,800000],['c','Más de $800 mil',800001,1/0]];
@@ -5314,22 +5318,22 @@ function menuHtml(){
 }
 
 function ofertaCard(){
-  const l=ofertasHoy(), n=l.length;
+  const l=ofertasTodas(), n=l.length;
   const top=l.slice(0,3).map(({p})=>`<span class="oth">${thumbIn(p)}</span>`).join('');
   const max=n?Math.round(l[0].o.pct*100):0;
   return `<button class="ocard${n?'':' cero'}" data-act="ofertas">
     <span class="oic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg></span>
-    <span class="otx"><b>Ofertas de hoy</b><small>${n?`${n} ${n>1?'celulares bajaron':'celular bajó'} de precio${max?` · hasta −${max}%`:''}`:'Hoy sin bajas reales · se revisa cada día'}</small></span>
+    <span class="otx"><b>Ofertas de hoy</b><small>${n?`${n} ${n>1?'ofertas':'oferta'}${max?` · hasta −${max}%`:''}`:'Hoy no hay ofertas · se revisa cada día'}</small></span>
     ${top?`<span class="oths">${top}</span>`:''}<span class="ochev" aria-hidden="true">›</span>
   </button>`;
 }
 /* 13.24 · Portada en el computador: las tarjetas muestran las 3 mejores rebajas y las marcas, no solo un link repetido del menú */
 function portadaPC(){
-  const l=ofertasHoy(), n=l.length, top=l.slice(0,3), c={};
+  const l=ofertasTodas(), n=l.length, top=l.slice(0,3), c={};
   PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)&&pasaFiltro(p)).forEach(p=>{const m=marca(p.name);c[m]=(c[m]||0)+1});
   const tot=Object.values(c).reduce((a,b)=>a+b,0), ms=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  return `<section class="pof${n?'':' cero'}"><div class="ph2"><div><h2>Ofertas de hoy</h2><p>${n?`${n} ${n>1?'celulares bajaron':'celular bajó'} de su precio habitual`:'Hoy sin bajas reales. Se revisa cada día.'}</p></div>${n>3?`<button class="pver" data-act="ofertas">Ver las ${n} <i aria-hidden="true">→</i></button>`:n?'<button class="pver" data-act="ofertas">Ver detalle <i aria-hidden="true">→</i></button>':''}</div>
-    ${n?`<div class="pol">${top.map(({p,o})=>`<button class="poi" data-act="detail" data-v="${p.id}"><span class="pfo">${thumbIn(p)}</span><span class="pot"><small>${marca(p.name)}</small><b>${esc(sinMarca(p))}</b><strong>${fmt(o.hoy)}</strong><span class="pop"><s>${fmt(o.antes)}</s><em>−${Math.round(o.pct*100)}%</em></span></span></button>`).join('')}</div>`:''}</section>
+  return `<section class="pof${n?'':' cero'}"><div class="ph2"><div><h2>Ofertas de hoy</h2><p>${n?ofTxt(l):'Hoy no hay ofertas. Se revisa cada día.'}</p></div>${n>3?`<button class="pver" data-act="ofertas">Ver las ${n} <i aria-hidden="true">→</i></button>`:n?'<button class="pver" data-act="ofertas">Ver detalle <i aria-hidden="true">→</i></button>':''}</div>
+    ${n?`<div class="pol">${top.map(({p,o})=>`<button class="poi" data-act="detail" data-v="${p.id}"><span class="pfo">${thumbIn(p)}</span><span class="pot"><small>${marca(p.name)}</small><b>${esc(sinMarca(p))}</b><strong>${fmt(o.hoy)}</strong>${o.tarj?`<span class="ptj">${ICO_CARD}${esc(o.tarj==='CMR Falabella'?'Tarjeta CMR':o.tarj.replace(/^./,x=>x.toUpperCase()))}</span>`:''}<span class="pop"><s>${fmt(o.antes)}</s><em>−${Math.round(o.pct*100)}%</em></span></span></button>`).join('')}</div>`:''}</section>
   <section class="pma"><div class="ph2"><div><h2>Busca por marca</h2><p>${tot} modelos a la venta en Chile</p></div></div>
     <div class="pml">${ms.map(([m,k])=>`<button data-act="pmarca" data-v="${m==='Apple'?'iPhone':m}"><b>${m==='Apple'?'iPhone':m}</b><small>${k}</small></button>`).join('')}<button class="ptod" data-act="catalog"><b>Ver todos</b><i aria-hidden="true">→</i></button></div></section>`;
 }
