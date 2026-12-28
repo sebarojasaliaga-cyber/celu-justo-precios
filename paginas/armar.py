@@ -47,7 +47,7 @@ for f in ('icono.png', 'favicon.ico'):
 for f in ('prices.json', 'historial.json', 'historial_tiendas.json', 'og.jpg'):
     shutil.copy(f'{R}/{f}', D)
 shutil.copytree(R + '/img', D + '/img')
-open(D + '/_headers', 'w').write('/*.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-cache\n/img/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=86400\n/paginas/inter.woff2\n  Cache-Control: public, max-age=2592000\n')
+open(D + '/_headers', 'w').write('/*\n  Strict-Transport-Security: max-age=31536000\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: frame-ancestors \'none\'; object-src \'none\'; base-uri \'self\'\n/*.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-cache\n/img/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=86400\n/paginas/inter.woff2\n  Cache-Control: public, max-age=2592000\n')
 n = sum(len(x) for _, _, x in os.walk(D))
 assert os.path.getsize(D + '/index.html') > 500000 and n > 400, n
 print(n, 'archivos en dist')

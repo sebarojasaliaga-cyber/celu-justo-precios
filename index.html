@@ -1745,6 +1745,12 @@ html.web .sheetbg.ddbg{position:fixed!important;inset:0!important;z-index:70!imp
 .ddi svg{flex:none;color:var(--muted)}
 .ddi span{flex:1}
 .ddx{font-style:normal;color:var(--muted);font-size:14px}
+.ddi.sale,.ddi.sale svg,.stbtn.sale.sale{color:#D3222F}.ddi.sale{font-weight:600}.ddi.sale:hover{background:color-mix(in srgb,#D3222F 8%,transparent)}
+:root[data-theme="dark"] :is(.ddi.sale,.ddi.sale svg,.stbtn.sale.sale){color:#FF7B78}
+.vab{appearance:none;font-family:inherit;color:inherit;text-align:inherit;cursor:pointer}.vab:not(.vshd){border:0;background:none;padding:0}
+.vab img{transition:transform .2s}.vab:active img{transform:scale(.97)}
+@media (hover:hover){.vmp.vab:hover img{transform:scale(1.03)}.vmn.vab:hover,.ptab.vab:hover{color:var(--accent)}}
+@media (prefers-reduced-motion:reduce){.vab img{transition:none;transform:none!important}}
 .cta{padding:6px 8px 10px}.sheet .cta{padding:0 4px 8px}
 .ctab{background:none;border:0;padding:8px 0;min-height:36px;font:inherit;font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
 .cta h3{margin:4px 0 2px;font-size:18px;font-weight:700}.ctam{margin:0 0 16px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
@@ -2159,7 +2165,7 @@ html.web .vsspec>.vst{display:none}html.web .vsspec .vshead{display:grid!importa
 .pth,.ptr{display:grid;grid-template-columns:var(--g);column-gap:10px;align-items:center}
 .pth{position:sticky;top:0;z-index:5;margin:0 -16px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line);border-radius:24px 24px 0 0}
 .pth>span{font-size:14px;font-weight:600;color:var(--muted);line-height:1.25}
-.pth>b{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.pth>:is(b,.ptab){display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;line-height:1.2;text-align:center;overflow-wrap:anywhere}
 .pth i{display:grid;place-items:center;width:44px;height:44px}
 .pth i img{max-width:100%;max-height:44px;object-fit:contain}
 .ptf+.ptf{border-top:1px solid var(--line)}
@@ -2178,13 +2184,13 @@ html.web .vsspec>.vst{display:none}html.web .vsspec .vshead{display:grid!importa
 .ptf.open .ptv{transform:rotate(180deg)}
 .ptx .xp{margin:0 0 14px;background:color-mix(in srgb,var(--fg) 3%,var(--surface))}
 .ptx .ptz{margin:0;padding:12px 0 6px;border-top:1px solid var(--line);font-size:12px;text-align:left}
-@media (max-width:640px){.ptx{padding-inline:12px}.pth{margin-inline:-12px;padding-inline:12px}.pth,.ptr{column-gap:6px}.ptc>svg{display:none}.pth>b{font-size:12px}
+@media (max-width:640px){.ptx{padding-inline:12px}.pth{margin-inline:-12px;padding-inline:12px}.pth,.ptr{column-gap:6px}.ptc>svg{display:none}.pth>:is(b,.ptab){font-size:12px}
 /* Tres celulares en el teléfono: la categoría arriba y los tres números debajo */
 .n3 .pth,.n3 .ptr{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}
 .n3 .pth>span:first-child{grid-column:1/-1}.n3 .pth>span:last-child{display:none}
 .n3 .ptr{position:relative}.n3 .ptc{grid-column:1/-1;padding-right:28px}.n3 .ptv{position:absolute;right:0;top:14px}}
 :root[data-theme="dark"] .ptn.w,:root[data-theme="dark"] .ptc em{color:#5AA9FF}
-@media (min-width:1024px){html.web .ptx{padding:0 28px 12px;border-radius:28px}html.web .pth{top:72px;margin-inline:-28px;padding:14px 28px;border-radius:28px 28px 0 0}html.web .pth>b{flex-direction:row;justify-content:center;font-size:16px;gap:10px}html.web .ptn{font-size:24px}html.web .ptn.pr{font-size:18px}html.web .ptc small{font-size:14px}html.web .ptr:hover{background:color-mix(in srgb,var(--fg) 3%,transparent)}}
+@media (min-width:1024px){html.web .ptx{padding:0 28px 12px;border-radius:28px}html.web .pth{top:72px;margin-inline:-28px;padding:14px 28px;border-radius:28px 28px 0 0}html.web .pth>:is(b,.ptab){flex-direction:row;justify-content:center;font-size:16px;gap:10px}html.web .ptn{font-size:24px}html.web .ptn.pr{font-size:18px}html.web .ptc small{font-size:14px}html.web .ptr:hover{background:color-mix(in srgb,var(--fg) 3%,transparent)}}
 @media (max-width:640px){.cells>.cl2:first-child:nth-last-child(3) .n.sm,.cells>.cl2:first-child:nth-last-child(3)~.cl2 .n.sm{font-size:12px!important;white-space:nowrap;letter-spacing:-.02em}
 .cells>.cl2:first-child:nth-last-child(2) .n.sm,.cells>.cl2:first-child:nth-last-child(2)~.cl2 .n.sm{font-size:18px!important;white-space:nowrap}}
 @media (max-width:380px){.rcact{flex-wrap:wrap}.rcact .rcgo{flex:1 1 100%;order:-1}}
@@ -2440,6 +2446,20 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root:root:root.web.bpega:not(.bosc) body .top{background:var(--gh)!important}:root:root:root.web.bpega.bosc body .top{background:#0B1440!important}
 :root:root:root body .dock,:root:root:root body .skbg .skbox{background:var(--gh)!important}
 :root:root:root body[data-view=catalog] .cbar.stuck{background:var(--gh)!important}}
+/* 13.43 · "Ver las 5" y "Ver todos" se ven como botones: blancos, con flecha en un círculo del color de su tarjeta */
+:root body :is(.pver,.ptod){background:#fff!important;border:0!important;box-shadow:0 1px 0 #fff inset,0 8px 18px -8px rgba(0,0,20,.55),0 1px 2px rgba(0,0,20,.25)!important;cursor:pointer;text-decoration:none!important;transition:transform .16s ease,box-shadow .2s ease!important}
+:root body .pver{display:inline-flex;align-items:center;gap:10px;flex:none;min-height:44px;padding:0 8px 0 18px!important;border-radius:99px;color:#A81543!important;font-size:16px;font-weight:700;white-space:nowrap}
+:root body .ptod{color:#0B5F63!important;padding-right:8px!important}:root body .ptod b{color:inherit!important;font-weight:700}
+:root body :is(.pver,.ptod) i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;font-style:normal;font-size:16px;line-height:1;color:#fff!important;background:#C2184B;transition:transform .2s ease}
+:root body .ptod i{background:#0C6E72}
+:root body :is(.pver,.ptod):active{transform:scale(.97)!important}
+@media (hover:hover){:root body :is(.pver,.ptod):hover{transform:translateY(-2px);box-shadow:0 1px 0 #fff inset,0 14px 26px -10px rgba(0,0,20,.7),0 1px 2px rgba(0,0,20,.25)!important}:root body :is(.pver,.ptod):hover i{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){:root body :is(.pver,.ptod),:root body :is(.pver,.ptod) i{transition:none!important;transform:none!important}}
+/* 13.43 · Barra con el color de lo que pasa por detrás */
+:root:root:root.web.btin.bpega body .top{background:transparent!important;isolation:isolate}
+:root.btin body .top::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--tinte);opacity:.8;pointer-events:none}
+@media (prefers-reduced-transparency:reduce){:root.btin body .top::before{opacity:1}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root.btin body .top::before{opacity:1}}
 @media (max-width:319px){html body .top{gap:3px}html body .top .bw{font-size:15px}html body .top :is(.tsrch,.tthm,.tlog,.tmenu){width:33px!important;min-width:33px!important;height:33px!important}.hgo{white-space:nowrap;padding-inline:16px!important}}
 
 /* 13.40 · Botones azules de vidrio (opción B elegida por Seboshi). Sin desenfoque: el color es casi opaco y así no pesa */
@@ -2487,6 +2507,15 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 .rvform .err{color:#C62F2F;font-size:14px;margin:0 0 12px}:root[data-theme="dark"] .rvform .err{color:#FF8A8A}
 .rvbt{display:flex;flex-wrap:wrap;gap:10px}
 .rvnt{margin:14px 0 0;color:var(--muted);font-size:12px}
+.rvq em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px}
+.rvq small{color:var(--muted);font-size:14px}
+.rvac{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:2px!important;font-size:14px;color:var(--muted)}
+.rvac :is(button,a){background:none;border:0;padding:7px 0;min-height:32px;font:inherit;color:var(--muted);text-decoration:none;cursor:pointer}
+.rvac :is(button,a):hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}.rvac .peligro{color:#C62F2F;font-weight:600}:root[data-theme="dark"] .rvac .peligro{color:#FF8A8A}
+.rvl{display:block;margin-top:14px}.rvl>span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.rvl input{width:100%;max-width:320px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:16px}
+.rv .rvform .rvl textarea{margin:0 0 14px}
+.rvv{margin:0 0 12px;font-size:14px;color:var(--muted)}.rvmas{margin:0 0 16px}.rv>.err{color:#C62F2F;font-size:14px}:root[data-theme="dark"] .rv>.err{color:#FF8A8A}
 @media (max-width:480px){.rvsum{gap:16px}.rvbig{padding-right:16px}.rvbars>div{grid-template-columns:82px 1fr 26px;gap:8px}.rvgo .btn{width:100%;justify-content:center}}
 @media (max-width:359px){.rvsum{grid-template-columns:1fr}.rvbig{padding:0;border:0}.rv .rvform .stars{gap:0}.rv .rvform .stars button{font-size:24px;padding:2px;min-width:0;width:30px}}
 </style>
@@ -4367,7 +4396,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.42.1';
+const VERSION='13.43';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -4470,7 +4499,7 @@ function errCorreo(e){
   if(/email-already-in-use|already in use|already exists/.test(m))return 'Ese correo ya tiene cuenta. Toca "Ya tengo cuenta" y entra con tu contraseña.';
   if(/wrong-password|invalid-credential|invalid_login|incorrect|malformed or has expired|password is invalid/.test(m))return 'El correo o la contraseña no son correctos.';
   if(/user-not-found|no user record|user_not_found/.test(m))return 'No hay una cuenta con ese correo. Toca "Crear cuenta".';
-  if(/weak-password|at least 6|weak_password/.test(m))return 'La contraseña debe tener al menos 6 caracteres.';
+  if(/weak-password|at least \d|weak_password|password-does-not-meet|password_does_not_meet/.test(m))return 'La contraseña debe tener al menos 8 caracteres.';
   if(/invalid-email|badly formatted|invalid_email/.test(m))return 'Ese correo no parece válido. Revísalo.';
   if(/too-many-requests|blocked|too_many/.test(m))return 'Demasiados intentos. Espera unos minutos y vuelve a intentar.';
   if(/network|offline|unavailable|timeout/.test(m))return 'Sin conexión. Revisa tu internet e inténtalo de nuevo.';
@@ -4479,6 +4508,8 @@ function errCorreo(e){
 async function googleLogout(){try{if(NA())await NA().signOut();else if(FBW)await FBW.A.signOut(FBW.auth)}catch(e){}}
 async function borrarCuenta(){
   const u=S.user;if(!esCuenta(u))return;
+  /* Primero sus opiniones: sin la cuenta ya no las podría borrar. Si algo falla, no se sigue. */
+  for(const o of await opLeer('uid',u.uid)){await opBorrar(o.id);if(OP[o.tel])OP[o.tel].l=OP[o.tel].l.filter(x=>x.id!==o.id)}
   if(NA()){try{await NF().deleteDocument({reference:'usuarios/'+u.uid})}catch(e){}await NA().deleteUser();return}
   const w=await fbWeb();try{await w.auth.authStateReady()}catch(e){}
   const cu=w.auth.currentUser;if(!cu)throw {code:'auth/requires-recent-login'};
@@ -4503,6 +4534,73 @@ async function nubeSync(){
     S.nube='ok';
   }catch(e){S.nube='error'}
   try{render()}catch(e){}
+}
+/* 13.43 · Opiniones compartidas (colección "opiniones" de Firestore; las reglas están en firestore.rules).
+   Leer va por la API web, sin cargar el SDK ni pedir cuenta. Escribir y borrar necesita cuenta. */
+const OP_API='https://firestore.googleapis.com/v1/projects/celu-justo/databases/(default)/documents:runQuery', OP={}, APODO='celujusto.apodo';
+const conPlazo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
+async function opLeer(campo,valor){
+  const r=await conPlazo(fetch(OP_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'opiniones'}],where:{fieldFilter:{field:{fieldPath:campo},op:'EQUAL',value:{stringValue:valor}}},limit:100}})}),12000);
+  if(!r.ok)throw new Error('http '+r.status);
+  const S1=x=>String(x&&x.stringValue||''), N1=x=>+(x&&(x.integerValue||x.doubleValue))||0, E1=x=>Math.min(5,Math.max(1,Math.round(N1(x))));
+  return (await r.json()).filter(x=>x.document).map(x=>{const d=x.document.fields||{};return {id:x.document.name.split('/').pop(),tel:S1(d.tel),uid:S1(d.uid),n:S1(d.n).slice(0,20)||'Usuario',bat:E1(d.bat),cam:E1(d.cam),rend:E1(d.rend),txt:S1(d.txt).slice(0,400),t:N1(d.t)}});
+}
+async function opSesion(){const w=await fbWeb();await w.auth.authStateReady();const c=w.auth.currentUser;if(!c||c.uid!==S.user.uid)throw {code:'unauthenticated'};return w}
+/* Opinar exige un correo confirmado (también lo exigen las reglas). Con Google ya viene confirmado. */
+async function correoOk(){
+  if(S.user.type==='google'||S.verOk===S.user.uid)return true;
+  let si=false;
+  if(NA()){await conPlazo(NA().reload(),12000);const r=await NA().getCurrentUser();si=!!(r&&r.user&&r.user.emailVerified);if(si)await NA().getIdToken({forceRefresh:true})}
+  else{const w=await conPlazo(opSesion(),15000),c=w.auth.currentUser;await conPlazo(w.A.reload(c),12000);si=!!c.emailVerified;if(si)await c.getIdToken(true)}
+  if(si)S.verOk=S.user.uid;return si;
+}
+async function correoConfirmar(){
+  if(NA()){try{await NA().setLanguageCode({languageCode:'es'})}catch(e){}return conPlazo(NA().sendEmailVerification(),15000)}
+  const w=await conPlazo(opSesion(),15000);w.auth.languageCode='es';return conPlazo(w.A.sendEmailVerification(w.auth.currentUser),15000);
+}
+async function opGuardar(o){
+  const id=o.tel+'_'+o.uid;
+  if(NF())return conPlazo(NF().setDocument({reference:'opiniones/'+id,data:o,merge:false}),15000);
+  const w=await opSesion();return conPlazo(w.F.setDoc(w.F.doc(w.db,'opiniones',id),o),15000);
+}
+async function opBorrar(id){
+  if(NF())return conPlazo(NF().deleteDocument({reference:'opiniones/'+id}),15000);
+  const w=await opSesion();return conPlazo(w.F.deleteDoc(w.F.doc(w.db,'opiniones',id)),15000);
+}
+/* ¿Esta cuenta puede borrar opiniones ajenas? Solo decide si se ve el botón: lo que manda son las reglas. */
+async function opAdmin(){
+  const u=S.user;if(!esCuenta(u)||S.admDe===u.uid)return;S.admDe=u.uid;S.adm=false;
+  try{
+    if(NF()){const r=await NF().getDocument({reference:'admins/'+u.uid});S.adm=!!(r&&r.snapshot&&r.snapshot.data)}
+    else{const w=await opSesion();S.adm=(await w.F.getDoc(w.F.doc(w.db,'admins',u.uid))).exists()}
+  }catch(e){S.adm=false}
+  if(S.adm)opPinta(S.det);
+}
+const opOrden=l=>l.sort((a,b)=>b.t-a.t);
+/* Redibuja solo las opiniones y las estrellas junto al nombre: así no se pierde lo que se esté escribiendo en otra parte */
+function opPinta(id){
+  if(S.view!=='detail'||S.det!==id)return;const p=PHONES.find(x=>x.id===id),s=document.getElementById('opin'),c=document.querySelector('.rvch');if(!p)return;
+  if(c)c.outerHTML=rvChip(p);
+  if(s){const a=document.activeElement,k=a&&s.contains(a)&&a.dataset?(a.dataset.rvtxt?'[data-rvtxt]':a.dataset.rvnom?'[data-rvnom]':''):'',i=k?a.selectionStart:0;s.outerHTML=reviewsHtml(p);
+    if(k){const n=document.querySelector('#opin '+k);if(n){n.focus({preventScroll:true});try{n.setSelectionRange(i,i)}catch(e){}}}}
+}
+function opPide(id,ya){
+  const o=OP[id]=OP[id]||{st:'',l:[],t:0};if(o.st==='carga'||(!ya&&o.t&&Date.now()-o.t<(o.st==='error'?30e3:5*60e3)))return;
+  const antes=o.st;o.st='carga';
+  opLeer('tel',id).then(l=>{o.l=opOrden(l);o.st='ok'}).catch(()=>{o.st=antes==='ok'?'ok':'error'}).then(()=>{o.t=Date.now();opPinta(id)});
+  opAdmin();
+}
+const errOp=e=>{const m=String(e&&(e.code||'')+' '+(e.message||'')).toLowerCase();
+  return /unauthenticated/.test(m)?'Tu sesión venció. Cierra sesión, vuelve a entrar e inténtalo otra vez.':/permission/.test(m)?'No se pudo publicar. Revisa el nombre y el comentario, o vuelve a iniciar sesión.':'No se pudo conectar. Revisa tu internet e inténtalo de nuevo.'};
+/* Las mismas condiciones que exigen las reglas, para avisar antes de enviar */
+const OPLINK=/https?:|www\.|\.(com|cl|net|org)([^a-z]|$)/i;
+function opRevisa(d){
+  const n=(d.n||'').trim();
+  if(!d.bat||!d.cam||!d.rend)return 'Califica batería, cámara y rendimiento con estrellas.';
+  if(n.length<2)return 'Escribe el nombre que quieres mostrar (2 letras o más).';
+  if(/@|celu *justo/i.test(n)||OPLINK.test(n))return 'Usa otro nombre: sin correos, links ni "Celu Justo".';
+  if(OPLINK.test(d.txt||''))return 'El comentario no puede llevar links.';
+  return '';
 }
 let nubeT=null;
 function nubeLuego(){const u=S.user;if(!esCuenta(u))return;clearTimeout(nubeT);
@@ -5037,7 +5135,7 @@ const LOGO='<span class="lg" aria-hidden="true"><svg viewBox="0 0 32 32" width="
 const topbar=(extra)=>`<div class="top"><button class="brand" data-act="home" aria-label="Ir al inicio">${LOGO}<span class="bw">Celu<em>Justo</em></span></button><nav class="dnav">${S.view==='intro'?'':'<button data-act="start">Encontrar mi celular</button>'}<button data-act="vsnew"${S.view==='compare'?' class="on"':''}>Comparar</button><button data-act="ofertas"${S.view==='ofertas'?' class="on"':''}>Ofertas</button><button data-act="catalog"${S.view==='catalog'?' class="on"':''}>Celulares</button></nav>${S.view==="login"?"":`<button class="tsrch" data-act="srch" aria-label="Buscar celular"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar celular</span></button>`}${S.view==="login"?"":`<button class="tthm" data-act="themeq" aria-label="${isDark()?"Cambiar a modo claro":"Cambiar a modo oscuro"}" title="${isDark()?"Modo claro":"Modo oscuro"}">${isDark()?'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'}</button>`}${S.view==="login"?"":esCuenta(S.user)?`<button class="tlog tav" data-act="menu" aria-label="Mi cuenta">${esc(String(S.user.name||S.user.email||"?").trim().charAt(0).toUpperCase())}</button>`:`<button class="tlog" data-act="gologin"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="tlt">Iniciar sesión</span></button><button class="tmenu" data-act="menu" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`}<button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${extra?`<div class="subnav">${extra}</div>`:''}`;
 /* 13.42.1 · Eliminar la cuenta va en su propia vista, lejos de "Cerrar sesión", para que nadie lo toque por error */
 const ctaHtml=()=>`<div class="cta"><button class="ctab" data-act="ctano">‹ Volver</button><h3>Administrar cuenta</h3><p class="ctam">${esc(S.user.email||S.user.name||'')}</p>
-  <div class="ctax"><b>Eliminar mi cuenta</b><p>Borra tu cuenta de Celu Justo y los celulares que sigues. No se puede deshacer. Tu cuenta de Google o tu correo no se tocan.</p>
+  <div class="ctax"><b>Eliminar mi cuenta</b><p>Borra tu cuenta de Celu Justo, los celulares que sigues y tus opiniones. No se puede deshacer. Tu cuenta de Google o tu correo no se tocan.</p>
   <button class="btn ghost" data-act="borrarcuenta">Eliminar mi cuenta</button>${S.delMsg?`<p class="ctae" role="status">${esc(S.delMsg)}</p>`:''}<p class="ctap">¿No puedes borrarla? <a href="mailto:${CONTACTO}?subject=${encodeURIComponent('Eliminar mi cuenta de Celu Justo')}">Escríbenos</a> y lo hacemos por ti.</p></div></div>`;
 /* Web: menú desplegable bajo el botón de la cuenta (la app usa el panel de abajo). */
 function ddHtml(){
@@ -5055,7 +5153,7 @@ function ddHtml(){
       <a class="ddi" href="${PRIV_URL}" target="_blank" rel="noopener">${ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>')}<span>Política de privacidad</span>${ext}</a>
       <a class="ddi" href="mailto:${CONTACTO}">${ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>')}<span>Contacto</span>${ext}</a>
     </div>
-    ${SHOW_LOGIN&&g?`<div class="ddlist ddend"><button class="ddi" data-act="logout">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>')}<span>Cerrar sesión</span></button></div>`:''}
+    ${SHOW_LOGIN&&g?`<div class="ddlist ddend"><button class="ddi sale" data-act="logout">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>')}<span>Cerrar sesión</span></button></div>`:''}
     <p class="ddv">Celu Justo · versión ${VERSION}</p>
   </div></div>`;
 }
@@ -5069,7 +5167,7 @@ function menuHtml(){
   const I={info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),tag:ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'),lock:ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>'),mail:ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>'),moon:ic('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),vib:ic('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9v6M21 9v6"/>'),trash:ic('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')};
   const ext=`<i class="stch" aria-hidden="true">↗</i>`, chev=`<i class="stch" aria-hidden="true">›</i>`;
   const cuenta=!SHOW_LOGIN?'':g
-    ?`<div class="stacc"><span class="stav">${esc(String(nm).trim().charAt(0).toUpperCase())}</span><span class="stai"><b>${esc(nm)}</b><small>${esc(S.user.email||'')}</small><em class="stsync ${S.nube==='error'?'err':'ok'}">${S.nube==='error'?'Sin conexión con la nube':'Seguidos guardados en tu cuenta'}</em></span><button class="btn ghost stbtn" data-act="logout">Cerrar sesión</button></div>`
+    ?`<div class="stacc"><span class="stav">${esc(String(nm).trim().charAt(0).toUpperCase())}</span><span class="stai"><b>${esc(nm)}</b><small>${esc(S.user.email||'')}</small><em class="stsync ${S.nube==='error'?'err':'ok'}">${S.nube==='error'?'Sin conexión con la nube':'Seguidos guardados en tu cuenta'}</em></span><button class="btn ghost stbtn sale" data-act="logout">Cerrar sesión</button></div>`
     :`<div class="stacc"><span class="stav g">${I.user}</span><span class="stai"><b>Sin cuenta</b><small class="stw">Lo que sigues queda solo en este ${IS_APP?'teléfono':'navegador'}</small></span><button class="btn primary stbtn" data-act="logout">Iniciar sesión</button></div>`;
   if(g&&S.cta)return `<div class="sheetbg" data-act="menuclose"><div class="sheet st2" role="dialog" aria-label="Administrar cuenta">${ctaHtml()}</div></div>`;
   return `<div class="sheetbg" data-act="menuclose"><div class="sheet st2" role="dialog" aria-label="Ajustes">
@@ -5519,7 +5617,7 @@ function nosrc(t){
     return `<div class="ptf${op?' open':''}"><button class="ptr" data-act="exp" data-v="${ic}" aria-expanded="${op}"><span class="ptc">${icn(ic)}<span><b>${label}</b>${tag?'<em title="Es de lo que más te importa según tus respuestas">★ Prioridad</em>':''}<small>${q.t}</small>${ic==='cam'?mejorVideo():''}</span></span>${vals.map((v,i)=>`<span class="ptn${precio?' pr':''}${q.g.includes(i)?' w':''}"${q.g.includes(i)?' aria-label="'+(precio?fmt(v):n1c(v))+', el mejor"':''}>${precio?fmt(v):n1c(v)}</span>`).join('')}<svg class="ptv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${op?expl(ic):''}</div>`;
   };
   const conGana=k=>juicio(picks.map(r=>r.s[k])).g.length>0;
-  const rowsMain=`<div class="pth"><span>Puntajes por categoría</span>${picks.map(r=>`<b><i>${thumbIn(r.p)}</i>${sn(r)}</b>`).join('')}<span></span></div>`
+  const rowsMain=`<div class="pth"><span>Puntajes por categoría</span>${picks.map(r=>`<button type="button" class="ptab vab" data-act="detail" data-v="${r.p.id}" title="Ver ficha"><i>${thumbIn(r.p)}</i>${sn(r)}</button>`).join('')}<span></span></div>`
     +fila('price','Precio',picks.map(r=>r.p.price),true)
     +[...order.filter(conGana),...order.filter(k=>!conGana(k))].map(k=>fila(k,CN[k],picks.map(r=>r.s[k]),false,pt&&w[k]>=2.5)).join('');
   const matchPill=r=>`<span class="pill" style="--p:${r.pct>=80?'#1FA34A':r.pct>=65?'#D97706':'#8A94A6'}">${r.pct}% compatible</span>`;
@@ -5528,7 +5626,7 @@ function nosrc(t){
   const limpio=v=>String(v).replace(/^sin dato\s*\/\s*/i,'— / ').replace(/\s*\(cifra del fabricante\)/i,'');
   const [sxT,sxG]=sxCuenta(picks.map(r=>r.p));
   const barraDif=sxG?`<div class="sxbar" role="group" aria-label="Qué datos mostrar"><button data-act="sxdif" data-v="" class="${S.sxdif?'':'on'}" aria-pressed="${!S.sxdif}">Todo <small>${sxT}</small></button><button data-act="sxdif" data-v="1" class="${S.sxdif?'on':''}" aria-pressed="${!!S.sxdif}">Solo diferencias <small>${sxT-sxG}</small></button></div>`:'';
-  const cabeza=`<div class="cmphead vshead"><span class="vshl">Especificaciones</span><div class="vshg" ${cols}>${picks.map((r,i)=>`<div class="vshd"><span class="vshi">${thumbIn(r.p)}</span><span class="vshn">${mk(i)}<span>${esc(nomVS(r.p))}</span></span></div>`).join('')}</div></div>`;
+  const cabeza=`<div class="cmphead vshead"><span class="vshl">Especificaciones</span><div class="vshg" ${cols}>${picks.map((r,i)=>`<button type="button" class="vshd vab" data-act="detail" data-v="${r.p.id}" title="Ver ficha"><span class="vshi">${thumbIn(r.p)}</span><span class="vshn">${mk(i)}<span>${esc(nomVS(r.p))}</span></span></button>`).join('')}</div></div>`;
   const pctCol=x=>x>=80?'#1FA34A':x>=65?'#D97706':'#8A94A6';
   const nota=r=>notaDe(r.s);
   // Ganador de cada fila de especificaciones (solo filas con un número comparable)
@@ -5565,8 +5663,8 @@ function nosrc(t){
   /* 13.27 · Con tres, cada uno se puede quitar y seguir con los otros dos */
   const qt=S.vsq&&S.vsq.quedan===S.picks.join()&&PHONES.find(x=>x.id===S.vsq.id);
   const hero=`${qt?`<div class="hundo vsund" role="status"><span>Quitaste el ${esc(nomVS(qt))}</span><button class="btn link" data-act="vsund">Deshacer</button></div>`:''}<section class="vm n${n}"><div class="vmg">${picks.map((r,i)=>`${i&&n===2?'<span class="vmx" aria-hidden="true">VS</span>':''}<div class="vmc${r===best&&!empate?' gana':empate&&cerca.includes(r)?' par':''}">
-      ${n>2?`<button class="vmq" data-act="vsquit" data-v="${r.p.id}" aria-label="Quitar el ${esc(nomVS(r.p))} de la comparación" title="Quitar"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></i></button>`:''}<div class="vmp">${thumbIn(r.p)}</div>
-      <div class="vmt">${r===best&&!empate?`<span class="vmb">Mejor<i>${pt?' para ti':' en general'}</i></span>`:''}<b class="vmn">${sn(r)}</b>
+      ${n>2?`<button class="vmq" data-act="vsquit" data-v="${r.p.id}" aria-label="Quitar el ${esc(nomVS(r.p))} de la comparación" title="Quitar"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></i></button>`:''}<button type="button" class="vmp vab" data-act="detail" data-v="${r.p.id}" aria-label="Ver la ficha del ${esc(nomVS(r.p))}" title="Ver ficha">${thumbIn(r.p)}</button>
+      <div class="vmt">${r===best&&!empate?`<span class="vmb">Mejor<i>${pt?' para ti':' en general'}</i></span>`:''}<button type="button" class="vmn vab" data-act="detail" data-v="${r.p.id}">${sn(r)}</button>
       <span class="vmo" title="Nota general de las 6 categorías"><b>${n1c(nota(r))}</b><small>/10</small></span>${pt?`<span class="vspct" style="--c:${pctCol(r.pct)}">${r.pct}% para ti</span>`:''}
       <span class="vmr">${r.p.desde?'<small>desde</small> ':''}${fmt(r.p.price)}</span></div>
     </div>`).join('')}</div><div class="vmw">${razones}${pt?'':'<p class="vsq">¿Y para ti? <button class="btn link" data-act="start">Responde 6 preguntas y te decimos ›</button></p>'}</div></section>`;
@@ -5682,7 +5780,7 @@ function loginView(){
     <div class="l3bot">
       ${S.lmail?`<div class="l3mail">
         <input type="email" id="lmail" placeholder="tu@correo.cl" autocomplete="email" inputmode="email" value="${esc(S.lmailv||'')}">
-        <input type="password" id="lpass" placeholder="${S.lcrear?'Crea una contraseña (6+ caracteres)':'Contraseña'}" autocomplete="${S.lcrear?'new-password':'current-password'}">
+        <input type="password" id="lpass" placeholder="${S.lcrear?'Crea una contraseña (8 o más caracteres)':'Contraseña'}" autocomplete="${S.lcrear?'new-password':'current-password'}">
         <button class="l3b blanco" data-act="mailgo"${S.lbusy?' disabled':''}>${S.lbusy?'Un momento…':S.lcrear?'Crear cuenta':'Entrar'}</button>
         <div class="l3row"><button data-act="mailmodo">${S.lcrear?'Ya tengo cuenta':'Crear cuenta'}</button>${S.lcrear?'':'<button data-act="mailreset">¿Olvidaste tu contraseña?</button>'}</div>
       </div>`:`<button class="l3b blanco" data-act="google"${ok&&!S.lbusy?'':' disabled'}><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.7l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>${S.lbusy?'Conectando…':'Continuar con Google'}</span></button>
@@ -5703,24 +5801,42 @@ const starsHtml=(id,k,v)=>`<div class="stars" role="group" aria-label="${k}">${[
 const c1=n=>n.toFixed(1).replace('.',',');
 const estr=v=>`<span class="rvst" style="--v:${(v/5*100).toFixed(1)}%" aria-hidden="true"></span>`;
 function rvNota(p){
-  const l=getRv()[p.id]||[];if(!l.length)return null;
-  const m=k=>l.reduce((a,r)=>a+(r[k]||0),0)/l.length,o={n:l.length,bat:m('bat'),cam:m('cam'),rend:m('rend')};
+  const l=(OP[p.id]||{}).l||[];if(!l.length)return null;
+  const m=k=>l.reduce((a,r)=>a+r[k],0)/l.length,o={n:l.length,bat:m('bat'),cam:m('cam'),rend:m('rend')};
   o.t=(o.bat+o.cam+o.rend)/3;return o;
 }
-const rvChip=p=>{const o=rvNota(p);return `<button type="button" class="rvch" data-act="rvir" data-v="${p.id}">${o?`${estr(o.t)}<b>${c1(o.t)}</b><span>${o.n} ${o.n===1?'opinión':'opiniones'}</span>`:`${estr(0)}<span>Dar mi opinión</span>`}</button>`};
+const rvN=n=>n>=100?'100 o más':n;
+const rvChip=p=>{const o=rvNota(p),st=(OP[p.id]||{}).st;return `<button type="button" class="rvch" data-act="rvir" data-v="${p.id}">${o?`${estr(o.t)}<b>${c1(o.t)}</b><span>${rvN(o.n)} ${o.n===1?'opinión':'opiniones'}</span>`:`${estr(0)}<span>${st==='ok'?'Dar mi opinión':'Opiniones'}</span>`}</button>`};
+const rvFecha=t=>{const d=new Date(t);return isNaN(d)||!t?'':dm(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))};
+/* Opinión guardada antes en este equipo, solo la de esta misma cuenta */
+const rvVieja=id=>(getRv()[id]||[]).find(r=>S.user&&r.u===S.user.name);
+function rvForm(id){const m=rvMia(id)||rvVieja(id);let ap='';try{ap=localStorage.getItem(APODO)||''}catch(e){}
+  S.draft[id]=m?{bat:m.bat,cam:m.cam,rend:m.rend,txt:m.txt||'',n:m.n||ap}:{n:ap};S.openRv[id]=true}
+const verHtml=id=>{const x=S.ver||{};return x.busy?`<div class="rvform"><p class="rvv" role="status">Un momento…</p></div>`:`<div class="rvform"><h4>Confirma tu correo para opinar</h4>
+  <p class="rvv">${x.env?`Te enviamos un correo a <b>${esc(S.user.email||'tu dirección')}</b>. Abre el link y vuelve aquí. Si no lo ves, revisa el spam.`:`Así evitamos cuentas falsas. Te enviamos un link a <b>${esc(S.user.email||'tu dirección')}</b> y solo se hace una vez.`}</p>
+  ${x.msg?`<p class="err" role="alert">${x.msg}</p>`:''}
+  <div class="rvbt">${x.env?`<button class="btn primary" data-act="verya" data-v="${id}">Ya lo confirmé</button><button class="btn ghost" data-act="vermail" data-v="${id}">Enviar de nuevo</button>`:`<button class="btn primary" data-act="vermail" data-v="${id}">Enviarme el correo</button><button class="btn ghost" data-act="verya" data-v="${id}">Ya lo confirmé</button>`}<button class="btn ghost" data-act="rvcierra" data-v="${id}">Cancelar</button></div></div>`};
+const rvMia=id=>esCuenta(S.user)?((OP[id]||{}).l||[]).find(r=>r.uid===S.user.uid):null;
 function reviewsHtml(p){
-  const list=getRv()[p.id]||[], d=S.draft[p.id]||{}, open=!!S.openRv[p.id], o=rvNota(p), con=S.user&&S.user.type!=='guest';
-  const res=o?`<div class="rvsum"><div class="rvbig"><b>${c1(o.t)}</b>${estr(o.t)}<small>${o.n} ${o.n===1?'opinión':'opiniones'}</small></div>
+  const O=OP[p.id]||{}, list=O.l||[], d=S.draft[p.id]||{}, open=S.openRv[p.id]||false, o=rvNota(p), con=esCuenta(S.user), mia=rvMia(p.id), vieja=con&&!mia&&rvVieja(p.id);
+  if(S.view==='detail'&&S.det===p.id)setTimeout(()=>opPide(p.id),0);
+  const res=o?`<div class="rvsum"><div class="rvbig"><b>${c1(o.t)}</b>${estr(o.t)}<small>${rvN(o.n)} ${o.n===1?'opinión':'opiniones'}</small></div>
     <div class="rvbars">${RA.map(([k,n])=>`<div><span>${n}</span><i><u style="width:${(o[k]/5*100).toFixed(0)}%"></u></i><b>${c1(o[k])}</b></div>`).join('')}</div></div>`
+   :O.st==='error'?`<div class="rvnada"><b>No pudimos cargar las opiniones</b><p>Revisa tu conexión.</p><button class="btn ghost" data-act="rvotra" data-v="${p.id}">Reintentar</button></div>`
+   :O.st!=='ok'?`<div class="rvnada" role="status">${estr(0)}<p>Cargando opiniones…</p></div>`
    :`<div class="rvnada">${estr(0)}<b>Todavía no hay opiniones</b><p>¿Tienes este celular? Cuenta cómo te ha ido.</p></div>`;
-  const items=list.slice(0,5).map(r=>{const n=String(r.u||'Usuario');return `<article class="rvone"><span class="rvav" aria-hidden="true">${esc(n[0].toUpperCase())}</span><div><p class="rvq"><b>${esc(n)}</b>${estr((r.bat+r.cam+r.rend)/3)}</p>${r.txt?`<p class="rvtx">${esc(r.txt)}</p>`:''}<p class="rvd">${RA.map(([k,m])=>`${m} ${r[k]}`).join(' · ')}</p></div></article>`}).join('');
+  const orden=mia?[mia,...list.filter(r=>r!==mia)]:list, tope=S.rvTodas===p.id?100:5;
+  const items=orden.slice(0,tope).map(r=>{const yo=r===mia;return `<article class="rvone"><span class="rvav" aria-hidden="true">${esc([...r.n][0].toUpperCase())}</span><div><p class="rvq"><b>${esc(r.n)}</b>${yo?'<em>Tu opinión</em>':''}${estr((r.bat+r.cam+r.rend)/3)}<small>${rvFecha(r.t)}</small></p>${r.txt?`<p class="rvtx">${esc(r.txt)}</p>`:''}<p class="rvd">${RA.map(([k,m])=>`${m} ${r[k]}`).join(' · ')}</p>
+    <p class="rvac">${S.rvBor===r.id?`<span>¿Borrar esta opinión?</span><button data-act="rvsi" data-v="${r.id}" class="peligro">Sí, borrar</button><button data-act="rvno">No</button>`:`${yo?`<button data-act="rvabre" data-v="${p.id}">Editar</button>`:''}${yo||S.adm?`<button data-act="rvborra" data-v="${r.id}">Borrar</button>`:''}${yo?'':`<a href="mailto:${CONTACTO}?subject=${encodeURIComponent('Reportar una opinión')}&body=${encodeURIComponent('Celular: '+p.name+'\nOpinión de: '+r.n+'\nCódigo: '+r.id+'\n\n¿Qué problema tiene?\n')}">Reportar</a>`}`}</p></div></article>`}).join('');
+  const mas=orden.length>tope?`<button class="btn ghost rvmas" data-act="rvtodas" data-v="${p.id}">Ver las ${orden.length} opiniones</button>`:'';
   const form=!con?`<div class="rvgo"><button class="btn primary" data-act="gologin">Iniciar sesión para opinar</button></div>`
-   :!open?`<div class="rvgo"><button class="btn primary" data-act="rvabre" data-v="${p.id}">Escribir mi opinión</button></div>`
-   :`<div class="rvform"><h4>Tu opinión</h4>${RA.map(([k,n])=>`<div class="strow"><span>${n}</span>${starsHtml(p.id,k,d[k]||0)}</div>`).join('')}
-      <textarea data-rvtxt="${p.id}" maxlength="400" aria-label="Tu comentario" placeholder="¿Cómo te ha resultado? (opcional)">${esc(d.txt||'')}</textarea>
+   :!open?(mia||O.st!=='ok'?'':`<div class="rvgo">${vieja?'<p class="rvv">Tienes una opinión guardada en este equipo. Puedes revisarla y publicarla.</p>':''}<button class="btn primary" data-act="rvabre" data-v="${p.id}">${vieja?'Revisar y publicar':'Escribir mi opinión'}</button></div>`)
+   :open==='ver'?verHtml(p.id):`<div class="rvform"><h4>${mia?'Editar tu opinión':'Tu opinión'}</h4>${RA.map(([k,n])=>`<div class="strow"><span>${n}</span>${starsHtml(p.id,k,d[k]||0)}</div>`).join('')}
+      <label class="rvl"><span>Nombre que se verá</span><input type="text" data-rvnom="${p.id}" maxlength="20" autocomplete="off" placeholder="Un apodo, por ejemplo" value="${esc(d.n||'')}"></label>
+      <label class="rvl"><span>Comentario (opcional)</span><textarea data-rvtxt="${p.id}" maxlength="400" placeholder="¿Cómo te ha resultado?">${esc(d.txt||'')}</textarea></label>
       ${d.err?`<p class="err" role="alert">${d.err}</p>`:''}
-      <div class="rvbt"><button class="btn primary" data-act="rvsend" data-v="${p.id}">Guardar mi opinión</button><button class="btn ghost" data-act="rvcierra" data-v="${p.id}">Cancelar</button></div></div>`;
-  return `<section class="dc rv" id="opin" data-rv="${p.id}"><h3>Opiniones de usuarios</h3>${res}${items?`<div class="rvlist">${items}</div>`:''}${form}<p class="rvnt">Por ahora tu opinión se guarda solo en este equipo.</p></section>`;
+      <div class="rvbt"><button class="btn primary" data-act="rvsend" data-v="${p.id}"${d.busy?' disabled':''}>${d.busy?'Publicando…':mia?'Guardar cambios':'Publicar mi opinión'}</button><button class="btn ghost" data-act="rvcierra" data-v="${p.id}"${d.busy?' disabled':''}>Cancelar</button></div></div>`;
+  return `<section class="dc rv" id="opin" data-rv="${p.id}"><h3>Opiniones de usuarios</h3>${res}${S.rvErr?`<p class="err" role="alert">${S.rvErr}</p>`:''}${items?`<div class="rvlist">${items}</div>${mas}`:''}${form}<p class="rvnt">Las escriben personas con cuenta y las puede ver cualquiera. No cambian las notas de Celu Justo.</p></section>`;
 }
 
 
@@ -5960,7 +6076,8 @@ app.addEventListener('click',e=>{
       .catch(e=>{S.lbusy=false;S.lerr=errCorreo(e);render()});return}
   if(act==='mailgo'){if(S.lbusy)return;const m=((document.getElementById('lmail')||{}).value||'').trim(),pw=(document.getElementById('lpass')||{}).value||'';S.lmailv=m;S.lok='';
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){S.lerr='Ese correo no parece válido. Revísalo.';render();return}
-    if(pw.length<6){S.lerr='La contraseña debe tener al menos 6 caracteres.';render();return}
+    if(S.lcrear&&pw.length<8){S.lerr='La contraseña debe tener al menos 8 caracteres.';render();return}
+    if(!pw){S.lerr='Escribe tu contraseña.';render();return}
     S.lbusy=true;S.lerr='';render();
     correoEntrar(m,pw,!!S.lcrear).then(u=>{S.lbusy=false;S.lmail=false;S.lcrear=false;trasEntrar(u)})
       .catch(e=>{S.lbusy=false;S.lerr=errCorreo(e);render()});return}
@@ -5972,19 +6089,29 @@ app.addEventListener('click',e=>{
     S.lerr='';setUser({type:'email',name:m.trim().split('@')[0]});S.view=S.after||'intro';S.after='intro';render();return}
   if(act==='guest'){S.lerr='';S.pendW=null;S.loginMsg='';setUser({type:'guest',name:'Invitado'});S.view=S.after||'intro';S.after='intro';render();return}
   if(act==='borrarcuenta'){
-    if(!confirm('¿Eliminar tu cuenta de Celu Justo? Se borran tu cuenta y los celulares que sigues. No se puede deshacer.'))return;
+    if(!confirm('¿Eliminar tu cuenta de Celu Justo? Se borran tu cuenta, los celulares que sigues y tus opiniones. No se puede deshacer.'))return;
     S.delMsg='Eliminando…';render();
     borrarCuenta().then(()=>{S.delMsg='';googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false);S.menu=false;S.cta=false;S.loginMsg='';S.after='intro';S.lok='Tu cuenta fue eliminada.';S.view='login';render()})
       .catch(e=>{const m=String(e&&(e.code||'')+' '+(e.message||'')).toLowerCase();S.delMsg=/recent|reauth|credential/.test(m)?'Por seguridad: cierra sesión, vuelve a entrar y repite.':'No se pudo eliminar. Revisa tu conexión e inténtalo de nuevo.';render()});
     return}
-  if(act==='logout'||act==='gologin'){S.menu=false;S.cta=false;S.loginMsg='';S.after=S.view==='intro'?'intro':S.view;if(act==='logout'){googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false)}S.view='login';render();return}
-  if(act==='star'){const [id,k,n]=v.split('|');const d=S.draft[id]=S.draft[id]||{};
-    const ta=el.closest('.rv').querySelector('[data-rvtxt]');if(ta)d.txt=ta.value;d[k]=+n;d.err='';S.openRv[id]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
-  if(act==='rvsend'){const d=S.draft[v]=S.draft[v]||{};const ta=el.closest('.rv').querySelector('[data-rvtxt]');if(ta)d.txt=ta.value;
-    if(!d.bat||!d.cam||!d.rend){d.err='Califica batería, cámara y rendimiento con estrellas.';S.openRv[v]=true;const y=window.scrollY;render();window.scrollTo(0,y);return}
-    putRv(v,{u:S.user.type==='guest'?'Invitado':S.user.name,bat:d.bat,cam:d.cam,rend:d.rend,txt:(d.txt||'').trim(),t:Date.now()});
-    delete S.draft[v];S.openRv[v]=false;const y=window.scrollY;render();window.scrollTo(0,y);return}
-  if(act==='rvabre'||act==='rvcierra'){if(act==='rvcierra')delete S.draft[v];S.openRv[v]=act==='rvabre';const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(act==='logout'||act==='gologin'){S.menu=false;S.cta=false;S.loginMsg='';S.after=S.view==='intro'?'intro':S.view;if(act==='logout'){S.adm=false;S.admDe='';S.verOk='';S.ver=null;S.draft={};S.openRv={};googleLogout();setUser(null);S.nube=null;putW({},true);syncRunner(false)}S.view='login';render();return}
+  if(act==='star'){const [id,k,n]=v.split('|');const d=S.draft[id]=S.draft[id]||{};d[k]=+n;d.err='';opPinta(id);return}
+  if(act==='rvabre'||act==='verya'){if(!esCuenta(S.user))return;S.rvErr='';S.ver={busy:true,ya:act==='verya',env:S.ver&&S.ver.env};S.openRv[v]='ver';opPinta(v);const u=S.user.uid;
+    correoOk().then(si=>{if(!S.user||S.user.uid!==u||S.openRv[v]!=='ver')return;if(si){S.ver=null;rvForm(v)}else S.ver={env:S.ver.env,msg:S.ver.ya?'Todavía no aparece confirmado. Abre el link del correo y vuelve a tocar aquí.':''}})
+      .catch(e=>{S.ver={env:S.ver&&S.ver.env,msg:errOp(e)}}).then(()=>opPinta(v));return}
+  if(act==='vermail'){if(S.ver&&S.ver.busy)return;S.ver={busy:true};opPinta(v);
+    correoConfirmar().then(()=>{S.ver={env:true}}).catch(e=>{S.ver={msg:/too-many|too_many|blocked/i.test(String(e&&(e.code||'')+' '+(e.message||'')))?'Ya pediste varios correos. Espera unos minutos y revisa también el spam.':errOp(e)}}).then(()=>opPinta(v));return}
+  if(act==='rvcierra'){delete S.draft[v];S.openRv[v]=false;opPinta(v);return}
+  if(act==='rvotra'){opPide(v,true);opPinta(v);return}
+  if(act==='rvtodas'){S.rvTodas=v;opPinta(v);return}
+  if(act==='rvsend'){const d=S.draft[v]=S.draft[v]||{};if(d.busy||!esCuenta(S.user))return;d.err=opRevisa(d);if(d.err){opPinta(v);return}
+    const o={tel:v,uid:S.user.uid,n:d.n.trim(),bat:d.bat,cam:d.cam,rend:d.rend,txt:(d.txt||'').trim(),t:Date.now()};d.busy=true;opPinta(v);
+    opGuardar(o).then(()=>{const x=OP[v]=OP[v]||{st:'ok',l:[],t:0};x.l=opOrden([{id:v+'_'+o.uid,...o},...x.l.filter(r=>r.uid!==o.uid)]);x.st='ok';x.t=Date.now();
+      try{localStorage.setItem(APODO,o.n);const g=getRv();g[v]=(g[v]||[]).filter(r=>r.u!==S.user.name);if(!g[v].length)delete g[v];localStorage.setItem(RKEY,JSON.stringify(g))}catch(e){}
+      delete S.draft[v];S.openRv[v]=false;opPinta(v)}).catch(e=>{d.busy=false;d.err=errOp(e);opPinta(v)});return}
+  if(act==='rvborra'){S.rvErr='';S.rvBor=v;opPinta(S.det);return}
+  if(act==='rvno'){S.rvBor='';opPinta(S.det);return}
+  if(act==='rvsi'){const id=S.det;S.rvBor='';opBorrar(v).then(()=>{const x=OP[id];if(x)x.l=x.l.filter(r=>r.id!==v);S.rvErr=''}).catch(()=>{S.rvErr='No se pudo borrar. Inténtalo de nuevo.'}).then(()=>opPinta(id));opPinta(id);return}
   if(act==='rvir'){const s=document.getElementById('opin');if(s){const h=document.querySelector('.top'),off=h&&getComputedStyle(h).position==='sticky'?h.offsetHeight:0;window.scrollTo({top:s.getBoundingClientRect().top+window.scrollY-off-24,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}return}
   if(act==='themeq'){{const q=isDark()?'light':'dark';setTheme(q===(sysDark()?'dark':'light')?'auto':q)}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='theme'){setTheme(v||'auto');if(!IS_APP&&S.menu){ddOpen();return}render();return}
@@ -6030,6 +6157,7 @@ app.addEventListener('change',e=>{
   }
 });
 app.addEventListener('input',e=>{
+  {const x=e.target.dataset||{},id=x.rvtxt||x.rvnom;if(id){const d=S.draft[id]=S.draft[id]||{};d[x.rvtxt?'txt':'n']=e.target.value;return}}
   if(e.target.id==='q'){S.q=e.target.value;S.cpag=1;const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}if(l){const bar=document.querySelector('.cbar'),h=bar?bar.offsetHeight:0,y=l.getBoundingClientRect().top+window.scrollY-h-8;if(window.scrollY>y)window.scrollTo(0,y)}const c=document.getElementById('ccount');if(c)c.textContent=catList().length+' modelos';return}
   if(e.target.id==='budget'){
     S.ans.budget=+e.target.value;
@@ -6242,10 +6370,49 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
   new MutationObserver(()=>{if(!pend)pend=requestAnimationFrame(buscar)}).observe(document.getElementById('app'),{childList:true,subtree:true});buscar();
 })();
 
-/* 13.22 · Avisa a la barra de arriba si está pasando sobre el bloque azul de la portada */
-(()=>{let p=0;const ver=()=>{p=0;const t=document.querySelector('#app .top');if(!t)return;const h=document.querySelector('#app .dhero'),a=t.getBoundingClientRect(),b=h&&h.offsetWidth?h.getBoundingClientRect():null,m=a.top+a.height/2;const D=document.documentElement.classList;D.toggle('bosc',!!b&&b.top<a.bottom-6&&b.bottom>m);D.toggle('bmed',!!b&&(b.top>a.top||b.bottom<a.bottom));D.toggle('bpega',b?b.top<a.bottom-6:scrollY>14)};
+/* 13.43 · La barra toma el color de lo que pasa por detrás (web, cuando va pegada arriba).
+   Se mira el color en 9 puntos bajo la barra, se suaviza cuadro a cuadro y se ajusta para que las letras siempre se lean. */
+(()=>{
+  if(IS_APP)return;
+  const N=9,R=document.documentElement,quieto=matchMedia('(prefers-reduced-motion:reduce)');let meta=null,hoy=null,raf=0,osc=null;
+  const col=s=>{const m=/rgba?\(([^)]+)\)/.exec(s);if(m){const v=m[1].split(/[\s,\/]+/).map(parseFloat);return [v[0],v[1],v[2],v.length>3?v[3]:1]}
+    const q=/color\(srgb ([^)]+)\)/.exec(s);if(q){const v=q[1].split(/[\s\/]+/).map(parseFloat);return [v[0]*255,v[1]*255,v[2]*255,v.length>3?v[3]:1]}return null};
+  const RE=/rgba?\([^)]+\)|color\(srgb [^)]+\)/g, cache=new WeakMap();
+  /* Colores de fondo de un elemento, de adelante hacia atrás. De un degradado se toma el color que cae en esa posición. */
+  const capas=el=>{let c=cache.get(el);if(c&&c.th===R.dataset.theme)return c.l;
+    const s=getComputedStyle(el),l=[],bg=s.backgroundImage;
+    if(bg&&bg!=='none'&&s.webkitBackgroundClip!=='text')bg.split(/,\s*(?=(?:repeating-)?(?:linear|radial|conic)-gradient|url)/).forEach(g=>{if(/^linear/.test(g)){const k=(g.match(RE)||[]).map(col).filter(Boolean);if(k.length)l.push(k)}});
+    const b=col(s.backgroundColor);if(b&&b[3]>.01)l.push([b]);cache.set(el,{th:R.dataset.theme,l});return l};
+  const en=(k,f)=>{if(k.length===1)return k[0];const x=f*(k.length-1),i=Math.min(k.length-2,Math.floor(x)),u=x-i;return k[i].map((v,n)=>v+(k[i+1][n]-v)*u)};
+  const lum=c=>{const g=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*g(c[0])+.7152*g(c[1])+.0722*g(c[2])};
+  const mez=(a,b,u)=>[0,1,2].map(i=>a[i]+(b[i]-a[i])*u);
+  const punto=(x,y,t,base)=>{let r=[0,0,0],a=0;
+    for(const el of document.elementsFromPoint(x,y)){if(a>.97)break;if(t.contains(el)||el===R||el===document.body||el.closest('.dock,.ddbg,.skbg,.infomod,.wlc'))continue;
+      const q=el.getBoundingClientRect(),f=q.width?Math.min(1,Math.max(0,(x-q.left)/q.width)):0;
+      for(const k of capas(el)){const c=en(k,f),w=(1-a)*c[3];r=r.map((v,i)=>v+c[i]*w);a+=w;if(a>.97)break}}
+    return r.map((v,i)=>v+base[i]*(1-a))};
+  const pinta=t=>{const c=hoy.map((k,i)=>`rgb(${k.map(Math.round).join(' ')}) ${(i/(N-1)*100).toFixed(1)}%`).join(',');t.style.setProperty('--tinte',`linear-gradient(90deg,${c})`)};
+  const paso=()=>{raf=0;const t=document.querySelector('#app .top');if(!t||!meta)return;let d=0;
+    hoy=hoy?hoy.map((k,i)=>k.map((v,n)=>{const e=meta[i][n]-v;d=Math.max(d,Math.abs(e));return quieto.matches?meta[i][n]:v+e*.22})):meta.map(k=>k.slice());
+    if(d<1)hoy=meta.map(k=>k.slice());pinta(t);if(d>=1&&!quieto.matches)raf=requestAnimationFrame(paso)};
+  const mira=(t,a)=>{
+    const th=R.dataset.theme==='dark',base=th?[8,12,26]:[236,240,251],y=a.top+a.height/2,v=[];
+    for(let i=0;i<N;i++)v.push(punto(a.left+a.width*(i+.5)/N,y,t,base));
+    const m=v.reduce((s,k)=>s+lum(k),0)/N;osc=th||(osc?m<.42:m<.3);
+    /* Letras blancas: fondo con luminancia de hasta 0,17 (contraste 4,8). Letras oscuras: desde 0,62. */
+    meta=v.map(k=>{let c=mez(k,osc?[10,14,34]:[255,255,255],osc?.16:.3),n=0;while(n++<14&&(osc?lum(c)>.17:lum(c)<.62))c=mez(c,osc?[10,14,34]:[255,255,255],.14);return c});
+    if(!raf)raf=requestAnimationFrame(paso);
+  };
+  let p=0;const ver=()=>{p=0;const t=document.querySelector('#app .top');if(!t)return;
+    const a=t.getBoundingClientRect(),h=document.querySelector('#app .dhero'),b=h&&h.offsetWidth?h.getBoundingClientRect():null,D=R.classList;
+    const pega=b?b.top<a.bottom-6:scrollY>14;D.toggle('bpega',pega);
+    if(pega&&getComputedStyle(t).position==='sticky'&&!document.body.classList.contains('lgopen')){mira(t,a);D.add('btin');D.toggle('bosc',osc);D.remove('bmed')}
+    else{meta=null;hoy=null;osc=null;D.remove('btin');D.toggle('bosc',!!b&&b.top<a.bottom-6&&b.bottom>a.top+a.height/2)}
+  };
   const pide=()=>{if(!p)p=requestAnimationFrame(ver)};
-  addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);new MutationObserver(pide).observe(document.getElementById('app'),{childList:true,subtree:true});pide()})();
+  addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);new MutationObserver(pide).observe(document.getElementById('app'),{childList:true,subtree:true});
+  new MutationObserver(pide).observe(R,{attributes:true,attributeFilter:['data-theme']});pide()
+})();
 /* 13.25 · ¿Ves un error?: arma el correo; lo envía la propia persona desde su correo */
 (function(){
   const TIPOS=[['precio','El precio está mal',1],['agotado','Está agotado',1],['dato','Un dato está mal',0],['otro','Otra cosa',0]];
