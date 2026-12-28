@@ -2464,7 +2464,6 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 @media (prefers-reduced-transparency:reduce){:root.btin:not(.vidrio) body .top::before{opacity:1}
 :root:root.web.vidrio body .top{-webkit-backdrop-filter:var(--vf) var(--vluz,)!important;backdrop-filter:var(--lente,) var(--vf) var(--vluz,)!important}:root:root.web.vidrio:not(.bpega) body .top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root.btin body .top::before{opacity:1}}
-.ddsw{flex:none;width:36px;height:22px;border-radius:99px;background:color-mix(in srgb,var(--fg) 24%,transparent);position:relative;transition:background .2s}.ddsw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}.ddsw.on{background:#1FA34A}.ddsw.on::after{transform:translateX(14px)}
 @media (max-width:319px){html body .top{gap:3px}html body .top .bw{font-size:15px}html body .top :is(.tsrch,.tthm,.tlog,.tmenu){width:33px!important;min-width:33px!important;height:33px!important}.hgo{white-space:nowrap;padding-inline:16px!important}}
 
 /* 13.40 · Botones azules de vidrio (opción B elegida por Seboshi). Sin desenfoque: el color es casi opaco y así no pesa */
@@ -4401,7 +4400,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.44';
+const VERSION='13.44.1';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars)document.documentElement.classList.add('app');
@@ -5143,7 +5142,7 @@ const ctaHtml=()=>`<div class="cta"><button class="ctab" data-act="ctano">‹ Vo
   <div class="ctax"><b>Eliminar mi cuenta</b><p>Borra tu cuenta de Celu Justo, los celulares que sigues y tus opiniones. No se puede deshacer. Tu cuenta de Google o tu correo no se tocan.</p>
   <button class="btn ghost" data-act="borrarcuenta">Eliminar mi cuenta</button>${S.delMsg?`<p class="ctae" role="status">${esc(S.delMsg)}</p>`:''}<p class="ctap">¿No puedes borrarla? <a href="mailto:${CONTACTO}?subject=${encodeURIComponent('Eliminar mi cuenta de Celu Justo')}">Escríbenos</a> y lo hacemos por ti.</p></div></div>`;
 /* Web: menú desplegable bajo el botón de la cuenta (la app usa el panel de abajo). */
-const VKEY='celujusto.vidrio', menosT=()=>matchMedia('(prefers-reduced-transparency:reduce)').matches, vidrioOn=()=>{let v=null;try{v=localStorage.getItem(VKEY)}catch(e){}return v?v==='1':/Windows/.test(navigator.userAgent)};
+const menosT=()=>matchMedia('(prefers-reduced-transparency:reduce)').matches, vidrioOn=()=>/Windows/.test(navigator.userAgent);
 function ddHtml(){
   const g=esCuenta(S.user), nm=g?(S.user.name||S.user.email||'Tu cuenta'):'';
   const ic=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -5158,7 +5157,6 @@ function ddHtml(){
       <a class="ddi" href="https://www.solotodo.cl" target="_blank" rel="noopener">${ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>')}<span>Precios y stock · SoloTodo</span>${ext}</a>
       <a class="ddi" href="${PRIV_URL}" target="_blank" rel="noopener">${ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>')}<span>Política de privacidad</span>${ext}</a>
       <a class="ddi" href="mailto:${CONTACTO}">${ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>')}<span>Contacto</span>${ext}</a>
-      ${menosT()?`<button class="ddi" data-act="vidrio" role="menuitemcheckbox" aria-checked="${vidrioOn()}">${ic('<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9.5 14.5A2.6 2.6 0 0 0 12 17"/>')}<span>Efecto vidrio en la barra</span><i class="ddsw${vidrioOn()?' on':''}" aria-hidden="true"></i></button>`:''}
     </div>
     ${SHOW_LOGIN&&g?`<div class="ddlist ddend"><button class="ddi sale" data-act="logout">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>')}<span>Cerrar sesión</span></button></div>`:''}
     <p class="ddv">Celu Justo · versión ${VERSION}</p>
@@ -6124,7 +6122,6 @@ app.addEventListener('click',e=>{
   if(act==='theme'){setTheme(v||'auto');if(!IS_APP&&S.menu){ddOpen();return}render();return}
   if(act==='menu'){if(!IS_APP){S.menu?ddClose():ddOpen();return}S.menu=true;render();return}
   if(act==='menuclose'){if(el.classList&&el.classList.contains('sheetbg')&&e.target!==el)return;if(!IS_APP){ddClose();return}S.menu=false;S.cta=false;render();return}
-  if(act==='vidrio'){try{localStorage.setItem(VKEY,vidrioOn()?'0':'1');sessionStorage.setItem('cj.y',String(window.scrollY))}catch(e){}location.reload();return}
   if(act==='ctasi'||act==='ctano'){S.cta=act==='ctasi';S.delMsg='';if(!IS_APP)ddOpen();else render();return}
   if(act==='start'){S.ans=blank();S.fine=false;S.step=0;S.view='quiz';S.picks=[];render()}
   else if(act==='resume'){S.view='results';S.picks=[];render()}
@@ -6349,7 +6346,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
 })();
 
 /* 13.44 · Efecto vidrio: si el equipo pide menos transparencia (Windows con "Efectos de transparencia" apagado) la barra va lisa,
-   salvo en Windows, donde viene encendido (ahí se apaga muchas veces solo por rendimiento). Siempre se puede cambiar en el menú. */
+   salvo en Windows, donde viene encendido (ahí se apaga muchas veces solo por rendimiento). */
 if(menosT()&&vidrioOn())document.documentElement.classList.add('vidrio');
 /* 13.21 · Borde de lente (como Liquid Glass): dobla lo que pasa por detrás. Solo Chrome y parecidos lo permiten; en el resto queda el vidrio esmerilado.
    No se usa en equipos con poca memoria ni si la persona pide menos transparencia. */
