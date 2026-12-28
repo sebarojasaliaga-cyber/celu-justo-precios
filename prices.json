@@ -248,6 +248,14 @@
      "date": "2026-12-28"
     },
     {
+     "store": "Falabella",
+     "price": 449990,
+     "url": "https://www.falabella.com/falabella-cl/product/17765258/celular-redmi-note-17-pro-5g-256gb/17767411",
+     "date": "2026-12-28",
+     "card": 429990,
+     "cardName": "CMR Falabella"
+    },
+    {
      "store": "Paris",
      "price": 449990,
      "url": "https://www.paris.cl/smartphone-redmi-note-17-pro-5g-256gb-683-negro-liberado-audifonos-bluetooth-562602999.html",
@@ -587,7 +595,7 @@
     {
      "store": "Falabella",
      "price": 2049990,
-     "url": "https://www.falabella.com/falabella-cl/product/17805756/celular-samsung-galaxy-z-fold8-256gb/17805757",
+     "url": "https://www.falabella.com/falabella-cl/product/17805756/celular-samsung-galaxy-z-fold8-256gb/17805756",
      "date": "2026-12-28",
      "card": 1949990,
      "cardName": "CMR Falabella"
@@ -963,6 +971,14 @@
      "price": 779990,
      "url": "https://www.lider.cl/ip/iPhone-16-5G-128GB-Black/00780959643474",
      "date": "2026-12-28"
+    },
+    {
+     "store": "Paris",
+     "price": 849990,
+     "url": "https://www.paris.cl/iphone-16-128gb-ultramarino-liberado-837980999.html",
+     "date": "2026-12-28",
+     "card": 819990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Movistar",
@@ -3103,12 +3119,6 @@
      "date": "2026-12-28"
     },
     {
-     "store": "Ripley",
-     "price": 209990,
-     "url": "https://simple.ripley.cl/smartphone-samsung-galaxy-a17-lte-128gb-2000408483335",
-     "date": "2026-12-28"
-    },
-    {
      "store": "Lider",
      "price": 219990,
      "url": "https://www.lider.cl/ip/Smartphone-Samsung-Galaxy-A17-128-GB-4G-LTE-Gris/00880609769636",
@@ -3577,7 +3587,7 @@
     {
      "store": "Ripley",
      "price": 699990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-earbuds-2-pro-2000411774291",
+     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-2000411774215",
      "date": "2026-12-28",
      "card": 679990,
      "cardName": "Tarjeta Ripley"
@@ -6134,10 +6144,12 @@
      "cardName": "Tarjeta Ripley"
     },
     {
-     "store": "Hites",
-     "price": 699990,
-     "url": "https://www.hites.com/smartphone-vivo-v80-lite-256-gb-negro-liberado-parlante-985075001.html",
-     "date": "2026-12-28"
+     "store": "Falabella",
+     "price": 629990,
+     "url": "https://www.falabella.com/falabella-cl/product/17792816/celular-vivo-v80-lite-256gb-asia/17792816",
+     "date": "2026-12-28",
+     "card": 599990,
+     "cardName": "CMR Falabella"
     },
     {
      "store": "Hites",
@@ -6526,6 +6538,12 @@
      "date": "2026-12-28"
     },
     {
+     "store": "Falabella",
+     "price": 819990,
+     "url": "https://www.falabella.com/falabella-cl/product/17683635/apple-iphone-17e-256gb/17683635",
+     "date": "2026-12-28"
+    },
+    {
      "store": "Apple",
      "price": 849990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-17e",
@@ -6802,5 +6820,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-28",
- "hora": "2026-12-28T04:31"
+ "hora": "2026-12-28T07:21"
 }
