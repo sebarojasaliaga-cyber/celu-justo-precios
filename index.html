@@ -1747,6 +1747,10 @@ html.web .sheetbg.ddbg{position:fixed!important;inset:0!important;z-index:70!imp
 .ddx{font-style:normal;color:var(--muted);font-size:14px}
 .ddi.sale,.ddi.sale svg,.stbtn.sale.sale{color:#D3222F}.ddi.sale{font-weight:600}.ddi.sale:hover{background:color-mix(in srgb,#D3222F 8%,transparent)}
 :root[data-theme="dark"] :is(.ddi.sale,.ddi.sale svg,.stbtn.sale.sale){color:#FF7B78}
+.vab{appearance:none;font-family:inherit;color:inherit;text-align:inherit;cursor:pointer}.vab:not(.vshd){border:0;background:none;padding:0}
+.vab img{transition:transform .2s}.vab:active img{transform:scale(.97)}
+@media (hover:hover){.vmp.vab:hover img{transform:scale(1.03)}.vmn.vab:hover,.ptab.vab:hover{color:var(--accent)}}
+@media (prefers-reduced-motion:reduce){.vab img{transition:none;transform:none!important}}
 .cta{padding:6px 8px 10px}.sheet .cta{padding:0 4px 8px}
 .ctab{background:none;border:0;padding:8px 0;min-height:36px;font:inherit;font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
 .cta h3{margin:4px 0 2px;font-size:18px;font-weight:700}.ctam{margin:0 0 16px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
@@ -2161,7 +2165,7 @@ html.web .vsspec>.vst{display:none}html.web .vsspec .vshead{display:grid!importa
 .pth,.ptr{display:grid;grid-template-columns:var(--g);column-gap:10px;align-items:center}
 .pth{position:sticky;top:0;z-index:5;margin:0 -16px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line);border-radius:24px 24px 0 0}
 .pth>span{font-size:14px;font-weight:600;color:var(--muted);line-height:1.25}
-.pth>b{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.pth>:is(b,.ptab){display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;line-height:1.2;text-align:center;overflow-wrap:anywhere}
 .pth i{display:grid;place-items:center;width:44px;height:44px}
 .pth i img{max-width:100%;max-height:44px;object-fit:contain}
 .ptf+.ptf{border-top:1px solid var(--line)}
@@ -2180,13 +2184,13 @@ html.web .vsspec>.vst{display:none}html.web .vsspec .vshead{display:grid!importa
 .ptf.open .ptv{transform:rotate(180deg)}
 .ptx .xp{margin:0 0 14px;background:color-mix(in srgb,var(--fg) 3%,var(--surface))}
 .ptx .ptz{margin:0;padding:12px 0 6px;border-top:1px solid var(--line);font-size:12px;text-align:left}
-@media (max-width:640px){.ptx{padding-inline:12px}.pth{margin-inline:-12px;padding-inline:12px}.pth,.ptr{column-gap:6px}.ptc>svg{display:none}.pth>b{font-size:12px}
+@media (max-width:640px){.ptx{padding-inline:12px}.pth{margin-inline:-12px;padding-inline:12px}.pth,.ptr{column-gap:6px}.ptc>svg{display:none}.pth>:is(b,.ptab){font-size:12px}
 /* Tres celulares en el teléfono: la categoría arriba y los tres números debajo */
 .n3 .pth,.n3 .ptr{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}
 .n3 .pth>span:first-child{grid-column:1/-1}.n3 .pth>span:last-child{display:none}
 .n3 .ptr{position:relative}.n3 .ptc{grid-column:1/-1;padding-right:28px}.n3 .ptv{position:absolute;right:0;top:14px}}
 :root[data-theme="dark"] .ptn.w,:root[data-theme="dark"] .ptc em{color:#5AA9FF}
-@media (min-width:1024px){html.web .ptx{padding:0 28px 12px;border-radius:28px}html.web .pth{top:72px;margin-inline:-28px;padding:14px 28px;border-radius:28px 28px 0 0}html.web .pth>b{flex-direction:row;justify-content:center;font-size:16px;gap:10px}html.web .ptn{font-size:24px}html.web .ptn.pr{font-size:18px}html.web .ptc small{font-size:14px}html.web .ptr:hover{background:color-mix(in srgb,var(--fg) 3%,transparent)}}
+@media (min-width:1024px){html.web .ptx{padding:0 28px 12px;border-radius:28px}html.web .pth{top:72px;margin-inline:-28px;padding:14px 28px;border-radius:28px 28px 0 0}html.web .pth>:is(b,.ptab){flex-direction:row;justify-content:center;font-size:16px;gap:10px}html.web .ptn{font-size:24px}html.web .ptn.pr{font-size:18px}html.web .ptc small{font-size:14px}html.web .ptr:hover{background:color-mix(in srgb,var(--fg) 3%,transparent)}}
 @media (max-width:640px){.cells>.cl2:first-child:nth-last-child(3) .n.sm,.cells>.cl2:first-child:nth-last-child(3)~.cl2 .n.sm{font-size:12px!important;white-space:nowrap;letter-spacing:-.02em}
 .cells>.cl2:first-child:nth-last-child(2) .n.sm,.cells>.cl2:first-child:nth-last-child(2)~.cl2 .n.sm{font-size:18px!important;white-space:nowrap}}
 @media (max-width:380px){.rcact{flex-wrap:wrap}.rcact .rcgo{flex:1 1 100%;order:-1}}
@@ -5599,7 +5603,7 @@ function nosrc(t){
     return `<div class="ptf${op?' open':''}"><button class="ptr" data-act="exp" data-v="${ic}" aria-expanded="${op}"><span class="ptc">${icn(ic)}<span><b>${label}</b>${tag?'<em title="Es de lo que más te importa según tus respuestas">★ Prioridad</em>':''}<small>${q.t}</small>${ic==='cam'?mejorVideo():''}</span></span>${vals.map((v,i)=>`<span class="ptn${precio?' pr':''}${q.g.includes(i)?' w':''}"${q.g.includes(i)?' aria-label="'+(precio?fmt(v):n1c(v))+', el mejor"':''}>${precio?fmt(v):n1c(v)}</span>`).join('')}<svg class="ptv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${op?expl(ic):''}</div>`;
   };
   const conGana=k=>juicio(picks.map(r=>r.s[k])).g.length>0;
-  const rowsMain=`<div class="pth"><span>Puntajes por categoría</span>${picks.map(r=>`<b><i>${thumbIn(r.p)}</i>${sn(r)}</b>`).join('')}<span></span></div>`
+  const rowsMain=`<div class="pth"><span>Puntajes por categoría</span>${picks.map(r=>`<button type="button" class="ptab vab" data-act="detail" data-v="${r.p.id}" title="Ver ficha"><i>${thumbIn(r.p)}</i>${sn(r)}</button>`).join('')}<span></span></div>`
     +fila('price','Precio',picks.map(r=>r.p.price),true)
     +[...order.filter(conGana),...order.filter(k=>!conGana(k))].map(k=>fila(k,CN[k],picks.map(r=>r.s[k]),false,pt&&w[k]>=2.5)).join('');
   const matchPill=r=>`<span class="pill" style="--p:${r.pct>=80?'#1FA34A':r.pct>=65?'#D97706':'#8A94A6'}">${r.pct}% compatible</span>`;
@@ -5608,7 +5612,7 @@ function nosrc(t){
   const limpio=v=>String(v).replace(/^sin dato\s*\/\s*/i,'— / ').replace(/\s*\(cifra del fabricante\)/i,'');
   const [sxT,sxG]=sxCuenta(picks.map(r=>r.p));
   const barraDif=sxG?`<div class="sxbar" role="group" aria-label="Qué datos mostrar"><button data-act="sxdif" data-v="" class="${S.sxdif?'':'on'}" aria-pressed="${!S.sxdif}">Todo <small>${sxT}</small></button><button data-act="sxdif" data-v="1" class="${S.sxdif?'on':''}" aria-pressed="${!!S.sxdif}">Solo diferencias <small>${sxT-sxG}</small></button></div>`:'';
-  const cabeza=`<div class="cmphead vshead"><span class="vshl">Especificaciones</span><div class="vshg" ${cols}>${picks.map((r,i)=>`<div class="vshd"><span class="vshi">${thumbIn(r.p)}</span><span class="vshn">${mk(i)}<span>${esc(nomVS(r.p))}</span></span></div>`).join('')}</div></div>`;
+  const cabeza=`<div class="cmphead vshead"><span class="vshl">Especificaciones</span><div class="vshg" ${cols}>${picks.map((r,i)=>`<button type="button" class="vshd vab" data-act="detail" data-v="${r.p.id}" title="Ver ficha"><span class="vshi">${thumbIn(r.p)}</span><span class="vshn">${mk(i)}<span>${esc(nomVS(r.p))}</span></span></button>`).join('')}</div></div>`;
   const pctCol=x=>x>=80?'#1FA34A':x>=65?'#D97706':'#8A94A6';
   const nota=r=>notaDe(r.s);
   // Ganador de cada fila de especificaciones (solo filas con un número comparable)
@@ -5645,8 +5649,8 @@ function nosrc(t){
   /* 13.27 · Con tres, cada uno se puede quitar y seguir con los otros dos */
   const qt=S.vsq&&S.vsq.quedan===S.picks.join()&&PHONES.find(x=>x.id===S.vsq.id);
   const hero=`${qt?`<div class="hundo vsund" role="status"><span>Quitaste el ${esc(nomVS(qt))}</span><button class="btn link" data-act="vsund">Deshacer</button></div>`:''}<section class="vm n${n}"><div class="vmg">${picks.map((r,i)=>`${i&&n===2?'<span class="vmx" aria-hidden="true">VS</span>':''}<div class="vmc${r===best&&!empate?' gana':empate&&cerca.includes(r)?' par':''}">
-      ${n>2?`<button class="vmq" data-act="vsquit" data-v="${r.p.id}" aria-label="Quitar el ${esc(nomVS(r.p))} de la comparación" title="Quitar"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></i></button>`:''}<div class="vmp">${thumbIn(r.p)}</div>
-      <div class="vmt">${r===best&&!empate?`<span class="vmb">Mejor<i>${pt?' para ti':' en general'}</i></span>`:''}<b class="vmn">${sn(r)}</b>
+      ${n>2?`<button class="vmq" data-act="vsquit" data-v="${r.p.id}" aria-label="Quitar el ${esc(nomVS(r.p))} de la comparación" title="Quitar"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></i></button>`:''}<button type="button" class="vmp vab" data-act="detail" data-v="${r.p.id}" aria-label="Ver la ficha del ${esc(nomVS(r.p))}" title="Ver ficha">${thumbIn(r.p)}</button>
+      <div class="vmt">${r===best&&!empate?`<span class="vmb">Mejor<i>${pt?' para ti':' en general'}</i></span>`:''}<button type="button" class="vmn vab" data-act="detail" data-v="${r.p.id}">${sn(r)}</button>
       <span class="vmo" title="Nota general de las 6 categorías"><b>${n1c(nota(r))}</b><small>/10</small></span>${pt?`<span class="vspct" style="--c:${pctCol(r.pct)}">${r.pct}% para ti</span>`:''}
       <span class="vmr">${r.p.desde?'<small>desde</small> ':''}${fmt(r.p.price)}</span></div>
     </div>`).join('')}</div><div class="vmw">${razones}${pt?'':'<p class="vsq">¿Y para ti? <button class="btn link" data-act="start">Responde 6 preguntas y te decimos ›</button></p>'}</div></section>`;
