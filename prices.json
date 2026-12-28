@@ -620,15 +620,15 @@
      "date": "2026-12-28"
     },
     {
-     "store": "MercadoLibre",
-     "price": 999990,
-     "url": "https://www.mercadolibre.cl/p/MLC67975968?pdp_filters=official_store%3Aall",
-     "date": "2026-12-28"
-    },
-    {
      "store": "Movistar",
      "price": 999990,
      "url": "https://catalogo.movistar.cl/tienda/xiaomi-17-512gb-negro-mas-power-bank-cargador-90w",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 999990,
+     "url": "https://www.mercadolibre.cl/p/MLC67975968?pdp_filters=official_store%3Aall",
      "date": "2026-12-28"
     },
     {
@@ -821,20 +821,20 @@
      "date": "2026-12-28"
     },
     {
-     "store": "Paris",
-     "price": 1029990,
-     "url": "https://www.paris.cl/iphone-17-256gb-negro-liberado-278046999.html",
-     "date": "2026-12-28",
-     "card": 999990,
-     "cardName": "Tarjeta Cencosud"
-    },
-    {
      "store": "Ripley",
      "price": 1029990,
      "url": "https://simple.ripley.cl/iphone-17-256gb-48mp-63-2000408331513",
      "date": "2026-12-28",
      "card": 999990,
      "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Paris",
+     "price": 1029990,
+     "url": "https://www.paris.cl/iphone-17-256gb-negro-liberado-278046999.html",
+     "date": "2026-12-28",
+     "card": 999990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Falabella",
@@ -2257,14 +2257,6 @@
   "hp80p": {
    "offers": [
     {
-     "store": "Paris",
-     "price": 749990,
-     "url": "https://www.paris.cl/smartphone-pura-80-pro-12gb-ram-512gb-68-rojo-liberado-374034999.html",
-     "date": "2026-12-28",
-     "card": 699990,
-     "cardName": "Tarjeta Cencosud"
-    },
-    {
      "store": "Huawei",
      "price": 799990,
      "url": "https://consumer.huawei.com/cl/offer/smartphones/pura-80-series-buy/",
@@ -2275,6 +2267,14 @@
      "price": 879183,
      "url": "https://www.mercadolibre.cl/p/MLC53469209?pdp_filters=official_store%3Aall",
      "date": "2026-12-28"
+    },
+    {
+     "store": "Paris",
+     "price": 899990,
+     "url": "https://www.paris.cl/smartphone-pura-80-pro-12gb-ram-512gb-68-rojo-liberado-374034999.html",
+     "date": "2026-12-28",
+     "card": 799990,
+     "cardName": "Tarjeta Cencosud"
     }
    ],
    "img": "img/hp80p.png?v=3",
@@ -2922,7 +2922,7 @@
     {
      "store": "Paris",
      "price": 649990,
-     "url": "https://www.paris.cl/smartphone-17t-5g-256gb-66-negro-liberado-525192999.html",
+     "url": "https://www.paris.cl/smartphone-xiaomi-17t-5g-256gb-66-negro-parlante-sound-outdoor-30w-negro-489416999.html",
      "date": "2026-12-28",
      "card": 599990,
      "cardName": "Tarjeta Cencosud"
@@ -2930,7 +2930,7 @@
     {
      "store": "Falabella",
      "price": 649990,
-     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740633",
+     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740634",
      "date": "2026-12-28",
      "card": 619990,
      "cardName": "CMR Falabella"
@@ -2946,7 +2946,7 @@
     {
      "store": "MercadoLibre",
      "price": 649990,
-     "url": "https://www.mercadolibre.cl/up/MLCU4191591057?pdp_filters=official_store%3Aall",
+     "url": "https://www.mercadolibre.cl/up/MLCU4051379396?pdp_filters=official_store%3Aall",
      "date": "2026-12-28"
     },
     {
@@ -3593,7 +3593,7 @@
     {
      "store": "Ripley",
      "price": 699990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-2000411774215",
+     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-earbuds-2-pro-2000411774291",
      "date": "2026-12-28",
      "card": 679990,
      "cardName": "Tarjeta Ripley"
@@ -4564,7 +4564,7 @@
     {
      "store": "Ripley",
      "price": 319990,
-     "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-note-17-5g-128gb-6gb-ram-50mp-69-2000412710892",
+     "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-note-17-5g-128gb-6gb-ram-50mp-69-2000413739069",
      "date": "2026-12-28",
      "card": 309990,
      "cardName": "Tarjeta Ripley"
@@ -5380,14 +5380,6 @@
      "cardName": "Tarjeta Hites"
     },
     {
-     "store": "Ripley",
-     "price": 269990,
-     "url": "https://simple.ripley.cl/smartphone-honor-x7e-256gb-6gb-ram-50mp-66-2000412633184",
-     "date": "2026-12-28",
-     "card": 249990,
-     "cardName": "Tarjeta Ripley"
-    },
-    {
      "store": "Falabella",
      "price": 269990,
      "url": "https://www.falabella.com/falabella-cl/product/17757517/celular-honor-x7e-256gb/17757517",
@@ -5410,6 +5402,14 @@
      "date": "2026-12-28",
      "card": 279990,
      "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "Ripley",
+     "price": 299990,
+     "url": "https://simple.ripley.cl/smartphone-honor-x7e-256gb-6gb-ram-50mp-66-2000412633184",
+     "date": "2026-12-28",
+     "card": 289990,
+     "cardName": "Tarjeta Ripley"
     },
     {
      "store": "MercadoLibre",
@@ -5727,13 +5727,13 @@
     {
      "store": "Lider",
      "price": 449990,
-     "url": "https://www.lider.cl/ip/Smartphone-600e-Gris-Terciopelo-8-512GB-Cargador-45W/00040005146919",
+     "url": "https://www.lider.cl/ip/Smartphone-Honor-600e-Gris-Terciopelo-8-512GB/00694278510041",
      "date": "2026-12-28"
     },
     {
      "store": "Hites",
      "price": 479990,
-     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-supercharge-45w-977870001.html",
+     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-977872001.html",
      "date": "2026-12-28"
     },
     {
@@ -5769,7 +5769,7 @@
     {
      "store": "Paris",
      "price": 549990,
-     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-498559999.html",
+     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-cargador-supercharge-45w-498567999.html",
      "date": "2026-12-28",
      "card": 519990,
      "cardName": "Tarjeta Cencosud"
@@ -6856,5 +6856,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-28",
- "hora": "2026-12-28T09:19"
+ "hora": "2026-12-28T10:23"
 }
