@@ -2491,6 +2491,13 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 .orow.otarj .oprice b{color:#5B21B6}.onor{flex-basis:100%;font-size:13px;color:var(--muted)}
 .orow.otarj .opct{background:color-mix(in srgb,#6D28D9 13%,var(--surface));color:#5B21B6}
 :root[data-theme="dark"] :is(.otjc,.otjl svg,.crow .otjl b),:root[data-theme="dark"] .orow.otarj :is(.oprice b,.opct){color:#C4B5FD}:root[data-theme="dark"] .otjc,:root[data-theme="dark"] .orow.otarj .opct{background:color-mix(in srgb,#8B5CF6 24%,var(--surface))}
+.rpf .btn{flex:1 1 auto;min-height:48px;font-size:16px}.rpf .btn[disabled]{opacity:.45}.rpn:empty{display:none}.rpmod .rpn{color:#C81E1E;font-weight:600}:root[data-theme="dark"] .rpmod .rpn{color:#FF9A93}
+.ctmod input[type=email]{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px}.ctmod input[type=email]:focus-visible{outline:2px solid var(--act);outline-offset:1px}
+.ctmod label small{font-weight:400;color:var(--muted)}.ctw{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}.ctn{margin:14px 0 0;font-size:13px;color:var(--muted)}.ctn a{color:var(--accent)}
+.lnk{display:inline;border:0;background:none;padding:0;min-height:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+.msjok{text-align:center;padding:18px 0 4px}.msjok span{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:50%;background:color-mix(in srgb,#1FA34A 16%,transparent);color:#1FA34A}.msjok h2{margin:14px 0 6px!important;outline:0}.msjok p{margin:0 0 20px;color:var(--muted);overflow-wrap:anywhere}.msjok .btn{min-width:160px}
+.msjn{margin-left:auto;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#E11D48;color:#fff;font-size:13px;font-weight:700;font-style:normal;line-height:22px;text-align:center}
+.msj{padding:14px 0;border-top:1px solid var(--line)}.msj:first-child{border-top:0;padding-top:0}.msj.nv .msjh b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#E11D48;vertical-align:1px}.msjh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0}.msjh small{color:var(--muted)}.msjt{margin:6px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.msja{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0;font-size:14px;color:var(--muted)}.msja a,.msja button{border:0;background:none;padding:6px 0;min-height:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;overflow-wrap:anywhere}.msja .peligro{color:#D92D20}
 /* 13.45 · Todos los botones de acción con la misma forma (cápsula) y el mismo azul */
 :root:root:root body :is(.btn.primary,.dxact .btn,.dxact .wbtn,.vsshare .btn,.ddlog,.rccmp,.rcact .wbtn.rcw,.rcgo){border-radius:99px!important}
 @media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
@@ -4446,7 +4453,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.48';
+const VERSION='13.49';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -4505,6 +4512,9 @@ vsDesdeHash();
   try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
 })();
 window.addEventListener('hashchange',()=>{if(vsDesdeHash())render()});
+/* La política de privacidad enlaza al formulario con #contacto */
+const conHash=()=>{if(location.hash==='#contacto'){try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}setTimeout(()=>contactoAbre(''),60)}};
+if(!IS_APP){addEventListener('load',conHash);addEventListener('hashchange',conHash)}
 setTimeout(()=>syncRunner(Object.keys(getW()).length>0),1500);
 /* ---------- Firebase: cuenta de Google y celulares seguidos en la nube ----------
    App Android: plugins nativos (FirebaseAuthentication y FirebaseFirestore) con google-services.json.
@@ -4626,6 +4636,64 @@ async function opAdmin(){
   }catch(e){S.adm=false}
   if(S.adm)opPinta(S.det);
 }
+/* 13.49 · Formulario de contacto (colección "mensajes" de Firestore). Cualquiera puede escribir; leer y borrar, solo el administrador. */
+const MSJ_T=[['error','Un precio o dato malo'],['idea','Una sugerencia'],['cuenta','Mi cuenta'],['opinion','Una opinión'],['otro','Otra cosa']], MSJ_K='celujusto.msj', MSJ_V='celujusto.msjv';
+const correoVale=c=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(c)&&c.length<=100;
+async function msjEnviar(o){
+  const dia=hoyLocal();let k={};try{k=JSON.parse(localStorage.getItem(MSJ_K)||'{}')||{}}catch(e){}
+  if(k.d===dia&&k.n>=5)throw {tope:1};
+  const s=x=>({stringValue:x}),r=await conPlazo(fetch(OP_API.replace(':runQuery','/mensajes'),{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fields:{tipo:s(o.tipo),txt:s(o.txt.slice(0,1200)),correo:s(o.correo),v:s(VERSION+(IS_APP?' app':' web')),t:{integerValue:String(Date.now())}}})}),12000);
+  if(!r.ok)throw new Error('http '+r.status);
+  try{localStorage.setItem(MSJ_K,JSON.stringify({d:dia,n:(k.d===dia?k.n:0)+1}))}catch(e){}
+}
+function msjManda(m,b,o){
+  const n=m.querySelector('.rpn');b.disabled=true;b.textContent='Enviando…';n.textContent='';
+  msjEnviar(o).then(()=>{m.querySelector('.ifcard').innerHTML=`<button class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button><div class="msjok"><span>${OKCH}</span><h2 tabindex="-1">Mensaje enviado</h2><p>${o.correo?'Gracias por escribir. Si hace falta, te responderemos a '+esc(o.correo)+'.':'Gracias por ayudarnos a mejorar Celu Justo.'}</p><button class="btn primary" data-act="infoclose">Listo</button></div>`;const q=m.querySelector('h2');if(q)q.focus()})
+  .catch(e=>{b.disabled=false;b.textContent='Enviar';n.textContent=e&&e.tope?'Ya enviaste varios mensajes hoy. Prueba de nuevo mañana.':'No se pudo enviar. Revisa tu conexión e intenta de nuevo.'});
+}
+const OKCH='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+function modalAbre(html){if(S.menu){S.menu=false;const sb=document.querySelector('.sheetbg');if(sb)sb.remove()}cerrarInfo();app.insertAdjacentHTML('beforeend',html);document.body.classList.add('lgopen');if(window.__cjArm)try{window.__cjArm()}catch(x){}return document.querySelector('.infomod')}
+function contactoAbre(tipo,extra){
+  const m=modalAbre(`<div class="lgmod infomod rpmod ctmod" role="dialog" aria-modal="true" aria-label="Contacto"><form class="ifcard rpcard" novalidate>
+    <button type="button" class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button><h2>Escríbenos</h2><p class="rpm">Leemos todos los mensajes.</p>
+    <span class="rpt" style="margin-top:0">¿Sobre qué es?</span><div class="rpo">${MSJ_T.map(x=>`<button type="button" data-ct="${x[0]}" aria-pressed="${x[0]===tipo}">${x[1]}</button>`).join('')}</div>
+    <label class="rpt" for="ctx">Tu mensaje</label><textarea id="ctx" maxlength="1000" placeholder="Cuéntanos con detalle"></textarea>
+    <label class="rpt" for="ctc">Tu correo <small></small></label><input id="ctc" type="email" autocomplete="email" maxlength="100" placeholder="nombre@correo.cl" value="${esc(esCuenta(S.user)&&S.user.email||'')}">
+    <input class="ctw" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="rpf"><button class="btn primary">Enviar</button></div><p class="rpn" role="status"></p><p class="ctn">Usamos tu correo solo para responderte. <a href="${PRIV_URL}" target="_blank" rel="noopener">Política de privacidad</a></p></form></div>`);
+  let k=tipo||'';const q=s=>m.querySelector(s),nota=()=>{q('label[for=ctc] small').textContent=k==='cuenta'?'(para poder ayudarte)':'(solo si quieres respuesta)'};nota();
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;k=b.dataset.ct;m.querySelectorAll('[data-ct]').forEach(x=>x.setAttribute('aria-pressed',x===b));nota()});
+  q('form').addEventListener('input',()=>{q('.rpn').textContent=''});
+  q('form').addEventListener('submit',e=>{e.preventDefault();const x=q('#ctx').value.trim(),c=q('#ctc').value.trim(),n=q('.rpn');
+    const mal=!k?['Elige sobre qué es tu mensaje.','[data-ct]']:x.length<5?['Escribe tu mensaje.','#ctx']:c&&!correoVale(c)?['Revisa tu correo: parece incompleto.','#ctc']:k==='cuenta'&&!c?['Escribe el correo de tu cuenta para poder ayudarte.','#ctc']:null;
+    if(mal){n.textContent=mal[0];q(mal[1]).focus();return}
+    if(q('.ctw').value)return;
+    msjManda(m,q('.rpf button'),{tipo:k,txt:x+(extra?'\n\n'+extra:''),correo:c})});
+  (k?q('#ctx'):q('[data-ct]')).focus({preventScroll:true});
+}
+/* Bandeja del administrador */
+const MSJ={st:'',l:[]};
+const msjNum=()=>{let v=0;try{v=+localStorage.getItem(MSJ_V)||0}catch(e){}const n=MSJ.l.filter(x=>x.t>v).length;return n?`<em class="msjn" aria-label="${n} sin leer">${n}</em>`:''};
+async function msjPide(){
+  if(!S.adm)return;MSJ.st='carga';
+  try{let l;
+    if(NF()){const r=await conPlazo(NF().getCollection({reference:'mensajes',queryConstraints:[{type:'orderBy',fieldPath:'t',directionStr:'desc'},{type:'limit',limit:100}]}),15000);l=(r&&r.snapshots||[]).map(x=>({...x.data,id:x.id}))}
+    else{const w=await opSesion(),F=w.F;l=(await conPlazo(F.getDocs(F.query(F.collection(w.db,'mensajes'),F.orderBy('t','desc'),F.limit(100))),15000)).docs.map(d=>({...d.data(),id:d.id}))}
+    MSJ.l=l.map(x=>({id:x.id,tipo:String(x.tipo||''),txt:String(x.txt||''),correo:String(x.correo||''),v:String(x.v||''),t:+x.t||0}));MSJ.st='ok'}
+  catch(e){MSJ.st='error'}
+}
+async function msjBorra(id){if(NF())return conPlazo(NF().deleteDocument({reference:'mensajes/'+id}),15000);const w=await opSesion();return conPlazo(w.F.deleteDoc(w.F.doc(w.db,'mensajes',id)),15000)}
+function bandejaPinta(){
+  const c=document.querySelector('.msjl');if(!c)return;let v=+c.dataset.v||0;
+  c.innerHTML=MSJ.st==='carga'?'<p class="note">Cargando…</p>':MSJ.st==='error'?'<p class="note">No se pudieron cargar. <button class="lnk" data-act="bandeja">Intentar de nuevo</button></p>':!MSJ.l.length?'<p class="note">Todavía no hay mensajes.</p>':MSJ.l.map(x=>`<article class="msj${x.t>v?' nv':''}"><p class="msjh"><b>${(MSJ_T.find(k=>k[0]===x.tipo)||['','Mensaje'])[1]}</b><small>${new Date(x.t).toLocaleString('es-CL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(x.v)}</small></p><p class="msjt">${esc(x.txt)}</p><p class="msja">${correoVale(x.correo)?`<a href="mailto:${encodeURIComponent(x.correo).replace('%40','@')}?subject=${encodeURIComponent('Tu mensaje a Celu Justo')}">Responder a ${esc(x.correo)}</a>`:'<span>Sin correo</span>'}${MSJ.bor===x.id?`<button class="peligro" data-act="msjsi" data-v="${esc(x.id)}">Sí, borrar</button><button data-act="msjno">No</button>`:`<button data-act="msjbor" data-v="${esc(x.id)}">Borrar</button>`}</p></article>`).join('');
+}
+function bandejaAbre(){
+  let v=0;try{v=+localStorage.getItem(MSJ_V)||0}catch(e){}
+  modalAbre(`<div class="lgmod infomod" role="dialog" aria-modal="true" aria-label="Mensajes"><div class="ifcard rpcard"><button class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button><h2>Mensajes</h2><p class="rpm">Solo tú los puedes ver.</p><div class="msjl" data-v="${v}"></div></div></div>`);
+  MSJ.st='carga';bandejaPinta();msjPide().then(()=>{bandejaPinta();if(MSJ.l[0])try{localStorage.setItem(MSJ_V,String(MSJ.l[0].t))}catch(e){}});
+}
+/* Al abrir el menú con la cuenta del administrador se revisa si llegó algo */
+function msjMenu(){if(!esCuenta(S.user)||(MSJ.rev&&Date.now()-MSJ.rev<6e4))return;const a=S.adm;Promise.resolve(opAdmin()).then(()=>{if(!S.adm)return;MSJ.rev=Date.now();return msjPide().then(()=>{if(S.menu&&!S.cta){if(IS_APP)render();else ddOpen()}})})}
 const opOrden=l=>l.sort((a,b)=>b.t-a.t);
 /* Redibuja solo las opiniones y las estrellas junto al nombre: así no se pierde lo que se esté escribiendo en otra parte */
 function opPinta(id){
@@ -5195,7 +5263,7 @@ const topbar=(extra)=>`<div class="top"><button class="brand" data-act="home" ar
 /* 13.42.1 · Eliminar la cuenta va en su propia vista, lejos de "Cerrar sesión", para que nadie lo toque por error */
 const ctaHtml=()=>`<div class="cta"><button class="ctab" data-act="ctano">‹ Volver</button><h3>Administrar cuenta</h3><p class="ctam">${esc(S.user.email||S.user.name||'')}</p>
   <div class="ctax"><b>Eliminar mi cuenta</b><p>Borra tu cuenta de Celu Justo, los celulares que sigues y tus opiniones. No se puede deshacer. Tu cuenta de Google o tu correo no se tocan.</p>
-  <button class="btn ghost" data-act="borrarcuenta">Eliminar mi cuenta</button>${S.delMsg?`<p class="ctae" role="status">${esc(S.delMsg)}</p>`:''}<p class="ctap">¿No puedes borrarla? <a href="mailto:${CONTACTO}?subject=${encodeURIComponent('Eliminar mi cuenta de Celu Justo')}">Escríbenos</a> y lo hacemos por ti.</p></div></div>`;
+  <button class="btn ghost" data-act="borrarcuenta">Eliminar mi cuenta</button>${S.delMsg?`<p class="ctae" role="status">${esc(S.delMsg)}</p>`:''}<p class="ctap">¿No puedes borrarla? <button class="lnk" data-act="contacto" data-v="cuenta">Escríbenos</button> y lo hacemos por ti.</p></div></div>`;
 /* Web: menú desplegable bajo el botón de la cuenta (la app usa el panel de abajo). */
 const menosT=()=>matchMedia('(prefers-reduced-transparency:reduce)').matches, vidrioOn=()=>/Windows/.test(navigator.userAgent);
 function ddHtml(){
@@ -5211,7 +5279,7 @@ function ddHtml(){
       <button class="ddi" data-act="info">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')}<span>Cómo calculamos los puntajes</span></button>
       <a class="ddi" href="https://www.solotodo.cl" target="_blank" rel="noopener">${ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>')}<span>Precios y stock · SoloTodo</span>${ext}</a>
       <a class="ddi" href="${PRIV_URL}" target="_blank" rel="noopener">${ic('<rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>')}<span>Política de privacidad</span>${ext}</a>
-      <a class="ddi" href="mailto:${CONTACTO}">${ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>')}<span>Contacto</span>${ext}</a>
+      <button class="ddi" data-act="contacto">${ic('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>')}<span>Contacto</span></button>${S.adm?`<button class="ddi" data-act="bandeja">${ic('<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6H3v-6z"/>')}<span>Mensajes</span>${msjNum()}</button>`:''}
     </div>
     ${SHOW_LOGIN&&g?`<div class="ddlist ddend"><button class="ddi sale" data-act="logout">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>')}<span>Cerrar sesión</span></button></div>`:''}
     <p class="ddv">Celu Justo · versión ${VERSION}</p>
@@ -5239,7 +5307,7 @@ function menuHtml(){
       <button class="strow stl" data-act="info"><span class="sti" style="--a:#0A84FF">${I.info}</span><span class="stx">Cómo calculamos los puntajes</span>${chev}</button>
       <a class="strow stl" href="https://www.solotodo.cl" target="_blank" rel="noopener"><span class="sti" style="--a:#30D158">${I.tag}</span><span class="stx">Precios y stock<small>Datos de SoloTodo.cl</small></span>${ext}</a>
       <a class="strow stl" href="${PRIV_URL}" target="_blank" rel="noopener"><span class="sti" style="--a:#8E8E93">${I.lock}</span><span class="stx">Política de privacidad</span>${ext}</a>
-      <a class="strow stl" href="mailto:${CONTACTO}"><span class="sti" style="--a:#FF375F">${I.mail}</span><span class="stx">Contacto<small>${CONTACTO}</small></span>${ext}</a>
+      <button class="strow stl" data-act="contacto"><span class="sti" style="--a:#FF375F">${I.mail}</span><span class="stx">Contacto</span>${chev}</button>${S.adm?`<button class="strow stl" data-act="bandeja"><span class="sti" style="--a:#5856D6">${I.mail}</span><span class="stx">Mensajes</span>${msjNum()}${chev}</button>`:''}
     </div></div>
     <p class="stver">Celu Justo · versión ${VERSION}</p>
   </div></div>`;
@@ -5887,7 +5955,7 @@ function reviewsHtml(p){
    :`<div class="rvnada">${estr(0)}<b>Todavía no hay opiniones</b><p>¿Tienes este celular? Cuenta cómo te ha ido.</p></div>`;
   const orden=mia?[mia,...list.filter(r=>r!==mia)]:list, tope=S.rvTodas===p.id?100:5;
   const items=orden.slice(0,tope).map(r=>{const yo=r===mia;return `<article class="rvone"><span class="rvav" aria-hidden="true">${esc([...r.n][0].toUpperCase())}</span><div><p class="rvq"><b>${esc(r.n)}</b>${yo?'<em>Tu opinión</em>':''}${estr((r.bat+r.cam+r.rend)/3)}<small>${rvFecha(r.t)}</small></p>${r.txt?`<p class="rvtx">${esc(r.txt)}</p>`:''}<p class="rvd">${RA.map(([k,m])=>`${m} ${r[k]}`).join(' · ')}</p>
-    <p class="rvac">${S.rvBor===r.id?`<span>¿Borrar esta opinión?</span><button data-act="rvsi" data-v="${r.id}" class="peligro">Sí, borrar</button><button data-act="rvno">No</button>`:`${yo?`<button data-act="rvabre" data-v="${p.id}">Editar</button>`:''}${yo||S.adm?`<button data-act="rvborra" data-v="${r.id}">Borrar</button>`:''}${yo?'':`<a href="mailto:${CONTACTO}?subject=${encodeURIComponent('Reportar una opinión')}&body=${encodeURIComponent('Celular: '+p.name+'\nOpinión de: '+r.n+'\nCódigo: '+r.id+'\n\n¿Qué problema tiene?\n')}">Reportar</a>`}`}</p></div></article>`}).join('');
+    <p class="rvac">${S.rvBor===r.id?`<span>¿Borrar esta opinión?</span><button data-act="rvsi" data-v="${r.id}" class="peligro">Sí, borrar</button><button data-act="rvno">No</button>`:`${yo?`<button data-act="rvabre" data-v="${p.id}">Editar</button>`:''}${yo||S.adm?`<button data-act="rvborra" data-v="${r.id}">Borrar</button>`:''}${yo?'':`<button data-act="contacto" data-v="opinion" data-x="${esc('Celular: '+p.name+'\nOpinión de: '+r.n+'\nCódigo: '+r.id)}">Reportar</button>`}`}</p></div></article>`}).join('');
   const mas=orden.length>tope?`<button class="btn ghost rvmas" data-act="rvtodas" data-v="${p.id}">Ver las ${orden.length} opiniones</button>`:'';
   const form=!con?`<div class="rvgo"><button class="btn primary" data-act="gologin">Iniciar sesión para opinar</button></div>`
    :!open?(mia||O.st!=='ok'?'':`<div class="rvgo">${vieja?'<p class="rvv">Tienes una opinión guardada en este equipo. Puedes revisarla y publicarla.</p>':''}<button class="btn primary" data-act="rvabre" data-v="${p.id}">${vieja?'Revisar y publicar':'Escribir mi opinión'}</button></div>`)
@@ -6000,14 +6068,13 @@ function detail(){
 
 
 /* Web: pie de página y ventana "Cómo funciona" (la app no los usa: tiene Ajustes). */
-const CONTACTO='sebarojasaliaga@gmail.com';
 function webFooter(){
   const n=PHONES.filter(disponible).length, f=S.pricesDate?cuandoAct():null;
   return `<footer class="wfoot"><div class="wfin">
     <div class="wfb"><div class="wfl">${LOGO}<span>Celu <em>Justo</em></span></div>
       <p>El celular justo para ti: ${n} modelos con reseñas reales y precios de hoy en tiendas chilenas.</p></div>
     <nav class="wfc"><h4>Explorar</h4><button data-act="start">Encontrar mi celular</button><button data-act="vsnew">Comparar celulares</button><button data-act="ofertas">Ofertas de hoy</button><button data-act="catalog">Todos los celulares</button></nav>
-    <nav class="wfc"><h4>Celu Justo</h4><button data-act="info">Cómo calculamos los puntajes</button><a href="${PRIV_URL}" target="_blank" rel="noopener">Política de privacidad</a><a href="mailto:${CONTACTO}">Contacto</a></nav>
+    <nav class="wfc"><h4>Celu Justo</h4><button data-act="info">Cómo calculamos los puntajes</button><a href="${PRIV_URL}" target="_blank" rel="noopener">Política de privacidad</a><button data-act="contacto">Contacto</button></nav>
   </div>
   <div class="wfbot"><p>Precios de tiendas chilenas vía SoloTodo${f?` · actualizados ${f}`:''}. Confirma precio, stock y garantía en la tienda antes de comprar.</p><p>© ${new Date().getFullYear()} Celu Justo · Hecho en Chile</p></div></footer>`;
 }
@@ -6066,10 +6133,13 @@ function render(){
   guardaPicks();
   const _sv=S.view;if(LGM)S.view=VW;
   anotarNav(S.view);
+  /* 13.49 · Una ventana abierta (contacto, aviso de error, mensajes) sobrevive al redibujo, con lo que se lleva escrito */
+  const abierta=document.querySelector('#app>.infomod'),foco=abierta&&abierta.contains(document.activeElement)?document.activeElement:null;
   app.innerHTML=S.view==='login'?loginView():S.view==='intro'?intro():S.view==='quiz'?quiz():S.view==='results'?results():S.view==='catalog'?catalog():S.view==='ofertas'?ofertas():S.view==='detail'?detail():compare();
   if(!IS_APP&&VW!=='quiz')app.insertAdjacentHTML('beforeend',webFooter());
   S.view=_sv;if(LGM)app.insertAdjacentHTML('beforeend',loginModal());
-  document.body.classList.toggle('lgopen',LGM);
+  document.body.classList.toggle('lgopen',LGM||!!abierta);
+  if(abierta){app.appendChild(abierta);if(foco)foco.focus({preventScroll:true})}
   document.body.classList.toggle('onlogin',S.view==='login'&&!LGM);document.body.classList.toggle('azul',S.view==='login'&&!LGM);bars(S.view==='login'&&!LGM?'dark':document.documentElement.getAttribute('data-theme'));
   if(S.menu&&S.view!=='login')app.insertAdjacentHTML('beforeend',menuHtml());
   const key=VW+':'+(S.view==='quiz'?S.step:'');
@@ -6175,7 +6245,11 @@ app.addEventListener('click',e=>{
   if(act==='rvir'){const s=document.getElementById('opin');if(s){const h=document.querySelector('.top'),off=h&&getComputedStyle(h).position==='sticky'?h.offsetHeight:0;window.scrollTo({top:s.getBoundingClientRect().top+window.scrollY-off-24,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}return}
   if(act==='themeq'){{const q=isDark()?'light':'dark';setTheme(q===(sysDark()?'dark':'light')?'auto':q)}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='theme'){setTheme(v||'auto');if(!IS_APP&&S.menu){ddOpen();return}render();return}
-  if(act==='menu'){if(!IS_APP){S.menu?ddClose():ddOpen();return}S.menu=true;render();return}
+  if(act==='contacto'){contactoAbre(v,el.dataset.x);return}
+  if(act==='bandeja'){bandejaAbre();return}
+  if(act==='msjbor'||act==='msjno'){MSJ.bor=act==='msjbor'?v:'';bandejaPinta();return}
+  if(act==='msjsi'){MSJ.bor='';el.disabled=true;msjBorra(v).then(()=>{MSJ.l=MSJ.l.filter(x=>x.id!==v)}).catch(()=>{}).then(bandejaPinta);return}
+  if(act==='menu'){msjMenu();if(!IS_APP){S.menu?ddClose():ddOpen();return}S.menu=true;render();return}
   if(act==='menuclose'){if(el.classList&&el.classList.contains('sheetbg')&&e.target!==el)return;if(!IS_APP){ddClose();return}S.menu=false;S.cta=false;render();return}
   if(act==='ofav'){ofAvCambia().then(()=>render());return}
   if(act==='avprueba'){avisoPrueba().then(x=>{const s=el.querySelector('.stx');if(s)s.textContent=x});return}
@@ -6502,7 +6576,7 @@ if(menosT()&&vidrioOn())document.documentElement.classList.add('vidrio');
   addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);new MutationObserver(pide).observe(document.getElementById('app'),{childList:true,subtree:true});
   new MutationObserver(pide).observe(R,{attributes:true,attributeFilter:['data-theme']});pide()
 })();
-/* 13.25 · ¿Ves un error?: arma el correo; lo envía la propia persona desde su correo */
+/* 13.25 · ¿Ves un error?: desde la 13.49 llega a la bandeja de mensajes */
 (function(){
   const TIPOS=[['precio','El precio está mal',1],['agotado','Está agotado',1],['dato','Un dato está mal',0],['otro','Otra cosa',0]];
   let R=null;
@@ -6511,16 +6585,11 @@ if(menosT()&&vidrioOn())document.documentElement.classList.add('vidrio');
     const l=['Celular: '+p.name,'Problema: '+(t?t[1]:'')];
     if(o){l.push('Tienda: '+ss(o.store),'Precio en Celu Justo: '+fmt(o.price)+' ('+dm(o.date)+')');const u=linkOf(o,p);if(u)l.push('Link: '+u)}
     if(R.x.trim())l.push('Detalle: '+R.x.trim());
-    l.push('','Celu Justo '+VERSION+(IS_APP?' (app)':' (web)'));
-    return {a:'Error en Celu Justo: '+p.name,c:l.join('\n')};
+    return l.join('\n');
   }
   function links(m){
-    const t=TIPOS.find(x=>x[0]===R.t),falta=!t||(t[2]&&R.p.offers.length>1&&R.o<0),d=texto(),a=encodeURIComponent(d.a),c=encodeURIComponent(d.c.replace(/\n/g,'\r\n'));
-    m.querySelectorAll('.rpf a').forEach(e=>{
-      if(falta){e.removeAttribute('href');e.setAttribute('aria-disabled','true')}
-      else{e.removeAttribute('aria-disabled');e.href=e.dataset.g?'https://mail.google.com/mail/?view=cm&fs=1&to='+CONTACTO+'&su='+a+'&body='+c:'mailto:'+CONTACTO+'?subject='+a+'&body='+c}
-    });
-    m.querySelector('.rpn').hidden=falta;
+    const t=TIPOS.find(x=>x[0]===R.t),falta=!t||(t[2]&&R.p.offers.length>1&&R.o<0);
+    m.querySelector('.rpf button').disabled=falta;
     m.querySelector('.rpti').hidden=!(t&&t[2]&&R.p.offers.length>1);
     m.querySelectorAll('[data-rp=tipo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===R.t));
     m.querySelectorAll('[data-rp=tienda]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===R.o));
@@ -6528,7 +6597,6 @@ if(menosT()&&vidrioOn())document.documentElement.classList.add('vidrio');
   function abrir(id){
     const p=PHONES.find(x=>x.id===id);if(!p)return;
     R={p,t:'',o:p.offers.length===1?0:-1,x:''};
-    const pc=!IS_APP&&window.innerWidth>=1024;
     cerrarInfo();
     app.insertAdjacentHTML('beforeend',`<div class="lgmod infomod rpmod" role="dialog" aria-modal="true" aria-label="Avisar un error"><div class="ifcard rpcard">
       <button class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button>
@@ -6536,8 +6604,7 @@ if(menosT()&&vidrioOn())document.documentElement.classList.add('vidrio');
       <div class="rpo">${TIPOS.filter(x=>!x[2]||p.offers.length).map(x=>`<button type="button" data-rp="tipo" data-k="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div>
       <div class="rpti" hidden><span class="rpt">¿En qué tienda?</span><div class="rpo">${p.offers.map((o,i)=>`<button type="button" data-rp="tienda" data-k="${i}" aria-pressed="false">${esc(ss(o.store))}</button>`).join('')}</div></div>
       <label class="rpt" for="rptx">Cuéntanos más (opcional)</label><textarea id="rptx" maxlength="500" placeholder="Por ejemplo: en la tienda sale a $299.990"></textarea>
-      <div class="rpf">${pc?'<a class="p" data-g="1" target="_blank" rel="noopener">Enviar con Gmail</a><a class="s">Usar otro correo</a>':'<a class="p">Enviar por correo</a>'}</div>
-      <p class="rpn" hidden>Se abre tu correo con todo escrito, solo falta enviarlo. ¿No se abrió? <button type="button" data-rp="copiar">Copiar el mensaje</button></p>
+      <div class="rpf"><button type="button" class="btn primary" data-rp="enviar" disabled>Enviar</button></div><p class="rpn" role="status"></p>
     </div></div>`);
     document.body.classList.add('lgopen');if(window.__cjArm)try{window.__cjArm()}catch(x){}
     const m=document.querySelector('.rpmod');links(m);m.querySelector('[data-rp=tipo]').focus({preventScroll:true});
@@ -6550,7 +6617,7 @@ if(menosT()&&vidrioOn())document.documentElement.classList.add('vidrio');
     if(!m||!R)return;
     if(k==='tipo'){R.t=b.dataset.k;links(m)}
     else if(k==='tienda'){R.o=+b.dataset.k;links(m)}
-    else if(k==='copiar'){const n=m.querySelector('.rpn'),ok=()=>{n.textContent='Mensaje copiado. Pégalo en un correo a '+CONTACTO},no=()=>{n.textContent='No se pudo copiar. Escríbenos a '+CONTACTO};try{navigator.clipboard.writeText(texto().c).then(ok,no)}catch(x){no()}}
+    else if(k==='enviar'){msjManda(m,b,{tipo:'error',txt:texto(),correo:''})}
   });
 })();
 </script>
