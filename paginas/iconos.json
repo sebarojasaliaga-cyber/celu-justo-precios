@@ -26,7 +26,6 @@
 "tiendas": {
 "ABC": "<span class=\"tbad tlg\" style=\"--tb:#E4002B;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=abc.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>abc</b></span>",
 "Apple": "<span class=\"tbad tlg\" style=\"--tb:#111;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=apple.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>A</b></span>",
-"Claro": "<span class=\"tbad tlg\" style=\"--tb:#DA291C;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=clarochile.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>C</b></span>",
 "Entel": "<span class=\"tbad tlg\" style=\"--tb:#002EFF;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=entel.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>E</b></span>",
 "Falabella": "<span class=\"tbad tlg\" style=\"--tb:#3A9D23;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=falabella.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>F</b></span>",
 "Falabella (vendido por MSF Sale)": "<span class=\"tbad tlg\" style=\"--tb:#3A9D23;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=falabella.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>F</b></span>",
@@ -275,6 +274,10 @@
 "Misty Purple": [
 "Misty Purple",
 "#9b87c9"
+],
+"Mocha Brown": [
+"Café moca",
+"#7a5a43"
 ],
 "Mocha Gold": [
 "Mocha Gold",
