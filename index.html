@@ -2446,12 +2446,11 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 :root:root:root.web.bpega:not(.bosc) body .top{background:var(--gh)!important}:root:root:root.web.bpega.bosc body .top{background:#0B1440!important}
 :root:root:root body .dock,:root:root:root body .skbg .skbox{background:var(--gh)!important}
 :root:root:root body[data-view=catalog] .cbar.stuck{background:var(--gh)!important}}
-/* 13.43 · "Ver las 5" y "Ver todos" se ven como botones: blancos, con flecha en un círculo del color de su tarjeta */
+/* 13.43 · "Ver las 5" y "Ver todos" se ven como botones: blancos, con flechita fina (13.44) */
 :root body :is(.pver,.ptod){background:#fff!important;border:0!important;box-shadow:0 1px 0 #fff inset,0 8px 18px -8px rgba(0,0,20,.55),0 1px 2px rgba(0,0,20,.25)!important;cursor:pointer;text-decoration:none!important;transition:transform .16s ease,box-shadow .2s ease!important}
-:root body .pver{display:inline-flex;align-items:center;gap:10px;flex:none;min-height:44px;padding:0 8px 0 18px!important;border-radius:99px;color:#A81543!important;font-size:16px;font-weight:700;white-space:nowrap}
-:root body .ptod{color:#0B5F63!important;padding-right:8px!important}:root body .ptod b{color:inherit!important;font-weight:700}
-:root body :is(.pver,.ptod) i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;font-style:normal;font-size:16px;line-height:1;color:#fff!important;background:#C2184B;transition:transform .2s ease}
-:root body .ptod i{background:#0C6E72}
+:root body .pver{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:0 14px 0 20px!important;border-radius:99px;color:#A81543!important;font-size:16px;font-weight:700;white-space:nowrap}
+:root body .ptod{color:#0B5F63!important;padding-right:12px!important}:root body .ptod b{color:inherit!important;font-weight:700}
+:root body :is(.pver,.ptod) i{display:block;flex:none;width:15px;height:15px;font-size:0;background:currentColor;color:inherit!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s ease}
 :root body :is(.pver,.ptod):active{transform:scale(.97)!important}
 @media (hover:hover){:root body :is(.pver,.ptod):hover{transform:translateY(-2px);box-shadow:0 1px 0 #fff inset,0 14px 26px -10px rgba(0,0,20,.7),0 1px 2px rgba(0,0,20,.25)!important}:root body :is(.pver,.ptod):hover i{transform:translateX(2px)}}
 @media (prefers-reduced-motion:reduce){:root body :is(.pver,.ptod),:root body :is(.pver,.ptod) i{transition:none!important;transform:none!important}}
