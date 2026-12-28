@@ -41,6 +41,7 @@ jobs:
           git add prices.json
           if [ -f historial.json ]; then git add historial.json; fi
           if [ -f historial_tiendas.json ]; then git add historial_tiendas.json; fi
+          if [ -f historial_tarjeta.json ]; then git add historial_tarjeta.json; fi
           if [ -d img ]; then git add img; fi
           git diff --cached --quiet || git commit -m "Precios del $(date +%F)"
           for i in 1 2 3; do

@@ -2529,6 +2529,11 @@ html.web:root:root body[data-view=quiz] .subnav{width:100%;max-width:760px!impor
 .st2 .stent{padding:0 14px 14px}.st2 .stent .btn{width:100%}
 .st2 .stsal{justify-content:center;color:#C81E2B;font-weight:600}:root[data-theme="dark"] .st2 .stsal{color:#FF8A86}
 .st2 .sw{flex:none}.st2 .sw:not(.on){background:color-mix(in srgb,var(--fg) 20%,transparent)}.st2 .msjn{margin:0}
+/* 13.55 · Precio con tarjeta en el historial */
+.phle{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 20px;font-size:13px;color:var(--muted)}.phle span{display:inline-flex;align-items:center;gap:7px}.phle i{width:18px;height:3px;border-radius:9px;background:var(--accent)}.phle .t i{background:#7C3AED}
+.phl.t{stroke:#7C3AED}.phdot.tj i{background:#7C3AED}.phdot.tj em{background:#6D28D9;color:#fff}.phdot.tj.ab em{bottom:auto;top:16px}
+.phst .tj{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}.phst .tj small{display:inline-flex;align-items:center;gap:7px;text-transform:none;letter-spacing:0;font-size:14px;white-space:normal}.phst .tj small svg{flex:none;width:16px;height:16px;color:#6D28D9}.phst .tj b{color:#5B21B6}
+:root[data-theme="dark"] :is(.phl.t){stroke:#A78BFA}:root[data-theme="dark"] :is(.phle .t i,.phdot.tj i){background:#A78BFA}:root[data-theme="dark"] :is(.phst .tj b,.phst .tj small svg){color:#C4B5FD}
 /* 13.45 · Todos los botones de acción con la misma forma (cápsula) y el mismo azul */
 :root:root:root body :is(.btn.primary,.dxact .btn,.dxact .wbtn,.vsshare .btn,.ddlog,.rccmp,.rcact .wbtn.rcw,.rcgo){border-radius:99px!important}
 @media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
@@ -4484,7 +4489,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.54';
+const VERSION='13.55';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -4951,6 +4956,14 @@ function loadHistT(){
   fetch(HT_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status))
     .then(j=>{if(j&&typeof j==='object'){S.histT=j;try{localStorage.setItem(HTCACHE,JSON.stringify(j))}catch(e){}if(S.view==='detail')renderQuieto()}}).catch(()=>{});
 }
+/* Precio con tarjeta más bajo de cada día (historial_tarjeta.json, 13.55). */
+const HC_URL=PRICES_URL?PRICES_URL.replace(/prices\.json$/,'historial_tarjeta.json'):'', HCCACHE='celujusto.histc.v1';
+function loadHistC(){
+  try{const c=localStorage.getItem(HCCACHE);if(c)S.histC=JSON.parse(c)}catch(e){}
+  if(!HC_URL)return;
+  fetch(HC_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status))
+    .then(j=>{if(j&&typeof j==='object'){S.histC=j;try{localStorage.setItem(HCCACHE,JSON.stringify(j))}catch(e){}if(S.view==='detail')renderQuieto()}}).catch(()=>{});
+}
 /* Compara el precio de hoy con los 30 días anteriores. Necesita al menos 7 días con precio; si no, no dice nada. */
 function precioJusto(p){
   const h=S.hist&&S.hist[p.id];if(!h||mejorImp(p)||!p.offers||!p.offers.length)return null;
@@ -4958,7 +4971,9 @@ function precioJusto(p){
   const ant=Object.entries(h).filter(([d])=>d<ref&&daysAgo(d)<=30);
   if(ant.length<6)return null;
   const vals=ant.map(x=>x[1]).sort((x,y)=>x-y), min=vals[0], med=vals[Math.floor(vals.length/2)];
-  if(hoy<=min*1.01)return {k:'ok',t:'Buen precio',d:'El más bajo de los últimos 30 días'};
+  const desde=ant.map(x=>x[0]).sort()[0], cd=dm(desde).replace(/ \d{4}$/,'');
+  if(Math.max(hoy,vals[vals.length-1])<=Math.min(hoy,min)*1.01)return {k:'plain',t:'Precio normal',d:`Casi igual desde el ${cd}`};
+  if(hoy<=min*1.01)return {k:'ok',t:'Buen precio',d:daysAgo(desde)>=28?'El más bajo de los últimos 30 días':`El más bajo desde el ${cd}`};
   if(hoy>=med*1.05){const dmin=ant.filter(x=>x[1]===min).map(x=>x[0]).sort().pop();return {k:'warn',t:'Esperar',d:`Estuvo a ${fmt(min)} el ${dm(dmin)}`};}
   return {k:'plain',t:'Precio normal',d:`Entre ${fmt(min)} y ${fmt(vals[vals.length-1])} este mes`};
 }
@@ -5274,7 +5289,7 @@ function coloresHtml(p){
 }
 let _ultCarga=0;
 function loadPrices(){
-  _ultCarga=Date.now();loadHist();loadHistT();
+  _ultCarga=Date.now();loadHist();loadHistT();loadHistC();
   try{const c=localStorage.getItem(PCACHE);if(c)applyPrices(JSON.parse(c))}catch(e){}
   if(!PRICES_URL)return;
   const ctl=typeof AbortController!=='undefined'?new AbortController():null;
@@ -6032,25 +6047,29 @@ function histHtml(p){
   const hoy=nac.length?Math.min(...nac.map(o=>o.price)):p.price;
   if(p.imp)return '';
   if(pts.length<3)return `<section class="dc phist"><h3>Historial de precio</h3><p class="phwait">${ICO_CHART}<span>Estamos juntando datos${pts.length?`: el historial de este modelo empezó el ${dm(pts[0][0])}`:''}. En unos días vas a ver aquí cómo se ha movido el precio.</span></p></section>`;
-  const vals=pts.map(x=>+x[1]), mn=Math.min(...vals), mx=Math.max(...vals), span=Math.max(mx-mn,mx*.04);
-  const lo=mn-span*.18, hi=mx+span*.18, W=600, H=170, n=pts.length;
+  /* Con tarjeta: solo los días en que hubo ese precio, cada uno en su fecha */
+  const T=(S.histC&&S.histC[p.id])||{}, ct=pts.map(([d])=>T[d]&&+T[d][1]>0?T[d]:null), hayT=ct.some(Boolean), tv=ct.filter(Boolean).map(x=>+x[1]);
+  const vals=pts.map(x=>+x[1]), mn=Math.min(...vals), mx=Math.max(...vals), piso=Math.min(mn,...tv), span=Math.max(mx-piso,mx*.04);
+  const lo=piso-span*.18, hi=mx+span*.18, W=600, H=170, n=pts.length;
   const X=i=>n<2?W/2:i/(n-1)*W, Y=v=>H-(v-lo)/(hi-lo)*H;
   const line=pts.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(+x[1]).toFixed(1)).join(' ');
   const area=line+` L${W} ${H} L0 ${H} Z`;
-  const iMin=vals.lastIndexOf(mn), last=n-1;
+  const lineT=ct.map((x,i)=>!x?'':(i&&ct[i-1]?'L':'M')+X(i).toFixed(1)+' '+Y(+x[1]).toFixed(1)+(!(i&&ct[i-1])&&!ct[i+1]?'h.01':'')).filter(Boolean).join(' ');
+  const iMin=vals.lastIndexOf(mn), last=n-1, tHoy=ct[last], sep=tHoy?Y(+tHoy[1])-Y(vals[last]):0;
   const dot=(i,cls,lab)=>`<span class="phdot ${cls}" style="left:${(X(i)/W*100).toFixed(2)}%;top:${(Y(vals[i])/H*100).toFixed(2)}%"><i></i>${lab?`<em>${lab}</em>`:''}</span>`;
-  const sobre=hoy-mn, enMin=hoy<=mn*1.01;
-  const veredicto=enMin?`<div class="phv ok"><b>Está en su precio más bajo</b> desde el ${dm(pts[0][0]).replace(/ \d{4}$/,'')}.</div>`
+  const sobre=hoy-mn, enMin=hoy<=mn*1.01, plano=enMin&&mx<=mn*1.01;
+  const veredicto=plano?`<div class="phv plain"><b>Sin cambios</b> desde el ${dm(pts[0][0]).replace(/ \d{4}$/,'')}.</div>`:enMin?`<div class="phv ok"><b>Está en su precio más bajo</b> desde el ${dm(pts[0][0]).replace(/ \d{4}$/,'')}.</div>`
     :`<div class="phv ${sobre/mn>.05?'warn':'plain'}"><b>Está ${fmt(sobre)} sobre su mínimo</b> (${fmt(mn)} el ${dm(pts[iMin][0])}).${conImp?' Sin contar el importado.':''}</div>`;
   return `<section class="dc phist"><div class="phh"><h3>Historial de precio</h3><span class="sub">Desde el ${dm(pts[0][0]).replace(/ \d{4}$/,'')}</span></div>
     ${veredicto}
     ${mejorTienda(p,pts,mn)}
+    ${hayT?`<p class="phle"><span><i></i>Precio normal</span><span class="t"><i></i>Con tarjeta de la tienda</span></p>`:''}
     <div class="phc"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
-      <line x1="0" x2="${W}" y1="${Y(mn).toFixed(1)}" y2="${Y(mn).toFixed(1)}" class="phmin"/><path d="${area}" fill="url(#phg)"/><path d="${line}" class="phl"/></svg>
-      ${iMin!==last?dot(iMin,'mn'+(X(iMin)/W<.22?' izq':X(iMin)/W>.78?' der':''),'Mínimo '+fmt(mn)+' · '+dm(pts[iMin][0])):''}${iMin!==last?`<span class="phvl" style="left:${(X(iMin)/W*100).toFixed(2)}%;top:${(Y(mn)/H*100).toFixed(2)}%"></span>`:''}${dot(last,'hoy','Hoy '+fmt(vals[last]))}
+      <line x1="0" x2="${W}" y1="${Y(mn).toFixed(1)}" y2="${Y(mn).toFixed(1)}" class="phmin"/><path d="${area}" fill="url(#phg)"/><path d="${line}" class="phl"/>${hayT?`<path d="${lineT}" class="phl t"/>`:''}</svg>
+      ${iMin!==last?dot(iMin,'mn'+(X(iMin)/W<.22?' izq':X(iMin)/W>.78?' der':''),'Mínimo '+fmt(mn)+' · '+dm(pts[iMin][0])):''}${iMin!==last?`<span class="phvl" style="left:${(X(iMin)/W*100).toFixed(2)}%;top:${(Y(mn)/H*100).toFixed(2)}%"></span>`:''}${dot(last,'hoy','Hoy '+fmt(vals[last]))}${tHoy?`<span class="phdot hoy tj${sep>62?'':' ab'}" style="left:100%;top:${(Y(+tHoy[1])/H*100).toFixed(2)}%"><i></i><em>${conTarjeta(tHoy[0]).replace(/^./,x=>x.toUpperCase())} ${fmt(+tHoy[1])}</em></span>`:''}
     </div>
     <div class="phax"><span>${dm(pts[0][0])}</span><span>${dm(pts[last][0])}</span></div>
-    <div class="phst"><div><small>Hoy</small><b>${fmt(hoy)}</b></div><div><small>Mínimo · ${dm(pts[iMin][0]).replace(/ \d{4}$/,'')}</small><b class="g">${fmt(mn)}</b></div><div><small>Máximo</small><b>${fmt(mx)}</b></div></div>
+    <div class="phst"><div><small>Hoy</small><b>${fmt(hoy)}</b></div><div><small>Mínimo · ${dm(pts[iMin][0]).replace(/ \d{4}$/,'')}</small><b class="g">${fmt(mn)}</b></div><div><small>Máximo</small><b>${fmt(mx)}</b></div>${tHoy?`<div class="tj"><small>${ICO_CARD}Hoy ${conTarjeta(tHoy[0])}</small><b>${fmt(+tHoy[1])}</b></div>`:''}</div>
   </section>`;
 }
 const ICO_CHART='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>';
