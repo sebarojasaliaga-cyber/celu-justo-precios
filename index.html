@@ -2123,6 +2123,10 @@ html.web .dkp{max-width:none;padding-inline:12px}
 .dkc b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dkc button{flex:none;width:34px;height:34px;min-height:0;border:0;background:none;color:var(--fg);font-family:inherit;font-weight:600;font-size:20px;line-height:1;cursor:pointer;padding:0}
 .dkall{min-height:34px;border:0;background:none;color:var(--act);font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:0 6px}
+/* 13.56 · Última comparación en la barra */
+.dock .sub.ant b{font-weight:600;color:var(--fg)}
+.dock .sub.ant button{min-height:28px;border:0;background:none;color:var(--act);font:inherit;font-weight:700;cursor:pointer;padding:0;text-align:left}
+@media (min-width:1024px){html.web .dock:has(.dkp) .sub.ant{display:inline}}
 /* 13.3 · Tamaños de letra: 12, 14, 16, 18, 20, 24, 30, 40 y la portada. Grosores: 400, 500, 600 y 700 (el logo va en 800). */
 .vspi b{text-wrap:balance}
 /* 13.8 · Marcador del versus */
@@ -4492,7 +4496,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.55';
+const VERSION='13.56';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -4538,8 +4542,15 @@ if(!S.user){if(IS_APP){S.view='login';S.after='intro'}else{setUser({type:'guest'
 function vsDesdeHash(){if(IS_APP)return false;const mh=(location.hash||'').match(/^#vs\/([a-z0-9]+(?:-[a-z0-9]+){1,2})$/i);if(!mh)return false;const ids=mh[1].split('-').filter(id=>PHONES.some(p=>p.id===id));if(ids.length<2)return false;S.picks=ids;S.view='compare';S.from='intro';return true}
 /* 13.33 · Los elegidos para comparar se guardan mientras la pestaña esté abierta: no se pierden al recargar ni al pasar a otra página */
 const PKEY='celujusto.comparar';
-try{const o=JSON.parse(sessionStorage.getItem(PKEY)||'null');if(o&&Array.isArray(o.ids)){S.picks=o.ids.filter(id=>PHONES.some(p=>p.id===id)).slice(0,3);S.visto=o.visto||''}}catch(e){}
-function guardaPicks(){if(S.view==='compare')S.visto=S.picks.join();try{sessionStorage.setItem(PKEY,JSON.stringify({ids:S.picks,visto:S.visto||''}))}catch(e){}}
+try{const o=JSON.parse(sessionStorage.getItem(PKEY)||'null');if(o&&Array.isArray(o.ids)){S.picks=o.ids.filter(id=>PHONES.some(p=>p.id===id)).slice(0,3);S.visto=o.visto||'';if(Array.isArray(o.ant))S.ant=o.ant.filter(id=>PHONES.some(p=>p.id===id)).slice(0,3)}}catch(e){}
+function guardaPicks(){if(S.view==='compare')S.visto=S.picks.join();try{sessionStorage.setItem(PKEY,JSON.stringify({ids:S.picks,visto:S.visto||'',ant:S.ant||[]}))}catch(e){}}
+/* 13.56 · Una comparación ya vista no deja sus celulares marcados: al salir de ella se parte de cero y queda a mano como "última comparación" */
+function sueltaVistos(){
+  if(S.picks.length<2||S.picks.join()!==S.visto||S.view==='compare'||S.view==='login')return;
+  if(S.view==='detail'&&S.picks.includes(S.det))return;
+  S.ant=S.picks.slice();S.picks=[];S.visto='';
+}
+const antPh=()=>(S.ant||[]).map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
 /* Elegidos que todavía no se han comparado: el buscador parte con ellos puestos */
 const porComparar=()=>S.picks.length&&S.picks.join()!==S.visto&&S.view!=='compare'?S.picks.map(id=>PHONES.find(p=>p.id===id)).filter(Boolean):[];
 vsDesdeHash();
@@ -5552,7 +5563,11 @@ function dockPicks(){
 }
 function dockHtml(){
   const n=S.picks.length;
-  return `<div class="dock">${dockPicks()}<div class="in"><span class="sub">${n<2?(n?'Elige uno más':'Elige 2 o 3 modelos'):n+' elegidos'}</span><button class="btn primary" data-act="gocompare" ${n<2?'disabled':''}>Comparar</button></div></div>`;
+  const a=antPh(), nom=l=>l.map(p=>esc(nomVS(p))).reduce((t,x,i)=>i?t+(i===l.length-1?' y ':', ')+x:x,'');
+  const ult=S.lleno&&n>2?'<b role="status">Máximo 3: quita uno para elegir otro</b>'
+    :a.length>1&&!n?`<span>Última comparación: <b>${nom(a)}</b></span> <button data-act="antver">Ver de nuevo</button>`
+    :n===1&&a.length===2&&!a.some(p=>p.id===S.picks[0])?`<span>Elige uno más o</span> <button data-act="antmas" title="${nom(a)}">suma los 2 anteriores</button>`:'';
+  return `<div class="dock">${dockPicks()}<div class="in"><span class="sub${ult?' ant':''}">${ult||(n<2?(n?'Elige uno más':'Elige 2 o 3 modelos'):n+' elegidos')}</span><button class="btn primary" data-act="gocompare" ${n<2?'disabled':''}>Comparar</button></div></div>`;
 }
 /* Pone al día casillas y barra sin redibujar la página */
 function syncPicks(){
@@ -6205,7 +6220,7 @@ function render(){
   if(S.view!=='intro')S.undoW=null;
   if(!IS_APP&&window.__cjArm&&(VW!=='intro'||S.menu))try{window.__cjArm()}catch(e){}
   requestAnimationFrame(()=>requestAnimationFrame(eqCards));
-  guardaPicks();
+  sueltaVistos();guardaPicks();
   const _sv=S.view;if(LGM)S.view=VW;
   anotarNav(S.view);
   /* 13.49 · Una ventana abierta (contacto, aviso de error, mensajes) sobrevive al redibujo, con lo que se lleva escrito */
@@ -6266,8 +6281,9 @@ app.addEventListener('click',e=>{
   if(act==='detail'){if(e.target.closest('a'))return;if(S.view==='results'||S.view==='catalog'||S.view==='ofertas'||S.view==='intro')S.from=S.view;S.det=v;S.view='detail';render();const pp=PHONES.find(x=>x.id===v);if(pp){livePrice(pp);render()}return}
   if(act==='vsquit'){if(S.picks.length<3)return;const a=S.picks.slice();S.picks=a.filter(x=>x!==v);S.vsq={id:v,antes:a,quedan:S.picks.join()};const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}const b=document.querySelector('.vsund .btn');if(b)b.focus({preventScroll:true});return}
   if(act==='vsund'){if(S.vsq){S.picks=S.vsq.antes;S.vsq=null}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
-  if(act==='unpick'){S.picks=S.picks.filter(x=>x!==v);syncPicks();return}
-  if(act==='unpickall'){S.picks=[];syncPicks();return}
+  if(act==='antver'||act==='antmas'){S.picks=(act==='antver'?S.ant:[...S.ant,...S.picks]).slice(0,3);S.lleno=false;S.from=['catalog','results'].includes(S.view)?S.view:'intro';S.view='compare';render();return}
+  if(act==='unpick'){S.lleno=false;S.picks=S.picks.filter(x=>x!==v);syncPicks();return}
+  if(act==='unpickall'){S.lleno=false;S.picks=[];syncPicks();return}
   if(act==='vsnew'){abrirBuscador(true,porComparar());return}
   if(act==='otro'){abrirBuscador(true,S.picks.map(id=>PHONES.find(p=>p.id===id)).filter(Boolean));return}
   if(act==='detpick'){const i=S.picks.indexOf(v);if(i>=0)S.picks.splice(i,1);else if(S.picks.length<3)S.picks.push(v);else{S.picks.shift();S.picks.push(v)}
@@ -6363,10 +6379,10 @@ app.addEventListener('change',e=>{
   if(el.dataset&&el.dataset.act==='cmp'){
     const id=el.dataset.v,i=S.picks.indexOf(id);
     if(el.checked){
-      if(S.picks.length>=3){el.checked=false;return}
+      if(S.picks.length>=3){el.checked=false;S.lleno=true;syncPicks();return}
       if(i<0)S.picks.push(id);
     }else if(i>=0)S.picks.splice(i,1);
-    syncPicks();
+    S.lleno=false;syncPicks();
   }
 });
 app.addEventListener('input',e=>{
