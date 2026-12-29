@@ -1602,21 +1602,21 @@
    "img": "img/i18p.png?v=3",
    "offers": [
     {
+     "store": "Lider",
+     "price": 1439990,
+     "url": "https://www.lider.cl/ip/iPhone-18-Pro-256GB-Burgundy/00019595141520",
+     "date": "2026-12-28"
+    },
+    {
      "store": "Ripley",
      "price": 1439990,
      "url": "https://simple.ripley.cl/iphone-18-pro-256gb-48mp-63-2000412932393",
      "date": "2026-12-28"
     },
     {
-     "store": "Lider",
-     "price": 1439990,
-     "url": "https://www.lider.cl/ip/iPhone-18-Pro-256GB-Black/00019595141518",
-     "date": "2026-12-28"
-    },
-    {
      "store": "Paris",
      "price": 1459990,
-     "url": "https://www.paris.cl/iphone-18-pro-256gb-negro-liberado-605571999.html",
+     "url": "https://www.paris.cl/iphone-18-pro-256gb-burdeo-liberado-605573999.html",
      "date": "2026-12-28",
      "card": 1439990,
      "cardName": "Tarjeta Cencosud"
@@ -1630,7 +1630,7 @@
     {
      "store": "Falabella",
      "price": 1479990,
-     "url": "https://www.falabella.com/falabella-cl/product/17776863/iphone-18-pro-256gb-black/17776863",
+     "url": "https://www.falabella.com/falabella-cl/product/17776863/iphone-18-pro-256gb-black/17776865",
      "date": "2026-12-28",
      "card": 1459990,
      "cardName": "CMR Falabella"
@@ -1644,15 +1644,15 @@
      "cardName": "Tarjeta ABC"
     },
     {
-     "store": "Movistar",
-     "price": 1549990,
-     "url": "https://catalogo.movistar.cl/tienda/iphone-18-pro-256gb-negro",
-     "date": "2026-12-28"
-    },
-    {
      "store": "Apple",
      "price": 1549990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-18-pro",
+     "date": "2026-12-28"
+    },
+    {
+     "store": "Movistar",
+     "price": 1549990,
+     "url": "https://catalogo.movistar.cl/tienda/iphone-18-pro-256gb-borgona",
      "date": "2026-12-28"
     },
     {
@@ -7454,5 +7454,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-28",
- "hora": "2026-12-28T22:22"
+ "hora": "2026-12-28T23:20"
 }
