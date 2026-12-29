@@ -48,3 +48,12 @@ jobs:
             git pull --rebase -X theirs origin main && git push && break
             sleep 10
           done
+      # Va al final y no detiene nada si falla: los precios ya quedaron guardados
+      - name: Avisos de baja por correo
+        continue-on-error: true
+        env:
+          FIREBASE_CUENTA: ${{ secrets.FIREBASE_CUENTA }}
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}
+        run: |
+          pip install -q google-auth requests
+          python avisos_correo.py
