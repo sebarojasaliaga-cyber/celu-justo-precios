@@ -3036,15 +3036,15 @@
    "revisado": "2026-12-29",
    "offers": [
     {
-     "store": "ABC",
+     "store": "Paris",
      "price": 189990,
-     "url": "https://www.abc.cl/celular-samsung-a17-lte-4g-128gb-6.7-celeste/28933436.html",
+     "url": "https://www.paris.cl/smartphone-galaxy-a17-lte-128gb-67-gris-liberado-260828999.html",
      "date": "2026-12-29"
     },
     {
-     "store": "Paris",
+     "store": "ABC",
      "price": 189990,
-     "url": "https://www.paris.cl/smartphone-galaxy-a17-128gb-67-celeste-liberado-260826999.html",
+     "url": "https://www.abc.cl/celular-samsung-a17-lte-4g-128gb-6.7-celeste/28933436.html",
      "date": "2026-12-29"
     },
     {
@@ -3056,7 +3056,7 @@
     {
      "store": "Samsung",
      "price": 259990,
-     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkfltl/",
+     "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-gray-128gb-sm-a175fzafltl/",
      "date": "2026-12-29"
     }
    ],
@@ -7397,5 +7397,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-29",
- "hora": "2026-12-29T18:21"
+ "hora": "2026-12-29T19:25"
 }
