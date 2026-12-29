@@ -1,9 +1,14 @@
 name: Probar avisos por correo
 
-# Revisa las claves sin escribirle a ninguna persona. Solo corre en la rama de los avisos.
+# Se lanza a mano. "claves" revisa que todo responda sin escribirle a nadie.
+# "muestra" manda un correo de ejemplo solo a los administradores que activaron el aviso.
 on:
-  push:
-    branches: [avisos-1362]
+  workflow_dispatch:
+    inputs:
+      que:
+        type: choice
+        options: [claves, muestra]
+        default: claves
 
 permissions:
   contents: read
@@ -21,4 +26,5 @@ jobs:
         env:
           FIREBASE_CUENTA: ${{ secrets.FIREBASE_CUENTA }}
           RESEND_KEY: ${{ secrets.RESEND_KEY }}
-        run: python avisos_correo.py --probar
+          QUE: ${{ inputs.que }}
+        run: python avisos_correo.py "$([ "$QUE" = muestra ] && echo --muestra || echo --probar)"

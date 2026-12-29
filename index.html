@@ -4731,11 +4731,11 @@ async function nubeGuardar(uid,data){
   const w=await fbWeb();return w.F.setDoc(w.F.doc(w.db,'usuarios',uid),data,{mergeFields:Object.keys(data)});
 }
 /* 13.62 · Avisos de baja por correo. Los manda avisos_correo.py después de cada revisión de precios.
-   CORREO_ON se enciende recién cuando el envío esté probado: apagado, nadie ve el interruptor. */
+   CORREO_ON=false: el interruptor lo ven solo los administradores, mientras se prueba. Al encenderlo, encender también ABIERTO en avisos_correo.py */
 const CORREO_ON=false, CORREO_K='celujusto.correo';
 const correoSi=()=>{try{return localStorage.getItem(CORREO_K)==='1'}catch(e){return false}};
 const correoSet=v=>{try{localStorage.setItem(CORREO_K,v?'1':'0')}catch(e){}};
-const correoFila=()=>CORREO_ON&&esCuenta(S.user)?`<div class="wmail"><span class="wmi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></span><span class="stx"><b>Avisarme por correo</b><small role="status">${S.mailMsg||'Un correo al día como máximo, solo si algo que sigues baja.'}</small></span><button class="sw${correoSi()?' on':''}" data-act="correo" role="switch" aria-checked="${correoSi()}" aria-label="Avisarme por correo"${S.mailBusy?' disabled':''}><i></i></button></div>`:'';
+const correoFila=()=>(CORREO_ON||S.adm)&&esCuenta(S.user)?`<div class="wmail"><span class="wmi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></span><span class="stx"><b>Avisarme por correo</b><small role="status">${S.mailMsg||'Un correo al día como máximo, solo si algo que sigues baja.'}</small></span><button class="sw${correoSi()?' on':''}" data-act="correo" role="switch" aria-checked="${correoSi()}" aria-label="Avisarme por correo"${S.mailBusy?' disabled':''}><i></i></button></div>`:'';
 async function correoCambia(){
   const v=!correoSi();S.mailBusy=true;S.mailMsg='Guardando…';render();
   try{
@@ -4766,6 +4766,7 @@ async function nubeSync(){
     putW(all,true);await nubeGuardar(u.uid,{guardados:all,nombre:u.name||'',actualizado:new Date().toISOString()});
     S.nube='ok';
   }catch(e){S.nube='error'}
+  if(!CORREO_ON)try{await opAdmin()}catch(e){} /* mientras se prueba, para mostrarle el interruptor al administrador */
   try{render()}catch(e){}
 }
 /* 13.43 · Opiniones compartidas (colección "opiniones" de Firestore; las reglas están en firestore.rules).

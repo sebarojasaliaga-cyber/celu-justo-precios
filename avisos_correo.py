@@ -1,7 +1,7 @@
 """Avisos de baja de precio por correo (13.62). Corre después de actualizar_precios.py.
 
 Necesita dos secretos de GitHub: FIREBASE_CUENTA (cuenta de servicio de Google, en JSON) y RESEND_KEY (clave que solo envía).
-Sin ellos no hace nada. SOLO_UID limita el envío a una cuenta, para probar.
+Sin ellos no hace nada.
 El repositorio y sus registros son públicos: aquí nunca se imprime un correo, un nombre ni un código de cuenta."""
 import datetime, html, json, os, re, secrets, sys, time, urllib.error, urllib.request
 from zoneinfo import ZoneInfo
@@ -10,6 +10,7 @@ R = os.path.dirname(os.path.abspath(__file__))
 WEB = 'https://celujusto.cl'
 DE = 'Celu Justo <avisos@celujusto.cl>'
 BAJA = .03      # desde 3% menos que cuando lo guardó
+ABIERTO = False # en prueba: solo se le escribe a los administradores. Encender junto con CORREO_ON en index.html
 TOPE = 90       # correos por día: el plan gratis de Resend permite 100
 sys.path.insert(0, os.path.join(R, 'paginas'))
 pesos = lambda n: '$' + f'{int(n):,}'.replace(',', '.')
@@ -142,8 +143,9 @@ def resend(clave, para, asunto, h, tx, cod, unica):
     urllib.request.urlopen(q, timeout=30).read()
 
 
-def correr(nube, enviar, precios, ahora, solo=''):
-    """Una pasada completa. Devuelve cuántos correos salieron y cuántos fallaron."""
+def correr(nube, enviar, precios, ahora, abierto=ABIERTO, muestra=False):
+    """Una pasada completa. Devuelve cuántos correos salieron y cuántos fallaron.
+    muestra: manda a los administradores un correo de ejemplo con lo que siguen, aunque no haya bajado, y no lo anota."""
     hoy = ahora.date().isoformat()
     est = nube.todos('avisos')
     # Primero las bajas: quien pidió no recibir más queda fuera antes de enviar nada
@@ -155,13 +157,21 @@ def correr(nube, enviar, precios, ahora, solo=''):
             fuera.add(uid)
     for cod in ped:
         nube.borra('bajas/' + cod)
-    if not 9 <= ahora.hour < 21:
+    if not 9 <= ahora.hour < 21 and not muestra:
         return 0, 0
+    solo = None if abierto and not muestra else set(nube.todos('admins'))
     enviados = sum(a.get('dia') == hoy for a in est.values())
     pend = []
     for uid, u in nube.todos('usuarios', 'correo').items():
         a = est.get(uid) or {}
-        if uid in fuera or (solo and uid != solo) or a.get('dia') == hoy:
+        if uid in fuera or (solo is not None and uid not in solo):
+            continue
+        if muestra:
+            L = [{**precios[i], 'id': i, 'baja': 10000} for i in (u.get('guardados') or {}) if i in precios][:3]
+            if L:
+                pend.append((uid, L, a.get('ya') or {}, a.get('cod') or secrets.token_hex(16)))
+            continue
+        if a.get('dia') == hoy:
             continue
         L, ya = bajas_de(u.get('guardados'), precios, a.get('ya'))
         if L:
@@ -176,8 +186,12 @@ def correr(nube, enviar, precios, ahora, solo=''):
         try:
             # El código se guarda antes: si el correo sale, su link de baja ya funciona
             nube.pone('avisos/' + uid, {'cod': cod})
-            enviar(dir_[uid], *correo(L, cod), cod, f'{cod}-{hoy}')
-            nube.pone('avisos/' + uid, {'cod': cod, 'dia': hoy, 'ya': ya})
+            asunto, h, tx = correo(L, cod)
+            if muestra:
+                asunto = 'Prueba (bajas de ejemplo): ' + asunto
+            enviar(dir_[uid], asunto, h, tx, cod, f'{cod}-{hoy}' + ('-m' + secrets.token_hex(4) if muestra else ''))
+            if not muestra:
+                nube.pone('avisos/' + uid, {'cod': cod, 'dia': hoy, 'ya': ya})
             ok += 1
         except Exception as x:
             mal += 1
@@ -219,7 +233,7 @@ if __name__ == '__main__':
     if not cu or not cl:
         sys.exit(print('Avisos por correo: sin configurar, no se envía nada'))
     try:
-        ok, mal = correr(Nube(json.loads(cu)), lambda *a: resend(cl, *a), precios_hoy(), datetime.datetime.now(ZoneInfo('America/Santiago')), os.environ.get('SOLO_UID', ''))
+        ok, mal = correr(Nube(json.loads(cu)), lambda *a: resend(cl, *a), precios_hoy(), datetime.datetime.now(ZoneInfo('America/Santiago')), muestra='--muestra' in sys.argv)
         print(f'Avisos por correo: {ok} enviados, {mal} con error')
     except Exception as x:   # un problema aquí no debe detener los precios, ni mostrar datos en el registro
         print('Avisos por correo: no se pudo completar.', type(x).__name__, getattr(x, 'code', ''))
