@@ -5066,7 +5066,7 @@
     {
      "store": "ABC",
      "price": 1119990,
-     "url": "https://www.abc.cl/celular-motorola-razr-70-ultra-5g-1-tb-696-cafe/29634289.html",
+     "url": "https://www.abc.cl/celular-motorola-razr-70-ultra-5g-1-tb-696-azul/29634270.html",
      "date": "2026-12-28"
     },
     {
@@ -5086,7 +5086,7 @@
     {
      "store": "Motorola",
      "price": 1299990,
-     "url": "https://www.motorola.cl/motorola-razr-70-ultra/p?skuId=433",
+     "url": "https://www.motorola.cl/motorola-razr-70-ultra/p?skuId=434",
      "date": "2026-12-28"
     },
     {
@@ -7454,5 +7454,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-28",
- "hora": "2026-12-28T21:25"
+ "hora": "2026-12-28T22:22"
 }
