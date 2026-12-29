@@ -20,13 +20,13 @@ for f in ('index.html', 'privacidad.html'):
         assert n == 1
         a = '<button data-act="catalog">Todos los celulares</button></nav>'
         assert t.count(a) == 1 and 'github.io' not in t
-        t = t.replace(a, a.replace('</nav>', '<a href="/celulares">Precios por modelo</a><a href="/comparaciones">Comparaciones listas</a></nav>'))
+        t = t.replace(a, a.replace('</nav>', '<a href="/mejores-celulares">Mejores por precio</a><a href="/celulares">Precios por modelo</a><a href="/comparaciones">Comparaciones listas</a></nav>'))
         # texto de la portada para quien llega antes de que cargue el programa (y para los buscadores); la app lo reemplaza
         nom = lambda f: re.sub(r' \| Celu Justo.*|: (precio|cuál).*', '', re.search('<title>(.*?)</title>', open(f, encoding='utf-8').read())[1])
         lis = lambda l: ''.join(f'<li><a href="/{x}">{nom(f"{D}/{x}.html")}</a></li>' for x in l if os.path.exists(f'{D}/{x}.html'))
         ini = ('<main style="max-width:680px;margin:0 auto;padding:48px 20px;line-height:1.6"><h1>El celular justo para ti</h1>'
                '<p>Responde 6 preguntas y te decimos qué celular comprar, con notas de reseñas reales y los precios de hoy en tiendas chilenas. También puedes comparar dos o tres y ver las ofertas del día.</p>'
-               f'<h2 style="margin-top:28px">Celulares destacados</h2><ul>{lis(CEL)}</ul><p><a href="/celulares">Todos los celulares</a></p><h2 style="margin-top:28px">Comparaciones</h2><ul>{lis(COM)}</ul><p><a href="/comparaciones">Todas las comparaciones</a></p></main>')
+               f'<h2 style="margin-top:28px">Celulares destacados</h2><ul>{lis(CEL)}</ul><p><a href="/celulares">Todos los celulares</a></p><p><a href="/mejores-celulares">Mejores celulares por precio</a></p><h2 style="margin-top:28px">Comparaciones</h2><ul>{lis(COM)}</ul><p><a href="/comparaciones">Todas las comparaciones</a></p></main>')
         assert t.count('<div class="wrap" id="app"></div>') == 1
         t = t.replace('<div class="wrap" id="app"></div>', f'<div class="wrap" id="app">{ini}</div>')
         # los botones de las otras páginas abren directo esa parte de la app
