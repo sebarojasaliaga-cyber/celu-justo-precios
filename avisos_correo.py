@@ -186,8 +186,36 @@ def correr(nube, enviar, precios, ahora, solo=''):
     return ok, mal
 
 
+def probar(cu, cl):
+    """Revisa las dos claves sin escribirle a nadie ni cambiar datos. Solo dice si cada parte funciona: el registro es público."""
+    def paso(n, f):
+        try:
+            f()
+            print('OK ', n)
+            return True
+        except Exception as x:
+            d = ''
+            if isinstance(x, urllib.error.HTTPError):
+                try:
+                    j = json.loads(x.read())
+                    d = str((j.get('error') or {}).get('status') if isinstance(j.get('error'), dict) else j.get('name') or '')[:60]
+                except Exception:
+                    pass
+            print('MAL', n, type(x).__name__, getattr(x, 'code', ''), d)
+            return False
+    n = []
+    ok = paso('llave de Google', lambda: n.append(Nube(json.loads(cu))))
+    if ok:
+        ok = all([paso('leer la base de datos', lambda: n[0].todos('usuarios', 'correo')), paso('leer las cuentas', lambda: n[0].correos(['prueba-no-existe']))])
+    cod = '0' * 32
+    muestra = [{'id': 's26', 'slug': 'galaxy-s26', 'nombre': 'Samsung Galaxy S26', 'corto': 'Galaxy S26', 'tienda': 'Tienda de prueba', 'precio': 1000, 'baja': 100}]
+    return paso('enviar con Resend (a su casilla de prueba)', lambda: resend(cl, 'delivered@resend.dev', *correo(muestra, cod), cod, 'prueba-' + secrets.token_hex(6))) and ok
+
+
 if __name__ == '__main__':
     cu, cl = os.environ.get('FIREBASE_CUENTA'), os.environ.get('RESEND_KEY')
+    if '--probar' in sys.argv:
+        sys.exit(0 if cu and cl and probar(cu, cl) else 1)
     if not cu or not cl:
         sys.exit(print('Avisos por correo: sin configurar, no se envía nada'))
     try:

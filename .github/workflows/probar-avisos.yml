@@ -1,0 +1,24 @@
+name: Probar avisos por correo
+
+# Revisa las claves sin escribirle a ninguna persona. Solo corre en la rama de los avisos.
+on:
+  push:
+    branches: [avisos-1362]
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-auth requests
+      - name: Probar
+        env:
+          FIREBASE_CUENTA: ${{ secrets.FIREBASE_CUENTA }}
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}
+        run: python avisos_correo.py --probar
