@@ -1997,6 +1997,16 @@ html.web .sxr{padding:11px 16px}
 .tbad b{font:inherit}
 .vspo .tbad.tlg{width:22px}.rcbuy .tbad.tlg{width:24px}
 [data-theme="dark"] .tbad.tlg{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+/* 13.61 · Listas en la portada y compartir cada celular */
+.lpx{margin-top:22px}.lpx .vspoph a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}.lpx .vspoph a:hover{text-decoration:underline}.lpx h2{font-size:20px;letter-spacing:-.02em;margin:0}
+.lpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lpg a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:72px;padding:10px 6px;border-radius:22px;color:var(--fg);text-align:center;text-decoration:none;background:var(--g1);border:1px solid var(--gb);box-shadow:var(--gs)}
+.lpg small{font-size:12px;color:var(--muted)}.lpg b{font-size:18px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lpg a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html.web body[data-view=intro] .lpx{grid-column:1/-1}
+@media (min-width:1024px){html.web body[data-view=intro] .lpx{margin-top:28px}html.web body[data-view=intro] .lpx h2{font-size:30px;letter-spacing:-.03em}html.web .lpg{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}html.web .lpg a{min-height:92px;border-radius:28px;transition:transform .15s}html.web .lpg small{font-size:14px}html.web .lpg b{font-size:20px}}
+@media (hover:hover) and (min-width:1024px){html.web .lpg a:hover{transform:translateY(-3px)}}
+.dxsh{position:absolute;z-index:3;top:10px;right:10px;display:grid;place-items:center;width:44px;height:44px;border-radius:99px;font-size:14px;font-weight:600;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line)}.dxsh svg{color:#25D366;flex:none}
 </style>
 <style>
 /* ===== v13 ===== */
@@ -4502,13 +4512,21 @@ function cambioW(p){const w=getW()[p.id];if(!w)return null;const d=p.price-w.pri
   return d<0?{k:'ok',t:'Bajó '+fmt(-d)}:d>0?{k:'warn',t:'Subió '+fmt(d)}:{k:'plain',t:'Mismo precio'}}
 const BELL='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
 const BELL_ON='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6 6 0 0 0-6 6c0 5.2-1.6 7.6-2.4 8.5a.8.8 0 0 0 .6 1.3h15.6a.8.8 0 0 0 .6-1.3C19.6 16.1 18 13.7 18 8.5a6 6 0 0 0-6-6z" fill="currentColor"/><path d="M9.8 20.6a2.4 2.4 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-const wBtn=p=>{const on=!!getW()[p.id];return `<button class="wbtn${on?' on':''}" data-act="watch" data-v="${p.id}" aria-pressed="${on}">${on?BELL_ON:BELL}<span>${on?'Siguiendo precio':'Avísame si baja'}</span></button>`};
+const wBtn=p=>{const on=!!getW()[p.id];return `<button class="wbtn${on?' on':''}" data-act="watch" data-v="${p.id}" aria-pressed="${on}">${on?BELL_ON:BELL}<span>${on?'Siguiendo precio':IS_APP?'Avísame si baja':'Seguir precio'}</span></button>`};
 /* Compartir por WhatsApp con el link a la web. */
 const WEB_URL='https://celujusto.cl/';
 function shareHref(p){
   const t=`Celu Justo me recomendó el ${p.name} por ${p.desde?'desde ':''}${fmt(p.price)} en ${ss(p.store).replace(/ · desde$/,'')}. Haz el test tú también: ${WEB_URL}`;
   return 'https://wa.me/?text='+encodeURIComponent(t);
 }
+/* 13.61 · Compartir un celular: manda el link de su propia página. Misma regla de nombres que paginas/extraer.py */
+const slugDe=p=>{const pre={Motorola:'motorola',Oppo:'oppo',Vivo:'vivo',Google:'google',Honor:'honor',Huawei:'huawei',ZTE:'zte'};
+  const t=normTxt(nomVS(p)).replace(/\+/g,' plus ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),m=pre[marca(p.name)];return m&&!t.startsWith(m)&&!t.startsWith('nubia')&&!t.startsWith('red-magic')?m+'-'+t:t};
+const compFicha=p=>`<a class="dxsh" title="Compartir por WhatsApp" href="https://wa.me/?text=${encodeURIComponent(`Mira el ${p.name}${disponible(p)?`: está desde ${fmt(p.price)} en ${ss(p.store).replace(/ · desde$/,'')}`:''} ${WEB_URL}${slugDe(p)}`)}" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3z"/></svg></a>`;
+/* Listas de paginas/generar.py que se muestran en la portada */
+const LISTAS_P=[['mejores-celulares-hasta-150000','Hasta','$150.000'],['mejores-celulares-hasta-200000','Hasta','$200.000'],['mejores-celulares-hasta-300000','Hasta','$300.000'],['mejores-celulares-hasta-400000','Hasta','$400.000'],['celulares-con-mejor-camara','Con mejor','Cámara'],['celulares-con-mejor-bateria','Con mejor','Batería']];
+const listasP=()=>{const l=x=>`href="${WEB_URL}${x}"${IS_APP?' target="_blank" rel="noopener"':''}`;
+  return `<section class="lpx"><div class="vspoph"><h2>Los mejores celulares</h2><a ${l('mejores-celulares')}>Ver todas las listas</a></div><div class="lpg">${LISTAS_P.map(x=>`<a ${l(x[0])}><small>${x[1]}</small><b>${x[2]}</b></a>`).join('')}</div></section>`};
 const shareBtn=p=>`<a class="btn share" href="${shareHref(p)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3z"/></svg>Compartir por WhatsApp</a>`;
 function evaluate(a){
   const w=weights(a), mode=modeOf(a), budget=budgetOf(a);
@@ -4569,7 +4587,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.60';
+const VERSION='13.61';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5158,7 +5176,7 @@ function ofertas(){
   <div class="ohero"><h1 class="ctitle">Ofertas de hoy</h1><p>${todas.length?ofTxt(todas):hayF()?'Ninguna oferta con este filtro':'Sin ofertas hoy'}${S.pricesDate?`<span><i> · </i>Revisado ${cuandoAct()}</span>`:''}</p></div>
   <p class="note">Las bajas se comparan con lo que cada celular costó de verdad en los últimos ${Math.min(30,Math.max(n-1,1))} días.${tarj.length?' Las que dicen <b>Solo con tarjeta</b>, con el precio más barato de hoy sin tarjeta.':''}</p>
   <div class="obar">${todas.length>3?OF_TR.filter(t=>todas.some(x=>en(x,t))).map(t=>`<button class="fc${t===tr?' on':''}" data-act="ofp" data-v="${t[0]}" aria-pressed="${t===tr}">${t[1]} <small>${todas.filter(x=>en(x,t)).length}</small></button>`).join(''):''}${filtHtml()}</div>
-  <div class="clist">${rows||`<p class="note">${hayF()?'Quita el filtro para ver todas las ofertas de hoy.':`Hoy no hay ofertas${n<8?' (el historial de precios recién empieza y se llena solo cada día)':''}. Vuelve mañana o activa “Avísame si baja” en el celular que te interese.`}</p>`}</div>`;
+  <div class="clist">${rows||`<p class="note">${hayF()?'Quita el filtro para ver todas las ofertas de hoy.':`Hoy no hay ofertas${n<8?' (el historial de precios recién empieza y se llena solo cada día)':''}. Vuelve mañana o activa “${IS_APP?'Avísame si baja':'Seguir precio'}” en el celular que te interese.`}</p>`}</div>`;
 }
 const pjHtml=p=>{const j=precioJusto(p);return j?`<div class="pj ${j.k}"><b>${j.t}</b> · ${j.d}</div>`:''};
 /* Fotos de tienda que traen letras o gráficos de especificaciones: se muestra el contorno limpio en su lugar. */
@@ -5583,11 +5601,12 @@ function intro(){
       ${S.saved?`<button class="htile tres" data-act="resume"><span class="hic">${ICO_STAR}</span><b>Mi último resultado</b><small>${ult?`${esc(shortName(ult.p.name))} · ${ult.pct}% para ti`:'Tu recomendación'}</small>${ult?mini([ult.p]):''}</button>`:''}
     </div>
     ${seg}
+    ${listasP()}
     ${populares()}
     <section class="hsteps"><h2>Cómo funciona</h2><ol>
       <li><b>01</b><h3>Cuéntanos qué buscas</h3><p>Presupuesto, batería, cámara, juegos: 6 preguntas simples.</p></li>
       <li><b>02</b><h3>Comparamos por ti</h3><p>Cruzamos reseñas reales con los precios de hoy en las tiendas chilenas.</p></li>
-      <li><b>03</b><h3>Compra al mejor precio</h3><p>Te mostramos dónde está más barato y te avisamos si baja.</p></li>
+      <li><b>03</b><h3>Compra al mejor precio</h3><p>Te mostramos dónde está más barato ${IS_APP?'y te avisamos si baja':'y puedes seguir su precio para ver si baja'}.</p></li>
     </ol></section>
     ${S.pricesDate?`<p class="hfoot">Precios actualizados ${cuandoAct()}</p>`:''}
   </div>`;
@@ -5732,7 +5751,7 @@ function results(){
       ${mejor?`<button class="rcbuy" data-act="detail" data-v="${r.p.id}"><span class="tst">${tiendaBadge(mejor.store)}<span>Mejor precio en <b>${esc(ss(mejor.store))}</b></span></span><em>${nt>1?`Ver ${nt} tiendas`:'Ver tienda'} ›</em></button>`:''}
       <div class="rcact">
         <label class="rccmp${picked?' on':''}"><input type="checkbox" data-act="cmp" data-v="${r.p.id}" ${picked?'checked':''}><span>Comparar</span></label>
-        ${wBtn(r.p).replace('class="wbtn','class="wbtn rcw').replace(/<span>[^<]*<\/span>/,'<span class="rcwt">'+(getW()[r.p.id]?'Siguiendo':'Avísame')+'</span>')}
+        ${wBtn(r.p).replace('class="wbtn','class="wbtn rcw').replace(/<span>[^<]*<\/span>/,'<span class="rcwt">'+(getW()[r.p.id]?'Siguiendo':IS_APP?'Avísame':'Seguir')+'</span>')}
         
         <button class="btn rcgo" data-act="detail" data-v="${r.p.id}">Ver ficha</button>
       </div>
@@ -6249,7 +6268,7 @@ function detail(){
   const picked=S.picks.includes(p.id), n=S.picks.length;
   return `${topbar(`<button class="btn link" data-act="backresults">‹ Volver a ${nomAtras()}</button>`)}
   <div class="dxcol"><section class="dx">
-    <div class="dxph">${thumb(p)}</div>
+    <div class="dxph">${thumb(p)}${compFicha(p)}</div>
     <div class="dxin">
       ${bl?`<div class="dxbr">${bl}</div>`:''}
       <h1>${shortName(p.name)}</h1>
@@ -6308,7 +6327,7 @@ function loginModal(){
   return `<div class="lgmod" role="dialog" aria-modal="true" aria-label="Iniciar sesión"><div class="lgcard">
     <button class="lgx" data-act="loginback" aria-label="Cerrar">✕</button>
     <div class="lgh"><span class="lglogo">${LOGO}</span><h2>${S.loginMsg?'Inicia sesión para seguir precios':'Inicia sesión en Celu Justo'}</h2>
-    <p>${S.loginMsg?'Te avisamos cuando bajen y tus celulares quedan guardados en tu cuenta.':'Guarda los celulares que sigues y recibe avisos cuando bajen de precio.'}</p></div>
+    <p>${S.loginMsg?(IS_APP?'Te avisamos cuando bajen y tus celulares quedan guardados en tu cuenta.':'Tus celulares quedan guardados en tu cuenta y al entrar ves si bajaron de precio.'):IS_APP?'Guarda los celulares que sigues y recibe avisos cuando bajen de precio.':'Guarda los celulares que te gustan y mira si bajaron de precio.'}</p></div>
     ${bot}</div></div>`;
 }
 function cerrarLoginModal(){S.pendW=null;S.loginMsg='';S.lmail=false;S.lerr='';S.view=S.after||'intro';S.after='intro';render()}
@@ -6380,7 +6399,7 @@ app.addEventListener('click',e=>{
   if(act==='gobuy'){const d=document.querySelector('details.offers.pr');if(d){d.open=true;const t=document.querySelector('.top'),off=t&&getComputedStyle(t).position==='sticky'?t.offsetHeight:0;window.scrollTo({top:Math.max(0,d.getBoundingClientRect().top+window.scrollY-off-14),behavior:'smooth'})}return}
   if(['csort','fbrand','f5g','fimp','fclear','fnogms'].includes(act)||/^f[a-z]+$/.test(act)&&act!=='fopen')S.cpag=1;
   if(act==='cpag'){const n=+v;if(!n)return;S.cpag=n;const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}const top=document.querySelector('.top'),y=l.getBoundingClientRect().top+window.scrollY-(top&&getComputedStyle(top).position==='sticky'?top.offsetHeight:0)-16;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}return}
-  if(act==='watch'&&!esCuenta(S.user)){S.pendW=v;S.loginMsg='Para seguir precios y recibir avisos cuando bajen, inicia sesión. Así no pierdes tus celulares si cambias de teléfono.';S.menu=false;S.lmail=false;S.after=S.view;S.view='login';render();try{window.scrollTo(0,0)}catch(x){}return}
+  if(act==='watch'&&!esCuenta(S.user)){S.pendW=v;S.loginMsg='Para seguir precios'+(IS_APP?' y recibir avisos cuando bajen':'')+', inicia sesión. Así no pierdes tus celulares si cambias de teléfono.';S.menu=false;S.lmail=false;S.after=S.view;S.view='login';render();try{window.scrollTo(0,0)}catch(x){}return}
   if(act==='unwatch'){const o=getW();if(o[v]){S.undoW={id:v,data:o[v]};delete o[v];putW(o);syncRunner(false)}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='undow'){if(S.undoW){const o=getW();o[S.undoW.id]=S.undoW.data;putW(o);syncRunner(false);S.undoW=null}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='watch'){toggleW(v);const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
