@@ -350,13 +350,19 @@ def es_imp(o):
     return 'MSF' in (o.get('store') or '')
 
 
+def compartir(c):
+    of = c.get('of') or []
+    t = f'Mira el {c["nombre"]}' + (f': está desde {pesos(of[0]["price"])} en {tienda(of[0]["store"])}' if of else '') + f' {BASE}/{c["slug"]}'
+    return f'<a class="dxsh" href="https://wa.me/?text={quote(t)}" target="_blank" rel="noopener" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">{WSP}</a>'
+
+
 def cabeza(c, medio, botones, pie=''):
     """La tarjeta de la izquierda: foto, nombre, precio y botones."""
     n, m = c['nombre'], c['marca']
     n = n[len(m) + 1:] if n.lower().startswith(m.lower() + ' ') else n
     pv = c.get('prev') if c.get('prev') and HOY() <= c['prev']['hasta'] else None
     av = ''.join(f'<span class="chip{k}">{x}</span>' for x, k in [('En preventa', '')] * bool(pv) + [('Sin Google: sin Play Store', ' warn')] * bool(c.get('nogms')) + [('Importado · garantía 6 meses', ' warn')] * bool(c.get('of') and es_imp(c['of'][0])) + [(c['estChip'], '')] * bool(c['estChip']))
-    return (f'<div class="dxcol"><section class="dx"><div class="dxph"><img src="img/{c["id"]}.webp" alt="{e(c["nombre"])}"></div><div class="dxin"><h1><span>{e(m)}</span> {e(n)}</h1>{medio}'
+    return (f'<div class="dxcol"><section class="dx"><div class="dxph"><img src="img/{c["id"]}.webp" alt="{e(c["nombre"])}">{compartir(c)}</div><div class="dxin"><h1><span>{e(m)}</span> {e(n)}</h1>{medio}'
             + (f'<p class="dxchips">{av}</p>' if av else '') + (f'<p class="sub sconf">{pv["t"]}</p>' if pv else '') + f'<div class="dxact">{botones}</div>{pie}</div></section></div>')
 
 
@@ -404,7 +410,7 @@ def pagina(c, of, h, T, todos, hoy, vs=(), C=None):
     u0 = url_ok(of[0].get('url'))
     ab, ci = (f'<a class="dxwhere" href="{e(u0)}" target="_blank" rel="noopener nofollow">', '</a>') if u0 else ('<p class="dxwhere">', '</p>')
     cab = cabeza(c, f'{ab}<i></i>Mejor precio hoy en <b>{e(t0)}{"&nbsp;<em>›</em>" if u0 else ""}</b>{ci}<p class="dxpr"><small>desde</small>{pesos(p)}</p>{dc}{"" if es_imp(of[0]) else juicio(h, p, hoy)}',
-                 f'<a class="btn vsnew" href="#tiendas">Ver precios</a><a class="btn avi" href="./#avisar/{c["id"]}">{CAMP}Avísame si baja</a>', f'<p class="dxres">{e(res)}</p>')
+                 f'<a class="btn vsnew" href="#tiendas">Ver precios</a><a class="btn avi" href="./#avisar/{c["id"]}">{CAMP}Seguir precio</a>', f'<p class="dxres">{e(res)}</p>')
     # rivales: precio parecido, mejor nota primero, y como máximo uno de su misma marca
     cand = sorted((x for x in todos if x['id'] != c['id'] and .75 * p <= x['p'] <= 1.25 * p), key=lambda x: (-x['nota'], abs(x['p'] - p)))
     riv, propia = [], 0
@@ -559,7 +565,7 @@ def main():
     for c in sin:
         open(f'{S}/{c["slug"]}.html', 'w', encoding='utf-8').write(agotado(c, hi.get(c['id']) or {}, ht.get(c['id']) or {}, hoy, hc.get(c['id'])))
     open(S + '/404.html', 'w', encoding='utf-8').write(marco('Página no encontrada | Celu Justo', 'Esta página no existe.', '404', '<h1>Esta página no existe</h1><p class="res">Puede que el link esté mal escrito o que haya cambiado.</p><p class="bot"><a class="cta" href="./">Ir al inicio</a><a class="sec" href="celulares.html">Todos los celulares</a></p>', extra='<meta name="robots" content="noindex"><base href="/">'))
-    hechas = [(x, L) for x in LISTAS if len(L := elegir(todos, hi, hoy, x[2], x[3])) >= 5]
+    hechas = [(x, L) for x in LISTAS if len(L := elegir(todos, hi, hoy, x[2], x[3])) >= 2]
     for x, L in hechas:
         open(f'{S}/{x[0]}.html', 'w', encoding='utf-8').write(lista(x, L, [y for y, _ in hechas], hoy))
     tj = ''.join(f'<a class="cv lsh" href="{x[0]}.html"><span>{"".join(f"""<img src="img/{c["id"]}.webp" alt="" loading="lazy">""" for c in L[:3])}</span><b>{x[1]}</b><small>1.º {e(corto(L[0]))}</small></a>' for x, L in hechas)
