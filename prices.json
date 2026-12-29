@@ -1885,15 +1885,15 @@
    "revisado": "2026-12-29",
    "offers": [
     {
-     "store": "Hites",
-     "price": 399990,
-     "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-5g-512-gb-gris-liberado-980742001.html",
-     "date": "2026-12-29"
-    },
-    {
      "store": "ABC",
      "price": 399990,
      "url": "https://www.abc.cl/celular-motorola-edge-70-5g-512-gb-667-gris/29632600.html",
+     "date": "2026-12-29"
+    },
+    {
+     "store": "Hites",
+     "price": 399990,
+     "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-5g-512-gb-gris-liberado-980742001.html",
      "date": "2026-12-29"
     },
     {
@@ -2675,15 +2675,15 @@
      "cardName": "transferencia"
     },
     {
-     "store": "ABC",
-     "price": 699990,
-     "url": "https://www.abc.cl/celular-samsung-galaxy-s26-fe-5g-256-gb-67-blueberry/29607729.html",
-     "date": "2026-12-29"
-    },
-    {
      "store": "Hites",
      "price": 699990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-s26-fe-5g-256-gb-blueberry-liberado-980541001.html",
+     "date": "2026-12-29"
+    },
+    {
+     "store": "ABC",
+     "price": 699990,
+     "url": "https://www.abc.cl/celular-samsung-galaxy-s26-fe-5g-256-gb-67-blueberry/29607729.html",
      "date": "2026-12-29"
     },
     {
@@ -4518,15 +4518,15 @@
      "date": "2026-12-29"
     },
     {
-     "store": "Lider",
+     "store": "Hites",
      "price": 299990,
-     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-128GB-Negro-Redmi-Buds6-Play/00040005293851",
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-5g-128-gb-negro-liberado-redmi-buds-play-6-980837001.html",
      "date": "2026-12-29"
     },
     {
-     "store": "Hites",
+     "store": "Lider",
      "price": 299990,
-     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-5g-128-gb-negro-liberado-984530001.html",
+     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-128GB-Negro-Redmi-Buds6-Play/00040005293851",
      "date": "2026-12-29"
     },
     {
@@ -4897,12 +4897,6 @@
    "revisado": "2026-12-29",
    "offers": [
     {
-     "store": "ABC",
-     "price": 249990,
-     "url": "https://www.abc.cl/celular-motorola-moto-g-max-5g-256-gb-678-gris/29632561.html",
-     "date": "2026-12-29"
-    },
-    {
      "store": "Lider",
      "price": 249990,
      "url": "https://www.lider.cl/ip/Smartphone-Moto-G-Max-Light-256GB-Gris/00084049361521",
@@ -4912,6 +4906,12 @@
      "store": "Ripley",
      "price": 249990,
      "url": "https://simple.ripley.cl/smartphone-motorola-g-max-256gb-8gb-50mp-67-2000411361545",
+     "date": "2026-12-29"
+    },
+    {
+     "store": "ABC",
+     "price": 249990,
+     "url": "https://www.abc.cl/celular-motorola-moto-g-max-5g-256-gb-678-gris/29632561.html",
      "date": "2026-12-29"
     },
     {
@@ -5103,7 +5103,7 @@
     {
      "store": "ABC",
      "price": 1119990,
-     "url": "https://www.abc.cl/celular-motorola-razr-70-ultra-5g-1-tb-696-cafe/29634289.html",
+     "url": "https://www.abc.cl/celular-motorola-razr-70-ultra-5g-1-tb-696-azul/29634270.html",
      "date": "2026-12-29"
     },
     {
@@ -5123,13 +5123,13 @@
     {
      "store": "Motorola",
      "price": 1299990,
-     "url": "https://www.motorola.cl/motorola-razr-70-ultra/p?skuId=433",
+     "url": "https://www.motorola.cl/motorola-razr-70-ultra/p?skuId=434",
      "date": "2026-12-29"
     },
     {
      "store": "MercadoLibre",
      "price": 1299990,
-     "url": "https://www.mercadolibre.cl/up/MLCU3977321849?pdp_filters=official_store%3Aall",
+     "url": "https://www.mercadolibre.cl/p/MLC75621030?pdp_filters=official_store%3Aall",
      "date": "2026-12-29"
     }
    ],
@@ -5340,15 +5340,15 @@
    "revisado": "2026-12-29",
    "offers": [
     {
-     "store": "Lider",
-     "price": 249990,
-     "url": "https://www.lider.cl/ip/Smartphone-Honor-X7e-6GB-256GB-negro/00694278510132",
-     "date": "2026-12-29"
-    },
-    {
      "store": "ABC",
      "price": 249990,
      "url": "https://www.abc.cl/celular-honor-x7e-4g-256-gb-661-negro/29592705.html",
+     "date": "2026-12-29"
+    },
+    {
+     "store": "Lider",
+     "price": 249990,
+     "url": "https://www.lider.cl/ip/Smartphone-Honor-X7e-6GB-256GB-negro/00694278510132",
      "date": "2026-12-29"
     },
     {
@@ -5620,7 +5620,7 @@
     {
      "store": "ABC",
      "price": 329990,
-     "url": "https://www.abc.cl/celular-honor-600-smart-5g-256-gb-68-gris/29592667.html",
+     "url": "https://www.abc.cl/celular-honor-600-smart-5g-256-gb-68-morado/29592659.html",
      "date": "2026-12-29"
     },
     {
@@ -5711,13 +5711,13 @@
     {
      "store": "Lider",
      "price": 449990,
-     "url": "https://www.lider.cl/ip/Smartphone-Honor-600e-Gris-Terciopelo-8-512GB/00694278510041",
+     "url": "https://www.lider.cl/ip/Smartphone-600e-Gris-Terciopelo-8-512GB-Cargador-45W/00040005146919",
      "date": "2026-12-29"
     },
     {
      "store": "Hites",
      "price": 479990,
-     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-977872001.html",
+     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-supercharge-45w-977870001.html",
      "date": "2026-12-29"
     },
     {
@@ -6720,15 +6720,15 @@
      "cardName": "Tarjeta Cencosud"
     },
     {
-     "store": "ABC",
-     "price": 1799990,
-     "url": "https://www.abc.cl/celular-motorola-signature-27-5g-512-gb-68-verde/29762511.html",
-     "date": "2026-12-29"
-    },
-    {
      "store": "Hites",
      "price": 1799990,
      "url": "https://www.hites.com/smartphone-motorola-signature-27-5g-512-gb-verde-liberado-985820001.html",
+     "date": "2026-12-29"
+    },
+    {
+     "store": "ABC",
+     "price": 1799990,
+     "url": "https://www.abc.cl/celular-motorola-signature-27-5g-512-gb-68-verde/29762511.html",
      "date": "2026-12-29"
     },
     {
@@ -6857,15 +6857,15 @@
      "cardName": "transferencia"
     },
     {
-     "store": "ABC",
-     "price": 229990,
-     "url": "https://www.abc.cl/smartphone-moto-g67-5g-256-gb-678-gris/29478414.html",
-     "date": "2026-12-29"
-    },
-    {
      "store": "Hites",
      "price": 229990,
      "url": "https://www.hites.com/smartphone-motorola-moto-g67-5g-256-gb-gris-liberado-978938001.html",
+     "date": "2026-12-29"
+    },
+    {
+     "store": "ABC",
+     "price": 229990,
+     "url": "https://www.abc.cl/smartphone-moto-g67-5g-256-gb-678-gris/29478414.html",
      "date": "2026-12-29"
     },
     {
@@ -7508,5 +7508,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-29",
- "hora": "2026-12-29T13:30"
+ "hora": "2026-12-29T14:22"
 }
