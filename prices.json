@@ -145,8 +145,7 @@
    "img": "img/ef60.png?v=3",
    "st_ids": [
     273257,
-    273258,
-    292870
+    273258
    ],
    "stock": true,
    "revisado": "2026-12-29",
@@ -158,15 +157,15 @@
   "rn14p": {
    "offers": [
     {
-     "store": "Xiaomi",
-     "price": 399990,
-     "url": "https://www.mi.com/cl/product/redmi-note-14-pro-5g/",
+     "store": "Lider",
+     "price": 289990,
+     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-14-Pro-5G-256GB-Negro/00694181275782",
      "date": "2026-12-29"
     },
     {
-     "store": "Lider",
-     "price": 399991,
-     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-14-Pro-5G-256GB-Negro-Parlante/00040005081661",
+     "store": "Xiaomi",
+     "price": 399990,
+     "url": "https://www.mi.com/cl/product/redmi-note-14-pro-5g/",
      "date": "2026-12-29"
     }
    ],
@@ -1559,7 +1558,7 @@
     {
      "store": "Lider",
      "price": 1649990,
-     "url": "https://www.lider.cl/ip/iPhone-18-Pro-Max-256GB-Burgundy/00019595140956",
+     "url": "https://www.lider.cl/ip/iPhone-18-Pro-Max-256GB-Black/00019595140954",
      "date": "2026-12-29"
     },
     {
@@ -2321,8 +2320,7 @@
    "img": "img/s24fe.png?v=6",
    "st_ids": [
     255752,
-    255754,
-    256144
+    255754
    ],
    "stock": false,
    "revisado": "2026-12-29",
@@ -5477,7 +5475,6 @@
     "Plata"
    ],
    "st_ids": [
-    359709,
     383395
    ],
    "stock": true,
@@ -5714,13 +5711,13 @@
     {
      "store": "Lider",
      "price": 449990,
-     "url": "https://www.lider.cl/ip/Smartphone-600e-Gris-Terciopelo-8-512GB-Cargador-45W/00040005146919",
+     "url": "https://www.lider.cl/ip/Smartphone-Honor-600e-Gris-Terciopelo-8-512GB/00694278510041",
      "date": "2026-12-29"
     },
     {
      "store": "Hites",
      "price": 479990,
-     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-supercharge-45w-977870001.html",
+     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-977872001.html",
      "date": "2026-12-29"
     },
     {
@@ -5764,7 +5761,7 @@
     {
      "store": "Entel",
      "price": 729990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2750061",
+     "url": "https://miportal.entel.cl/personas/producto/prod2750060",
      "date": "2026-12-29"
     }
    ],
@@ -7511,5 +7508,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-29",
- "hora": "2026-12-29T12:25"
+ "hora": "2026-12-29T13:11"
 }
