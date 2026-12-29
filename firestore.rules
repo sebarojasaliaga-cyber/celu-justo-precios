@@ -57,6 +57,12 @@ service cloud.firestore {
       allow read, delete: if admin();
     }
 
+    // "No recibir más avisos": se puede pedir desde el correo sin iniciar sesión. El nombre es un código al azar; nadie lo lee
+    match /bajas/{cod} {
+      allow create: if cod.matches('^[a-f0-9]{32}$') && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t is number;
+      allow read, update, delete: if false;
+    }
+
     match /{todo=**} { allow read, write: if false; }
   }
 }

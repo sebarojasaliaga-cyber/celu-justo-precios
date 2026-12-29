@@ -1997,6 +1997,9 @@ html.web .sxr{padding:11px 16px}
 .tbad b{font:inherit}
 .vspo .tbad.tlg{width:22px}.rcbuy .tbad.tlg{width:24px}
 [data-theme="dark"] .tbad.tlg{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+/* 13.62 · Avisarme por correo */
+body .home .hsec .hsh h3{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.12}@media (min-width:1024px){html.web body[data-view=intro] .home .hsec{margin-top:28px}html.web body[data-view=intro] .home .hsec .hsh h3{font-size:30px;letter-spacing:-.03em}}
+.wmail{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 18px;border-radius:22px;background:var(--g1);border:1px solid var(--gb);box-shadow:var(--gs)}.wmail .wmi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--accent-soft);color:var(--accent)}.wmail .wmi svg{width:20px;height:20px}.wmail b{font-size:16px;font-weight:600}.wmail .stx small{font-size:14px}.wmail .sw{flex:none}.wmail .sw:not(.on){background:color-mix(in srgb,var(--fg) 26%,transparent)}
 /* 13.61 · Listas en la portada y compartir cada celular */
 .lpx{margin-top:22px}.lpx .vspoph a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}.lpx .vspoph a:hover{text-decoration:underline}.lpx h2{font-size:20px;letter-spacing:-.02em;margin:0}
 .lpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -4587,7 +4590,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.61';
+const VERSION='13.62';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -4654,7 +4657,8 @@ vsDesdeHash();
 })();
 window.addEventListener('hashchange',()=>{if(vsDesdeHash())render()});
 /* La política de privacidad enlaza al formulario con #contacto */
-const conHash=()=>{if(location.hash==='#contacto'){try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}setTimeout(()=>contactoAbre(''),60)}};
+const conHash=()=>{if(location.hash==='#contacto'){try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}setTimeout(()=>contactoAbre(''),60)}
+  const bj=/^#baja\/([a-f0-9]{32})$/.exec(location.hash||'');if(bj){try{history.replaceState(history.state,'',location.pathname)}catch(e){}setTimeout(()=>bajaAbre(bj[1]),60)}};
 if(!IS_APP){addEventListener('load',conHash);addEventListener('hashchange',conHash)}
 setTimeout(()=>syncRunner(Object.keys(getW()).length>0),1500);
 /* ---------- Firebase: cuenta de Google y celulares seguidos en la nube ----------
@@ -4722,14 +4726,42 @@ async function nubeLeer(uid){
   const w=await fbWeb();const d=await w.F.getDoc(w.F.doc(w.db,'usuarios',uid));return d.exists()?d.data():null;
 }
 async function nubeGuardar(uid,data){
-  if(NF())return NF().setDocument({reference:'usuarios/'+uid,data,merge:true});
-  const w=await fbWeb();return w.F.setDoc(w.F.doc(w.db,'usuarios',uid),data,{merge:true});
+  /* 13.62 · Se reemplaza cada campo completo. Con merge:true, un celular que dejabas de seguir quedaba igual en la nube */
+  if(NF()){const reference='usuarios/'+uid;try{return await NF().updateDocument({reference,data})}catch(e){return NF().setDocument({reference,data,merge:true})}}
+  const w=await fbWeb();return w.F.setDoc(w.F.doc(w.db,'usuarios',uid),data,{mergeFields:Object.keys(data)});
+}
+/* 13.62 · Avisos de baja por correo. Los manda avisos_correo.py después de cada revisión de precios.
+   CORREO_ON se enciende recién cuando el envío esté probado: apagado, nadie ve el interruptor. */
+const CORREO_ON=false, CORREO_K='celujusto.correo';
+const correoSi=()=>{try{return localStorage.getItem(CORREO_K)==='1'}catch(e){return false}};
+const correoSet=v=>{try{localStorage.setItem(CORREO_K,v?'1':'0')}catch(e){}};
+const correoFila=()=>CORREO_ON&&esCuenta(S.user)?`<div class="wmail"><span class="wmi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></span><span class="stx"><b>Avisarme por correo</b><small role="status">${S.mailMsg||'Un correo al día como máximo, solo si algo que sigues baja.'}</small></span><button class="sw${correoSi()?' on':''}" data-act="correo" role="switch" aria-checked="${correoSi()}" aria-label="Avisarme por correo"${S.mailBusy?' disabled':''}><i></i></button></div>`:'';
+async function correoCambia(){
+  const v=!correoSi();S.mailBusy=true;S.mailMsg='Guardando…';render();
+  try{
+    if(v&&!await correoOk()){await correoConfirmar();S.mailMsg='Primero confirma tu correo: te mandamos un link. Después vuelve y activa el aviso.'}
+    else{await conPlazo(nubeGuardar(S.user.uid,{correo:v,guardados:getW(),actualizado:new Date().toISOString()}),15000);correoSet(v);
+      S.mailMsg=v?`Listo. Te avisaremos${S.user.email?' a '+esc(S.user.email):''}.`:'Listo, ya no te mandaremos correos.'}
+  }catch(e){S.mailMsg=/too-many|too_many/i.test(String(e&&(e.code||'')+(e.message||'')))?'Ya pediste varios correos. Espera unos minutos y revisa también el spam.':'No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.'}
+  S.mailBusy=false;render();
+}
+/* Link "No recibir más avisos" del correo: funciona sin iniciar sesión, con un código al azar */
+function bajaAbre(cod){
+  const m=modalAbre(`<div class="lgmod infomod rpmod" role="dialog" aria-modal="true" aria-label="Avisos por correo"><div class="ifcard rpcard"><button type="button" class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button><h2>¿Dejar de recibir avisos?</h2><p class="rpm" role="status">Ya no te mandaremos correos cuando bajen de precio. Los celulares que sigues quedan guardados.</p><button class="btn primary bajago">No recibir más avisos</button></div></div>`);
+  const b=m.querySelector('.bajago'),s=m.querySelector('.rpm');
+  b.onclick=async()=>{b.disabled=true;try{await bajaEnvia(cod);correoSet(false);m.querySelector('h2').textContent='Listo';s.textContent='Ya no te mandaremos avisos por correo. Puedes activarlos de nuevo cuando quieras en "Siguiendo precio".';b.remove()}
+    catch(e){b.disabled=false;s.textContent='No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.'}};
+}
+async function bajaEnvia(cod){
+  const r=await conPlazo(fetch(OP_API.replace(/:runQuery$/,'/bajas?documentId='+cod),{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fields:{t:{integerValue:String(Date.now())}}})}),12000);
+  if(!r.ok&&r.status!==409)throw new Error('http '+r.status); /* 409: ya lo había pedido */
 }
 /* Al entrar con Google: junta los celulares seguidos de este teléfono con los de la cuenta. */
 async function nubeSync(){
   const u=S.user;if(!esCuenta(u))return;
   try{
     const r=await nubeLeer(u.uid), rem=(r&&r.guardados&&typeof r.guardados==='object')?r.guardados:{};
+    if(r&&typeof r.correo==='boolean')correoSet(r.correo);
     const loc=getW(), all=Object.assign({},rem,loc);
     putW(all,true);await nubeGuardar(u.uid,{guardados:all,nombre:u.name||'',actualizado:new Date().toISOString()});
     S.nube='ok';
@@ -5568,7 +5600,7 @@ function intro(){
         <div class="wtop"><span class="wph">${thumbIn(p)}</span><button class="wx" data-act="unwatch" data-v="${id}" aria-label="Dejar de seguir ${nm}" title="Dejar de seguir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <b class="wnom">${nm}</b><span class="wpr">${fmt(p.price)}</span>
         <span class="wch">${!ok?'Sin stock hoy':c.k==='ok'?'↓ '+c.t:c.k==='warn'?'↑ '+c.t:'Igual que al guardarlo'}</span>
-        <div class="wgr">${g?`<span class="wsv">${g.svg}</span><small>${g.minimo?'<b>En su precio más bajo</b>':g.plano?`Sin cambios en ${g.dias} días`:`Últimos ${g.dias} días`}</small>`:''}</div></article>`}).join('')}${ids.length<4?`<button class="wadd" data-act="catalog"><i aria-hidden="true">+</i><span>Seguir ${ids.length?'otro celular':'un celular'}</span></button>`:''}</div>
+        <div class="wgr">${g?`<span class="wsv">${g.svg}</span><small>${g.minimo?'<b>En su precio más bajo</b>':g.plano?`Sin cambios en ${g.dias} días`:`Últimos ${g.dias} días`}</small>`:''}</div></article>`}).join('')}${ids.length<4?`<button class="wadd" data-act="catalog"><i aria-hidden="true">+</i><span>Seguir ${ids.length?'otro celular':'un celular'}</span></button>`:''}</div>${ids.length?correoFila():''}
   </section>`:'';
   const nDisp=PHONES.filter(disponible).length;
   /* 13.12 · Las tres tarjetas muestran fotos; la del último resultado dice cuál celular salió */
@@ -6475,6 +6507,7 @@ app.addEventListener('click',e=>{
   if(act==='themeq'){{const q=isDark()?'light':'dark';setTheme(q===(sysDark()?'dark':'light')?'auto':q)}const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(x){}return}
   if(act==='theme'){setTheme(v||'auto');if(!IS_APP&&S.menu){ddOpen();return}render();return}
   if(act==='contacto'){contactoAbre(v,el.dataset.x);return}
+  if(act==='correo'){if(!S.mailBusy)correoCambia();return}
   if(act==='bandeja'){bandejaAbre();return}
   if(act==='opult'){opuAbre();return}
   if(act==='opubor'||act==='opuno'){OPU.err='';OPU.bor=act==='opubor'?v:'';opuPinta();return}
