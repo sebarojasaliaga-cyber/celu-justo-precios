@@ -75,7 +75,7 @@ def marco(titulo, desc, ruta, cuerpo, og='og.jpg', extra=''):
 <header><a class="logo" href="./" aria-label="Ir al inicio">{LOGO}<span>Celu<em>Justo</em></span></a><nav><a class="cta" href="./#preguntas">Encontrar mi celular</a><a href="comparaciones.html"{on(vs)}>Comparar</a><a href="./#ofertas">Ofertas</a><a href="celulares.html"{on(not vs)}>Celulares</a></nav><a class="bus" href="./#buscar" aria-label="Buscar celular">{LUPA}<span>Buscar celular</span></a><button class="tem" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro">{SOL}{LUNA}</button></header>
 <main>{cuerpo}</main>
 <footer><div class="fa"><div class="fb"><a class="logo" href="./">{LOGO}<span>Celu <em>Justo</em></span></a><p>El celular justo para ti, con reseñas reales y precios de hoy en tiendas chilenas.</p></div>
-<div class="fc"><h4>Explorar</h4><a href="./#preguntas">Encontrar mi celular</a><a href="comparaciones.html">Comparar celulares</a><a href="./#ofertas">Ofertas de hoy</a><a href="celulares.html">Todos los celulares</a></div>
+<div class="fc"><h4>Explorar</h4><a href="./#preguntas">Encontrar mi celular</a><a href="comparaciones.html">Comparar celulares</a><a href="./#ofertas">Ofertas de hoy</a><a href="celulares.html">Todos los celulares</a><a href="mejores-celulares.html">Mejores por precio</a></div>
 <div class="fc"><h4>Celu Justo</h4><a href="privacidad.html">Privacidad y contacto</a></div></div>
 <div class="fz"><p>Precios de tiendas chilenas vía SoloTodo. Confirma precio, stock y garantía en la tienda antes de comprar.</p><p>© 2026 Celu Justo · Hecho en Chile</p></div></footer>
 </body></html>'''
@@ -443,6 +443,86 @@ def agotado(c, h, T, hoy, C=None):
     return marco(f'{c["nombre"]}: sin stock hoy | Celu Justo', f'{k}: hoy sin stock en las tiendas chilenas que revisamos.', c['slug'], cu, extra='<meta name="robots" content="noindex">')
 
 
+# Listas para lo que la gente busca en Google. (dirección, título, tope de precio, categoría, '5g' (solo con 5G) o None = nota general, texto propio)
+LISTAS = [
+    ('mejores-celulares-hasta-150000', 'Mejores celulares hasta $150.000', 150000, None, 'Sirven para WhatsApp, redes y llamadas. En este precio conviene fijarse en la memoria y en los años de actualizaciones, y no esperar buenas fotos de noche.'),
+    ('mejores-celulares-hasta-200000', 'Mejores celulares hasta $200.000', 200000, None, 'Acá ya hay varios con 5G. La cámara y la velocidad siguen siendo lo más débil.'),
+    ('mejores-celulares-hasta-300000', 'Mejores celulares hasta $300.000', 300000, None, 'Por esta plata ya se consiguen mejores pantallas y baterías más grandes que en los económicos.'),
+    ('mejores-celulares-hasta-400000', 'Mejores celulares hasta $400.000', 400000, None, 'Es la gama media: buena pantalla y buena batería sin pagar lo que cuesta un modelo tope.'),
+    ('mejores-celulares-hasta-600000', 'Mejores celulares hasta $600.000', 600000, None, 'Con este presupuesto ya alcanza para modelos rápidos y con cámaras bastante mejores que las de gama media.'),
+    ('celulares-5g-hasta-200000', 'Celulares 5G hasta $200.000', 200000, '5g', 'Todos funcionan en 5G, que da internet más rápido donde hay cobertura.'),
+    ('celulares-con-mejor-camara', 'Celulares con mejor cámara', None, 'cam', 'Ordenados por cómo salen sus fotos y videos en pruebas y reseñas, no por megapíxeles. DXOMARK es la fuente principal.'),
+    ('celulares-con-mejor-camara-hasta-400000', 'Celulares con mejor cámara hasta $400.000', 400000, 'cam', 'Ordenados por cómo salen sus fotos y videos en pruebas y reseñas, no por megapíxeles.'),
+    ('celulares-con-mejor-bateria', 'Celulares con mejor batería', None, 'bat', 'Ordenados por cuánto duran en pruebas y reseñas. Hay económicos que duran más que otros de un millón.'),
+]
+
+
+def de_fiar(c, h, hoy):
+    """Precio en el que se puede confiar para recomendar, o None. Usa la misma regla de la app (una sola tienda y sin
+    cambios en una semana = stock por confirmar) y salta los precios sueltos muy por debajo del resto."""
+    of = [o for o in c['of'] if not es_imp(o)]
+    v = [h[d] for d in sorted(h)[-7:]]
+    fijo = len(v) == 7 and len(set(v)) == 1
+    if len(of) > 1 and of[0]['price'] < .65 * of[1]['price'] and (fijo or of[0]['store'] == 'MercadoLibre'):
+        of = of[1:]
+        fijo = False
+    if not of or (len({tienda(o['store']) for o in c['of']}) == 1 and fijo and not re.match(r'(Xiaomi|Huawei|Samsung|Motorola|Honor|Apple|Oppo|Vivo)\b', of[0]['store'], re.I)):
+        return None
+    return of[0]
+
+
+def elegir(todos, hi, hoy, tope, cat):
+    """Los 10 mejores de una lista, con el precio de fiar en 'q'."""
+    L, solo5, cat = [], cat == '5g', None if cat == '5g' else cat
+    for c in todos:
+        if solo5 and not c['c5g']:
+            continue
+        o = de_fiar(c, hi.get(c['id']) or {}, hoy)
+        n = {x['k']: x for x in c['notas']}
+        if not o or (tope and o['price'] > tope):
+            continue
+        if cat and (not n[cat]['t'] or re.match(r'(Nota e|E)stimad', n[cat]['t'])):
+            continue  # en cámara y batería solo entran los que tienen prueba o reseña
+        L.append({**c, 'q': o, 'orden': n[cat]['v'] if cat else c['nota']})
+    return sorted(L, key=lambda c: (-c['orden'], -c['nota'], c['q']['price']))[:10]
+
+
+def lista(x, L, listas, hoy):
+    ruta, tit, tope, cat, intro = x
+    que5, cat = cat == '5g', None if cat == '5g' else cat
+    a, m, _ = hoy.split('-')
+    mes = f'{MES[int(m) - 1]} {a}'
+    val = lambda c, k: next(z['v'] for z in c['notas'] if z['k'] == k)
+    tag = {}
+    for k, n in (('cam', 'Mejor cámara'), ('bat', 'Mejor batería')):
+        if k != cat:
+            tag.setdefault(max(L, key=lambda c: val(c, k))['id'], []).append(n)
+    tag.setdefault(min(L, key=lambda c: c['q']['price'])['id'], []).append('Más barato')
+    li = ''
+    for i, c in enumerate(L):
+        vi = VIS[c['id']]['cortos']
+        por = corta(next(z['t'] for z in c['notas'] if z['k'] == cat), 90) if cat else (c['mas'] or [vi['bat']])[0]
+        mal = next((z for z in c['menos'] if not re.search('google|5G|play store', z, re.I)), '')
+        ch = ''.join(f'<span class="chip">{z}</span>' for z in tag.get(c['id'], [])) + '<span class="chip warn">Sin Google</span>' * bool(c['nogms']) + '<span class="chip warn">Sin 5G</span>' * bool(c['s4g']) + (f'<span class="chip">{c["estChip"]}</span>' if c['estChip'] else '')
+        li += (f'<li><a class="lsa" href="{c["slug"]}.html"><span class="lsn">{i + 1}</span><img src="img/{c["id"]}.webp" alt=""{" loading=lazy" if i > 3 else ""} width="72" height="92">'
+               f'<span class="lst"><b>{e(c["nombre"])}</b>{f"<span class=lsc>{ch}</span>" if ch else ""}<span class="lsg">{e(por)}</span>' + (f'<span class="lsm">Ojo: {e(mal if mal[:2].isupper() else mal[:1].lower() + mal[1:])}</span>' if mal else '')
+               + f'</span><span class="lsp"><b>{pesos(c["q"]["price"])}</b><small>en {e(tienda(c["q"]["store"]))}</small></span><span class="lso"><b>{num(c["orden"])}</b><small>{ {"cam": "cámara", "bat": "batería"}.get(cat, "nota") }</small></span></a></li>')
+    g, s = L[0], L[1]
+    que = {'cam': 'el que mejor cámara tiene', 'bat': 'el que más dura'}.get(cat, 'el 5G mejor evaluado' if que5 else 'el mejor evaluado')
+    res = f'Hoy {que}{f" hasta {pesos(tope)}" if tope else ""} es el {g['nombre']}, desde {pesos(g["q"]["price"])} en {tienda(g["q"]["store"])}. Le sigue el {s['nombre']}, desde {pesos(s["q"]["price"])}.'
+    link = f'{BASE}/{ruta}'
+    ot = ''.join(f'<a href="{y[0]}.html">{y[1]}</a>' for y in listas if y[0] != ruta)
+    ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': tit, 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': c['nombre'], 'url': f'{BASE}/{c["slug"]}'} for i, c in enumerate(L)]}
+    como = ('Entran los que tienen una prueba o reseña de ' + {'cam': 'cámara', 'bat': 'batería'}[cat] + '; los estimados quedan fuera.' if cat else 'La nota junta batería, rendimiento, cámara, pantalla, resistencia y actualizaciones, según reseñas y pruebas. Si a un modelo todavía le faltan pruebas, parte de su nota es estimada y lo decimos en su ficha.')
+    cu = f'''<p class="mig"><a href="./">Inicio</a> › <a href="mejores-celulares.html">Mejores celulares</a></p><h1>{tit}</h1>
+<p class="res">{e(res)} {intro}</p>
+<ol class="ls">{li}</ol>
+<div class="vsshare lsb"><a class="btn vsnew" href="./#preguntas">Encontrar el mío</a><a class="btn" href="https://wa.me/?text={quote(f"{tit}, con precios de hoy: {link}")}" target="_blank" rel="noopener">{WSP}Compartir</a></div>
+<section><h2>Cómo elegimos</h2><p class="res">{como} Los precios son los normales, sin tarjeta, en tiendas chilenas y se revisan cada hora: la lista cambia sola. Dejamos fuera los importados y los que tienen el stock por confirmar. Nadie paga por aparecer.</p></section>
+<section><h2>Otras listas</h2><p class="ind lsi">{ot}</p></section>'''
+    return marco(f'{tit} en Chile ({mes}) | Celu Justo', f'{res} Los {len(L)} mejores, con nota y precio de hoy.', ruta, cu, f'img/{g["id"]}.png', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>')
+
+
 def main():
     global BASE
     a = sys.argv[1:]
@@ -479,11 +559,16 @@ def main():
     for c in sin:
         open(f'{S}/{c["slug"]}.html', 'w', encoding='utf-8').write(agotado(c, hi.get(c['id']) or {}, ht.get(c['id']) or {}, hoy, hc.get(c['id'])))
     open(S + '/404.html', 'w', encoding='utf-8').write(marco('Página no encontrada | Celu Justo', 'Esta página no existe.', '404', '<h1>Esta página no existe</h1><p class="res">Puede que el link esté mal escrito o que haya cambiado.</p><p class="bot"><a class="cta" href="./">Ir al inicio</a><a class="sec" href="celulares.html">Todos los celulares</a></p>', extra='<meta name="robots" content="noindex"><base href="/">'))
+    hechas = [(x, L) for x in LISTAS if len(L := elegir(todos, hi, hoy, x[2], x[3])) >= 5]
+    for x, L in hechas:
+        open(f'{S}/{x[0]}.html', 'w', encoding='utf-8').write(lista(x, L, [y for y, _ in hechas], hoy))
+    tj = ''.join(f'<a class="cv lsh" href="{x[0]}.html"><span>{"".join(f"""<img src="img/{c["id"]}.webp" alt="" loading="lazy">""" for c in L[:3])}</span><b>{x[1]}</b><small>1.º {e(corto(L[0]))}</small></a>' for x, L in hechas)
+    open(S + '/mejores-celulares.html', 'w', encoding='utf-8').write(marco('Mejores celulares en Chile por precio | Celu Justo', 'Los mejores celulares según tu presupuesto, su cámara o su batería, con nota y precio de hoy en tiendas chilenas.', 'mejores-celulares', f'<p class="mig"><a href="./">Inicio</a> › Mejores celulares</p><h1>Mejores celulares</h1><p class="res">Elige tu presupuesto o lo que más te importa. Las listas se arman con las notas y los precios de hoy.</p><div class="cvs">{tj}</div>'))
     mar = {}
     for c in todos:
         mar.setdefault(c['marca'], []).append(c)
     orden = sorted(mar, key=lambda m: -len(mar[m]))
-    cu = (f'<p class="mig"><a href="./">Inicio</a> › Celulares</p><h1>Todos los celulares</h1><p class="res">{len(todos)} modelos a la venta en Chile, con su precio más bajo de hoy y su nota.</p><p class="ind">'
+    cu = (f'<p class="mig"><a href="./">Inicio</a> › Celulares</p><h1>Todos los celulares</h1><p class="res">{len(todos)} modelos a la venta en Chile, con su precio más bajo de hoy y su nota. ¿No sabes cuál? Mira los <a href="mejores-celulares.html">mejores por precio</a>.</p><p class="ind">'
           + ''.join(f'<a href="#{m.lower()}">{e(m)} <small>{len(mar[m])}</small></a>' for m in orden) + '</p>')
     for m in orden:
         cu += f'<section id="{m.lower()}"><h2>{e(m)}</h2><div class="riv">' + ''.join(tarjeta(x) for x in sorted(mar[m], key=lambda x: -x['nota'])) + '</div></section>'
@@ -491,7 +576,7 @@ def main():
     if os.path.abspath(S) != R:
         for f in ('estilo.css', 'pagina.js', 'inter.woff2'):
             shutil.copy(R + '/paginas/' + f, S + '/paginas/' + f)
-    urls = ['', 'celulares', 'comparaciones'] + [c['slug'] for c in todos] + [dir_vs(a, b) for a, b in vs]
+    urls = ['', 'celulares', 'comparaciones', 'mejores-celulares'] + [x[0] for x, _ in hechas] + [c['slug'] for c in todos] + [dir_vs(a, b) for a, b in vs]
     open(S + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                         + ''.join(f'<url><loc>{BASE}/{u}</loc><lastmod>{hoy}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     open(S + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
