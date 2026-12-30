@@ -176,12 +176,14 @@ def historial(h, hoy, T, con_imp=False, C=None):
     if th:
         ve = vt
     f = X(im) / W
-    mi = f'<span class="phdot mn{" izq" if f < .22 else " der" if f > .78 else ""}" style="{pos(im)}"><i></i><em>Mínimo {pesos(mn)}<span> · {dm(pts[im][0])}</span></em></span><span class="phvl" style="{pos(im)}"></span>' if im != u else ''
+    td = lambda i: tienda(T[pts[i][0]][0]) if pts[i][0] in T and T[pts[i][0]][1] == v[i] else ''
+    em = lambda i: f'<em>{e(td(i))}</em>' if td(i) else ''
+    mi = f'<span class="phdot mn{" izq" if f < .22 else " der" if f > .78 else ""}" style="{pos(im)}"><i></i><em>Mínimo {pesos(mn)}<span>{" en " + e(td(im)) if td(im) else " · " + dm(pts[im][0])}</span></em></span><span class="phvl" style="{pos(im)}"></span>' if im != u else ''
     return (f'<section class="dc phist"><div class="phh"><h2>Historial de precio</h2><span>Desde el {dm(pts[0][0], 0)}</span></div>{ve}{mejor_tienda(pts, mn, T)}'
             f'{ley}<div class="phc"><svg viewBox="0 0 {W} {H}" preserveAspectRatio="none" role="img" aria-label="Precio más bajo de cada día"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A84FF" stop-opacity=".28"/><stop offset="1" stop-color="#0A84FF" stop-opacity="0"/></linearGradient></defs>'
             f'<line x1="0" x2="{W}" y1="{Y(mn):.1f}" y2="{Y(mn):.1f}" class="phmin"/>{ar}<path d="{ln}" class="phl"/>' + (f'<path d="{lt}" class="phl t"/>' if lt else '') + f'</svg>{mi}<span class="phdot hoy" style="{pos(u)}"><i></i><em>{"Hoy" if hoy else "Último"} {pesos(v[u])}</em></span>'
             + (f'<span class="phdot hoy tj ab" style="left:100%;top:{Y(th[1]) / H * 100:.2f}%"><i></i><em>{con_tarjeta(th[0])[:1].upper() + con_tarjeta(th[0])[1:]} {pesos(th[1])}</em></span>' if th else '') + ba + '</div>'
-            f'<div class="phax"><span>{dm(pts[0][0])}</span><span>{dm(pts[u][0])}</span></div><div class="phst"><div><small>{"Hoy" if hoy else "Último"}</small><b>{pesos(hoy or v[u])}</b></div><div><small>Mínimo · {dm(pts[im][0], 0)}</small><b class="g">{pesos(mn)}</b></div><div><small>Máximo</small><b>{pesos(mx)}</b></div>' + '</div></section>')
+            f'<div class="phax"><span>{dm(pts[0][0])}</span><span>{dm(pts[u][0])}</span></div><div class="phst"><div><small>{"Hoy" if hoy else "Último"}</small><b>{pesos(hoy or v[u])}</b>{em(u)}</div><div><small>Mínimo · {dm(pts[im][0], 0)}</small><b class="g">{pesos(mn)}</b>{em(im)}</div><div><small>Máximo</small><b>{pesos(mx)}</b>{em(u - v[::-1].index(mx))}</div>' + '</div></section>')
 
 
 def corto(c):
