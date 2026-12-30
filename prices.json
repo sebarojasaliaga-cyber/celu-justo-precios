@@ -1042,7 +1042,7 @@
     {
      "store": "Lider",
      "price": 769990,
-     "url": "https://www.lider.cl/ip/iPhone-15-5G-128GB-Negro/00019594903591",
+     "url": "https://www.lider.cl/ip/iPhone-15-5G-128GB-Azul/00019594903645",
      "date": "2026-12-30"
     },
     {
@@ -1052,20 +1052,20 @@
      "date": "2026-12-30"
     },
     {
+     "store": "Paris",
+     "price": 799990,
+     "url": "https://www.paris.cl/iphone-15-128gb-azul-549956999.html",
+     "date": "2026-12-30",
+     "card": 779990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "Ripley",
      "price": 799990,
      "url": "https://simple.ripley.cl/iphone-15-128-gb-12mp-61-2000398327893p",
      "date": "2026-12-30",
      "card": 779990,
      "cardName": "Tarjeta Ripley"
-    },
-    {
-     "store": "Paris",
-     "price": 799990,
-     "url": "https://www.paris.cl/iphone-15-128gb-negro-549926999.html",
-     "date": "2026-12-30",
-     "card": 779990,
-     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "ABC",
@@ -7399,5 +7399,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-30",
- "hora": "2026-12-30T14:20"
+ "hora": "2026-12-30T15:00"
 }
