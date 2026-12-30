@@ -60,6 +60,17 @@ def modelos_de(url):
 
 
 
+B = 'https://miportal.entel.cl'
+s, rob = pedir(B + '/robots.txt'); regs = reglas(rob)
+s, x = pedir(re.findall(r'(?im)^sitemap:\s*(\S+)', rob)[0]); mapas = re.findall(r'<loc>\s*([^<\s]+)', x)
+urls = []
+for u in mapas:
+    s, x = pedir(u); urls += re.findall(r'<loc>\s*([^<\s]+)', x)
+prod = [u for u in dict.fromkeys(urls) if '/celulares/' in u and permitido(u, regs)]
+ids = {}
+for u in prod: ids.setdefault(u.rsplit('/', 1)[-1], []).append(u)
+print('FICHAS', len(prod), 'PRODUCTOS', len(ids))
+
 hallo = {}
 for i, us in ids.items():
     if re.search('seminuevo|reacond|refurb', ' '.join(us)): continue
