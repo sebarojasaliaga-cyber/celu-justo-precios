@@ -26,12 +26,13 @@
 "tiendas": {
 "ABC": "<span class=\"tbad tlg\" style=\"--tb:#E4002B;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=abc.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>abc</b></span>",
 "Apple": "<span class=\"tbad tlg\" style=\"--tb:#111;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=apple.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>A</b></span>",
+"Claro": "<span class=\"tbad tlg\" style=\"--tb:#DA291C;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=clarochile.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>C</b></span>",
 "Entel": "<span class=\"tbad tlg\" style=\"--tb:#002EFF;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=entel.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>E</b></span>",
 "Falabella": "<span class=\"tbad tlg\" style=\"--tb:#3A9D23;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=falabella.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>F</b></span>",
-"Falabella (vendido por MSF Sale)": "<span class=\"tbad tlg\" style=\"--tb:#3A9D23;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=falabella.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>F</b></span>",
 "Hites": "<span class=\"tbad tlg\" style=\"--tb:#E30613;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=hites.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>H</b></span>",
 "Huawei": "<span class=\"tbad tlg\" style=\"--tb:#CF0A2C;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=huawei.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>H</b></span>",
 "Lider": "<span class=\"tbad tlg\" style=\"--tb:#0071CE;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=lider.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>L</b></span>",
+"Mercado Libre": "<span class=\"tbad tlg\" style=\"--tb:#FFE600;--tf:#2D3277\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=mercadolibre.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>ML</b></span>",
 "MercadoLibre": "<span class=\"tbad tlg\" style=\"--tb:#FFE600;--tf:#2D3277\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=mercadolibre.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>ML</b></span>",
 "Motorola": "<span class=\"tbad tlg\" style=\"--tb:#0A4D9C;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=motorola.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>M</b></span>",
 "Movistar": "<span class=\"tbad tlg\" style=\"--tb:#019DF4;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=www.movistar.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>M</b></span>",
@@ -63,6 +64,10 @@
 "Negro",
 "#1d1d1f"
 ],
+"Black Titanium": [
+"Titanio negro",
+"#3b3a3a"
+],
 "Blackened Blue": [
 "Blackened Blue",
 "#1d1d1f"
@@ -91,17 +96,21 @@
 "Celeste",
 "#8cc6ec"
 ],
+"Champagne Gold": [
+"Champagne Gold",
+"#d6bf8e"
+],
 "Cloud Blush": [
 "Rosado nube",
-"#f4f4f6"
-],
-"Cloud Purple": [
-"Morado nube",
 "#f4f4f6"
 ],
 "Cloud White": [
 "Blanco nube",
 "#f4f4f6"
+],
+"Cobalt Violet": [
+"Violeta cobalto",
+"#22396b"
 ],
 "Cocoa": [
 "Cocoa",
@@ -110,6 +119,10 @@
 "Concord Black": [
 "Concord Black",
 "#1d1d1f"
+],
+"Cosmic Blue": [
+"Azul cósmico",
+"#3d6fb6"
 ],
 "Cosmic Orange": [
 "Naranja cósmico",
@@ -163,9 +176,25 @@
 "Electro Yellow",
 "#f2d14b"
 ],
+"Flower Pink": [
+"Rosado",
+"#f0b3c4"
+],
 "Forest Green": [
 "Verde bosque",
 "#4f9d69"
+],
+"Frosted Black": [
+"Negro",
+"#1d1d1f"
+],
+"Frosted Gold": [
+"Dorado",
+"#d6bf8e"
+],
+"Frosted White": [
+"Blanco",
+"#f4f4f6"
 ],
 "Glazed Black": [
 "Negro brillante",
@@ -219,6 +248,10 @@
 "Gris",
 "#8e8e93"
 ],
+"Haze Blue": [
+"Azul",
+"#3d6fb6"
+],
 "Ice Blue": [
 "Azul hielo",
 "#8cc6ec"
@@ -231,10 +264,6 @@
 "Ink Black",
 "#1d1d1f"
 ],
-"Jungle Green": [
-"Verde selva",
-"#4f9d69"
-],
 "Lavanda": [
 "Lavanda",
 "#9b87c9"
@@ -242,6 +271,10 @@
 "Lavender": [
 "Lavanda",
 "#9b87c9"
+],
+"Light Blue": [
+"Azul claro",
+"#8cc6ec"
 ],
 "Light Gold": [
 "Dorado claro",
@@ -283,17 +316,9 @@
 "Mocha Gold",
 "#d6bf8e"
 ],
-"Mocha Mousse": [
-"Moca",
-"#7a5a43"
-],
 "Moco Cyber Green": [
 "Moco Cyber Green",
 "#4f9d69"
-],
-"Moonlight Blue": [
-"Moonlight Blue",
-"#8cc6ec"
 ],
 "Moonshadow Black": [
 "Moonshadow Black",
@@ -311,10 +336,6 @@
 "Muse Purple",
 "#9b87c9"
 ],
-"Mystic Purple": [
-"Mystic Purple",
-"#9b87c9"
-],
 "Naranja": [
 "Naranja",
 "#ee8a3b"
@@ -330,6 +351,10 @@
 "Navy Blue": [
 "Navy Blue",
 "#22396b"
+],
+"Nebula Red": [
+"Rojo",
+"#9e2b35"
 ],
 "Nebula Titanium": [
 "Nebula Titanium",
@@ -359,6 +384,14 @@
 "Naranja spritz",
 "#ee8a3b"
 ],
+"PANTONE Impenetrable": [
+"Gris",
+"#75777c"
+],
+"PANTONE Nautical Blue": [
+"Azul",
+"#3d6fb6"
+],
 "Pantone Black Oyster": [
 "Pantone Black Oyster",
 "#1d1d1f"
@@ -385,6 +418,10 @@
 ],
 "Plateado": [
 "Plateado",
+"#f4f4f6"
+],
+"Platinum": [
+"Plata",
 "#f4f4f6"
 ],
 "Plum Purple": [
@@ -518,6 +555,10 @@
 "Violeta": [
 "Violeta",
 "#9b87c9"
+],
+"Voyage Black": [
+"Negro",
+"#1d1d1f"
 ],
 "White": [
 "Blanco",
