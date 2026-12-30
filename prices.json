@@ -282,15 +282,15 @@
      "cardName": "CMR Falabella"
     },
     {
-     "store": "MercadoLibre",
-     "price": 1025997,
-     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Samsung (Mercado Libre)",
      "price": 1025997,
      "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3A462",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 1025997,
+     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
     {
@@ -506,7 +506,7 @@
     },
     {
      "store": "MercadoLibre",
-     "price": 1491990,
+     "price": 1499990,
      "url": "https://www.mercadolibre.cl/up/MLCU4211090168?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
@@ -1101,7 +1101,7 @@
    "offers": [
     {
      "store": "MercadoLibre",
-     "price": 744490,
+     "price": 729990,
      "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
@@ -1220,7 +1220,7 @@
     },
     {
      "store": "MercadoLibre",
-     "price": 669990,
+     "price": 679953,
      "url": "https://www.mercadolibre.cl/p/MLC45502223?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
@@ -1324,15 +1324,15 @@
      "date": "2026-12-30"
     },
     {
-     "store": "MercadoLibre",
-     "price": 128360,
-     "url": "https://www.mercadolibre.cl/p/MLC58353028?pdp_filters=official_store%3Aall",
-     "date": "2026-12-30"
-    },
-    {
      "store": "ABC",
      "price": 129990,
      "url": "https://www.abc.cl/smartphone-motorola-g06-128-gb-6.88-azul/28970960.html",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 129990,
+     "url": "https://www.mercadolibre.cl/p/MLC58353028?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     }
    ],
@@ -1375,15 +1375,15 @@
      "date": "2026-12-30"
     },
     {
-     "store": "Falabella",
+     "store": "MercadoLibre",
      "price": 279990,
-     "url": "https://www.falabella.com/falabella-cl/product/17743539/celular-samsung-galaxy-a27-5g-128-gb-awesome-black/17743539",
+     "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
     {
-     "store": "MercadoLibre",
-     "price": 288754,
-     "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3Aall",
+     "store": "Falabella",
+     "price": 279990,
+     "url": "https://www.falabella.com/falabella-cl/product/17743539/celular-samsung-galaxy-a27-5g-128-gb-awesome-black/17743539",
      "date": "2026-12-30"
     },
     {
@@ -1647,12 +1647,6 @@
    "img": "img/idu.png?v=3",
    "offers": [
     {
-     "store": "MercadoLibre",
-     "price": 2449990,
-     "url": "https://www.mercadolibre.cl/p/MLC1077712479?pdp_filters=official_store%3Aall",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Ripley",
      "price": 2499990,
      "url": "https://simple.ripley.cl/iphone-duo-256gb-48mp-76-2000412932591",
@@ -1682,6 +1676,12 @@
      "store": "Movistar",
      "price": 2499990,
      "url": "https://catalogo.movistar.cl/tienda/iphone-duo-256gb-5g-blanco-estrella",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 2504358,
+     "url": "https://www.mercadolibre.cl/p/MLC1077712479?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
     {
@@ -2808,12 +2808,6 @@
      "date": "2026-12-30"
     },
     {
-     "store": "MercadoLibre",
-     "price": 641990,
-     "url": "https://www.mercadolibre.cl/up/MLCU4191591057?pdp_filters=official_store%3Aall",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Paris",
      "price": 649990,
      "url": "https://www.paris.cl/smartphone-17t-5g-256gb-66-negro-liberado-525192999.html",
@@ -2838,6 +2832,12 @@
      "cardName": "Tarjeta Ripley"
     },
     {
+     "store": "MercadoLibre",
+     "price": 649990,
+     "url": "https://www.mercadolibre.cl/up/MLCU4191591057?pdp_filters=official_store%3Aall",
+     "date": "2026-12-30"
+    },
+    {
      "store": "Xiaomi",
      "price": 649990,
      "url": "https://www.mi.com/cl/product/xiaomi-17t/",
@@ -2846,7 +2846,7 @@
     {
      "store": "Entel",
      "price": 749990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2740050",
+     "url": "https://miportal.entel.cl/personas/producto/prod2740044",
      "date": "2026-12-30"
     },
     {
@@ -2883,7 +2883,7 @@
     {
      "store": "Paris",
      "price": 849990,
-     "url": "https://www.paris.cl/smartphone-17t-pro-5g-512-gb-683-negro-liberado-524894999.html",
+     "url": "https://www.paris.cl/smartphone-17t-pro-5g-512gb-683-black-liberado-539486999.html",
      "date": "2026-12-30",
      "card": 799990,
      "cardName": "Tarjeta Cencosud"
@@ -3059,6 +3059,12 @@
      "date": "2026-12-30"
     },
     {
+     "store": "MercadoLibre",
+     "price": 149990,
+     "url": "https://www.mercadolibre.cl/p/MLC62784825?pdp_filters=official_store%3Aall",
+     "date": "2026-12-30"
+    },
+    {
      "store": "ABC",
      "price": 169990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-a07-lte-4g-128-gb-67-negro/28805187.html",
@@ -3113,7 +3119,9 @@
   },
   "s22u": {
    "st_ids": [
-    131649
+    131649,
+    131653,
+    211429
    ],
    "stock": false,
    "revisado": "2026-12-30",
@@ -3161,15 +3169,15 @@
      "date": "2026-12-30"
     },
     {
-     "store": "ABC",
-     "price": 329990,
-     "url": "https://www.abc.cl/celular-moto-70-fusion-5g-256-gb-678-azul/29479976.html",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Hites",
      "price": 329990,
      "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-fusion-5g-256-gb-azul-liberado-980738001.html",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "ABC",
+     "price": 329990,
+     "url": "https://www.abc.cl/celular-moto-70-fusion-5g-256-gb-678-azul/29479976.html",
      "date": "2026-12-30"
     },
     {
@@ -3282,15 +3290,15 @@
    "revisado": "2026-12-30",
    "offers": [
     {
-     "store": "Samsung (Mercado Libre)",
+     "store": "MercadoLibre",
      "price": 1261764,
-     "url": "https://www.mercadolibre.cl/up/MLCU5820446966?pdp_filters=official_store%3A462",
+     "url": "https://www.mercadolibre.cl/up/MLCU5820446966?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
     {
-     "store": "MercadoLibre",
-     "price": 1299990,
-     "url": "https://www.mercadolibre.cl/up/MLCU5820446966?pdp_filters=official_store%3Aall",
+     "store": "Samsung (Mercado Libre)",
+     "price": 1261764,
+     "url": "https://www.mercadolibre.cl/up/MLCU5820446966?pdp_filters=official_store%3A462",
      "date": "2026-12-30"
     },
     {
@@ -3317,12 +3325,6 @@
    "revisado": "2026-12-30",
    "offers": [
     {
-     "store": "MercadoLibre",
-     "price": 191990,
-     "url": "https://www.mercadolibre.cl/p/MLC81448717?pdp_filters=official_store%3Aall",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Falabella",
      "price": 199990,
      "url": "https://www.falabella.com/falabella-cl/product/17807383/celular-motorola-moto-g37-128gb-gris/17807383",
@@ -3342,6 +3344,12 @@
      "store": "Ripley",
      "price": 199990,
      "url": "https://simple.ripley.cl/smartphone-motorola-moto-g37-128gb-4gb-ram-50mp-66-2000413451541",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 199990,
+     "url": "https://www.mercadolibre.cl/p/MLC81451416?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     }
    ],
@@ -4754,7 +4762,7 @@
     },
     {
      "store": "MercadoLibre",
-     "price": 1291990,
+     "price": 1299990,
      "url": "https://www.mercadolibre.cl/up/MLCU4356576853?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
@@ -4801,7 +4809,7 @@
     },
     {
      "store": "MercadoLibre",
-     "price": 268751,
+     "price": 279990,
      "url": "https://www.mercadolibre.cl/p/MLC75659373?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
@@ -4996,15 +5004,15 @@
      "cardName": "transferencia"
     },
     {
-     "store": "MercadoLibre",
-     "price": 1291990,
-     "url": "https://www.mercadolibre.cl/p/MLC75621030?pdp_filters=official_store%3Aall",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Motorola",
      "price": 1299990,
      "url": "https://www.motorola.cl/motorola-razr-70-ultra/p?skuId=434",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 1299990,
+     "url": "https://www.mercadolibre.cl/p/MLC75621030?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     }
    ],
@@ -5023,7 +5031,7 @@
    "offers": [
     {
      "store": "MercadoLibre",
-     "price": 791990,
+     "price": 799990,
      "url": "https://www.mercadolibre.cl/p/MLC41355047?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     }
@@ -5632,7 +5640,7 @@
     {
      "store": "Hites",
      "price": 549990,
-     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-977872001.html",
+     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-supercharge-45w-977870001.html",
      "date": "2026-12-30"
     },
     {
@@ -6195,12 +6203,6 @@
      "price": 399990,
      "url": "https://www.lider.cl/ip/Smartphone-Tecno-Camon-50-Ultra-5G-256-Gb-Black/00489494712038",
      "date": "2026-12-30"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 581990,
-     "url": "https://www.mercadolibre.cl/p/MLC69138480?pdp_filters=official_store%3Aall",
-     "date": "2026-12-30"
     }
    ],
    "desde": true,
@@ -6208,7 +6210,6 @@
   },
   "tpc2": {
    "colores": [
-    "Mystic Purple",
     "Storm Titanium"
    ],
    "st_ids": [
@@ -6222,12 +6223,6 @@
      "store": "Lider",
      "price": 334990,
      "url": "https://www.lider.cl/ip/Smartphone-Tecno-Pova-Curve-2-5G-Lk7K-256-Gb/00489494711669",
-     "date": "2026-12-30"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 421990,
-     "url": "https://www.mercadolibre.cl/p/MLC66141880?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     }
    ],
@@ -6483,15 +6478,15 @@
      "date": "2026-12-30"
     },
     {
-     "store": "Entel",
-     "price": 1599990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2810065",
+     "store": "MercadoLibre",
+     "price": 1449990,
+     "url": "https://www.mercadolibre.cl/up/MLCU6233701227?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
     {
-     "store": "MercadoLibre",
-     "price": 1791990,
-     "url": "https://www.mercadolibre.cl/up/MLCU6233701227?pdp_filters=official_store%3Aall",
+     "store": "Entel",
+     "price": 1599990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2810065",
      "date": "2026-12-30"
     }
    ],
@@ -6540,7 +6535,7 @@
     },
     {
      "store": "MercadoLibre",
-     "price": 1999990,
+     "price": 1649990,
      "url": "https://www.mercadolibre.cl/up/MLCU6449851307?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     }
@@ -6562,22 +6557,34 @@
    "offers": [
     {
      "store": "MercadoLibre",
-     "price": 1491990,
+     "price": 1499990,
      "url": "https://www.mercadolibre.cl/p/MLC81055913?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
     {
      "store": "Paris",
      "price": 1699990,
-     "url": "https://www.paris.cl/smartphone-motorola-signature-27-12-512gb-5g-68-verde-liberado-680854999.html",
+     "url": "https://www.paris.cl/smartphone-signature-27-12512gb-5g-68-gris-liberado-680853999.html",
      "date": "2026-12-30",
      "card": 1599990,
      "cardName": "Tarjeta Cencosud"
     },
     {
+     "store": "Ripley",
+     "price": 1799990,
+     "url": "https://simple.ripley.cl/celular-motorola-signature-27-512gb-12gb-ram-200mp-68-2000413715025",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "Motorola",
+     "price": 1799990,
+     "url": "https://www.motorola.cl/motorola-signature-27/p?skuId=459",
+     "date": "2026-12-30"
+    },
+    {
      "store": "ABC",
      "price": 1799990,
-     "url": "https://www.abc.cl/celular-motorola-signature-27-5g-512-gb-68-verde/29762511.html",
+     "url": "https://www.abc.cl/celular-motorola-signature-27-5g-512-gb-68-gris/29762503.html",
      "date": "2026-12-30"
     },
     {
@@ -6587,27 +6594,15 @@
      "date": "2026-12-30"
     },
     {
-     "store": "Motorola",
-     "price": 1799990,
-     "url": "https://www.motorola.cl/motorola-signature-27/p?skuId=460",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Movistar",
      "price": 1799990,
      "url": "https://catalogo.movistar.cl/tienda/motorola-signature-27-5g-512gb-oliva",
      "date": "2026-12-30"
     },
     {
-     "store": "Ripley",
-     "price": 1799990,
-     "url": "https://simple.ripley.cl/celular-motorola-signature-27-512gb-12gb-ram-200mp-68-2000413715025",
-     "date": "2026-12-30"
-    },
-    {
      "store": "PC Factory",
      "price": 1855690,
-     "url": "https://www.pcfactory.cl/producto/59141-motorola-celular-motorola-signature-27-512gb-12gb-verde-liberado",
+     "url": "https://www.pcfactory.cl/producto/59140-motorola-celular-motorola-signature-27-512gb-12gb-gris-liberado",
      "date": "2026-12-30",
      "card": 1799990,
      "cardName": "transferencia"
@@ -6724,12 +6719,6 @@
      "date": "2026-12-30"
     },
     {
-     "store": "MercadoLibre",
-     "price": 241990,
-     "url": "https://www.mercadolibre.cl/p/MLC65465783?pdp_filters=official_store%3Aall",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Ripley",
      "price": 249990,
      "url": "https://simple.ripley.cl/smartphone-motorola-g67-256gb-4gb-50mp-67-2000411361514",
@@ -6757,6 +6746,12 @@
      "store": "Movistar",
      "price": 249990,
      "url": "https://catalogo.movistar.cl/tienda/motorola-moto-g67-5g-256gb-gris",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 249990,
+     "url": "https://www.mercadolibre.cl/p/MLC65465783?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
     {
@@ -6883,7 +6878,7 @@
     },
     {
      "store": "MercadoLibre",
-     "price": 891990,
+     "price": 899990,
      "url": "https://www.mercadolibre.cl/p/MLC70514432?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
@@ -7235,7 +7230,7 @@
     },
     {
      "store": "MercadoLibre",
-     "price": 368290,
+     "price": 376290,
      "url": "https://www.mercadolibre.cl/p/MLC70063845?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
@@ -7365,5 +7360,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-30",
- "hora": "2026-12-30T07:20"
+ "hora": "2026-12-30T08:21"
 }
