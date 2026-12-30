@@ -61,12 +61,6 @@
      "date": "2026-12-30"
     },
     {
-     "store": "Falabella",
-     "price": 509990,
-     "url": "https://www.falabella.com/falabella-cl/product/17684254/celular-samsung-galaxy-a57-256gb/17684257",
-     "date": "2026-12-30"
-    },
-    {
      "store": "ABC",
      "price": 529990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-a57-256-gb-6.7-navy/29186677.html",
@@ -931,14 +925,6 @@
      "date": "2026-12-30"
     },
     {
-     "store": "PC Factory",
-     "price": 927790,
-     "url": "https://www.pcfactory.cl/producto/57160-apple-iphone-16-128gb-negro-liberado",
-     "date": "2026-12-30",
-     "card": 899990,
-     "cardName": "transferencia"
-    },
-    {
      "store": "Hites",
      "price": 929990,
      "url": "https://www.hites.com/iphone-16-apple-5g-128-gb-negro-liberado-947845001.html",
@@ -1164,12 +1150,6 @@
      "cardName": "Tarjeta Cencosud"
     },
     {
-     "store": "ABC",
-     "price": 999990,
-     "url": "https://www.abc.cl/samsung-galaxy-s26-256gb-6.3-violeta/29148740.html",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Entel",
      "price": 1109990,
      "url": "https://miportal.entel.cl/personas/producto/prod2710044",
@@ -1389,12 +1369,6 @@
      "date": "2026-12-30"
     },
     {
-     "store": "ABC",
-     "price": 249990,
-     "url": "https://www.abc.cl/celular-samsung-galaxy-a27-5g-128-gb-67-negro/29437823.html",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Falabella",
      "price": 279990,
      "url": "https://www.falabella.com/falabella-cl/product/17743539/celular-samsung-galaxy-a27-5g-128-gb-awesome-black/17743539",
@@ -1451,6 +1425,12 @@
      "price": 409990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkkltl/",
      "date": "2026-12-30"
+    },
+    {
+     "store": "ABC",
+     "price": 429990,
+     "url": "https://www.abc.cl/celular-samsung-galaxy-a27-5g-256-gb-67-awesome-black/29437840.html",
+     "date": "2026-12-30"
     }
    ],
    "desde": true,
@@ -1487,12 +1467,6 @@
      "date": "2026-12-30"
     },
     {
-     "store": "ABC",
-     "price": 1599990,
-     "url": "https://www.abc.cl/apple-iphone-18-pro-max-5g-256-gb-69-glaciar/29639582.html",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Hites",
      "price": 1599990,
      "url": "https://www.hites.com/iphone-18-pro-max-apple-5g-256-gb-celeste-982580001.html",
@@ -1501,9 +1475,15 @@
      "cardName": "Tarjeta Hites"
     },
     {
+     "store": "ABC",
+     "price": 1599990,
+     "url": "https://www.abc.cl/apple-iphone-18-pro-max-5g-256-gb-69-glaciar/29639582.html",
+     "date": "2026-12-30"
+    },
+    {
      "store": "Paris",
      "price": 1609990,
-     "url": "https://www.paris.cl/iphone-18-pro-max-256gb-plata-liberado-605591999.html",
+     "url": "https://www.paris.cl/iphone-18-pro-max-256gb-celeste-liberado-605594999.html",
      "date": "2026-12-30"
     },
     {
@@ -1515,7 +1495,7 @@
     {
      "store": "Falabella",
      "price": 1619990,
-     "url": "https://www.falabella.com/falabella-cl/product/17776877/iphone-18-pro-max-256gb-burgundy/17776876",
+     "url": "https://www.falabella.com/falabella-cl/product/17776877/iphone-18-pro-max-256gb-burgundy/17776875",
      "date": "2026-12-30"
     },
     {
@@ -1527,7 +1507,7 @@
     {
      "store": "Movistar",
      "price": 1699990,
-     "url": "https://catalogo.movistar.cl/tienda/iphone-18-pro-max-256gb-5g-plata",
+     "url": "https://catalogo.movistar.cl/tienda/iphone-18-pro-max-256gb-glaciar",
      "date": "2026-12-30"
     },
     {
@@ -2015,14 +1995,6 @@
      "price": 1459990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630050",
      "date": "2026-12-30"
-    },
-    {
-     "store": "PC Factory",
-     "price": 1494890,
-     "url": "https://www.pcfactory.cl/producto/57162-apple-iphone-17-pro-256gb-silver-liberado",
-     "date": "2026-12-30",
-     "card": 1449990,
-     "cardName": "transferencia"
     },
     {
      "store": "Ripley",
@@ -3039,7 +3011,7 @@
     {
      "store": "ABC",
      "price": 189990,
-     "url": "https://www.abc.cl/celular-samsung-a17-lte-4g-128gb-6.7-celeste/28933436.html",
+     "url": "https://www.abc.cl/celular-samsung-a17-lte-4g-128gb-6.7-negro/28933428.html",
      "date": "2026-12-30"
     },
     {
@@ -7373,5 +7345,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-30",
- "hora": "2026-12-30T04:11"
+ "hora": "2026-12-30T04:26"
 }
