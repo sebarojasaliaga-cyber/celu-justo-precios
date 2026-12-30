@@ -1,0 +1,36 @@
+# Lee Hites, ABC y Entel una vez al día y guarda el resultado en la rama base-propia.
+# celujusto.cl NO usa estos datos: no toca main ni publica nada.
+name: Base propia (sin publicar)
+on:
+  schedule:
+    - cron: '20 13 * * *'   # 10:20 en Chile (verano), 9:20 en invierno
+  workflow_dispatch:
+  push:
+    branches: [base-propia]
+    paths: ['base/leer.py']
+permissions:
+  contents: write
+concurrency:
+  group: base-propia
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: America/Santiago
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: base-propia
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -u base/leer.py
+      - name: Guardar
+        run: |
+          git config user.name 'Base propia'
+          git config user.email 'actions@users.noreply.github.com'
+          git add base/*.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Base propia: $(date +%F)"
+          git push -q origin HEAD:base-propia
