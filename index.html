@@ -2000,6 +2000,8 @@ html.web .sxr{padding:11px 16px}
 /* 13.62 · Avisarme por correo */
 body .home .hsec .hsh h3{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.12}@media (min-width:1024px){html.web body[data-view=intro] .home .hsec{margin-top:28px}html.web body[data-view=intro] .home .hsec .hsh h3{font-size:30px;letter-spacing:-.03em}}
 .wmail{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 18px;border-radius:22px;background:var(--g1);border:1px solid var(--gb);box-shadow:var(--gs)}.wmail .wmi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--accent-soft);color:var(--accent)}.wmail .wmi svg{width:20px;height:20px}.wmail b{font-size:16px;font-weight:600}.wmail .stx small{font-size:14px}.wmail .sw{flex:none}.wmail .sw:not(.on){background:color-mix(in srgb,var(--fg) 26%,transparent)}
+/* 13.64 · Seguir otro celular: link, como "Ver todas las listas" */
+.hsh .wmas.wmas{min-height:0!important;padding:4px 0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--accent)!important;font-family:inherit;line-height:1.5;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}.hsh .wmas:hover{text-decoration:underline}
 /* 13.63 · También en la ficha, dentro de la tarjeta del celular */
 .dxin .wmail{margin-top:14px;padding:14px 0 0;border:0;border-top:1px solid var(--gl,var(--line));border-radius:0;background:none;box-shadow:none;gap:12px}.dxin .wmail .wmi{display:none}
 /* 13.61 · Listas en la portada y compartir cada celular */
@@ -4592,7 +4594,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.63';
+const VERSION='13.64';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5598,14 +5600,14 @@ function intro(){
   const fotos=['s26u','i17pm','x15u'].map(id=>PHONES.find(p=>p.id===id)).filter(Boolean);
   const und=S.undoW&&PHONES.find(x=>x.id===S.undoW.id);
   const seg=(ids.length||und)?`<section class="hsec">
-    <div class="hsh"><h3>Siguiendo precio</h3>${ids.length>4?`<button class="btn link" data-act="verw">${S.verW?'Ver menos':'Ver los '+ids.length}</button>`:''}</div>
+    <div class="hsh"><h3>Siguiendo precio</h3>${ids.length>4?`<button class="btn link" data-act="verw">${S.verW?'Ver menos':'Ver los '+ids.length}</button>`:`<button class="wmas" data-act="catalog">Seguir ${ids.length?'otro':'un'} celular</button>`}</div>
     ${und?`<div class="hundo"><span>Dejaste de seguir el ${esc(nomVS(und))}</span><button class="btn link" data-act="undow">Deshacer</button></div>`:''}
     <div class="wgrid">${muestra.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p),g=ok?curvaW(p):null,nm=esc(nomVS(p));
       return `<article class="wcard ${ok?c.k:'nada'}"><button class="wgo" data-act="detail" data-v="${id}" aria-label="Ver ${nm}"></button>
         <div class="wtop"><span class="wph">${thumbIn(p)}</span><button class="wx" data-act="unwatch" data-v="${id}" aria-label="Dejar de seguir ${nm}" title="Dejar de seguir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <b class="wnom">${nm}</b><span class="wpr">${fmt(p.price)}</span>
         <span class="wch">${!ok?'Sin stock hoy':c.k==='ok'?'↓ '+c.t:c.k==='warn'?'↑ '+c.t:'Igual que al guardarlo'}</span>
-        <div class="wgr">${g?`<span class="wsv">${g.svg}</span><small>${g.minimo?'<b>En su precio más bajo</b>':g.plano?`Sin cambios en ${g.dias} días`:`Últimos ${g.dias} días`}</small>`:''}</div></article>`}).join('')}${ids.length<4?`<button class="wadd" data-act="catalog"><i aria-hidden="true">+</i><span>Seguir ${ids.length?'otro celular':'un celular'}</span></button>`:''}</div>${ids.length?correoFila():''}
+        <div class="wgr">${g?`<span class="wsv">${g.svg}</span><small>${g.minimo?'<b>En su precio más bajo</b>':g.plano?`Sin cambios en ${g.dias} días`:`Últimos ${g.dias} días`}</small>`:''}</div></article>`}).join('')}</div>${ids.length?correoFila():''}
   </section>`:'';
   const nDisp=PHONES.filter(disponible).length;
   /* 13.12 · Las tres tarjetas muestran fotos; la del último resultado dice cuál celular salió */
