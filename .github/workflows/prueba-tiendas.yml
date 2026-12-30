@@ -8,8 +8,8 @@ permissions:
 jobs:
   probar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pillow numpy scipy
-      - run: python3 prueba/tiendas.py
+      - run: python3 -u prueba/tiendas.py

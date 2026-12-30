@@ -59,14 +59,43 @@ def modelos_de(url):
     return [i for i, m in A.MODELOS.items() if A.nombre_ok(n, m)]
 
 
+ES = re.compile(r'celular|smartphone|iphone|galaxy|motorola|moto-|xiaomi|redmi|poco|honor|oppo|vivo|huawei|nubia|zte|nothing|tecno|infinix|pixel')
+MAX = 2  # publicaciones por modelo y tienda, para no cargar los sitios
+num = lambda s: int(re.sub(r'\D', '', s))
+
+
+def precio(t, h):
+    """(precio normal, con tarjeta, hay stock, vendedor) desde la ficha."""
+    vis = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', h, flags=re.S)
+    vis = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', vis))
+    ld = ' '.join(d for d in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', h, re.S))
+    P = re.search(r'"price"\s*:\s*"?(\d{5,8})', ld)
+    v = re.search(r'Vendido por:? ([A-Za-z0-9 .&]{2,25}?)(?= \d| \$| SKU|  |$)', vis)
+    st = 'InStock' in h and 'OutOfStock' not in ld
+    n = int(P.group(1)) if P else 0
+    c = 0
+    if t == 'Hites':
+        m = re.search(r'\$([\d.]+) (?:\d+% )?\$([\d.]+) TODO MEDIO DE PAGO', vis)
+        if m and 'Con tu Tarjeta Hites' in vis: c, n = num(m.group(1)), num(m.group(2))
+    if t == 'ABC':
+        m = re.search(r'Internet \$([\d.]+)', vis); n = num(m.group(1)) if m else n
+        m = re.search(r'\$([\d.]+)[^$]{0,40}(?:Tarjeta abc|TARJETA ABC)|(?:Tarjeta abc|TARJETA ABC)[^$]{0,25}\$([\d.]+)', vis); c = num(m.group(1) or m.group(2)) if m else 0
+    if t == 'Paris':
+        m = re.search(r'\$ ?([\d.]+)[^$]{0,60}(?:Tarjeta Cencosud)', vis); c = num(m.group(1)) if m else 0
+    return n, (c if n * .5 <= c <= n * .99 else 0), st, (v.group(1).strip() if v else '')
+
+
 todo = {}
 for t, base in TIENDAS.items():
+    t0 = time.time()
     s, rob = pedir(base + '/robots.txt')
     regs = reglas(rob)
     mapas = []
     for sm in re.findall(r'(?im)^sitemap:\s*(\S+)', rob):
-        s, x = pedir(sm)
-        mapas += [u for u in re.findall(r'<loc>\s*(?:<!\[CDATA\[)?([^<\]]+)', x) if 'product' in u]
+        s2, x = pedir(sm)
+        l = re.findall(r'<loc>\s*(?:<!\[CDATA\[)?([^<\]]+)', x)
+        mapas += [u for u in l if 'product' in u]
+        print(f'\n{t}: robots {s}, mapa {s2}, {len(x)} letras, {len(l)} direcciones')
     urls = set()
     for u in mapas:
         if permitido(u, regs):
@@ -76,28 +105,27 @@ for t, base in TIENDAS.items():
             urls.update(re.findall(r'<loc>\s*(?:<!\[CDATA\[)?([^<\]]+)', x))
     hallo = {}
     for u in urls:
-        if re.search(PROPIO[t], u) and permitido(u, regs):
+        if ES.search(u.lower()) and re.search(PROPIO[t], u) and permitido(u, regs):
             for i in modelos_de(u):
                 hallo.setdefault(i, []).append(u)
-    todo[t] = hallo
-    print(f'\n== {t}: {len(mapas)} mapas, {len(urls)} paginas, {len(hallo)} modelos nuestros, {sum(map(len, hallo.values()))} publicaciones')
-    for i in list(hallo)[:6]:
-        print('  ', i, hallo[i][:2])
-    # Cómo viene escrito el precio en la ficha
-    n = 0
-    for i in ('i17', 'a57', 's26', 'e60', 'a37'):
-        if i in hallo and n < 2:
-            n += 1
-            s, h = pedir(hallo[i][0])
-            print('  FICHA', i, s, hallo[i][0])
-            for d in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', h, re.S):
-                if '"offers"' in d or '"price"' in d:
-                    k = d.find('"offers"'); print('   LD', re.sub(r'\s+', ' ', d[max(0, k - 20):k + 500]))
-            vis = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', h, flags=re.S)
-            vis = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', vis))
-            for k in [x.start() for x in re.finditer(r'\$ ?\d{3}\.\d{3}', vis)][:5]:
-                print('   TXT', vis[max(0, k - 70):k + 60])
-            print('   STOCK', re.findall(r'(?i)agotado|sin stock|no disponible|InStock|OutOfStock|"available"\s*:\s*\w+|"orderable"\s*:\s*\w+', h)[:8])
+    print(f'== {t}: {len(mapas)} mapas, {len(urls)} paginas, {len(hallo)} modelos nuestros, {sum(map(len, hallo.values()))} publicaciones')
+    res, fuera, mal = {}, Counter(), 0
+    for i in sorted(hallo):
+        for u in sorted(hallo[i], reverse=True)[:MAX]:
+            s, h = pedir(u)
+            if s in (403, 429):
+                mal += 1
+                if mal > 2: print(t, 'bloquea', s); break
+                continue
+            if s != 200: fuera[f'error {s}'] += 1; continue
+            n, c, st, v = precio(t, h)
+            if not n: fuera['sin precio'] += 1; continue
+            if not st: fuera['sin stock'] += 1; continue
+            if not A.rango_ok(n, A.MODELOS[i]): fuera['precio raro'] += 1; print('   raro', i, n, u); continue
+            if i not in res or n < res[i][0]: res[i] = (n, c, v, u)
+        if mal > 2: break
+    todo[t] = res
+    print(f'** {t}: {len(res)} modelos con precio y stock, {sum(1 for r in res.values() if r[1])} con precio de tarjeta, quedaron fuera {dict(fuera)}, {time.time() - t0:.0f} s')
+    for i, r in res.items(): print('   P', t, i, *r)
 J = set().union(*[set(h) for h in todo.values()])
-print('\nMODELOS EN AL MENOS UNA TIENDA:', len(J), 'de', len(A.MODELOS))
-print(Counter(sum(i in h for h in todo.values()) for i in J))
+print('\nMODELOS CON PRECIO:', len(J), 'de', len(A.MODELOS), Counter(sum(i in h for h in todo.values()) for i in J))
