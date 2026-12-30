@@ -86,13 +86,13 @@ for m in sorted(hallo):
         if s != 200: print('error', s, u); continue
         g = lambda k: (re.findall(r'property="%s"\s*content="([^"]*)"' % k, h) or [''])[0]
         tit, disp = g('og:title'), g('product:availability')
-        sk = [round(float(x)) for x in re.findall(r'"skuPrice"\s*:\s*"?([\d.]+)', h)]
+        sk = [round(float(x)) for x in re.findall(r'"available"\s*:\s*true\s*,\s*"skuPrice"\s*:\s*"?([\d.]+)', h)]
         ref = [round(float(x)) for x in re.findall(r'"(?:referencePrice|listPrice)"\s*:\s*"?([\d.]+)', h) if float(x) > 30000]
-        if len(set(sk)) > 1 and muestra < 2:
+        if False:
             muestra += 1
             for k in [x.start() for x in re.finditer('"skuPrice"', h)][:2]: print('  MUESTRA', m, re.sub(r'\s+', ' ', h[max(0, k - 700):k + 500]))
-        if re.search('(?i)seminuevo|reacond', tit): continue
-        n = min(sk or ref or [0])
+        if re.search('(?i)seminuevo|reacond|\\+ ?(tv|sound tower)', tit): continue
+        n = min(sk or [0])
         ok = 'in Stock' in disp and n and A.rango_ok(n, A.MODELOS[m])
         print('  E', m, '|', tit[:60], '|', disp, '|', sorted(set(sk)), sorted(set(ref))[:3], '' if ok else 'NO')
         if ok and (m not in res or n < res[m][0]): res[m] = (n, 0, 'Entel', u)
