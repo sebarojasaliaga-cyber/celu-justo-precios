@@ -2008,13 +2008,13 @@ body[data-view=intro] .home :is(.hsh .wmas,.hsh .btn.link,.vspoph a,.vspoph .sub
 :root:root:root body .hsh .btn.link{position:relative;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;color:var(--accent);white-space:nowrap}.hsh .btn.link::after{content:"";position:absolute;inset:-13px -8px}
 @media (max-width:374px){body[data-view=intro] .home .hsec .hsh h3,body[data-view=intro] .home :is(.lpx,.vspop) .vspoph h2{font-size:18px}}
 .hsh .wmas{position:relative}.hsh .wmas::after{content:"";position:absolute;inset:-13px -8px}
-body[data-view=intro] .home :is(.wgrid,.lpg,.vspg){gap:12px}body[data-view=intro] .home .hsec .wmail{margin-top:12px}
+body[data-view=intro] .home :is(.wgrid,.lpg,.vspg){gap:12px}
 .wcard{--an:84px}
 :is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child){grid-column:1/-1}
 @media (max-width:1023px){:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child){display:grid;grid-template-columns:auto minmax(0,max-content) minmax(90px,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:14px}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wtop{grid-column:1;grid-row:1/-1;align-self:center;margin:0;height:var(--an)}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wx{position:absolute;top:12px;right:12px;margin:0}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wnom{grid-column:2;grid-row:2}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wpr{grid-column:2;grid-row:3}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wch{grid-column:2;grid-row:4}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wgr{grid-column:3;grid-row:1/-1;align-self:end;margin:0;padding-top:30px}}
 @media (min-width:1024px){html.web body[data-view=intro] .home :is(.hsec,.lpx,.vspop,.hsteps){margin-top:28px}
 html.web body[data-view=intro] .home :is(.hsh,.vspoph){margin-bottom:16px}
-html.web body[data-view=intro] .home :is(.wgrid,.lpg,.vspg){gap:16px}html.web body[data-view=intro] .home .hsec .wmail{margin-top:16px}
+html.web body[data-view=intro] .home :is(.wgrid,.lpg,.vspg){gap:16px}
 html.web .wcard{--an:96px}html.web .wgrid.n1{grid-template-columns:minmax(0,1fr)}html.web .wgrid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}html.web .wgrid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 html.web .wgrid:is(.n3,.n4) .wcard:last-child{grid-column:auto}
 html.web .wgrid:is(.n1,.n2) .wcard{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:22px;padding:18px 20px}html.web .wgrid:is(.n1,.n2) .wcard .wph img{margin:0 auto}html.web .wgrid:is(.n1,.n2) .wcard .wtop{justify-content:center;grid-column:1;grid-row:1/-1;align-self:center;margin:0;height:var(--an)}html.web .wgrid:is(.n1,.n2) .wcard .wx{position:absolute;top:12px;right:12px;margin:0}html.web .wgrid:is(.n1,.n2) .wcard .wnom{grid-column:2;grid-row:2}html.web .wgrid:is(.n1,.n2) .wcard .wpr{grid-column:2;grid-row:3}html.web .wgrid:is(.n1,.n2) .wcard .wch{grid-column:2;grid-row:4}html.web .wgrid:is(.n1,.n2) .wcard .wgr{grid-column:3;grid-row:1/-1;align-self:end;margin:0;padding-top:30px}}
@@ -4612,7 +4612,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.65';
+const VERSION='13.66';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -4773,7 +4773,7 @@ async function correoCambia(){
 function bajaAbre(cod){
   const m=modalAbre(`<div class="lgmod infomod rpmod" role="dialog" aria-modal="true" aria-label="Avisos por correo"><div class="ifcard rpcard"><button type="button" class="lgx" data-act="infoclose" aria-label="Cerrar">✕</button><h2>¿Dejar de recibir avisos?</h2><p class="rpm" role="status">Ya no te mandaremos correos cuando bajen de precio. Los celulares que sigues quedan guardados.</p><button class="btn primary bajago">No recibir más avisos</button></div></div>`);
   const b=m.querySelector('.bajago'),s=m.querySelector('.rpm');
-  b.onclick=async()=>{b.disabled=true;try{await bajaEnvia(cod);correoSet(false);m.querySelector('h2').textContent='Listo';s.textContent='Ya no te mandaremos avisos por correo. Puedes activarlos de nuevo cuando quieras en "Siguiendo precio".';b.remove()}
+  b.onclick=async()=>{b.disabled=true;try{await bajaEnvia(cod);correoSet(false);m.querySelector('h2').textContent='Listo';s.textContent='Ya no te mandaremos avisos por correo. Puedes activarlos de nuevo cuando quieras en la ficha de un celular que sigas.';b.remove()}
     catch(e){b.disabled=false;s.textContent='No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.'}};
 }
 async function bajaEnvia(cod){
@@ -5625,7 +5625,7 @@ function intro(){
         <div class="wtop"><span class="wph">${thumbIn(p)}</span><button class="wx" data-act="unwatch" data-v="${id}" aria-label="Dejar de seguir ${nm}" title="Dejar de seguir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <b class="wnom">${nm}</b><span class="wpr">${fmt(p.price)}</span>
         <span class="wch">${!ok?'Sin stock hoy':c.k==='ok'?'↓ '+c.t:c.k==='warn'?'↑ '+c.t:'Igual que al guardarlo'}</span>
-        <div class="wgr">${g?`<span class="wsv">${g.svg}</span><small>${g.minimo?'<b>En su precio más bajo</b>':g.plano?`Sin cambios en ${g.dias} días`:`Últimos ${g.dias} días`}</small>`:''}</div></article>`}).join('')}</div>${ids.length?correoFila():''}
+        <div class="wgr">${g?`<span class="wsv">${g.svg}</span><small>${g.minimo?'<b>En su precio más bajo</b>':g.plano?`Sin cambios en ${g.dias} días`:`Últimos ${g.dias} días`}</small>`:''}</div></article>`}).join('')}</div>
   </section>`:'';
   const nDisp=PHONES.filter(disponible).length;
   /* 13.12 · Las tres tarjetas muestran fotos; la del último resultado dice cuál celular salió */
