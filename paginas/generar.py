@@ -98,11 +98,15 @@ def juicio(h, p, hoy):
     if len(ant) < 6:
         return ''
     v = sorted(x[1] for x in ant)
+    lo, hi, d0 = min(p, v[0]), max(p, v[-1]), ant[0][0]
+    if hi <= lo * 1.01:
+        return f'<p class="pj"><b>Precio normal</b> · Casi igual desde el {dm(d0, False)}</p>'
     if p <= v[0] * 1.01:
-        return '<p class="pj"><b>Buen precio</b> · El más bajo de los últimos 30 días</p>'
+        mes = (date.fromisoformat(hoy) - date.fromisoformat(d0)).days >= 28
+        return '<p class="pj"><b>Buen precio</b> · El más bajo ' + ('de los últimos 30 días' if mes else f'desde el {dm(d0, False)}') + '</p>'
     if p >= v[len(v) // 2] * 1.05:
         return f'<p class="pj warn"><b>Esperar</b> · Estuvo a {pesos(v[0])} el {dm(max(d for d, x in ant if x == v[0]))}</p>'
-    return f'<p class="pj"><b>Precio normal</b> · Entre {pesos(v[0])} y {pesos(v[-1])} este mes</p>'
+    return f'<p class="pj"><b>Precio normal</b> · Entre {pesos(lo)} y {pesos(hi)} este mes</p>'
 
 
 def mejor_tienda(pts, mn, T):
