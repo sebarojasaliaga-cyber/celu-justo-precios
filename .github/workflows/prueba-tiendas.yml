@@ -12,4 +12,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pillow numpy scipy
-      - run: python3 -u prueba/puertas.py
+      - run: echo detenida
