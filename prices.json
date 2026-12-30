@@ -2567,13 +2567,13 @@
     {
      "store": "Samsung (Mercado Libre)",
      "price": 469990,
-     "url": "https://www.mercadolibre.cl/p/MLC67416164?pdp_filters=official_store%3A462",
+     "url": "https://www.mercadolibre.cl/p/MLC67297951?pdp_filters=official_store%3A462",
      "date": "2026-12-29"
     },
     {
      "store": "MercadoLibre",
      "price": 469990,
-     "url": "https://www.mercadolibre.cl/p/MLC67416164?pdp_filters=official_store%3Aall",
+     "url": "https://www.mercadolibre.cl/p/MLC67297951?pdp_filters=official_store%3Aall",
      "date": "2026-12-29"
     },
     {
@@ -4528,15 +4528,15 @@
      "date": "2026-12-29"
     },
     {
-     "store": "Hites",
-     "price": 499990,
-     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-pro-max-5g-256-gb-negro-liberado-983800001.html",
-     "date": "2026-12-29"
-    },
-    {
      "store": "Xiaomi",
      "price": 499990,
      "url": "https://www.mi.com/cl/product/redmi-note-17-pro-max-5g/",
+     "date": "2026-12-29"
+    },
+    {
+     "store": "Hites",
+     "price": 499990,
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-pro-max-5g-256-gb-blanco-liberado-983722001.html",
      "date": "2026-12-29"
     },
     {
@@ -4548,7 +4548,7 @@
     {
      "store": "Falabella",
      "price": 529990,
-     "url": "https://www.falabella.com/falabella-cl/product/17767412/celular-redmi-note-17-pro-max-5g-256gb-negro/17767412",
+     "url": "https://www.falabella.com/falabella-cl/product/17767414/celular-redmi-note-17-pro-max-5g-256gb-blanco/17767414",
      "date": "2026-12-29",
      "card": 509990,
      "cardName": "CMR Falabella"
@@ -4564,7 +4564,7 @@
     {
      "store": "Paris",
      "price": 549990,
-     "url": "https://www.paris.cl/smartphone-redmi-note-17-pro-max-5g-256gb-683-negro-liberado-audifonos-bluetooth-562607999.html",
+     "url": "https://www.paris.cl/smartphone-redmi-note-17-pro-max-5g-256gb-683-blanco-liberado-audifonos-bluetooth-563470999.html",
      "date": "2026-12-29",
      "card": 519990,
      "cardName": "Tarjeta Cencosud"
@@ -6729,7 +6729,7 @@
     {
      "store": "Lider",
      "price": 199990,
-     "url": "https://www.lider.cl/ip/Smartphone-Moto-G67-Lima-4Gb-256Gb-Ds/00084049361678",
+     "url": "https://www.lider.cl/ip/Smartphone-Moto-G67-Gris-4Gb-256Gb-Ds/00084049361677",
      "date": "2026-12-29"
     },
     {
@@ -6741,15 +6741,15 @@
      "cardName": "transferencia"
     },
     {
-     "store": "ABC",
-     "price": 229990,
-     "url": "https://www.abc.cl/smartphone-moto-g67-5g-256-gb-678-verde-lima/29478406.html",
-     "date": "2026-12-29"
-    },
-    {
      "store": "Hites",
      "price": 229990,
      "url": "https://www.hites.com/smartphone-motorola-moto-g67-5g-256-gb-gris-liberado-978938001.html",
+     "date": "2026-12-29"
+    },
+    {
+     "store": "ABC",
+     "price": 229990,
+     "url": "https://www.abc.cl/smartphone-moto-g67-5g-256-gb-678-gris/29478414.html",
      "date": "2026-12-29"
     },
     {
@@ -6763,22 +6763,10 @@
     {
      "store": "Falabella",
      "price": 249990,
-     "url": "https://www.falabella.com/falabella-cl/product/17714322/celular-motorola-g67-4256gb-gris/17714323",
+     "url": "https://www.falabella.com/falabella-cl/product/17714322/celular-motorola-g67-4256gb-gris/17714322",
      "date": "2026-12-29",
      "card": 239990,
      "cardName": "CMR Falabella"
-    },
-    {
-     "store": "Movistar",
-     "price": 249990,
-     "url": "https://catalogo.movistar.cl/tienda/motorola-moto-g67-5g-256gb-verde-lima",
-     "date": "2026-12-29"
-    },
-    {
-     "store": "MercadoLibre",
-     "price": 249990,
-     "url": "https://www.mercadolibre.cl/p/MLC66628189?pdp_filters=official_store%3Aall",
-     "date": "2026-12-29"
     },
     {
      "store": "Paris",
@@ -6787,6 +6775,18 @@
      "date": "2026-12-29",
      "card": 239990,
      "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "Movistar",
+     "price": 249990,
+     "url": "https://catalogo.movistar.cl/tienda/motorola-moto-g67-5g-256gb-gris",
+     "date": "2026-12-29"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 249990,
+     "url": "https://www.mercadolibre.cl/p/MLC66628189?pdp_filters=official_store%3Aall",
+     "date": "2026-12-29"
     },
     {
      "store": "Entel",
@@ -7392,5 +7392,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-29",
- "hora": "2026-12-29T22:19"
+ "hora": "2026-12-29T23:24"
 }
