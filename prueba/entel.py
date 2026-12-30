@@ -59,27 +59,32 @@ def modelos_de(url):
     return [i for i, m in A.MODELOS.items() if A.nombre_ok(n, m)]
 
 
-B = 'https://miportal.entel.cl'
-s, rob = pedir(B + '/robots.txt'); regs = reglas(rob); print('robots', s)
-s, x = pedir(re.findall(r'(?im)^sitemap:\s*(\S+)', rob)[0]); mapas = re.findall(r'<loc>\s*([^<\s]+)', x); print('mapa', s, mapas[:12])
-urls = []
-for u in (mapas if mapas and mapas[0].endswith('.xml') else []):
-    s, x = pedir(u); l = re.findall(r'<loc>\s*([^<\s]+)', x); print(' ', u, s, len(l), l[:3]); urls += l
-prod = [u for u in dict.fromkeys(urls) if '/celulares/' in u and permitido(u, regs)]
-ids = {}
-for u in prod: ids.setdefault(u.rsplit('/', 1)[-1], u)
-print('FICHAS', len(prod), 'PRODUCTOS DISTINTOS', len(ids))
-from collections import Counter
-for u in ['https://miportal.entel.cl/personas/producto/prod2510050'] + list(ids.values())[:1] + [x for x in ids.values() if re.search('a57|s26-|redmi|poco|honor', x)][:3]:
-    s, h = pedir(u); print('\nFICHA', s, len(h), u)
-    print('  META', re.findall(r'property="(?:og:title|product:price:amount|product:availability)"\s*content="([^"]*)"', h))
-    C = Counter()
-    for m in re.finditer(r'\{[^{}]*"priceIVA":([\d.]+)[^{}]*\}', h):
-        o = m.group(0); g = lambda k: (re.search(r'"%s"\s*:\s*"?([^",}]*)' % k, o) or [0, '-'])[1]
-        C[(g('equipmentId'), g('planDisplayName')[:28], g('orderArea'), g('orderSubArea') if 'orderSubArea' in o else re.sub(r'.*"orderS\w*":"([^"]*).*', r'\1', o)[:30], g('discount'), m.group(1))] += 1
-    for k, n in list(C.items())[:26]: print('   ', *k, n)
-    sin = [m.group(0)[:500] for m in re.finditer(r'\{[^{}]*"priceIVA"[^{}]*\}', h) if 'planDisplayName' not in m.group(0) or 'planId":""' in m.group(0)]
-    print('  SIN PLAN', len(sin), sin[:2])
-    print('  CLAVES', re.findall(r'"(\w*[pP]rice\w*)"\s*:\s*"?([\d.]+)', re.sub(r'\{[^{}]*"planId"[^{}]*\}', '', h))[:20])
-    vis = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', h, flags=re.S)))
-    print('  TEXTO', [vis[max(0, k.start() - 80):k.start() + 60] for k in re.finditer(r'\$ ?\d{2,3}\.\d{3}', vis)][:6])
+
+hallo = {}
+for i, us in ids.items():
+    if re.search('seminuevo|reacond|refurb', ' '.join(us)): continue
+    slug = min((u.split('/')[-2] for u in us), key=len)
+    for m in modelos_de('https://x/' + slug): hallo.setdefault(m, []).append(us[0])
+print('MODELOS', len(hallo), {k: len(v) for k, v in hallo.items() if len(v) > 1})
+res, sin = {}, []
+muestra = 0
+for m in sorted(hallo):
+    for u in hallo[m][:4]:
+        s, h = pedir(u)
+        if s in (403, 429): print('BLOQUEA', s); raise SystemExit
+        if s != 200: print('error', s, u); continue
+        g = lambda k: (re.findall(r'property="%s"\s*content="([^"]*)"' % k, h) or [''])[0]
+        tit, disp = g('og:title'), g('product:availability')
+        sk = [round(float(x)) for x in re.findall(r'"skuPrice"\s*:\s*"?([\d.]+)', h)]
+        ref = [round(float(x)) for x in re.findall(r'"(?:referencePrice|listPrice)"\s*:\s*"?([\d.]+)', h) if float(x) > 30000]
+        if len(set(sk)) > 1 and muestra < 2:
+            muestra += 1
+            for k in [x.start() for x in re.finditer('"skuPrice"', h)][:2]: print('  MUESTRA', m, re.sub(r'\s+', ' ', h[max(0, k - 700):k + 500]))
+        if re.search('(?i)seminuevo|reacond', tit): continue
+        n = min(sk or ref or [0])
+        ok = 'in Stock' in disp and n and A.rango_ok(n, A.MODELOS[m])
+        print('  E', m, '|', tit[:60], '|', disp, '|', sorted(set(sk)), sorted(set(ref))[:3], '' if ok else 'NO')
+        if ok and (m not in res or n < res[m][0]): res[m] = (n, 0, 'Entel', u)
+        elif not ok: sin.append(m)
+print('** Entel:', len(res), 'modelos con precio general y stock')
+print('JSON ' + json.dumps({'Entel': res}, ensure_ascii=False))
