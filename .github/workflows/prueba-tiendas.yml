@@ -1,0 +1,14 @@
+name: Prueba de tiendas
+# Solo en la rama de prueba. No guarda ni publica nada.
+on:
+  push:
+    branches: [prueba-tiendas]
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 prueba/tiendas.py
