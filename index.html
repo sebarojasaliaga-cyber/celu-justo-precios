@@ -2000,6 +2000,22 @@ html.web .sxr{padding:11px 16px}
 /* 13.62 · Avisarme por correo */
 body .home .hsec .hsh h3{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.12}@media (min-width:1024px){html.web body[data-view=intro] .home .hsec{margin-top:28px}html.web body[data-view=intro] .home .hsec .hsh h3{font-size:30px;letter-spacing:-.03em}}
 .wmail{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 18px;border-radius:22px;background:var(--g1);border:1px solid var(--gb);box-shadow:var(--gs)}.wmail .wmi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--accent-soft);color:var(--accent)}.wmail .wmi svg{width:20px;height:20px}.wmail b{font-size:16px;font-weight:600}.wmail .stx small{font-size:14px}.wmail .sw{flex:none}.wmail .sw:not(.on){background:color-mix(in srgb,var(--fg) 26%,transparent)}
+/* 13.65 · Portada pareja: la misma distancia entre secciones, del título a sus tarjetas y entre tarjetas. Los seguidos ocupan siempre todo el ancho */
+body[data-view=intro] .home :is(.hsec,.lpx,.vspop){margin-top:24px}
+body[data-view=intro] .home :is(.hsh,.vspoph){display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:0;margin:0 0 12px}
+body[data-view=intro] .home :is(.hsh h3,.vspoph h2){margin:0;line-height:1.15}
+body[data-view=intro] .home :is(.hsh .wmas,.hsh .btn.link,.vspoph a,.vspoph .sub){margin:0;padding:0!important;font-size:14px;line-height:1.3;min-height:0}
+.hsh .wmas{position:relative}.hsh .wmas::after{content:"";position:absolute;inset:-13px -8px}
+body[data-view=intro] .home :is(.wgrid,.lpg,.vspg){gap:12px}body[data-view=intro] .home .hsec .wmail{margin-top:12px}
+.wcard{--an:84px}
+:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child){grid-column:1/-1}
+@media (max-width:1023px){:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child){display:grid;grid-template-columns:auto minmax(0,max-content) minmax(90px,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:14px}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wtop{grid-column:1;grid-row:1/-1;align-self:center;margin:0;height:var(--an)}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wx{position:absolute;top:12px;right:12px;margin:0}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wnom{grid-column:2;grid-row:2}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wpr{grid-column:2;grid-row:3}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wch{grid-column:2;grid-row:4}:is(.wgrid.n1 .wcard,.wgrid.impar .wcard:last-child) .wgr{grid-column:3;grid-row:1/-1;align-self:end;margin:0;padding-top:30px}}
+@media (min-width:1024px){html.web body[data-view=intro] .home :is(.hsec,.lpx,.vspop,.hsteps){margin-top:28px}
+html.web body[data-view=intro] .home :is(.hsh,.vspoph){margin-bottom:16px}
+html.web body[data-view=intro] .home :is(.wgrid,.lpg,.vspg){gap:16px}html.web body[data-view=intro] .home .hsec .wmail{margin-top:16px}
+html.web .wcard{--an:96px}html.web .wgrid.n1{grid-template-columns:minmax(0,1fr)}html.web .wgrid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}html.web .wgrid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.web .wgrid:is(.n3,.n4) .wcard:last-child{grid-column:auto}
+html.web .wgrid:is(.n1,.n2) .wcard{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:22px;padding:18px 20px}html.web .wgrid:is(.n1,.n2) .wcard .wph img{margin:0 auto}html.web .wgrid:is(.n1,.n2) .wcard .wtop{justify-content:center;grid-column:1;grid-row:1/-1;align-self:center;margin:0;height:var(--an)}html.web .wgrid:is(.n1,.n2) .wcard .wx{position:absolute;top:12px;right:12px;margin:0}html.web .wgrid:is(.n1,.n2) .wcard .wnom{grid-column:2;grid-row:2}html.web .wgrid:is(.n1,.n2) .wcard .wpr{grid-column:2;grid-row:3}html.web .wgrid:is(.n1,.n2) .wcard .wch{grid-column:2;grid-row:4}html.web .wgrid:is(.n1,.n2) .wcard .wgr{grid-column:3;grid-row:1/-1;align-self:end;margin:0;padding-top:30px}}
 /* 13.64 · Seguir otro celular: link, como "Ver todas las listas" */
 .hsh .wmas.wmas{min-height:0!important;padding:4px 0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--accent)!important;font-family:inherit;line-height:1.5;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}.hsh .wmas:hover{text-decoration:underline}
 /* 13.63 · También en la ficha, dentro de la tarjeta del celular */
@@ -4594,7 +4610,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.64';
+const VERSION='13.65';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5602,7 +5618,7 @@ function intro(){
   const seg=(ids.length||und)?`<section class="hsec">
     <div class="hsh"><h3>Siguiendo precio</h3>${ids.length>4?`<button class="btn link" data-act="verw">${S.verW?'Ver menos':'Ver los '+ids.length}</button>`:`<button class="wmas" data-act="catalog">Seguir ${ids.length?'otro':'un'} celular</button>`}</div>
     ${und?`<div class="hundo"><span>Dejaste de seguir el ${esc(nomVS(und))}</span><button class="btn link" data-act="undow">Deshacer</button></div>`:''}
-    <div class="wgrid">${muestra.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p),g=ok?curvaW(p):null,nm=esc(nomVS(p));
+    <div class="wgrid n${Math.min(muestra.length,4)}${muestra.length%2?' impar':''}">${muestra.map(id=>{const p=PHONES.find(x=>x.id===id),c=cambioW(p),ok=disponible(p),g=ok?curvaW(p):null,nm=esc(nomVS(p));
       return `<article class="wcard ${ok?c.k:'nada'}"><button class="wgo" data-act="detail" data-v="${id}" aria-label="Ver ${nm}"></button>
         <div class="wtop"><span class="wph">${thumbIn(p)}</span><button class="wx" data-act="unwatch" data-v="${id}" aria-label="Dejar de seguir ${nm}" title="Dejar de seguir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <b class="wnom">${nm}</b><span class="wpr">${fmt(p.price)}</span>
