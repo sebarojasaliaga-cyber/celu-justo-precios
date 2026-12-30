@@ -605,7 +605,7 @@ def main():
         cu += f'<section id="{m.lower()}"><h2>{e(m)}</h2><div class="riv">' + ''.join(tarjeta(x) for x in sorted(mar[m], key=lambda x: -x['nota'])) + '</div></section>'
     ag = sorted((c for c in sin if not c['imp']), key=lambda c: c['nombre'])
     if ag:
-        cu += '<section id="sin-stock"><h2>Sin stock hoy</h2><p class="res">Hoy no los encontramos en las tiendas que revisamos, pero puedes ver su nota y su ficha.</p><p class="ind">' + ''.join(f'<a href="{c["slug"]}.html">{e(re.sub("^(Samsung|Xiaomi) ", "", c["nombre"]))}</a>' for c in ag) + '</p></section>'
+        cu += '<section id="sin-stock"><h2>Sin stock hoy</h2><p class="res">Hoy no los encontramos en las tiendas que revisamos, pero puedes ver su nota y su ficha.</p><p class="ind">' + ''.join(f'<a href="{c["slug"]}.html">{e(re.sub("^(Samsung |Xiaomi (?=Redmi|POCO))", "", c["nombre"]))}</a>' for c in ag) + '</p></section>'
     open(S + '/celulares.html', 'w', encoding='utf-8').write(marco('Celulares en Chile: precios y notas | Celu Justo', f'{len(todos)} celulares a la venta en Chile, por marca, con su precio más bajo de hoy y su nota de 0 a 10.', 'celulares', cu))
     if os.path.abspath(S) != R:
         for f in ('estilo.css', 'pagina.js', 'inter.woff2'):
