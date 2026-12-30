@@ -6839,7 +6839,7 @@
     {
      "store": "Lider",
      "price": 199990,
-     "url": "https://www.lider.cl/ip/MOTOROLA-MOTO-G47-4-256GB-GRIS/00084049363742",
+     "url": "https://www.lider.cl/ip/MOTOROLA-MOTO-G47-4-256GB-AZUL/00084049363743",
      "date": "2026-12-30"
     },
     {
@@ -6851,27 +6851,27 @@
     {
      "store": "ABC",
      "price": 219990,
-     "url": "https://www.abc.cl/smartphone-moto-g47-5g-128-gb-672-gris/29478031.html",
+     "url": "https://www.abc.cl/smartphone-moto-g47-5g-128-gb-672-azul/29478040.html",
      "date": "2026-12-30"
     },
     {
      "store": "Paris",
      "price": 229990,
-     "url": "https://www.paris.cl/smartphone-moto-g47-5g-256gb-67-gris-liberado-671793999.html",
+     "url": "https://www.paris.cl/smartphone-moto-g47-5g-256gb-67-azul-liberado-671794999.html",
      "date": "2026-12-30",
      "card": 219990,
      "cardName": "Tarjeta Cencosud"
     },
     {
-     "store": "MercadoLibre",
-     "price": 229990,
-     "url": "https://www.mercadolibre.cl/p/MLC68697601?pdp_filters=official_store%3Aall",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Ripley",
      "price": 229990,
      "url": "https://simple.ripley.cl/smartphone-motorola-moto-g47-256gb-4gb-ram-50mp-67-2000413451572",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 229990,
+     "url": "https://www.mercadolibre.cl/p/MLC68697601?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
     {
@@ -7401,5 +7401,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-30",
- "hora": "2026-12-30T18:24"
+ "hora": "2026-12-30T19:21"
 }
