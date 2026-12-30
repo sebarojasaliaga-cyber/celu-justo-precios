@@ -282,15 +282,15 @@
      "cardName": "CMR Falabella"
     },
     {
-     "store": "MercadoLibre",
-     "price": 1025997,
-     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Samsung (Mercado Libre)",
      "price": 1025997,
      "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3A462",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 1025997,
+     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
     {
@@ -903,8 +903,6 @@
     254399,
     254400,
     254401,
-    254404,
-    254405,
     254408
    ],
    "stock": true,
@@ -1100,6 +1098,14 @@
    "revisado": "2026-12-30",
    "offers": [
     {
+     "store": "Paris",
+     "price": 729990,
+     "url": "https://www.paris.cl/smartphone-galaxy-s26-5g-256gb-63-sky-blue-393980999.html",
+     "date": "2026-12-30",
+     "card": 699990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "MercadoLibre",
      "price": 729990,
      "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3Aall",
@@ -1146,14 +1152,6 @@
      "date": "2026-12-30",
      "card": 859990,
      "cardName": "Tarjeta Hites"
-    },
-    {
-     "store": "Paris",
-     "price": 999990,
-     "url": "https://www.paris.cl/smartphone-galaxy-s26-5g-256gb-63-sky-blue-393980999.html",
-     "date": "2026-12-30",
-     "card": 969990,
-     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Entel",
@@ -1237,6 +1235,12 @@
      "price": 749990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-s25-5g-256-gb-navy",
      "date": "2026-12-30"
+    },
+    {
+     "store": "Falabella",
+     "price": 749990,
+     "url": "https://www.falabella.com/falabella-cl/product/prod129935274/Celular-Samsung-Galaxy-S25-256GB/17354674",
+     "date": "2026-12-30"
     }
    ],
    "desde": true,
@@ -1312,15 +1316,15 @@
    "revisado": "2026-12-30",
    "offers": [
     {
-     "store": "Entel",
-     "price": 119990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2650046",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Movistar",
      "price": 119990,
      "url": "https://catalogo.movistar.cl/tienda/motorola-moto-g06-256gb-azul",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "Entel",
+     "price": 119990,
+     "url": "https://miportal.entel.cl/personas/producto/prod2650046",
      "date": "2026-12-30"
     },
     {
@@ -1790,6 +1794,12 @@
      "store": "Samsung",
      "price": 299989,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaoltl/",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "Falabella",
+     "price": 309990,
+     "url": "https://www.falabella.com/falabella-cl/product/17586084/Celular-Samsung-Galaxy-A17-5G-256GB/17586083",
      "date": "2026-12-30"
     },
     {
@@ -2877,7 +2887,7 @@
     {
      "store": "Paris",
      "price": 849990,
-     "url": "https://www.paris.cl/smartphone-17t-pro-5g-512gb-683-black-liberado-539486999.html",
+     "url": "https://www.paris.cl/smartphone-17t-pro-5g-512-gb-683-negro-liberado-524894999.html",
      "date": "2026-12-30",
      "card": 799990,
      "cardName": "Tarjeta Cencosud"
@@ -3059,15 +3069,15 @@
      "date": "2026-12-30"
     },
     {
-     "store": "Movistar",
-     "price": 169990,
-     "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-a07-4g-128gb-negro",
-     "date": "2026-12-30"
-    },
-    {
      "store": "ABC",
      "price": 169990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-a07-lte-4g-128-gb-67-negro/28805187.html",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "Movistar",
+     "price": 169990,
+     "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-a07-4g-128gb-negro",
      "date": "2026-12-30"
     },
     {
@@ -6151,7 +6161,6 @@
     "Ink Black"
    ],
    "st_ids": [
-    390686,
     390690
    ],
    "stock": true,
@@ -6206,8 +6215,7 @@
     "Storm Titanium"
    ],
    "st_ids": [
-    393138,
-    403230
+    393138
    ],
    "stock": true,
    "revisado": "2026-12-30",
@@ -6386,6 +6394,12 @@
      "date": "2026-12-30"
     },
     {
+     "store": "Falabella",
+     "price": 819990,
+     "url": "https://www.falabella.com/falabella-cl/product/17683635/apple-iphone-17e-256gb/17683635",
+     "date": "2026-12-30"
+    },
+    {
      "store": "Ripley",
      "price": 819990,
      "url": "https://simple.ripley.cl/iphone-17e-256gb-48mp-61-2000410210783",
@@ -6517,12 +6531,6 @@
      "cardName": "CMR Falabella"
     },
     {
-     "store": "MercadoLibre",
-     "price": 1649990,
-     "url": "https://www.mercadolibre.cl/up/MLCU6449851307?pdp_filters=official_store%3Aall",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Xiaomi",
      "price": 1649990,
      "url": "https://www.mi.com/cl/product/xiaomi-18-pro-max/",
@@ -6532,6 +6540,12 @@
      "store": "ABC",
      "price": 1649990,
      "url": "https://www.abc.cl/celular-xiaomi-18-pro-max-512-gb-689-negro/29764816.html",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 1649990,
+     "url": "https://www.mercadolibre.cl/up/MLCU6449851307?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     }
    ],
@@ -6559,33 +6573,21 @@
     {
      "store": "Paris",
      "price": 1699990,
-     "url": "https://www.paris.cl/smartphone-signature-27-12512gb-5g-68-gris-liberado-680853999.html",
+     "url": "https://www.paris.cl/smartphone-motorola-signature-27-12-512gb-5g-68-verde-liberado-680854999.html",
      "date": "2026-12-30",
      "card": 1599990,
      "cardName": "Tarjeta Cencosud"
     },
     {
-     "store": "Ripley",
-     "price": 1799990,
-     "url": "https://simple.ripley.cl/celular-motorola-signature-27-512gb-12gb-ram-200mp-68-2000413715025",
-     "date": "2026-12-30"
-    },
-    {
-     "store": "Motorola",
-     "price": 1799990,
-     "url": "https://www.motorola.cl/motorola-signature-27/p?skuId=459",
-     "date": "2026-12-30"
-    },
-    {
-     "store": "ABC",
-     "price": 1799990,
-     "url": "https://www.abc.cl/celular-motorola-signature-27-5g-512-gb-68-gris/29762503.html",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Hites",
      "price": 1799990,
      "url": "https://www.hites.com/smartphone-motorola-signature-27-5g-512-gb-verde-liberado-985820001.html",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "Ripley",
+     "price": 1799990,
+     "url": "https://simple.ripley.cl/celular-motorola-signature-27-512gb-12gb-ram-200mp-68-2000413715025",
      "date": "2026-12-30"
     },
     {
@@ -6595,9 +6597,21 @@
      "date": "2026-12-30"
     },
     {
+     "store": "Motorola",
+     "price": 1799990,
+     "url": "https://www.motorola.cl/motorola-signature-27/p?skuId=460",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "ABC",
+     "price": 1799990,
+     "url": "https://www.abc.cl/celular-motorola-signature-27-5g-512-gb-68-verde/29762511.html",
+     "date": "2026-12-30"
+    },
+    {
      "store": "PC Factory",
      "price": 1855690,
-     "url": "https://www.pcfactory.cl/producto/59140-motorola-celular-motorola-signature-27-512gb-12gb-gris-liberado",
+     "url": "https://www.pcfactory.cl/producto/59141-motorola-celular-motorola-signature-27-512gb-12gb-verde-liberado",
      "date": "2026-12-30",
      "card": 1799990,
      "cardName": "transferencia"
@@ -6720,6 +6734,14 @@
      "date": "2026-12-30",
      "card": 229990,
      "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Falabella",
+     "price": 249990,
+     "url": "https://www.falabella.com/falabella-cl/product/17714322/celular-motorola-g67-4256gb-gris/17714322",
+     "date": "2026-12-30",
+     "card": 239990,
+     "cardName": "CMR Falabella"
     },
     {
      "store": "Paris",
@@ -7086,6 +7108,14 @@
      "date": "2026-12-30"
     },
     {
+     "store": "Falabella",
+     "price": 369990,
+     "url": "https://www.falabella.com/falabella-cl/product/17673032/celular-vivo-y31-5g-6256gb-negro-luminoso/17673032",
+     "date": "2026-12-30",
+     "card": 349990,
+     "cardName": "CMR Falabella"
+    },
+    {
      "store": "Ripley",
      "price": 379990,
      "url": "https://simple.ripley.cl/smartphone-vivo-y31-5g-256gb-6gb-ram-50mp-66-2000410187900",
@@ -7268,7 +7298,6 @@
     254427,
     254428,
     254429,
-    254433,
     254435,
     254438,
     254439
@@ -7339,5 +7368,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-30",
- "hora": "2026-12-30T09:24"
+ "hora": "2026-12-30T10:22"
 }
