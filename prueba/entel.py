@@ -65,11 +65,21 @@ s, x = pedir(re.findall(r'(?im)^sitemap:\s*(\S+)', rob)[0]); mapas = re.findall(
 urls = []
 for u in (mapas if mapas and mapas[0].endswith('.xml') else []):
     s, x = pedir(u); l = re.findall(r'<loc>\s*([^<\s]+)', x); print(' ', u, s, len(l), l[:3]); urls += l
-prod = [u for u in dict.fromkeys(urls or mapas) if '/producto/' in u and '/catalogo/' not in u and permitido(u, regs)]
-print('PRODUCTOS', len(prod), prod[:5])
-for u in (['https://miportal.entel.cl/personas/producto/prod2510050'] + prod)[:4]:
+prod = [u for u in dict.fromkeys(urls) if '/celulares/' in u and permitido(u, regs)]
+ids = {}
+for u in prod: ids.setdefault(u.rsplit('/', 1)[-1], u)
+print('FICHAS', len(prod), 'PRODUCTOS DISTINTOS', len(ids))
+from collections import Counter
+for u in ['https://miportal.entel.cl/personas/producto/prod2510050'] + list(ids.values())[:1] + [x for x in ids.values() if re.search('a57|s26-|redmi|poco|honor', x)][:3]:
     s, h = pedir(u); print('\nFICHA', s, len(h), u)
-    print('  META', re.findall(r'<meta[^>]*(?:price|title|availab|condition)[^>]*>', h)[:12])
-    print('  TITULO', re.findall(r'<title>(.*?)</title>', h, re.S)[:1])
-    for k in [m.start() for m in re.finditer(r'(?i)price|precio', h)][:400:12]:
-        print('   ..', re.sub(r'\s+', ' ', h[max(0, k - 60):k + 110]))
+    print('  META', re.findall(r'property="(?:og:title|product:price:amount|product:availability)"\s*content="([^"]*)"', h))
+    C = Counter()
+    for m in re.finditer(r'\{[^{}]*"priceIVA":([\d.]+)[^{}]*\}', h):
+        o = m.group(0); g = lambda k: (re.search(r'"%s"\s*:\s*"?([^",}]*)' % k, o) or [0, '-'])[1]
+        C[(g('equipmentId'), g('planDisplayName')[:28], g('orderArea'), g('orderSubArea') if 'orderSubArea' in o else re.sub(r'.*"orderS\w*":"([^"]*).*', r'\1', o)[:30], g('discount'), m.group(1))] += 1
+    for k, n in list(C.items())[:26]: print('   ', *k, n)
+    sin = [m.group(0)[:500] for m in re.finditer(r'\{[^{}]*"priceIVA"[^{}]*\}', h) if 'planDisplayName' not in m.group(0) or 'planId":""' in m.group(0)]
+    print('  SIN PLAN', len(sin), sin[:2])
+    print('  CLAVES', re.findall(r'"(\w*[pP]rice\w*)"\s*:\s*"?([\d.]+)', re.sub(r'\{[^{}]*"planId"[^{}]*\}', '', h))[:20])
+    vis = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', h, flags=re.S)))
+    print('  TEXTO', [vis[max(0, k.start() - 80):k.start() + 60] for k in re.finditer(r'\$ ?\d{2,3}\.\d{3}', vis)][:6])
