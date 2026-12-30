@@ -5139,15 +5139,15 @@ const LIMARCA=[
   [/^iPhone/i,'Apple',(q,n)=>'https://www.apple.com/cl/search/'+slugBus(n)],
   [/^Motorola/i,'Motorola',q=>`https://www.motorola.cl/${q}?_q=${q}&map=ft`],
   [/^(Xiaomi|Redmi|POCO)/i,'Xiaomi',q=>'https://www.mi.com/cl/search/'+q]];
-function buscaEn(p){
-  const n=p.name.replace(/[()]/g,'').replace(/^(Samsung.*\d)\+/,'$1 Plus').trim(), s=shortName(n), ya=disponible(p)?(p.offers||[]).map(o=>normTxt(o.store)):[];
+function buscaEn(p,todas){
+  const n=p.name.replace(/[()]/g,'').replace(/^(Samsung.*\d)\+/,'$1 Plus').trim(), s=shortName(n), ya=!todas&&disponible(p)?(p.offers||[]).map(o=>normTxt(o.store)):[];
   const m=LIMARCA.find(x=>x[0].test(p.name)), l=LIBUS.map(([t,f])=>[t,f(encodeURIComponent(n),n)]);
   if(m)l.unshift([m[1],m[2](encodeURIComponent(s),s)]);
   return l.filter(([t])=>!ya.some(y=>y.includes(normTxt(t))));
 }
 function buscaHtml(p){
   const l=buscaEn(p);
-  return l.length?`<section class="dc busen"><h3>Búscalo también en</h3><p class="sub">Se abre la tienda con este celular ya buscado. El precio y el stock los ves ahí.</p><div class="bug n${l.length}">${l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tiendaBadge(t)}<span>${t}</span></a>`).join('')}</div></section>`:'';
+  return l.length?`<section class="dc busen"><h3>${disponible(p)?'Búscalo también en':'Búscalo en'}</h3><p class="sub">Se abre la tienda con este celular ya buscado. El precio y el stock los ves ahí.</p><div class="bug n${l.length}">${l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tiendaBadge(t)}<span>${t}</span></a>`).join('')}</div></section>`:'';
 }
 function offersHtml(p){
   const n=p.offers.length;
