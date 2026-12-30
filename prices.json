@@ -61,6 +61,12 @@
      "date": "2026-12-30"
     },
     {
+     "store": "Falabella",
+     "price": 509990,
+     "url": "https://www.falabella.com/falabella-cl/product/17684254/celular-samsung-galaxy-a57-256gb/17684257",
+     "date": "2026-12-30"
+    },
+    {
      "store": "ABC",
      "price": 529990,
      "url": "https://www.abc.cl/celular-samsung-galaxy-a57-256-gb-6.7-navy/29186677.html",
@@ -1467,6 +1473,12 @@
      "date": "2026-12-30"
     },
     {
+     "store": "ABC",
+     "price": 1599990,
+     "url": "https://www.abc.cl/apple-iphone-18-pro-max-5g-256-gb-69-glaciar/29639582.html",
+     "date": "2026-12-30"
+    },
+    {
      "store": "Hites",
      "price": 1599990,
      "url": "https://www.hites.com/iphone-18-pro-max-apple-5g-256-gb-celeste-982580001.html",
@@ -1475,15 +1487,9 @@
      "cardName": "Tarjeta Hites"
     },
     {
-     "store": "ABC",
-     "price": 1599990,
-     "url": "https://www.abc.cl/apple-iphone-18-pro-max-5g-256-gb-69-glaciar/29639582.html",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Paris",
      "price": 1609990,
-     "url": "https://www.paris.cl/iphone-18-pro-max-256gb-celeste-liberado-605594999.html",
+     "url": "https://www.paris.cl/iphone-18-pro-max-256gb-plata-liberado-605591999.html",
      "date": "2026-12-30"
     },
     {
@@ -1507,7 +1513,7 @@
     {
      "store": "Movistar",
      "price": 1699990,
-     "url": "https://catalogo.movistar.cl/tienda/iphone-18-pro-max-256gb-glaciar",
+     "url": "https://catalogo.movistar.cl/tienda/iphone-18-pro-max-256gb-5g-plata",
      "date": "2026-12-30"
     },
     {
@@ -1739,15 +1745,15 @@
      "date": "2026-12-30"
     },
     {
-     "store": "Paris",
-     "price": 229990,
-     "url": "https://www.paris.cl/smartphone-galaxy-a17-5g-128gb-67-negro-liberado-260834999.html",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Hites",
      "price": 229990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-a17-5g-128-gb-negro-liberado-963489001.html",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "Paris",
+     "price": 229990,
+     "url": "https://www.paris.cl/smartphone-galaxy-a17-5g-128gb-67-negro-liberado-260834999.html",
      "date": "2026-12-30"
     },
     {
@@ -2818,7 +2824,7 @@
     {
      "store": "Falabella",
      "price": 649990,
-     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740633",
+     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740634",
      "date": "2026-12-30",
      "card": 619990,
      "cardName": "CMR Falabella"
@@ -2840,7 +2846,7 @@
     {
      "store": "Entel",
      "price": 749990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2740044",
+     "url": "https://miportal.entel.cl/personas/producto/prod2740050",
      "date": "2026-12-30"
     },
     {
@@ -3167,6 +3173,12 @@
      "date": "2026-12-30"
     },
     {
+     "store": "Ripley",
+     "price": 349990,
+     "url": "https://simple.ripley.cl/celular-motorola-edge-70-fusion-256gb-12gb-ram-50mp-67-2000413843964",
+     "date": "2026-12-30"
+    },
+    {
      "store": "MercadoLibre",
      "price": 349990,
      "url": "https://www.mercadolibre.cl/p/MLC78620100?pdp_filters=official_store%3Aall",
@@ -3461,21 +3473,21 @@
     {
      "store": "Ripley",
      "price": 699990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-earbuds-2-pro-2000411774291",
+     "url": "https://simple.ripley.cl/smartphone-honor-600-512gb-8gb-ram-200mp-65-2000411774215",
      "date": "2026-12-30",
      "card": 679990,
      "cardName": "Tarjeta Ripley"
     },
     {
-     "store": "Hites",
-     "price": 699990,
-     "url": "https://www.hites.com/smartphone-honor-600-5g-512-gb-negro-liberado-977876001.html",
-     "date": "2026-12-30"
-    },
-    {
      "store": "MercadoLibre",
      "price": 699990,
      "url": "https://www.mercadolibre.cl/p/MLC81083112?pdp_filters=official_store%3Aall",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "Hites",
+     "price": 699990,
+     "url": "https://www.hites.com/smartphone-honor-600-5g-512-gb-negro-liberado-977876001.html",
      "date": "2026-12-30"
     },
     {
@@ -4399,15 +4411,15 @@
      "date": "2026-12-30"
     },
     {
-     "store": "Lider",
+     "store": "Hites",
      "price": 299990,
-     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-128GB-Negro-Redmi-Buds6-Play/00040005293851",
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-5g-128-gb-negro-liberado-redmi-buds-play-6-980837001.html",
      "date": "2026-12-30"
     },
     {
-     "store": "Hites",
+     "store": "Lider",
      "price": 299990,
-     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-5g-128-gb-negro-liberado-984530001.html",
+     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-128GB-Negro-Redmi-Buds6-Play/00040005293851",
      "date": "2026-12-30"
     },
     {
@@ -4419,7 +4431,7 @@
     {
      "store": "Ripley",
      "price": 319990,
-     "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-note-17-5g-128gb-6gb-ram-50mp-69-2000412710892",
+     "url": "https://simple.ripley.cl/smartphone-xiaomi-redmi-note-17-5g-128gb-6gb-ram-50mp-69-2000413739069",
      "date": "2026-12-30",
      "card": 309990,
      "cardName": "Tarjeta Ripley"
@@ -4437,6 +4449,14 @@
      "date": "2026-12-30",
      "card": 309990,
      "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "Falabella",
+     "price": 329990,
+     "url": "https://www.falabella.com/falabella-cl/product/17767409/ceular-redmi-note-17-5g-128gb/17767409",
+     "date": "2026-12-30",
+     "card": 319990,
+     "cardName": "CMR Falabella"
     },
     {
      "store": "Movistar",
@@ -4958,7 +4978,7 @@
     {
      "store": "ABC",
      "price": 1119990,
-     "url": "https://www.abc.cl/celular-motorola-razr-70-ultra-5g-1-tb-696-cafe/29634289.html",
+     "url": "https://www.abc.cl/celular-motorola-razr-70-ultra-5g-1-tb-696-azul/29634270.html",
      "date": "2026-12-30"
     },
     {
@@ -4978,13 +4998,13 @@
     {
      "store": "MercadoLibre",
      "price": 1291990,
-     "url": "https://www.mercadolibre.cl/up/MLCU3977321849?pdp_filters=official_store%3Aall",
+     "url": "https://www.mercadolibre.cl/p/MLC75621030?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
     {
      "store": "Motorola",
      "price": 1299990,
-     "url": "https://www.motorola.cl/motorola-razr-70-ultra/p?skuId=433",
+     "url": "https://www.motorola.cl/motorola-razr-70-ultra/p?skuId=434",
      "date": "2026-12-30"
     }
    ],
@@ -5612,13 +5632,13 @@
     {
      "store": "Hites",
      "price": 549990,
-     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-supercharge-45w-977870001.html",
+     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-977872001.html",
      "date": "2026-12-30"
     },
     {
      "store": "Entel",
      "price": 729990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2750060",
+     "url": "https://miportal.entel.cl/personas/producto/prod2750061",
      "date": "2026-12-30"
     }
    ],
@@ -6774,15 +6794,15 @@
    "revisado": "2026-12-30",
    "offers": [
     {
-     "store": "ABC",
-     "price": 199990,
-     "url": "https://www.abc.cl/smartphone-moto-g47-5g-128-gb-672-azul/29478040.html",
-     "date": "2026-12-30"
-    },
-    {
      "store": "Lider",
      "price": 199990,
      "url": "https://www.lider.cl/ip/MOTOROLA-MOTO-G47-4-256GB-AZUL/00084049363743",
+     "date": "2026-12-30"
+    },
+    {
+     "store": "ABC",
+     "price": 199990,
+     "url": "https://www.abc.cl/smartphone-moto-g47-5g-128-gb-672-azul/29478040.html",
      "date": "2026-12-30"
     },
     {
@@ -7345,5 +7365,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-30",
- "hora": "2026-12-30T04:26"
+ "hora": "2026-12-30T07:20"
 }
