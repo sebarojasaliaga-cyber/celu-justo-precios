@@ -2831,7 +2831,7 @@
     {
      "store": "Paris",
      "price": 649990,
-     "url": "https://www.paris.cl/smartphone-17t-5g-256gb-66-negro-liberado-525192999.html",
+     "url": "https://www.paris.cl/smartphone-xiaomi-17t-5g-256gb-66-negro-parlante-sound-outdoor-30w-negro-489416999.html",
      "date": "2026-12-30",
      "card": 599990,
      "cardName": "Tarjeta Cencosud"
@@ -2839,7 +2839,7 @@
     {
      "store": "Falabella",
      "price": 649990,
-     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740634",
+     "url": "https://www.falabella.com/falabella-cl/product/17740633/celular-xiaomi-17t-256gb/17740633",
      "date": "2026-12-30",
      "card": 619990,
      "cardName": "CMR Falabella"
@@ -2855,7 +2855,7 @@
     {
      "store": "MercadoLibre",
      "price": 649990,
-     "url": "https://www.mercadolibre.cl/up/MLCU4191591057?pdp_filters=official_store%3Aall",
+     "url": "https://www.mercadolibre.cl/up/MLCU4051379396?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
     },
     {
@@ -2904,7 +2904,7 @@
     {
      "store": "Paris",
      "price": 849990,
-     "url": "https://www.paris.cl/smartphone-17t-pro-5g-512-gb-683-negro-liberado-524894999.html",
+     "url": "https://www.paris.cl/smartphone-17t-pro-5g-512gb-683-black-liberado-539486999.html",
      "date": "2026-12-30",
      "card": 799990,
      "cardName": "Tarjeta Cencosud"
@@ -5650,7 +5650,7 @@
     {
      "store": "Paris",
      "price": 549990,
-     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-498559999.html",
+     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-cargador-supercharge-45w-498567999.html",
      "date": "2026-12-30",
      "card": 519990,
      "cardName": "Tarjeta Cencosud"
@@ -5666,7 +5666,7 @@
     {
      "store": "Hites",
      "price": 549990,
-     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-supercharge-45w-977870001.html",
+     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-977872001.html",
      "date": "2026-12-30"
     },
     {
@@ -7399,5 +7399,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-30",
- "hora": "2026-12-30T12:36"
+ "hora": "2026-12-30T13:24"
 }
