@@ -2,7 +2,7 @@
 respetando su robots.txt y con una pausa entre consultas. Si una tienda bloquea, no se insiste."""
 import gzip, json, re, time, urllib.request, urllib.error
 UA = 'CeluJustoBot/0.1 (+https://celujusto.cl)'
-TIENDAS = {'Paris': 'https://www.paris.cl', 'Hites': 'https://www.hites.com', 'ABC': 'https://www.abc.cl'}
+TIENDAS = {'Hites': 'https://www.hites.com', 'ABC': 'https://www.abc.cl'}
 
 
 def pedir(url):
@@ -47,7 +47,7 @@ from collections import Counter
 sys.path.insert(0, '.')
 import actualizar_precios as A
 
-ACC = re.compile(r'carcasa|lamina|mica|funda|soporte|cargador|cable|vidrio|protector|correa|audifono|reloj|watch|buds|repuesto|pantalla-|bateria-|case|cover|reacondicionado|reac|usado|tablet|tab-|semi|open-box|seminuevo|adaptador|holder|kit|power-bank|stylus|lapiz|hidrogel|glass')
+ACC = re.compile(r'carcasa|lamina|mica|funda|soporte|cargador|cable|vidrio|protector|correa|audifono|reloj|watch|buds|repuesto|pantalla-|bateria-|case|cover|reacondicionado|reac|usado|tablet|tab-|semi|open-box|seminuevo|adaptador|holder|kit|power-bank|stylus|lapiz|hidrogel|glass|monitor|notebook|pad-|smart-tv|perfume|rugged|rugerizad|ulefone|doogee|parlante')
 PROPIO = {'Paris': r'-\d{6,}\.html$', 'Hites': r'-\d{6,}\.html$', 'ABC': r'/\d{6,}\.html$'}  # en Paris, MK… es un vendedor externo
 
 
@@ -60,7 +60,9 @@ def modelos_de(url):
 
 
 ES = re.compile(r'celular|smartphone|iphone|galaxy|motorola|moto-|xiaomi|redmi|poco|honor|oppo|vivo|huawei|nubia|zte|nothing|tecno|infinix|pixel')
-MAX = 2  # publicaciones por modelo y tienda, para no cargar los sitios
+OFICIAL = {'', 'Hites', 'Samsung', 'Motorola', 'Vivo Smartphone', 'Honor', 'Xiaomi', 'Oppo', 'Huawei'}  # en Hites, solo Hites y marcas
+MAX = 3  # publicaciones por modelo y tienda, para no cargar los sitios
+AB = [0]
 num = lambda s: int(re.sub(r'\D', '', s))
 
 
@@ -82,6 +84,10 @@ def precio(t, h):
         m = re.search(r'\$([\d.]+)[^$]{0,40}(?:Tarjeta abc|TARJETA ABC)|(?:Tarjeta abc|TARJETA ABC)[^$]{0,25}\$([\d.]+)', vis); c = num(m.group(1) or m.group(2)) if m else 0
     if t == 'Paris':
         m = re.search(r'\$ ?([\d.]+)[^$]{0,60}(?:Tarjeta Cencosud)', vis); c = num(m.group(1)) if m else 0
+    if t == 'ABC' and AB[0] < 3:
+        AB[0] += 1
+        for k in [x.start() for x in re.finditer(r'(?i)tarjeta', vis)][:6]: print('   ABC-TXT', vis[max(0, k - 90):k + 90])
+        for k in [x.start() for x in re.finditer(r'(?i)(tarjeta|card|abcvisa)[^<>]{0,60}price|price[^<>]{0,60}(tarjeta|card)', h)][:5]: print('   ABC-HTML', re.sub(r'\s+', ' ', h[max(0, k - 60):k + 260]))
     return n, (c if n * .5 <= c <= n * .99 else 0), st, (v.group(1).strip() if v else '')
 
 
@@ -120,12 +126,14 @@ for t, base in TIENDAS.items():
             if s != 200: fuera[f'error {s}'] += 1; continue
             n, c, st, v = precio(t, h)
             if not n: fuera['sin precio'] += 1; continue
+            v = v.replace(' Price reduced from', '')
+            if t == 'Hites' and v not in OFICIAL: fuera['otro vendedor'] += 1; continue
             if not st: fuera['sin stock'] += 1; continue
             if not A.rango_ok(n, A.MODELOS[i]): fuera['precio raro'] += 1; print('   raro', i, n, u); continue
             if i not in res or n < res[i][0]: res[i] = (n, c, v, u)
         if mal > 2: break
     todo[t] = res
     print(f'** {t}: {len(res)} modelos con precio y stock, {sum(1 for r in res.values() if r[1])} con precio de tarjeta, quedaron fuera {dict(fuera)}, {time.time() - t0:.0f} s')
-    for i, r in res.items(): print('   P', t, i, *r)
+    print('JSON ' + json.dumps({t: res}, ensure_ascii=False))
 J = set().union(*[set(h) for h in todo.values()])
 print('\nMODELOS CON PRECIO:', len(J), 'de', len(A.MODELOS), Counter(sum(i in h for h in todo.values()) for i in J))
