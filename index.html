@@ -4619,7 +4619,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.67';
+const VERSION='13.68';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5188,7 +5188,7 @@ function precioJusto(p){
   if(Math.max(hoy,vals[vals.length-1])<=Math.min(hoy,min)*1.01)return {k:'plain',t:'Precio normal',d:`Casi igual desde el ${cd}`};
   if(hoy<=min*1.01)return {k:'ok',t:'Buen precio',d:daysAgo(desde)>=28?'El más bajo de los últimos 30 días':`El más bajo desde el ${cd}`};
   if(hoy>=med*1.05){const dmin=ant.filter(x=>x[1]===min).map(x=>x[0]).sort().pop();return {k:'warn',t:'Esperar',d:`Estuvo a ${fmt(min)} el ${dm(dmin)}`};}
-  return {k:'plain',t:'Precio normal',d:`Entre ${fmt(min)} y ${fmt(vals[vals.length-1])} este mes`};
+  return {k:'plain',t:'Precio normal',d:`Entre ${fmt(Math.min(hoy,min))} y ${fmt(Math.max(hoy,vals[vals.length-1]))} este mes`};
 }
 /* Ofertas de hoy: celulares cuyo precio de hoy está bajo lo que costaron los días anteriores (historial real, hasta 30 días).
    Se compara contra la mediana de esos días para que un solo día raro no cree una oferta falsa. */

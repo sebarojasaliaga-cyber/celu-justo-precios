@@ -162,7 +162,8 @@ def correr(nube, enviar, precios, ahora, abierto=ABIERTO, muestra=False):
     solo = None if abierto and not muestra else set(nube.todos('admins'))
     enviados = sum(a.get('dia') == hoy for a in est.values())
     pend = []
-    for uid, u in nube.todos('usuarios', 'correo').items():
+    act = nube.todos('usuarios', 'correo')
+    for uid, u in act.items():
         a = est.get(uid) or {}
         if uid in fuera or (solo is not None and uid not in solo):
             continue
@@ -179,6 +180,8 @@ def correr(nube, enviar, precios, ahora, abierto=ABIERTO, muestra=False):
         elif ya != (a.get('ya') or {}):
             nube.pone('avisos/' + uid, {'ya': ya})
     dir_ = nube.correos([x[0] for x in pend]) if pend else {}
+    if muestra:  # solo cantidades: el registro es público
+        print(f'Conteo: {len(solo)} administradores, {len(act)} cuentas con el aviso prendido, {len(set(act) & solo)} de ellas administradoras, {len(pend)} con celulares, {len(dir_)} con correo confirmado')
     ok = mal = 0
     for uid, L, ya, cod in pend:
         if uid not in dir_ or enviados + ok >= TOPE:
