@@ -579,6 +579,14 @@
      "date": "2026-12-31"
     },
     {
+     "store": "Paris",
+     "price": 999990,
+     "url": "https://www.paris.cl/smartphone-17-5g-512gb-63-verde-liberado-powerbank-431007999.html",
+     "date": "2026-12-31",
+     "card": 949990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "Xiaomi",
      "price": 1049990,
      "url": "https://www.mi.com/cl/product/xiaomi-17/",
@@ -1017,6 +1025,14 @@
      "date": "2026-12-31"
     },
     {
+     "store": "Paris",
+     "price": 799990,
+     "url": "https://www.paris.cl/iphone-15-128gb-negro-549926999.html",
+     "date": "2026-12-31",
+     "card": 779990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "Ripley",
      "price": 799990,
      "url": "https://simple.ripley.cl/iphone-15-128-gb-12mp-61-2000398327893p",
@@ -1064,6 +1080,20 @@
    "stock": true,
    "revisado": "2026-12-31",
    "offers": [
+    {
+     "store": "Paris",
+     "price": 729990,
+     "url": "https://www.paris.cl/smartphone-galaxy-s26-5g-256gb-63-sky-blue-393980999.html",
+     "date": "2026-12-31",
+     "card": 699990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 729990,
+     "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3A462",
+     "date": "2026-12-31"
+    },
     {
      "store": "MercadoLibre",
      "price": 729990,
@@ -1334,6 +1364,12 @@
      "date": "2026-12-31"
     },
     {
+     "store": "MercadoLibre",
+     "price": 279990,
+     "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3Aall",
+     "date": "2026-12-31"
+    },
+    {
      "store": "Samsung (Mercado Libre)",
      "price": 279990,
      "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3A462",
@@ -1346,9 +1382,9 @@
      "date": "2026-12-31"
     },
     {
-     "store": "MercadoLibre",
-     "price": 279990,
-     "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3Aall",
+     "store": "Lider",
+     "price": 299990,
+     "url": "https://www.lider.cl/ip/Smartphone-Galaxy-A27-5G-128-GB-Awesome-Black/00880609936120",
      "date": "2026-12-31"
     },
     {
@@ -1370,6 +1406,12 @@
      "date": "2026-12-31",
      "card": 319990,
      "cardName": "Tarjeta Hites"
+    },
+    {
+     "store": "Paris",
+     "price": 339990,
+     "url": "https://www.paris.cl/smartphone-galaxy-a27-5g-128gb-67-awesome-black-532109999.html",
+     "date": "2026-12-31"
     },
     {
      "store": "Entel",
@@ -1701,6 +1743,12 @@
      "store": "Hites",
      "price": 229990,
      "url": "https://www.hites.com/smartphone-samsung-galaxy-a17-5g-128-gb-negro-liberado-963489001.html",
+     "date": "2026-12-31"
+    },
+    {
+     "store": "Paris",
+     "price": 229990,
+     "url": "https://www.paris.cl/smartphone-galaxy-a17-5g-128gb-67-gris-liberado-260832999.html",
      "date": "2026-12-31"
     },
     {
@@ -2496,6 +2544,14 @@
      "date": "2026-12-31"
     },
     {
+     "store": "Paris",
+     "price": 489990,
+     "url": "https://www.paris.cl/smartphone-galaxy-a37-5g-128gb-67-awesome-lavender-liberado-424610999.html",
+     "date": "2026-12-31",
+     "card": 469990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "Samsung",
      "price": 559990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a37-5g-awesome-graygreen-128gb-sm-a376bdgjltl/",
@@ -2565,15 +2621,15 @@
      "date": "2026-12-31"
     },
     {
-     "store": "MercadoLibre",
-     "price": 759990,
-     "url": "https://www.mercadolibre.cl/p/MLC78829824?pdp_filters=official_store%3Aall",
-     "date": "2026-12-31"
-    },
-    {
      "store": "Samsung (Mercado Libre)",
      "price": 759990,
      "url": "https://www.mercadolibre.cl/p/MLC78829824?pdp_filters=official_store%3A462",
+     "date": "2026-12-31"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 759990,
+     "url": "https://www.mercadolibre.cl/p/MLC78829824?pdp_filters=official_store%3Aall",
      "date": "2026-12-31"
     },
     {
@@ -2749,6 +2805,14 @@
      "price": 569990,
      "url": "https://www.lider.cl/ip/Smartphone-Xiaomi-17T-256GB-Negro/00693255444834",
      "date": "2026-12-31"
+    },
+    {
+     "store": "Paris",
+     "price": 649990,
+     "url": "https://www.paris.cl/smartphone-17t-5g-256gb-66-negro-539483999.html",
+     "date": "2026-12-31",
+     "card": 599990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Falabella",
@@ -3257,6 +3321,14 @@
      "date": "2026-12-31"
     },
     {
+     "store": "Paris",
+     "price": 199990,
+     "url": "https://www.paris.cl/smartphone-moto-g37-5g-128gb-667-gris-liberado-671777999.html",
+     "date": "2026-12-31",
+     "card": 189990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "Falabella",
      "price": 199990,
      "url": "https://www.falabella.com/falabella-cl/product/17807383/celular-motorola-moto-g37-128gb-gris/17807383",
@@ -3501,6 +3573,7 @@
   },
   "np3ap": {
    "colores": [
+    "Black",
     "Gray"
    ],
    "st_ids": [
@@ -6791,6 +6864,12 @@
      "cardName": "transferencia"
     },
     {
+     "store": "Paris",
+     "price": 199990,
+     "url": "https://www.paris.cl/smartphone-honor-play-20a-128gb-69-negro-liberado-601446999.html",
+     "date": "2026-12-31"
+    },
+    {
      "store": "Ripley",
      "price": 199990,
      "url": "https://simple.ripley.cl/smartphone-honor-play-20a-4128gb-2000412949278",
@@ -7202,5 +7281,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-31",
- "hora": "2026-12-31T04:14"
+ "hora": "2026-12-31T04:29"
 }
