@@ -1,0 +1,1906 @@
+{
+ "actualizado": "2026-12-31",
+ "hora": "2026-12-31T09:05",
+ "phones": {
+  "a06": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "a07": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 199990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-samsung-a07-5g-128-gb-67-negro/29582106.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 229990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-samsung-galaxy-a07-5g-128-gb-negro-liberado-979424001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "a07l": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 169990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-samsung-galaxy-a07-lte-4g-128-gb-67-negro/28805187.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "a08": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 229990,
+     "store": "Hites",
+     "url": "https://www.hites.com/galaxy-a08-lte-verde-128-gb-10568012288.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 249990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-samsung-a08-5g-128-gb-67-azul-oscuro/29740291.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "a16": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "a16l": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "a17": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 229990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-samsung-galaxy-a17-5g-128-gb-negro-liberado-963489001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 239990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-samsung-galaxy-a17-5g-128gb-6.7-negro/28803850.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 269990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-a17-5g/prod2640057"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "a17l": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 199990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-samsung-a17-lte-4g-128gb-6.7-negro/28933428.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 229990,
+     "store": "Hites",
+     "url": "https://www.hites.com/galaxy-a17-128gb-negro-10568000765.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "a26": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 289990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-a26-5g-128gb/prod2510050"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "a27": {
+   "offers": [
+    {
+     "card": 319990,
+     "cardName": "Tarjeta Hites",
+     "date": "2026-12-31",
+     "price": 329990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-samsung-galaxy-a27-5g-256-gb-black-liberado-978496001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 349990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-a27-5g/prod2760044"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 429990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-samsung-galaxy-a27-5g-256-gb-67-awesome-black/29437840.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "a36": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 409990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-a36-5g/prod2510048"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "a37": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 379990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-samsung-galaxy-a37-5g-128-gb-awesome-charcoal-liberado-973755001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 449990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-samsung-galaxy-a37-128-gb-6.7-charcoal/29186618.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 459990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-a37-5g/prod2710095"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "a55": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "a57": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 499990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-samsung-galaxy-a57-5g-256-gb-awesome-navy-liberado-973761001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 549990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-a57-5g/prod2710094"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 599990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-samsung-galaxy-a57-256-gb-6.7-navy/29186677.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "e14": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "e15": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "e50": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 499990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-motorola-edge-50-5g-256-gb-peach-fuzz-liberado-949418001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "e50f": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "e50p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "e60": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "e70": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 399990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-5g-512-gb-gris-liberado-980742001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 429990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-motorola-edge-70-5g-512-gb-667-verde-olivo/29632618.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 839990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/motorola-edge-70-512gb/prod2680100"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "ef60": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "ef70": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 329990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-motorola-moto-edge-70-fusion-5g-256-gb-azul-liberado-980738001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 399990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-motorola-edge-70-fusion-5g-256-gb-678-celeste/29632596.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 599990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/motorola-edge-70-fusion-256gb/prod2710070"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "fold8": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "fx10": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "g04": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "g06": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 119990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/moto-g06-128gb/prod2650046"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 129990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/smartphone-motorola-g06-128-gb-6.88-azul/28970960.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "g17": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 149990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-motorola-moto-g17-128-gb-celeste-liberado-978937001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 149990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/smartphone-moto-g17-4g-128-gb-672-azul/29478015.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "g35": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "g37": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "g47": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 219990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/smartphone-moto-g47-5g-128-gb-672-gris/29478031.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 299990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/moto-g47-5g-128gb/prod2760054"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "g56": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "g67": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 219990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-moto-g67-5g-256gb-4gb-ram-gris-10260000352001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 229990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/smartphone-moto-g67-5g-256-gb-678-verde-lima/29478406.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 319990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/moto-g67-5g-256gb/prod2730045"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "g86": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "g86p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "gmax": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 259990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-motorola-moto-g-max-5g-256-gb-gris-liberado-978941001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 259990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-motorola-moto-g-max-5g-256-gb-678-gris/29632561.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "h400": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 579990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/honor-400-512gb/prod2590048"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "h4l": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 389990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/honor-400-lite-256gb/prod2530045"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "h4s": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "h600": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "h600e": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 479990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-honor-h600e-5g-512-gb-66-velvet-grey/29438765.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 549990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-verde-liberado-supercharge-45w-977869001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "h600el": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 399990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-honor-h600-elite-5g-256-gb-68-negro/29592683.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 429990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-honor-600-elite-5g-256-gb-negro-liberado-980599001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "h600p": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 1459990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/honor-600-pro-512gb-clip-2-pro/prod2750059"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "h600s": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 349990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-honor-600-smart-5g-256-gb-68-morado/29592659.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 379990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-honor-600-smart-5g-256-gb-plata-liberado-980595001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "h90p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "h90pm": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hm7l": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hm7p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hm80p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hm8l": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hmx7": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hn13": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hn14p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hn15m": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hny74": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hp20a": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 179990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-honor-play-20a-4g-128-gb-69-azul/29592730.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 199990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-honor-play-20a-128-gb-negro-liberado-980602001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "hp80": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hp80p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hpu80": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hx5c": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hx5cp": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hx6b": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hx6d": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 239990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/honor-x6d-5g-256gb/prod2710096"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "hx7c": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "hx7e": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 279990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-honor-x7e-4g-256-gb-661-negro/29592705.html"
+    },
+    {
+     "card": 289990,
+     "cardName": "Tarjeta Hites",
+     "date": "2026-12-31",
+     "price": 299990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-honor-x7e-256-gb-negro-liberado-980542001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "hx7ep": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 469990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/honor-x7e-plus-5g-256gb/prod2760056"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "hx8b": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 299990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-honor-honor-x8b--256-gb-cyen-liberado-930849001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "hx8c": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "i15": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 819990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/apple-iphone-15-128-gb-61-negro/28017898.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1019990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/iphone-15-128gb/prod2190071"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "i16": {
+   "offers": [
+    {
+     "card": 849990,
+     "cardName": "Tarjeta Hites",
+     "date": "2026-12-31",
+     "price": 929990,
+     "store": "Hites",
+     "url": "https://www.hites.com/iphone-16-apple-5g-128-gb-negro-liberado-947845001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 949990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/apple-iphone-16-5g-128-gb-61-negro/28017910.html"
+    },
+    {
+     "date": "2026-12-31",
+     "gb": 128,
+     "price": 999990,
+     "store": "MacOnline",
+     "url": "https://www.maconline.com/products/iphone-16#default_sku=MYE93BE/A"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1069090,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/iphone-16/prod2430067"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "i16e": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "gb": 128,
+     "price": 699990,
+     "store": "MacOnline",
+     "url": "https://www.maconline.com/products/iphone-16e#default_sku=MD1R4BE/A"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 779990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/iphone-16e/prod2500058"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "i16p": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 1199990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/apple-iphone-16-pro-128gb-negro-titanio-63/28017928.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "i16pm": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "i17": {
+   "offers": [
+    {
+     "card": 949990,
+     "cardName": "Tarjeta Hites",
+     "date": "2026-12-31",
+     "price": 1049990,
+     "store": "Hites",
+     "url": "https://www.hites.com/iphone-17-apple-5g-256-gb-negro-liberado-964815001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1049990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/iphone-17-256gb-lavanda/28824335.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1199990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/iphone-17/prod2630049"
+    },
+    {
+     "date": "2026-12-31",
+     "gb": 512,
+     "price": 1349990,
+     "store": "MacOnline",
+     "url": "https://www.maconline.com/products/iphone-17#default_sku=MG6P4BE/A"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "i17e": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 799990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/apple-iphone-17e-5g-256-gb-61-white/29582041.html"
+    },
+    {
+     "date": "2026-12-31",
+     "gb": 256,
+     "price": 849990,
+     "store": "MacOnline",
+     "url": "https://www.maconline.com/products/iphone-17e#default_sku=MHRX4BE/A"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 949990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/iphone-17e/prod2710072"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "i17p": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "gb": 512,
+     "price": 1599990,
+     "store": "MacOnline",
+     "url": "https://www.maconline.com/products/iphone-17-pro#default_sku=MG8K4BE/A"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "i17pm": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "gb": 256,
+     "price": 1499990,
+     "store": "MacOnline",
+     "url": "https://www.maconline.com/products/iphone-17-pro-max#default_sku=MFYN4BE/A"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1579990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/iphone-17-pro-max/prod2630051"
+    },
+    {
+     "card": 1599990,
+     "cardName": "Tarjeta Hites",
+     "date": "2026-12-31",
+     "price": 1699990,
+     "store": "Hites",
+     "url": "https://www.hites.com/iphone-17-pro-max-apple-5g-512-gb-azul-profundo-liberado-964827001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "i18p": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 1499990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/apple-iphone-18-pro-5g-256-gb-63-negro/29639337.html"
+    },
+    {
+     "date": "2026-12-31",
+     "gb": 256,
+     "price": 1549990,
+     "store": "MacOnline",
+     "url": "https://www.maconline.com/products/iphone-18-pro#default_sku=MJRP4BE/A"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1699990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/iphone-18-pro/prod2780062"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1799990,
+     "store": "Hites",
+     "url": "https://www.hites.com/apple-iphone-18-pro-5g-256-gb-burdeo-10550000533001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "i18pm": {
+   "offers": [
+    {
+     "card": 1499990,
+     "cardName": "Tarjeta Hites",
+     "date": "2026-12-31",
+     "price": 1599990,
+     "store": "Hites",
+     "url": "https://www.hites.com/iphone-18-pro-max-apple-5g-256-gb-celeste-982580001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1599990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/apple-iphone-18-pro-max-5g-256-gb-69-negro/29639345.html"
+    },
+    {
+     "date": "2026-12-31",
+     "gb": 256,
+     "price": 1699990,
+     "store": "MacOnline",
+     "url": "https://www.maconline.com/products/iphone-18-pro-max#default_sku=MJXN4BE/A"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1869990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/iphone-18-pro-max/prod2780063"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "iair": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "gb": 512,
+     "price": 999990,
+     "store": "MacOnline",
+     "url": "https://www.maconline.com/products/iphone-air#default_sku=MG2U4BE/A"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1079990,
+     "store": "Hites",
+     "url": "https://www.hites.com/iphone-air-apple-5g-256-gb-negro-liberado-964828001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "idu": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "gb": 256,
+     "price": 2499990,
+     "store": "MacOnline",
+     "url": "https://www.maconline.com/products/iphone-duo#default_sku=MK2D4BE/A"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "ih60i": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "ih60pp": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "in50s": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 269990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-infinix-note-50s-5g-256-gb-titanium-grey-liberado-961377001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 279990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-infinix-note-50s-5g-5g-256-678-rojo-vino/28974663.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "is10": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "ms27": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 1779990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-motorola-signature-27-5g-512-gb-68-verde/29762511.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1799990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-motorola-signature-27-5g-512-gb-verde-liberado-985820001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "msig": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 799990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-motorola-signature-5g-1-tb-68-olivo/29634203.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "nair": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "nf2": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "nn3gt": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "nn5": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "nn5gt": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "np3": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "np3a": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "np3al": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "np3ap": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "oa5": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "oa5p": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 299990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-oppo-a5-pro-5g-256-gb-667-brown/29444773.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "oa6p": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 329990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-oppo-a6-pro-5g-256-gb-azul-liberado-972927001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 399990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-oppo-a6-pro-5g-256-gb-657-blue/29444757.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "oa6x": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 199990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-oppo-a6x-5g-256-gb-purpura-liberado-972926001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 299990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-oppo-a6x-5g-256-gb-675-grey/29444765.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "or13f": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "or14f": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "p11p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "pc81p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "pc85": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "pf8p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "pf8u": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "pf9p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "pf9u": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "pm8": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "pm8p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "px8pm": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "r14c": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "r15": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 249990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/redmi-15-5g-256gb/prod2650045"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "r15c": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 159990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-15c-5g-256-gb-black-liberado-964651001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 189990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/redmi-15c-5g-256gb/prod2620051"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "r17": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 259990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-17-5g-128-gb-negro-liberado-980836001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 289990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/redmi-17-5g-128gb/prod2780044"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "r17c": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 219990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-xiaomi-redmi-17c-5g-128-gb-69-negro/29613931.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 229990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-17c-5g-128-gb-liberado-983721001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 249990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/redmi-17c-5g-128gb/prod2780045"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "r17l": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "ra3x": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "ra7p": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 139990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-a7-pro-64-gb-negro-liberado-977722001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 139990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-xiaomi-redmi-a7-pro-64-4g-69-azul/29714096.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 189990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/redmi-a7-pro-lte-128gb/prod2720045"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "rma7": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 119990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-xiaomi-redmi-a7-4g-64-gb-688-negro/29591210.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 129990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-a7-64-gb-azul-liberado-978532001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "rn14": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 329990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/redmi-note-14-5g-256gb/prod2480081"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "rn14p": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 439990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/redmi-note-14-pro-5g-256gb-sound-pocket/prod2480084"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "rn14pp": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "rn15": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 319990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/redmi-note-15-5g-256gb/prod2680066"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "rn15p": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 459990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/redmi-note-15-pro-5g-512gb/prod2680069"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "rn15pp": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "rn17": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 299990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-5g-128-gb-negro-liberado-984530001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 299990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-xiaomi-redmi-note-17-5g-128-gb-699-negro/29627371.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "rn17p": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 419990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-xiaomi-redmi-note-17-pro-5g-256-gb-683-negro/29627398.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "rn17pm": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 499990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-xiaomi-redmi-note-17-pro-max-5g-256-gb-683-blanco/29627428.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 624990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/redmi-note-17-pro-max-256gb-5g/prod2780055"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "rz50": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "rz70": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 799990,
+     "store": "Hites",
+     "url": "https://www.hites.com/motorola-razr-70-12512gb-10637000281.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 799990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-motorola-razr-70-5g-512-gb-69-gris/29632626.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "rz70u": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 1199990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-motorola-razr-70-ultra-5g-1-tb-696-cafe/29634289.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1399990,
+     "store": "Hites",
+     "url": "https://www.hites.com/motorola-razr-70-ultra-16gb1tb-10637000284.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "rzf": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "s22u": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "s24fe": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "s24p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "s24u": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "s25": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 1069990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-s25-5g/prod2480051"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "s25fe": {
+   "offers": [
+    {
+     "card": 549990,
+     "cardName": "Tarjeta Hites",
+     "date": "2026-12-31",
+     "price": 599990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-samsung-galaxy-s25-fe-5g-256-gb-negro-intenso-liberado-963492001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 804990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-s25-fe-5g/prod2640055"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "s25u": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 1299990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-samsung-galaxy-s25-ultra-5g-256-gb-69-titanium-black/28325657.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1469990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-s25-ultra-5g/prod2480055"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "s26": {
+   "offers": [
+    {
+     "card": 859990,
+     "cardName": "Tarjeta Hites",
+     "date": "2026-12-31",
+     "price": 899990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-samsung-galaxy-s26-5g-256-gb-violeta-liberado-972165001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 999990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/samsung-galaxy-s26-256gb-6.3-violeta/29148740.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1109990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-s26-5g/prod2710044"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "s26fe": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 699990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-samsung-galaxy-s26-fe-5g-256-gb-pistacho-liberado-980540001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 789990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-s26-fe-5g/prod2780056"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 849990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-samsung-galaxy-s26-fe-5g-256-gb-67-grafito/29607702.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "s26p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "s26u": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 1549990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/galaxy-s26-ultra-5g/prod2710046"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 1759990,
+     "store": "Hites",
+     "url": "https://www.hites.com/galaxy-s26-ultra-violeta-cobalto-dual-sim-512-gb-12-gb-10568010785.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "tc50u": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "tpc2": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "ts50": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "vv50": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "vv50l": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "vv70": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "vv70fe": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 529990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-vivo-v70-fe-5g-256-gb-683-azul/29582092.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 549990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-vivo-v70-fe-5g-256-gb-azul-liberado-976593001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "vv80l": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "vy04": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 129990,
+     "store": "Hites",
+     "url": "https://www.hites.com/celular-vivo-y04-4g-128gb-4gb-ram-liberado-negro-10521000016001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "vy05": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 189990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-vivo-y05-128-gb-negro-liberado-977505001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 189990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-vivo-y05-4g-128-gb-674-negro/29417512.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "vy11d": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 229990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-vivo-y11d-256-gb-plata-liberado-976592001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 249990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-vivo-y11d-4g-256-gb-674-plata/29445303.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "vy19s": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "vy31": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 369990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/smartphone-vivo-y31-5g-256gb-668-negro-libre/29174318.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 389990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-vivo-y31-5g-256-gb-negro-liberado-974240001.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "x14t": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "x15": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "x15t": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "x15tp": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "x15u": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "x17": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "x17t": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 749990,
+     "store": "Hites",
+     "url": "https://www.hites.com/smartphone-xiaomi-17t-5g-256-gb-negro-liberado-976842001.html"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 749990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/17t-5g-256gb/prod2740044"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "x17tp": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 999990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/17t-pro-5g-512gb/prod2740049"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "x17u": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 1749990,
+     "store": "Entel",
+     "url": "https://miportal.entel.cl/personas/celulares/17-ultra-5g-512gb/prod2710093"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "x18p": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 1449990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-xiaomi-18-pro-512-gb-639-rojo/29764808.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "x18pm": {
+   "offers": [
+    {
+     "date": "2026-12-31",
+     "price": 1649990,
+     "store": "ABC",
+     "url": "https://www.abc.cl/celular-xiaomi-18-pro-max-512-gb-689-rojo/29764824.html"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "stock": true
+  },
+  "x500": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "x7p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "x8p": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "za76": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "zf7": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "zf8u": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "zfl7fe": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "zfl8": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  },
+  "zv80m": {
+   "offers": [],
+   "revisado": "2026-12-31",
+   "stock": false
+  }
+ },
+ "tiendas": {
+  "ABC": "50 modelos",
+  "Entel": "43 modelos",
+  "Hites": "47 modelos",
+  "MacOnline": "10 modelos"
+ }
+}
