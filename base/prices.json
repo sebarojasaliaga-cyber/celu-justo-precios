@@ -1225,22 +1225,9 @@
    "stock": true
   },
   "r15c": {
-   "offers": [
-    {
-     "date": "2026-12-31",
-     "price": 159990,
-     "store": "Hites",
-     "url": "https://www.hites.com/smartphone-xiaomi-redmi-15c-5g-256-gb-black-liberado-964651001.html"
-    },
-    {
-     "date": "2026-12-31",
-     "price": 189990,
-     "store": "Entel",
-     "url": "https://miportal.entel.cl/personas/celulares/redmi-15c-5g-256gb/prod2620051"
-    }
-   ],
+   "offers": [],
    "revisado": "2026-12-31",
-   "stock": true
+   "stock": false
   },
   "r17": {
    "offers": [
