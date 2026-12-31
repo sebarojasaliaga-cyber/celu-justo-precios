@@ -1,10 +1,12 @@
 """Crea una página por celular con los precios del momento, la lista completa, sitemap.xml y robots.txt.
 Uso: python3 paginas/generar.py SALIDA [--base https://celujusto.cl]
-Lee paginas/fichas.json (datos fijos) y los precios propios de web-datos/ (ver propios.py)."""
+Lee paginas/fichas.json (datos fijos) y los precios de la fuente elegida en propios.py."""
 import json, os, re, shutil, sys, unicodedata
 from html import escape as e
 from datetime import date, timedelta
 from urllib.parse import quote
+import propios
+from propios import TX
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://celujusto.cl'
 MES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
@@ -79,7 +81,7 @@ def marco(titulo, desc, ruta, cuerpo, og='og.jpg', extra=''):
 <footer><div class="fa"><div class="fb"><a class="logo" href="./">{LOGO}<span>Celu <em>Justo</em></span></a><p>El celular justo para ti, con reseñas reales y precios de hoy en tiendas chilenas.</p></div>
 <div class="fc"><h4>Explorar</h4><a href="./#preguntas">Encontrar mi celular</a><a href="comparaciones.html">Comparar celulares</a><a href="./#ofertas">Ofertas de hoy</a><a href="celulares.html">Todos los celulares</a><a href="mejores-celulares.html">Mejores por precio</a></div>
 <div class="fc"><h4>Celu Justo</h4><a href="privacidad.html">Privacidad y contacto</a></div></div>
-<div class="fz"><p>Precios de Hites, ABC, Entel y MacOnline. Confirma precio, stock y garantía en la tienda antes de comprar.</p><p>© 2026 Celu Justo · Hecho en Chile</p></div></footer>
+<div class="fz"><p>{TX['pie']} Confirma precio, stock y garantía en la tienda antes de comprar.</p><p>© 2026 Celu Justo · Hecho en Chile</p></div></footer>
 </body></html>'''
 
 
@@ -262,7 +264,7 @@ def comparacion(q, a, b, vs, hoy):
 
     def lado(c):
         cl = ' par' if par else ' gana' if c is g else ''
-        pr = f'<small>desde</small> {pesos(c["p"])}' if c.get('p') else 'Sin precio por ahora'
+        pr = f'<small>desde</small> {pesos(c["p"])}' if c.get('p') else TX['sin']
         return (f'<div class="vmc{cl}"><a class="vmp" href="{c["slug"]}.html"><img src="img/{c["id"]}.webp" alt="{e(c["nombre"])}"></a><div class="vmt">'
                 + ('<span class="vmb">Mejor<i> en general</i></span>' if c is g and not par else '')
                 + f'<a class="vmn" href="{c["slug"]}.html">{e(corto(c))}</a><span class="vmo"><b>{num(c["nota"])}</b><small>/10</small></span><span class="vmr">{pr}</span></div></div>')
@@ -468,12 +470,12 @@ def agotado(c, h, T, hoy, C=None):
     k = corto(c)
     ult = max(((d, v) for d, v in h.items() if v), default=None)
     ns = sorted(c['notas'], key=lambda x: -x['v'])
-    res = (f'Hoy no encontramos el {k} en Hites, ABC, Entel ni MacOnline.' + (f' El último precio que vimos fue {pesos(ult[1])}, el {dm(ult[0])}.' if ult else '')
+    res = (f'Hoy no encontramos el {k} {TX["no"]}.' + (f' El último precio que vimos fue {pesos(ult[1])}, el {dm(ult[0])}.' if ult else '')
            + f' En Celu Justo tiene un {num(c["nota"])} de 10. Lo mejor es {llana(ns[0])} ({num(ns[0]["v"])}) y lo más débil, {llana(ns[-1])} ({num(ns[-1]["v"])}).')
-    cab = cabeza(c, '<p class="dxno"><b>Sin precio por ahora</b>Los precios se revisan una vez al día.</p>',
+    cab = cabeza(c, f'<p class="dxno"><b>{TX["sin"]}</b>Los precios se revisan {TX["cada"]}.</p>',
                  f'<a class="btn vsnew" href="celulares.html">Ver los que sí hay</a><a class="btn avi" href="./#ficha/{c["id"]}">Ver en la app</a>', f'<p class="dxres">{e(res)}</p>')
     cu = f'<div class="sub"><a class="vol" href="celulares.html">‹ Celulares</a></div><div class="ficha">{cab}<div class="dxder">{buscalo(c)}{historial(h, None, T, C=C)}{cuerpo_fijo(c, None)}</div></div>'
-    return marco(f'{c["nombre"]}: notas, ficha y dónde buscarlo | Celu Justo', f'{k}: su nota ({num(c["nota"])} de 10), lo bueno, lo malo y su ficha. Hoy sin precio en las tiendas que revisamos.', c['slug'], cu, f'img/{c["id"]}.png', '<meta name="robots" content="noindex">' if c['imp'] else '')
+    return marco(f'{c["nombre"]}: notas, ficha y dónde buscarlo | Celu Justo', f'{k}: su nota ({num(c["nota"])} de 10), lo bueno, lo malo y su ficha. {TX["des"]}', c['slug'], cu, f'img/{c["id"]}.png', '<meta name="robots" content="noindex">' if c['imp'] else '')
 
 
 # Listas para lo que la gente busca en Google. (dirección, título, tope de precio, categoría, '5g' (solo con 5G) o None = nota general, texto propio)
@@ -551,7 +553,7 @@ def lista(x, L, listas, hoy):
 <p class="res">{e(res)} {intro}</p>
 <ol class="ls">{li}</ol>
 <div class="vsshare lsb"><a class="btn vsnew" href="./#preguntas">Encontrar el mío</a><a class="btn" href="https://wa.me/?text={quote(f"{tit}, con precios de hoy: {link}")}" target="_blank" rel="noopener">{WSP}Compartir</a></div>
-<section><h2>Cómo elegimos</h2><p class="res">{como} Los precios son los normales, sin tarjeta, en Hites, ABC, Entel y MacOnline, y se revisan una vez al día: la lista cambia sola. Dejamos fuera los importados y los que tienen el stock por confirmar. Nadie paga por aparecer.</p></section>
+<section><h2>Cómo elegimos</h2><p class="res">{como} Los precios son los normales, sin tarjeta, {TX["en"]} se revisan {TX["cada"]}: la lista cambia sola. Dejamos fuera los importados y los que tienen el stock por confirmar. Nadie paga por aparecer.</p></section>
 <section><h2>Otras listas</h2><p class="ind lsi">{ot}</p></section>'''
     return marco(f'{tit} en Chile ({mes}) | Celu Justo', f'{res} Los {len(L)} mejores, con nota y precio de hoy.', ruta, cu, f'img/{g["id"]}.png', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>')
 
@@ -565,9 +567,9 @@ def main():
         del a[i:i + 2]
     S = a[0]
     os.makedirs(S + '/paginas', exist_ok=True)
-    pr, hi, ht = (cargar('web-datos/' + x) for x in ('prices.json', 'historial.json', 'historial_tiendas.json'))
+    pr, hi, ht = (propios.cargar(x) for x in ('prices.json', 'historial.json', 'historial_tiendas.json'))
     hi, ht = hi.get('phones', hi), ht.get('phones', ht)
-    hc = cargar('web-datos/historial_tarjeta.json')
+    hc = propios.cargar('historial_tarjeta.json')
     hoy = (pr.get('actualizado') or date.today().isoformat())[:10]
     todos, sin = [], []
     for c in cargar('paginas/fichas.json'):
@@ -608,7 +610,7 @@ def main():
         cu += f'<section id="{m.lower()}"><h2>{e(m)}</h2><div class="riv">' + ''.join(tarjeta(x) for x in sorted(mar[m], key=lambda x: -x['nota'])) + '</div></section>'
     ag = sorted((c for c in sin if not c['imp']), key=lambda c: c['nombre'])
     if ag:
-        cu += '<section id="sin-stock"><h2>Sin precio por ahora</h2><p class="res">Hoy no los encontramos en Hites, ABC, Entel ni MacOnline, pero puedes ver su nota y su ficha.</p><p class="ind">' + ''.join(f'<a href="{c["slug"]}.html">{e(re.sub("^(Samsung |Xiaomi (?=Redmi|POCO))", "", c["nombre"]))}</a>' for c in ag) + '</p></section>'
+        cu += f'<section id="sin-stock"><h2>{TX["sin"]}</h2><p class="res">Hoy no los encontramos {TX["no"]}, pero puedes ver su nota y su ficha.</p><p class="ind">' + ''.join(f'<a href="{c["slug"]}.html">{e(re.sub("^(Samsung |Xiaomi (?=Redmi|POCO))", "", c["nombre"]))}</a>' for c in ag) + '</p></section>'
     open(S + '/celulares.html', 'w', encoding='utf-8').write(marco('Celulares en Chile: precios y notas | Celu Justo', f'{len(todos)} celulares a la venta en Chile, por marca, con su precio más bajo de hoy y su nota de 0 a 10.', 'celulares', cu))
     if os.path.abspath(S) != R:
         for f in ('estilo.css', 'pagina.js', 'inter.woff2'):
@@ -616,7 +618,7 @@ def main():
     urls = ['', 'celulares', 'comparaciones', 'mejores-celulares'] + [x[0] for x, _ in hechas] + [c['slug'] for c in todos + ag] + [dir_vs(a, b) for _, a, b in pares if not (a['imp'] or b['imp'])]
     open(S + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                         + ''.join(f'<url><loc>{BASE}/{u}</loc><lastmod>{hoy}</lastmod></url>\n' for u in urls) + '</urlset>\n')
-    open(S + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+    open(S + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n' if propios.PROPIOS else propios.ROBOTS)
     print(len(todos), 'páginas con precio y', len(sin), 'sin stock;', len(vs), 'comparaciones')
 
 
