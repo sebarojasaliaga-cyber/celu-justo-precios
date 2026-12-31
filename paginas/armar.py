@@ -18,6 +18,8 @@ for f in ('index.html', 'privacidad.html'):
     if f == 'index.html':
         t, n = re.subn(r'<script>/\*MUDANZA.*?FIN MUDANZA\*/</script>', '', t, flags=re.S)  # solo sirve en la página antigua
         assert n == 1
+        t, n = re.subn(r'/\*L1\*/.*?/\*L1\*/', lambda m: open(D + '/listas.json').read(), t)  # fotos de "Los mejores celulares"
+        assert n == 1
         a = '<button data-act="catalog">Todos los celulares</button></nav>'
         assert t.count(a) == 1 and 'github.io' not in t
         t = t.replace(a, a.replace('</nav>', '<a href="/mejores-celulares">Mejores por precio</a><a href="/celulares">Precios por modelo</a><a href="/comparaciones">Comparaciones listas</a></nav>'))
