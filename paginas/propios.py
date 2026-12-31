@@ -1,10 +1,29 @@
-"""celujusto.cl usa precios propios (Hites, ABC, Entel y MacOnline), no los de SoloTodo. Decisión del 31 dic 2026.
-La app de Android sigue con index.html tal cual; estos cambios se hacen solo al armar la web (armar.py).
-Los datos salen de la rama base-propia: publicar.yml los deja en web-datos/. Si faltan, no se publica nada."""
+"""De dónde salen los precios de celujusto.cl. Se cambia en FUENTE:
+- 'solotodo': precios de SoloTodo (los mismos de la app). Lo permiten si la página no aparece en Google, otros buscadores ni IA:
+  por eso robots.txt lleva el texto exacto que pidieron el 31 dic 2026. No cambiarlo mientras se usen sus datos. Sin anuncios ni comisiones.
+- 'propios': Hites, ABC, Entel y MacOnline, leídos por nosotros (rama base-propia). La página puede aparecer en Google.
+La app de Android usa index.html tal cual; estos cambios se hacen solo al armar la web (armar.py)."""
 import json, os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATOS = R + '/web-datos'
+FUENTE = 'solotodo'
+PROPIOS = FUENTE == 'propios'
+DATOS = R + '/web-datos' if PROPIOS else R
 T = 'Hites, ABC, Entel y MacOnline'
+# textos de las páginas por celular
+TX = {'pie': f'Precios de {T}.', 'sin': 'Sin precio por ahora', 'no': 'en Hites, ABC, Entel ni MacOnline', 'cada': 'una vez al día', 'en': f'en {T}, y',
+      'des': 'Hoy sin precio en las tiendas que revisamos.'} if PROPIOS else {
+      'pie': 'Precios de tiendas chilenas vía SoloTodo.', 'sin': 'Sin stock hoy',
+      'no': 'en las tiendas chilenas que revisamos', 'cada': 'cada hora', 'en': 'en tiendas chilenas y', 'des': 'Hoy sin stock en las tiendas chilenas que revisamos.'}
+ROBOTS = """# Ask all compliant crawlers to stay out of the entire site.
+User-agent: *
+Disallow: /
+
+# Explicit AI search, training, and content-use opt-outs.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: Google-Extended
+Disallow: /
+"""
 
 
 def cargar(n):
@@ -27,7 +46,23 @@ def precios_dentro(t, ph):
     return t[:i] + b + t[j:]
 
 
+def comun(t):
+    """Cambios de la web con cualquier fuente."""
+    def r(a, b, n=1):
+        nonlocal t
+        assert t.count(a) == n, (t.count(a), a)
+        t = t.replace(a, b)
+    # link directo a WOM (sin precio: no deja leer si hay stock); direcciones de paginas/wom.json
+    r("  return l.filter(([t])=>!ya.some(y=>y.includes(normTxt(t))));", "  if(WOM_L[p.id])l.push(['WOM',WOM_L[p.id]]);\n  return l.filter(([t])=>!ya.some(y=>y.includes(normTxt(t))));")
+    r("function buscaEn(p,todas){", "const WOM_L=" + json.dumps(json.load(open(R + '/paginas/wom.json')), separators=(',', ':')) + ";\nfunction buscaEn(p,todas){")
+    t = t.replace('.bug.n5 a:nth-child(n+4)', '.bug.n5 a:nth-child(n+4),.bug.n7 a:nth-child(n+4)')
+    return t
+
+
 def web(t):
+    t = comun(t)
+    if not PROPIOS:
+        return t
     ph = cargar('prices.json')['phones']
     assert sum(bool(p['offers']) for p in ph.values()) >= 40, 'muy pocos precios propios'
     t = precios_dentro(t, ph)
@@ -84,10 +119,6 @@ def web(t):
     r("<p>Mejor precio en ${nosrc(ss(p.store))}${p.imp?'':` (${dm(p.date)})`}${n>1?", "<p>${p.price>5e7?'Sin precio por ahora en las tiendas que revisamos':`Mejor precio en ${nosrc(ss(p.store))} (${dm(p.date)})`}${n>1?")
     r("const note=mn===mxp?", "const note=mxp>5e7?'Falta el precio de alguno.':mn===mxp?")
     r("const of=(r.p.offers||[]).slice(0,4);return `<div class=\"vspc\"><h4>${mk(i)}<span>${sn(r)}</span></h4>${", "const of=sinPr(r.p)?[]:(r.p.offers||[]).slice(0,4);return `<div class=\"vspc\"><h4>${mk(i)}<span>${sn(r)}</span></h4>${")
-    # link directo a WOM (sin precio: no deja leer si hay stock); direcciones de paginas/wom.json
-    r("  return l.filter(([t])=>!ya.some(y=>y.includes(normTxt(t))));", "  if(WOM_L[p.id])l.push(['WOM',WOM_L[p.id]]);\n  return l.filter(([t])=>!ya.some(y=>y.includes(normTxt(t))));")
-    r("function buscaEn(p,todas){", "const WOM_L=" + json.dumps(json.load(open(R + '/paginas/wom.json')), separators=(',', ':')) + ";\nfunction buscaEn(p,todas){")
-    t = t.replace('.bug.n5 a:nth-child(n+4)', '.bug.n5 a:nth-child(n+4),.bug.n7 a:nth-child(n+4)')
     r('${L3CHK}Todo el retail', '${L3CHK}Precios al día')
     k = t.index('</style>')
     t = t[:k] + 'html body .sinp{color:var(--muted)!important;font-size:13px!important;font-weight:500!important}' + t[k:]

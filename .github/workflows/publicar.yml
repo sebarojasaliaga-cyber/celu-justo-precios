@@ -1,8 +1,8 @@
 name: Publicar celujusto.cl
 
 on:
-  workflow_run:             # cada vez que termina la lectura propia de precios (rama base-propia)
-    workflows: ["Base propia (sin publicar)", "Precios propios de la web"]
+  workflow_run:             # cada vez que termina una revisión de precios (la fuente se elige en paginas/propios.py)
+    workflows: ["Actualizar precios", "Precios propios de la web"]
     types: [completed]
   push:
     branches: [main]
