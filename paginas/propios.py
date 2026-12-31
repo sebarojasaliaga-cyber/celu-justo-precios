@@ -84,6 +84,10 @@ def web(t):
     r("<p>Mejor precio en ${nosrc(ss(p.store))}${p.imp?'':` (${dm(p.date)})`}${n>1?", "<p>${p.price>5e7?'Sin precio por ahora en las tiendas que revisamos':`Mejor precio en ${nosrc(ss(p.store))} (${dm(p.date)})`}${n>1?")
     r("const note=mn===mxp?", "const note=mxp>5e7?'Falta el precio de alguno.':mn===mxp?")
     r("const of=(r.p.offers||[]).slice(0,4);return `<div class=\"vspc\"><h4>${mk(i)}<span>${sn(r)}</span></h4>${", "const of=sinPr(r.p)?[]:(r.p.offers||[]).slice(0,4);return `<div class=\"vspc\"><h4>${mk(i)}<span>${sn(r)}</span></h4>${")
+    # link directo a WOM (sin precio: no deja leer si hay stock); direcciones de paginas/wom.json
+    r("  return l.filter(([t])=>!ya.some(y=>y.includes(normTxt(t))));", "  if(WOM_L[p.id])l.push(['WOM',WOM_L[p.id]]);\n  return l.filter(([t])=>!ya.some(y=>y.includes(normTxt(t))));")
+    r("function buscaEn(p,todas){", "const WOM_L=" + json.dumps(json.load(open(R + '/paginas/wom.json')), separators=(',', ':')) + ";\nfunction buscaEn(p,todas){")
+    t = t.replace('.bug.n5 a:nth-child(n+4)', '.bug.n5 a:nth-child(n+4),.bug.n7 a:nth-child(n+4)')
     r('${L3CHK}Todo el retail', '${L3CHK}Precios al día')
     k = t.index('</style>')
     t = t[:k] + 'html body .sinp{color:var(--muted)!important;font-size:13px!important;font-weight:500!important}' + t[k:]

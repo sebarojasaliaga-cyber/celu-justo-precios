@@ -19,6 +19,8 @@ def cargar(n):
 
 ICO = cargar('paginas/iconos.json')
 VIS = cargar('paginas/vistas.json')
+WOM = cargar('paginas/wom.json')
+COLOR = {'WOM': '#7A1FA2', 'MacOnline': '#1D1D1F'}
 
 
 def pesos(n):
@@ -88,7 +90,7 @@ def dm(d, anio=True):
 
 def logo(s):
     n = tienda(s)
-    return ICO['tiendas'].get(s) or f'<span class="tbad" style="--tb:#5F6068;--tf:#fff" aria-hidden="true"><b>{e(n[0])}</b></span>'
+    return ICO['tiendas'].get(s) or f'<span class="tbad" style="--tb:{COLOR.get(n, "#5F6068")};--tf:#fff" aria-hidden="true"><b>{e(n[0])}</b></span>'
 
 
 def juicio(h, p, hoy):
@@ -453,7 +455,7 @@ def llano(s):
 def buscalo(c, of=()):
     """Links a la búsqueda de cada tienda, sin repetir las que ya salen con precio."""
     ya = [llano(o['store']) for o in of]
-    l = [(t, u) for t, u in VIS[c['id']].get('bus') or [] if not any(llano(t) in y for y in ya)]
+    l = [(t, u) for t, u in (VIS[c['id']].get('bus') or []) + ([['WOM', WOM[c['id']]]] if c['id'] in WOM else []) if not any(llano(t) in y for y in ya)]
     if not l:
         return ''
     return ('<section class="dc busen"><h2>' + ('Búscalo también en' if of else 'Búscalo en') + '</h2><p>Se abre la tienda con este celular ya buscado. El precio y el stock los ves ahí.</p>'
