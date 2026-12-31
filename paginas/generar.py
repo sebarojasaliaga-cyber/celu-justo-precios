@@ -593,6 +593,7 @@ def main():
     hechas = [(x, L) for x in LISTAS if len(L := elegir(todos, hi, hoy, x[2], x[3])) >= 2]
     for x, L in hechas:
         open(f'{S}/{x[0]}.html', 'w', encoding='utf-8').write(lista(x, L, [y for y, _ in hechas], hoy))
+    json.dump({x[0]: L[0]['id'] for x, L in hechas}, open(S + '/listas.json', 'w'))  # el primero de cada lista, para la portada
     tj = ''.join(f'<a class="cv lsh" href="{x[0]}.html"><span>{"".join(f"""<img src="img/{c["id"]}.webp" alt="" loading="lazy">""" for c in L[:3])}</span><b>{x[1]}</b><small>1.º {e(corto(L[0]))}</small></a>' for x, L in hechas)
     open(S + '/mejores-celulares.html', 'w', encoding='utf-8').write(marco('Mejores celulares en Chile por precio | Celu Justo', 'Los mejores celulares según tu presupuesto, su cámara o su batería, con nota y precio de hoy en tiendas chilenas.', 'mejores-celulares', f'<p class="mig"><a href="./">Inicio</a> › Mejores celulares</p><h1>Mejores celulares</h1><p class="res">Elige tu presupuesto o lo que más te importa. Las listas se arman con las notas y los precios de hoy.</p><div class="cvs">{tj}</div>'))
     mar = {}

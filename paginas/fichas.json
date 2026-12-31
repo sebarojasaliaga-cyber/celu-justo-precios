@@ -1077,7 +1077,7 @@
 "estTxt": "",
 "estChip": "",
 "ref": 479990,
-"nota": 6.9,
+"nota": 7.3,
 "notas": [
 {
 "k": "bat",
@@ -1088,8 +1088,8 @@
 {
 "k": "rend",
 "n": "Rendimiento",
-"v": 5,
-"t": "PhoneArena: Exynos 1680 sin mejora real frente al A56. Rinde menos que sus rivales."
+"v": 6.5,
+"t": "GSMArena: 1.376 / 4.411 en Geekbench 6, cerca de 13% más que el A56 con todos los núcleos. Notebookcheck: fluido en el día a día, pero justo para juegos exigentes."
 },
 {
 "k": "cam",
@@ -1101,12 +1101,12 @@
 "k": "pan",
 "n": "Pantalla",
 "v": 7.8,
-"t": "PhoneArena: pantalla grande y brillante. Su brillo mínimo (1,7 nits) puede molestar de noche."
+"t": "GSMArena: 1.259 nits medidos con brillo automático y 1.869 de pico. PhoneArena: su brillo mínimo (1,7 nits) puede molestar de noche."
 },
 {
 "k": "res",
 "n": "Resistencia",
-"v": 8,
+"v": 9,
 "t": ""
 },
 {
@@ -1118,11 +1118,13 @@
 ],
 "mas": [
 "Pantalla grande y brillante",
+"Más rápido que el Galaxy A37",
+"Delgado y liviano (6,9 mm y 179 g)",
 "Actualizaciones hasta 2032"
 ],
 "menos": [
 "Batería bajo el promedio de su clase",
-"Rinde menos que sus rivales",
+"Justo para juegos exigentes",
 "Video nocturno flojo"
 ],
 "specs": [
@@ -1131,11 +1133,15 @@
 [
 [
 "Pantalla",
-"6,7\", brillo mínimo 1,7 nits"
+"6,7\" Super AMOLED+ 120 Hz, hasta 1.900 nits (1.259 medidos)"
 ],
 [
 "Peso",
 "179 g"
+],
+[
+"Grosor",
+"6,9 mm"
 ]
 ]
 ],
@@ -1148,7 +1154,7 @@
 ],
 [
 "Memoria",
-"6 u 8 GB RAM · 128 o 256 GB"
+"8 o 12 GB RAM · 128, 256 o 512 GB"
 ]
 ]
 ],
@@ -1157,7 +1163,7 @@
 [
 [
 "Cámaras traseras",
-"50 + 13 + 5 MP"
+"50 + 12 + 5 MP"
 ],
 [
 "Cámara frontal",
@@ -1183,7 +1189,7 @@
 [
 [
 "Sistema",
-"Android 16 (One UI 8)"
+"Android 16 (One UI 8.5)"
 ],
 [
 "Actualizaciones",
@@ -1191,7 +1197,7 @@
 ],
 [
 "Resistencia",
-"IP67"
+"IP68"
 ]
 ]
 ]
@@ -2494,7 +2500,7 @@
 "mas": [
 "Batería de larga duración: 17 h 58 min de uso activo",
 "Zoom 4x y video de primer nivel",
-"Pantalla de hasta 3.000 nits y 120 Hz"
+"Pantalla de 120 Hz y hasta 3.000 nits al sol"
 ],
 "menos": [
 "Pesado (233 g)",
@@ -2506,7 +2512,7 @@
 [
 [
 "Pantalla",
-"6,9\" LTPO OLED 120 Hz, hasta 3.000 nits"
+"6,9\" LTPO OLED 120 Hz, hasta 3.000 nits al sol (1.000 sostenidos en pruebas)"
 ],
 [
 "Peso",
@@ -2663,7 +2669,7 @@
 [
 [
 "Pantalla",
-"6,3\" LTPO OLED 120 Hz, hasta 3.000 nits"
+"6,3\" LTPO OLED 120 Hz, hasta 3.000 nits al sol (1.012 sostenidos en pruebas)"
 ],
 [
 "Peso",
@@ -2800,7 +2806,7 @@
 ],
 "mas": [
 "Muy bueno grabando video",
-"Pantalla de 120 Hz y 3.000 nits",
+"Pantalla de 120 Hz y hasta 3.000 nits al sol",
 "Rendimiento alto",
 "Liviano (177 g)"
 ],
@@ -2813,7 +2819,7 @@
 [
 [
 "Pantalla",
-"6,3\" LTPO OLED 120 Hz, hasta 3.000 nits"
+"6,3\" LTPO OLED 120 Hz, hasta 3.000 nits al sol (1.012 sostenidos en pruebas)"
 ],
 [
 "Peso",
@@ -2955,7 +2961,7 @@
 "mas": [
 "Video muy estable",
 "Ultradelgado: 5,6 mm y 165 g",
-"Pantalla de 120 Hz y 3.000 nits",
+"Pantalla de 120 Hz y hasta 3.000 nits al sol",
 "Chip A19 Pro"
 ],
 "menos": [
@@ -2969,7 +2975,7 @@
 [
 [
 "Pantalla",
-"6,5\" LTPO OLED 120 Hz, hasta 3.000 nits"
+"6,5\" LTPO OLED 120 Hz, hasta 3.000 nits al sol (998 sostenidos en pruebas)"
 ],
 [
 "Peso",
@@ -3445,7 +3451,7 @@
 [
 [
 "Pantalla",
-"6,1\" OLED 60 Hz"
+"6,1\" OLED 60 Hz, hasta 1.200 nits en HDR (unos 800 medidos)"
 ],
 [
 "Peso",
@@ -6243,7 +6249,7 @@
 [
 [
 "Pantalla",
-"6,9\" LTPO OLED 120 Hz, hasta 3.000 nits (se asume similar al 17 Pro Max, sin medición propia)"
+"6,9\" LTPO OLED 120 Hz, hasta 3.000 nits al sol (969 sostenidos en pruebas)"
 ],
 [
 "Peso",
@@ -6397,7 +6403,7 @@
 [
 [
 "Pantalla",
-"6,3\" LTPO OLED 120 Hz, hasta 3.000 nits (se asume similar al 17 Pro, sin medición propia)"
+"6,3\" LTPO OLED 120 Hz, hasta 3.000 nits al sol (971 sostenidos en pruebas)"
 ],
 [
 "Peso",
@@ -6683,7 +6689,7 @@
 "k": "pan",
 "n": "Pantalla",
 "v": 7.8,
-"t": "Estimado: 6,7\" Super AMOLED 120 Hz, 1.200 nits típicos y hasta 1.900."
+"t": "Estimado: 6,7\" Super AMOLED 120 Hz, hasta 1.900 nits (1.200 típicos)."
 },
 {
 "k": "res",
@@ -6713,7 +6719,7 @@
 [
 [
 "Pantalla",
-"6,7\" Super AMOLED 120 Hz, 1.200 nits típicos y hasta 1.900"
+"6,7\" Super AMOLED 120 Hz, hasta 1.900 nits (1.200 típicos)"
 ],
 [
 "Peso",
@@ -16383,7 +16389,7 @@
 [
 [
 "Pantalla",
-"6,9\" LTPO OLED 120 Hz"
+"6,9\" LTPO OLED 120 Hz, 1.796 nits medidos"
 ],
 [
 "Peso",
