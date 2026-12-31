@@ -10,19 +10,26 @@ def g(v):
     c = json.loads(v['context']['context']) if v.get('context') and v['context'].get('context') else {}
     return c, (json.loads(c['graphql_data']) if c.get('graphql_data') else {})
 n0 = next(n for n in N if n['name'].startswith('Apple iPhone 17 5G 256'))
-print('NODO', {k: (v if not isinstance(v, (list, dict)) else type(v).__name__) for k, v in n0.items()})
-v0 = n0['productVariations'][0]; print('VAR', {k: (v if not isinstance(v, (list, dict)) else type(v).__name__) for k, v in v0.items()})
-c, d = g(v0); print('CTX', {k: v for k, v in c.items() if k != 'graphql_data'}); print('GQL', {k: v for k, v in d.items() if k != 'productOfferingPrice'})
-print('PRECIOS', json.dumps(d.get('productOfferingPrice'))[:6000])
-E1, K = Counter(), Counter()
-for n in N:
-    for v in n['productVariations'] or []:
-        c, d = g(v); E1[str(sorted((d.get('productOfferingPrice') or {}).keys()))] += 1
-        for k in d: K[k] += 1
-print('ESCENARIOS', E1); print('CAMPOS', K)
 def pr(x): return {q['priceType']: q['price']['value'] for q in (x or {}).get('relatedPrice') or [] if q.get('price')}
+def esc(d):
+    o = d.get('productOfferingPrice') or {}
+    return {x.get('salesScenario'): x for x in o} if isinstance(o, list) else o
+E1 = Counter()
 for n in N:
-    if not L.modelos_de(n['name'].lower().replace(' ', '-')): continue
-    for v in (n['productVariations'] or [])[:1]:
-        c, d = g(v); o = d.get('productOfferingPrice') or {}
-        print('P', n['name'], '|', c.get('price'), '|', {k: pr(x) for k, x in o.items() if k not in ('renew', 'portIn')}, '|', {k: d[k] for k in d if re.search('(?i)stock|avail|status|life|quant', k)})
+    vs = [g(v) for v in n['productVariations'] or []]
+    for c, d in vs: E1[(type(d.get('productOfferingPrice')).__name__, str(sorted(map(str, esc(d)))))] += 1
+    m = L.modelos_de(n['name'].lower().replace(' ', '-'))
+    if m: print('P', m[0], '|', n['name'], '|', n['referenceId'], '|', [(pr(esc(d).get('standard')).get('price'), d.get('lastUpdate', '')[:10]) for c, d in vs][:5])
+    else: print('NO', n['name'])
+print('ESCENARIOS', E1.most_common(8))
+s, h = L.pedir('https://store.wom.cl/equipos/XT2621-1/Motorola-Moto-G67-5G-256GB')
+js = [u for u in re.findall(r'<script[^>]+src="([^"]+)"', h) if u.startswith('/')]
+print('JS', js)
+for u in [x for x in js if re.search('app-|commons|smartphones|template', x)][:4]:
+    s, t = L.pedir('https://store.wom.cl' + u); print('--', u[:80], s, len(t))
+    print('  HOSTS', sorted(set(re.findall(r'https://[a-z0-9.-]+wom\.cl[a-zA-Z0-9/_-]*', t)))[:40])
+    last = -9999; k = 0
+    for m in re.finditer(r'(?i)stock', t):
+        if m.start() - last < 600: continue
+        last = m.start(); k += 1; print('  ST', t[max(0, last - 180):last + 220].replace('\n', ' '))
+        if k == 14: break
