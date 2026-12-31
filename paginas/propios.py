@@ -53,7 +53,7 @@ def comun(t):
         assert t.count(a) == n, (t.count(a), a)
         t = t.replace(a, b)
     # link directo a WOM (sin precio: no deja leer si hay stock); direcciones de paginas/wom.json
-    r("  return l.filter(([t])=>!ya.some(y=>y.includes(normTxt(t))));", "  if(WOM_L[p.id])l.push(['WOM',WOM_L[p.id]]);\n  return l.filter(([t])=>!ya.some(y=>y.includes(normTxt(t))));")
+    r("  return l.filter(([t])=>!ya.some(y=>y.includes(j(t))));", "  if(WOM_L[p.id])l.push(['WOM',WOM_L[p.id]]);\n  return l.filter(([t])=>!ya.some(y=>y.includes(j(t))));")
     r("function buscaEn(p,todas){", "const WOM_L=" + json.dumps(json.load(open(R + '/paginas/wom.json')), separators=(',', ':')) + ";\nfunction buscaEn(p,todas){")
     t = t.replace('.bug.n5 a:nth-child(n+4)', '.bug.n5 a:nth-child(n+4),.bug.n7 a:nth-child(n+4)')
     return t
