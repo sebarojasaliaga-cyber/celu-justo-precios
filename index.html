@@ -2598,7 +2598,7 @@ html.web:root:root body[data-view=quiz] .subnav{width:100%;max-width:760px!impor
 :root[data-theme="dark"] :is(.phl.t){stroke:#A78BFA}:root[data-theme="dark"] :is(.phle .t i,.phdot.tj i){background:#A78BFA}:root[data-theme="dark"] .phv.tj b{color:#C4B5FD}:root[data-theme="dark"] .phfr{fill:#A78BFA;opacity:.2}:root[data-theme="dark"] .phba i{background:#A78BFA}:root[data-theme="dark"] .phba i::after{border-top-color:#A78BFA}
 /* 13.45 · Todos los botones de acción con la misma forma (cápsula) y el mismo azul */
 :root:root:root body :is(.btn.primary,.dxact .btn,.dxact .wbtn,.vsshare .btn,.ddlog,.rccmp,.rcact .wbtn.rcw,.rcgo){border-radius:99px!important}
-@media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
+@media (max-width:430px){:root:root:root body .rch{grid-template-columns:88px minmax(0,1fr) 50px;gap:10px}:root:root:root body .rcring .ring{width:50px;height:50px}:root:root:root body .rcin .tcr{flex-wrap:wrap}:root:root:root body .rcp{white-space:nowrap}}@media (max-width:400px){:root:root:root body .rcp small{display:block;line-height:1;margin:0 0 1px}}@media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
 @media (prefers-reduced-motion:reduce){:root:root:root body :is(.btn.primary,button.skvs.skit,.dgo,.ogo,.dnav button[data-act=start],.wbtn.wbtn.on){transition:none}:root:root:root body :is(.btn.primary,button.skvs.skit,.dgo,.ogo,.dnav button[data-act=start],.wbtn.wbtn.on):active{transform:none!important}}
 :root:root:root body .rcbest{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 50%),linear-gradient(120deg,#0957BE,#0C66D3)!important;box-shadow:0 1px 0 rgba(255,255,255,.26) inset,0 8px 16px -10px rgba(0,80,200,.6)!important}
 .skres{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 26%,transparent) transparent}
@@ -4637,7 +4637,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.74';
+const VERSION='13.75';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5182,7 +5182,7 @@ function staleChip(p){if(p.imp)return '';const d=daysAgo(p.date);return d>3?`<sp
 function pricesNote(){
   const ds=PHONES.flatMap(p=>p.offers.map(o=>o.date)).sort();
   const last=ds[ds.length-1];
-  const stores=[...new Set(PHONES.flatMap(p=>p.offers.map(o=>o.store.replace(/\s*\(.*\)/,''))))];
+  const stores=[...new Set(PHONES.filter(disponible).flatMap(p=>p.offers.map(o=>o.store.replace(/\s*\(.*\)/,''))))];
   return `Última actualización de precios: ${dm(S.pricesDate||last)}. Tiendas con precio: ${stores.join(', ')}. Cambian a diario: confirma en la tienda antes de comprar.`;
 }
 /* Precios diarios: publica prices.json (lo genera actualizar_precios.py) y pon su dirección aquí.
@@ -6133,7 +6133,7 @@ const VO={login:-1,intro:0,quiz:1,results:2,catalog:2,ofertas:2,detail:2.5,compa
 let _last=null;
 
 /* Bienvenida: marca, tres razones para confiar y los botones abajo, al alcance del pulgar. */
-const nTiendas=()=>new Set(PHONES.flatMap(p=>(p.offers||[]).map(o=>o.store.replace(/\s*\(.*\)/,'')))).size;
+const nTiendas=()=>new Set(PHONES.filter(disponible).flatMap(p=>(p.offers||[]).map(o=>o.store.replace(/\s*\(.*\)/,'')))).size;
 /* Bienvenida al entrar con cuenta: un momento con saludo y luego el inicio, con desvanecido. */
 function bienvenida(u){
   const n=String(u&&u.name||'').split(' ')[0];
@@ -6339,6 +6339,16 @@ function histHtml(p){
     <div class="phst"><div><small>Hoy</small><b>${fmt(hoy)}</b>${tst(oHoy?ss(oHoy.store):'')}</div><div><small>Mínimo · ${dm(pts[iMin][0]).replace(/ \d{4}$/,'')}</small><b class="g">${fmt(mn)}</b>${tst(tMin)}</div><div><small>Máximo</small><b>${fmt(mx)}</b>${tst(tDe(vals.lastIndexOf(mx)))}</div></div>
   </section>`;
 }
+/* 13.75 · Si dos letreros del gráfico se montan, se esconde el menos importante: "Mínimo" (queda el punto verde y el recuadro de abajo) o "Baja" (queda la flecha) */
+function histLimpia(){
+  const c=document.querySelector('.phc');if(!c)return;
+  const q=k=>c.querySelector(k+' em'), mn=q('.phdot.mn'), ba=q('.phba'), tj=q('.phdot.tj'), hoy=q('.phdot.hoy:not(.tj)');
+  [mn,ba].forEach(e=>{if(e)e.style.visibility=''});
+  const ch=(a,b)=>{if(!a||!b||b.style.visibility==='hidden')return false;const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return x.left<y.right+2&&y.left<x.right+2&&x.top<y.bottom&&y.top<x.bottom};
+  if(ch(ba,tj))ba.style.visibility='hidden';
+  if(ch(mn,ba)||ch(mn,tj)||ch(mn,hoy))mn.style.visibility='hidden';
+}
+addEventListener('resize',()=>{if(S.view==='detail')histLimpia()});
 const ICO_CHART='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>';
 
 /* Bloque de precio de la ficha: dónde está más barato, el precio y (si hay) el precio con tarjeta, en ese orden. */
@@ -6485,6 +6495,7 @@ function render(){
   }
   _last={key,v:VW,s:S.step};
   try{cutAll()}catch(e){}
+  if(S.view==='detail')try{histLimpia()}catch(e){}
   if(typeof window!=='undefined'&&window.scrollTo)try{window.scrollTo(0,0)}catch(e){}
 }
 

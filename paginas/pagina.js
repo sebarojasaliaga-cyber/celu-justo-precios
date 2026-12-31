@@ -30,4 +30,20 @@
       };
     });
   }
+  /* Letreros del gráfico: si se montan, se esconde "Mínimo" o "Baja" (igual que histLimpia en la app) */
+  var g = d.querySelector('.phc');
+  if (g) {
+    var q = function (k) { return g.querySelector(k + ' em') }, mn = q('.phdot.mn'), ba = q('.phba'), tj = q('.phdot.tj'), hoy = q('.phdot.hoy:not(.tj)');
+    var ch = function (a, b) {
+      if (!a || !b || b.style.visibility === 'hidden') return false;
+      var m = a.getBoundingClientRect(), n = b.getBoundingClientRect();
+      return m.left < n.right + 2 && n.left < m.right + 2 && m.top < n.bottom && n.top < m.bottom;
+    };
+    var li = function () {
+      if (mn) mn.style.visibility = ''; if (ba) ba.style.visibility = '';
+      if (ch(ba, tj)) ba.style.visibility = 'hidden';
+      if (ch(mn, ba) || ch(mn, tj) || ch(mn, hoy)) mn.style.visibility = 'hidden';
+    };
+    li(); addEventListener('resize', li); if (d.fonts && d.fonts.ready) d.fonts.ready.then(li);
+  }
 })(document);
