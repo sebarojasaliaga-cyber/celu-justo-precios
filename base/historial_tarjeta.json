@@ -4,10 +4,20 @@
    "Tarjeta Hites",
    319990,
    "Hites"
+  ],
+  "2026-12-31": [
+   "Tarjeta Hites",
+   319990,
+   "Hites"
   ]
  },
  "i16": {
   "2026-12-30": [
+   "Tarjeta Hites",
+   849990,
+   "Hites"
+  ],
+  "2026-12-31": [
    "Tarjeta Hites",
    849990,
    "Hites"
@@ -18,6 +28,11 @@
    "Tarjeta Hites",
    949990,
    "Hites"
+  ],
+  "2026-12-31": [
+   "Tarjeta Hites",
+   949990,
+   "Hites"
   ]
  },
  "i18pm": {
@@ -25,10 +40,27 @@
    "Tarjeta Hites",
    1499990,
    "Hites"
+  ],
+  "2026-12-31": [
+   "Tarjeta Hites",
+   1499990,
+   "Hites"
+  ]
+ },
+ "s25fe": {
+  "2026-12-31": [
+   "Tarjeta Hites",
+   549990,
+   "Hites"
   ]
  },
  "s26": {
   "2026-12-30": [
+   "Tarjeta Hites",
+   859990,
+   "Hites"
+  ],
+  "2026-12-31": [
    "Tarjeta Hites",
    859990,
    "Hites"
