@@ -1,6 +1,6 @@
-# Lee Hites, ABC y Entel una vez al día y guarda el resultado en la rama base-propia.
-# celujusto.cl NO usa estos datos: no toca main ni publica nada.
-name: Base propia (sin publicar)
+# Lee Hites, ABC, Entel y MacOnline una vez al día y guarda el resultado en la rama base-propia.
+# celujusto.cl usa estos datos: al terminar, publicar.yml vuelve a armar la web.
+name: Precios propios de la web
 on:
   schedule:
     - cron: '20 13 * * *'   # 10:20 en Chile (verano), 9:20 en invierno
