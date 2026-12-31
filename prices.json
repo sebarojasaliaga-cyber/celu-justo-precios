@@ -486,7 +486,7 @@
     {
      "store": "Ripley",
      "price": 1399990,
-     "url": "https://simple.ripley.cl/smartphone-xiaomi-17-ultra-512gb-12gb-ram-200mp-69-2000411369176",
+     "url": "https://simple.ripley.cl/smartphone-xiaomi-17-ultra-512gb-16gb-ram-50mp-68-2000410186941",
      "date": "2026-12-31",
      "card": 1379990,
      "cardName": "Tarjeta Ripley"
@@ -699,6 +699,12 @@
      "date": "2026-12-31",
      "card": 1449990,
      "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Falabella",
+     "price": 1499990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
+     "date": "2026-12-31"
     },
     {
      "store": "Entel",
@@ -1178,21 +1184,29 @@
    "revisado": "2026-12-31",
    "offers": [
     {
+     "store": "Paris",
+     "price": 599990,
+     "url": "https://www.paris.cl/smartphone-galaxy-s25-256gb-62-navy-liberado-924050999.html",
+     "date": "2026-12-31",
+     "card": 589990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "Lider",
      "price": 619990,
      "url": "https://www.lider.cl/ip/Smartphone-Galaxy-S25-5G-256GB-Icyblue/00880609586826",
      "date": "2026-12-31"
     },
     {
-     "store": "MercadoLibre",
-     "price": 679953,
-     "url": "https://www.mercadolibre.cl/p/MLC45502223?pdp_filters=official_store%3Aall",
-     "date": "2026-12-31"
-    },
-    {
      "store": "Samsung (Mercado Libre)",
      "price": 679953,
      "url": "https://www.mercadolibre.cl/p/MLC45502223?pdp_filters=official_store%3A462",
+     "date": "2026-12-31"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 679953,
+     "url": "https://www.mercadolibre.cl/p/MLC45502223?pdp_filters=official_store%3Aall",
      "date": "2026-12-31"
     },
     {
@@ -1639,6 +1653,12 @@
      "store": "Apple",
      "price": 2499990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-duo",
+     "date": "2026-12-31"
+    },
+    {
+     "store": "Falabella",
+     "price": 2499990,
+     "url": "https://www.falabella.com/falabella-cl/product/17776888/iphone-duo-256gb-night-sky/17776887",
      "date": "2026-12-31"
     },
     {
@@ -3291,20 +3311,20 @@
      "date": "2026-12-31"
     },
     {
-     "store": "Falabella",
-     "price": 199990,
-     "url": "https://www.falabella.com/falabella-cl/product/17807383/celular-motorola-moto-g37-128gb-gris/17807383",
-     "date": "2026-12-31",
-     "card": 189990,
-     "cardName": "CMR Falabella"
-    },
-    {
      "store": "Paris",
      "price": 199990,
      "url": "https://www.paris.cl/smartphone-moto-g37-5g-128gb-667-gris-liberado-671777999.html",
      "date": "2026-12-31",
      "card": 189990,
      "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "Falabella",
+     "price": 199990,
+     "url": "https://www.falabella.com/falabella-cl/product/17807383/celular-motorola-moto-g37-128gb-gris/17807383",
+     "date": "2026-12-31",
+     "card": 189990,
+     "cardName": "CMR Falabella"
     },
     {
      "store": "Ripley",
@@ -3444,7 +3464,7 @@
     {
      "store": "Falabella",
      "price": 699990,
-     "url": "https://www.falabella.com/falabella-cl/product/17719872/celular-honor-600-8-512gb/17719870",
+     "url": "https://www.falabella.com/falabella-cl/product/17719873/celular-honor-600-8-512gb-earbuds/17719873",
      "date": "2026-12-31"
     },
     {
@@ -5589,7 +5609,7 @@
     {
      "store": "Paris",
      "price": 549990,
-     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-498559999.html",
+     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-cargador-supercharge-45w-498567999.html",
      "date": "2026-12-31",
      "card": 519990,
      "cardName": "Tarjeta Cencosud"
@@ -5597,7 +5617,7 @@
     {
      "store": "Ripley",
      "price": 549990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-cargador-45w-2000411774260",
+     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-2000411774185",
      "date": "2026-12-31",
      "card": 529990,
      "cardName": "Tarjeta Ripley"
@@ -7299,5 +7319,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-31",
- "hora": "2026-12-31T09:22"
+ "hora": "2026-12-31T10:24"
 }
