@@ -1,11 +1,13 @@
-"""Base propia de precios de Celu Justo: lee Hites, ABC, Entel y MacOnline una vez al día. NO la usa celujusto.cl todavía.
+"""Base propia de precios de Celu Justo: lee Hites, ABC, Entel, MacOnline y WOM una vez al día. NO la usa celujusto.cl todavía.
 
 Reglas de trato:
 - Se identifica con nombre y dirección (UA), respeta robots.txt y espera PAUSA segundos entre consultas.
 - Si una tienda bloquea (403 o 429), se deja de consultar ese día. No se intenta de otra forma.
 - Si una tienda pide no ser leída, se saca de aquí.
 Entel: solo el "Precio General" de versiones con stock; nunca la "Oferta Online", que es para quienes tienen plan.
-MacOnline: precio de cada versión con stock, sin las de "Tránsito Internacional" (se entregan después)."""
+MacOnline: precio de cada versión con stock, sin las de "Tránsito Internacional" (se entregan después).
+WOM: solo el precio "Prepago, sin contrato" (standard) con stock; nunca el de plan, portabilidad ni renovación.
+Su servidor store-srv.wom.cl prohíbe los programas: no se usa."""
 import gzip, json, os, re, sys, time, urllib.error, urllib.request
 from collections import Counter
 from datetime import date, datetime, timedelta
@@ -67,11 +69,15 @@ def permitido(url, regs):
     return not any(re.match(re.escape(r).replace(r'\*', '.*').replace(r'\$', '$'), p) for r in regs)
 
 
+# Nombres parecidos que son otro celular
+OTRO = {'r15c': r'5g', 'nn5': r'motorola|edge', 'nn5gt': r'motorola|edge', 'oa5': r'a5\d', 'a17': r'oppo', 'a17l': r'oppo', 'rn14p': r'pro ?(plus|\+)'}
+
+
 def modelos_de(slug):
     if ACC.search(slug):
         return []
     n = re.sub(r'[-/_]', ' ', slug)
-    return [i for i, m in A.MODELOS.items() if A.nombre_ok(n, m)]
+    return [i for i, m in A.MODELOS.items() if A.nombre_ok(n, m) and not (i in OTRO and re.search(OTRO[i], n))]
 
 
 def en_rango(p, i):
@@ -212,6 +218,62 @@ def maconline():
     return res, fuera
 
 
+def wom():
+    base = 'https://store.wom.cl'
+    s, rob = pedir(base + '/robots.txt')
+    if s != 200:
+        raise Bloqueo(s)
+    regs, fuera, res = reglas(rob), Counter(), {}
+    dirs = {}
+    for sm in re.findall(r'(?im)^sitemap:\s*(\S+)', rob):
+        for u in locs(pedir(sm)[1]):
+            m = re.match(re.escape(base) + r'/equipos/([^/]+)/[^/]+$', u)
+            if m and m[1] != 'new':
+                dirs.setdefault(m[1], u)
+    lista = base + '/page-data/equipos/prepago/page-data.json'
+    if not permitido(lista, regs) or not permitido(base + '/ss/1.json', regs):
+        raise Bloqueo('robots.txt')
+    s, t = pedir(lista)
+    cand = {}
+    for n in json.loads(t)['result']['data']['allContentfulPhone']['nodes'] if s == 200 else []:
+        for i in modelos_de(n['name'].lower().replace(' ', '-')):
+            for v in n['productVariations'] or []:
+                try:
+                    d = json.loads(json.loads(v['context']['context'])['graphql_data'])
+                    o = d['productOfferingPrice']
+                    o = o['standard'] if isinstance(o, dict) else next(x for x in o if x.get('salesScenario') == 'standard')
+                    p = round(float(next(q['price']['value'] for q in o['relatedPrice'] if q['priceType'] == 'price')))
+                    sku = d['offerCode']
+                except (KeyError, TypeError, ValueError, StopIteration):
+                    fuera['sin precio de prepago'] += 1
+                    continue
+                if n['referenceId'] in dirs:
+                    cand.setdefault(i, []).append((p, ' con ' in n['name'].lower(), sku, dirs[n['referenceId']], n['name']))
+    for i in sorted(cand):
+        for p, _, sku, u, n in sorted(cand[i])[:8]:
+            if not en_rango(p, i):
+                fuera['precio raro'] += 1
+                print('   revisar WOM', i, p, n)
+                continue
+            s, t = pedir(f"{base}/ss/{sku.replace('.', '_')}.json")
+            try:
+                d = json.loads(t)
+            except ValueError:
+                fuera['sin dato de stock'] += 1
+                continue
+            if os.environ.get('VER'):
+                print('   ', i, p, n, json.dumps(d)[:300])
+            inv = d.get('inventory') or {}
+            if inv.get('isInStock') is True and d.get('isSellable') is not False:
+                res[i] = {'store': 'WOM', 'price': p, 'url': u}
+                gb = re.search(r'(\d+) ?(GB|TB)\b', n)
+                if gb:
+                    res[i]['gb'] = int(gb[1]) * (1024 if gb[2] == 'TB' else 1)
+                break
+            fuera['sin stock'] += 1
+    return res, fuera
+
+
 def cargar(f):
     try:
         return json.load(open(os.path.join(D, f), encoding='utf-8'))
@@ -226,7 +288,7 @@ def guardar(f, d):
 def main():
     hoy = date.today().isoformat()
     LEE = {'Hites': lambda: retail('Hites', 'https://www.hites.com', r'-\d{6,}\.html$'),
-           'ABC': lambda: retail('ABC', 'https://www.abc.cl', r'/\d{6,}\.html$'), 'Entel': entel, 'MacOnline': maconline}
+           'ABC': lambda: retail('ABC', 'https://www.abc.cl', r'/\d{6,}\.html$'), 'Entel': entel, 'MacOnline': maconline, 'WOM': wom}
     leido, estado = {}, {}
     for t, f in LEE.items():
         t0 = time.time()
