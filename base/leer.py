@@ -1,10 +1,11 @@
-"""Base propia de precios de Celu Justo: lee Hites, ABC y Entel una vez al día. NO la usa celujusto.cl todavía.
+"""Base propia de precios de Celu Justo: lee Hites, ABC, Entel y MacOnline una vez al día. NO la usa celujusto.cl todavía.
 
 Reglas de trato:
 - Se identifica con nombre y dirección (UA), respeta robots.txt y espera PAUSA segundos entre consultas.
 - Si una tienda bloquea (403 o 429), se deja de consultar ese día. No se intenta de otra forma.
 - Si una tienda pide no ser leída, se saca de aquí.
-Entel: solo el "Precio General" de versiones con stock; nunca la "Oferta Online", que es para quienes tienen plan."""
+Entel: solo el "Precio General" de versiones con stock; nunca la "Oferta Online", que es para quienes tienen plan.
+MacOnline: precio de cada versión con stock, sin las de "Tránsito Internacional" (se entregan después)."""
 import gzip, json, os, re, sys, time, urllib.error, urllib.request
 from collections import Counter
 from datetime import date, datetime, timedelta
@@ -174,6 +175,43 @@ def entel():
     return res, fuera
 
 
+MAC = {'iphone-18-pro-max': 'i18pm', 'iphone-18-pro': 'i18p', 'iphone-duo': 'idu', 'iphone-17-pro-max': 'i17pm', 'iphone-17-pro': 'i17p',
+       'iphone-air': 'iair', 'iphone-17': 'i17', 'iphone-17e': 'i17e', 'iphone-16': 'i16', 'iphone-16e': 'i16e', 'iphone-15': 'i15'}
+MAC_V = re.compile(r'"sku":"([^"]+)","in_stock":(true|false),"name":"([^"]+)","raw_price":([\d.]+)')
+
+
+def maconline():
+    base = 'https://www.maconline.com'
+    s, rob = pedir(base + '/robots.txt')
+    if s != 200:
+        raise Bloqueo(s)
+    regs, res, fuera = reglas(rob), {}, Counter()
+    for slug, i in MAC.items():
+        u = f'{base}/products/{slug}'
+        if i not in A.MODELOS or not permitido(u, regs):
+            fuera['no permitido'] += 1
+            continue
+        s, h = pedir(u)
+        vs = {v[0]: v for v in MAC_V.findall(h)}.values()
+        if s != 200 or not vs:
+            fuera['error o cambió la página'] += 1
+            continue
+        pr = [(round(float(p)), sku, n) for sku, st, n, p in vs if st == 'true' and not re.search(r'(?i)tr.{1,6}nsito|preventa', n)]
+        if not pr:
+            fuera['sin stock'] += 1
+            continue
+        p, sku, n = min(pr)
+        if not en_rango(p, i):
+            fuera['precio raro'] += 1
+            print('   revisar MacOnline', i, p, u)
+            continue
+        gb = re.search(r'(\d+) ?(GB|TB)', n)
+        res[i] = {'store': 'MacOnline', 'price': p, 'url': f'{u}#default_sku={sku}'}
+        if gb:
+            res[i]['gb'] = int(gb.group(1)) * (1024 if gb.group(2) == 'TB' else 1)
+    return res, fuera
+
+
 def cargar(f):
     try:
         return json.load(open(os.path.join(D, f), encoding='utf-8'))
@@ -188,13 +226,13 @@ def guardar(f, d):
 def main():
     hoy = date.today().isoformat()
     LEE = {'Hites': lambda: retail('Hites', 'https://www.hites.com', r'-\d{6,}\.html$'),
-           'ABC': lambda: retail('ABC', 'https://www.abc.cl', r'/\d{6,}\.html$'), 'Entel': entel}
+           'ABC': lambda: retail('ABC', 'https://www.abc.cl', r'/\d{6,}\.html$'), 'Entel': entel, 'MacOnline': maconline}
     leido, estado = {}, {}
     for t, f in LEE.items():
         t0 = time.time()
         try:
             res, fuera = f()
-            if len(res) < 10:  # cambió la página o falló a medias: no se borra lo anterior
+            if len(res) < (5 if t == 'MacOnline' else 10):  # cambió la página o falló a medias: no se borra lo anterior
                 raise ValueError(f'solo {len(res)} modelos')
             leido[t], estado[t] = res, f'{len(res)} modelos'
             print(f'{t}: {len(res)} modelos, fuera {dict(fuera)}, {time.time() - t0:.0f} s')
