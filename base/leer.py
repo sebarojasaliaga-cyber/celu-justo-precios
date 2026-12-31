@@ -67,11 +67,15 @@ def permitido(url, regs):
     return not any(re.match(re.escape(r).replace(r'\*', '.*').replace(r'\$', '$'), p) for r in regs)
 
 
+# Nombres parecidos que son otro celular
+OTRO = {'r15c': r'5g', 'nn5': r'motorola|edge', 'nn5gt': r'motorola|edge', 'oa5': r'a5\d', 'a17': r'oppo', 'a17l': r'oppo', 'rn14p': r'pro ?(plus|\+)'}
+
+
 def modelos_de(slug):
     if ACC.search(slug):
         return []
     n = re.sub(r'[-/_]', ' ', slug)
-    return [i for i, m in A.MODELOS.items() if A.nombre_ok(n, m)]
+    return [i for i, m in A.MODELOS.items() if A.nombre_ok(n, m) and not (i in OTRO and re.search(OTRO[i], n))]
 
 
 def en_rango(p, i):
