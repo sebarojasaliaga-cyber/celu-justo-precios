@@ -4,6 +4,9 @@ name: Precios propios de la web
 on:
   schedule:
     - cron: '20 13 * * *'   # 10:20 en Chile (verano), 9:20 en invierno
+  workflow_run:             # respaldo: el horario de GitHub a veces se atrasa o no parte
+    workflows: ["Actualizar precios"]
+    types: [completed]
   workflow_dispatch:
   push:
     branches: [base-propia]
@@ -22,11 +25,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: base-propia
+      - name: Ver si hoy ya se leyó
+        id: v
+        run: |
+          D=$(python3 -c "import json;print(json.load(open('base/prices.json'))['actualizado'])")
+          H=$(date +%-H); LEER=si
+          case "${{ github.event_name }}" in
+            schedule) [ "$D" = "$(date +%F)" ] && LEER=no ;;
+            workflow_run) if [ "$D" = "$(date +%F)" ] || [ $H -lt 10 ] || [ $H -gt 12 ]; then LEER=no; fi ;;
+          esac
+          echo "última lectura $D, leer: $LEER"; echo "leer=$LEER" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.v.outputs.leer == 'si'
         with:
           python-version: '3.12'
       - run: python -u base/leer.py
+        if: steps.v.outputs.leer == 'si'
       - name: Guardar
+        if: steps.v.outputs.leer == 'si'
         run: |
           git config user.name 'Base propia'
           git config user.email 'actions@users.noreply.github.com'
