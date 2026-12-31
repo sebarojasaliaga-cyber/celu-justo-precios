@@ -283,15 +283,15 @@
      "cardName": "CMR Falabella"
     },
     {
-     "store": "MercadoLibre",
-     "price": 1025997,
-     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
-     "date": "2026-12-31"
-    },
-    {
      "store": "Samsung (Mercado Libre)",
      "price": 1025997,
      "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3A462",
+     "date": "2026-12-31"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 1025997,
+     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
      "date": "2026-12-31"
     },
     {
@@ -986,6 +986,14 @@
      "date": "2026-12-31"
     },
     {
+     "store": "Ripley",
+     "price": 679990,
+     "url": "https://simple.ripley.cl/iphone-16e-61-128-gb-48mp-2000405568486",
+     "date": "2026-12-31",
+     "card": 649990,
+     "cardName": "Tarjeta Ripley"
+    },
+    {
      "store": "MercadoLibre",
      "price": 731266,
      "url": "https://www.mercadolibre.cl/p/MLC1046217031?pdp_filters=official_store%3Aall",
@@ -1021,7 +1029,7 @@
     {
      "store": "Lider",
      "price": 769990,
-     "url": "https://www.lider.cl/ip/iPhone-15-5G-128GB-Negro/00019594903591",
+     "url": "https://www.lider.cl/ip/iPhone-15-5G-128GB-Azul/00019594903645",
      "date": "2026-12-31"
     },
     {
@@ -1190,15 +1198,15 @@
      "date": "2026-12-31"
     },
     {
-     "store": "Samsung (Mercado Libre)",
-     "price": 679953,
-     "url": "https://www.mercadolibre.cl/p/MLC45502223?pdp_filters=official_store%3A462",
-     "date": "2026-12-31"
-    },
-    {
      "store": "MercadoLibre",
      "price": 679953,
      "url": "https://www.mercadolibre.cl/p/MLC45502223?pdp_filters=official_store%3Aall",
+     "date": "2026-12-31"
+    },
+    {
+     "store": "Samsung (Mercado Libre)",
+     "price": 679953,
+     "url": "https://www.mercadolibre.cl/p/MLC45502223?pdp_filters=official_store%3A462",
      "date": "2026-12-31"
     },
     {
@@ -2508,7 +2516,7 @@
     {
      "store": "Lider",
      "price": 449990,
-     "url": "https://www.lider.cl/ip/Smartphone-Samsung-Galaxy-A37-256-GB-5G-Awesome-charcoal/00880609905621",
+     "url": "https://www.lider.cl/ip/Smartphone-Samsung-Galaxy-A37-256-GB-5G-Awesome-Lavender/00880609905630",
      "date": "2026-12-31"
     },
     {
@@ -5611,7 +5619,7 @@
     {
      "store": "Ripley",
      "price": 549990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-cargador-45w-2000411774260",
+     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-2000411774185",
      "date": "2026-12-31",
      "card": 529990,
      "cardName": "Tarjeta Ripley"
@@ -5639,7 +5647,7 @@
    "st_ids": [
     272756
    ],
-   "stock": false,
+   "stock": true,
    "revisado": "2026-12-31",
    "offers": [
     {
@@ -5996,7 +6004,7 @@
     {
      "store": "Falabella",
      "price": 629990,
-     "url": "https://www.falabella.com/falabella-cl/product/17792816/celular-vivo-v80-lite-256gb-asia/17792816",
+     "url": "https://www.falabella.com/falabella-cl/product/17792816/celular-vivo-v80-lite-256gb-asia/17792817",
      "date": "2026-12-31",
      "card": 599990,
      "cardName": "CMR Falabella"
@@ -6004,7 +6012,7 @@
     {
      "store": "Paris",
      "price": 629990,
-     "url": "https://www.paris.cl/smartphone-vivo-v80-lite-5g-256gb-683-negro-liberado-parlante-660217999.html",
+     "url": "https://www.paris.cl/smartphone-vivo-v80-lite-5g-256gb-683-pink-liberado-parlante-660219999.html",
      "date": "2026-12-31",
      "card": 599990,
      "cardName": "Tarjeta Cencosud"
@@ -7010,6 +7018,14 @@
      "date": "2026-12-31"
     },
     {
+     "store": "Falabella",
+     "price": 279990,
+     "url": "https://www.falabella.com/falabella-cl/product/17711671/celular-vivo-y11d-4256gb-negro/17711672",
+     "date": "2026-12-31",
+     "card": 269990,
+     "cardName": "CMR Falabella"
+    },
+    {
      "store": "Ripley",
      "price": 299990,
      "url": "https://simple.ripley.cl/smartphone-vivo-y11d-256gb-4gb-ram-50mp-67-2000410677135",
@@ -7311,5 +7327,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-31",
- "hora": "2026-12-31T14:19"
+ "hora": "2026-12-31T15:08"
 }
