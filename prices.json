@@ -6062,6 +6062,22 @@
    "revisado": "2026-12-30",
    "offers": [
     {
+     "store": "Paris",
+     "price": 399990,
+     "url": "https://www.paris.cl/smartphone-nova-15-max-256gb-684-negro-liberado-485585999.html",
+     "date": "2026-12-30",
+     "card": 369990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "Falabella",
+     "price": 399990,
+     "url": "https://www.falabella.com/falabella-cl/product/17719879/celular-huawei-nova-15-max-8-256gb-negro/17719879",
+     "date": "2026-12-30",
+     "card": 379990,
+     "cardName": "CMR Falabella"
+    },
+    {
      "store": "Huawei",
      "price": 399990,
      "url": "https://consumer.huawei.com/cl/offer/smartphones/nova15-max-buy/",
@@ -6078,22 +6094,6 @@
      "price": 399990,
      "url": "https://www.mercadolibre.cl/p/MLC69338816?pdp_filters=official_store%3Aall",
      "date": "2026-12-30"
-    },
-    {
-     "store": "Paris",
-     "price": 399990,
-     "url": "https://www.paris.cl/smartphone-nova-15-max-256gb-684-negro-liberado-485585999.html",
-     "date": "2026-12-30",
-     "card": 369990,
-     "cardName": "Tarjeta Cencosud"
-    },
-    {
-     "store": "Falabella",
-     "price": 399990,
-     "url": "https://www.falabella.com/falabella-cl/product/17719879/celular-huawei-nova-15-max-8-256gb-negro/17719879",
-     "date": "2026-12-30",
-     "card": 379990,
-     "cardName": "CMR Falabella"
     }
    ],
    "desde": true,
@@ -6214,7 +6214,7 @@
     {
      "store": "Hites",
      "price": 269990,
-     "url": "https://www.hites.com/smartphone-infinix-note-50s-5g-256-gb-titanium-grey-liberado-961377001.html",
+     "url": "https://www.hites.com/smartphone-infinix-note-50s-5g-256-gb-burgundy-red-liberado-961376001.html",
      "date": "2026-12-30"
     },
     {
@@ -7291,5 +7291,5 @@
   "a07": 1
  },
  "serpapi_dia": "2026-12-30",
- "hora": "2026-12-30T22:21"
+ "hora": "2026-12-30T23:24"
 }
