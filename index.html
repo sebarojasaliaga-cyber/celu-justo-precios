@@ -29,7 +29,7 @@ if(location.hostname==='sebarojasaliaga-cyber.github.io'&&!window.Capacitor){var
 .btn.link.peligro{color:#FF3B30!important}
 .busen h3{margin-bottom:4px!important}.busen>.sub{margin:0 0 14px}
 .bug{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.bug a{grid-column:span 2;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:var(--glass);color:var(--fg);font-size:15px;font-weight:600;text-decoration:none;min-width:0;transition:border-color .15s}
-.bug a span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bug a:hover,.bug a:focus-visible{border-color:var(--accent)}
+.bug a span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bug a:focus-visible{border-color:var(--accent)}@media (hover:hover){.bug a:hover{border-color:var(--accent)}}
 .bug.n1 a{grid-column:span 6}.bug.n2 a,.bug.n4 a,.bug.n5 a:nth-child(n+4){grid-column:span 3}
 @media (max-width:640px){.bug{grid-template-columns:1fr 1fr}.bug a,.bug.n2 a,.bug.n4 a,.bug.n5 a:nth-child(n+4){grid-column:auto}.bug a:last-child:nth-child(odd){grid-column:span 2!important}.bug a{padding:0 10px;gap:8px;font-size:14px}.bug a span:last-child{white-space:normal;line-height:1.2}}
 @media (max-width:374px){.bug{gap:8px}.bug a{padding:0 8px;gap:7px;font-size:14px;letter-spacing:-.02em}}
@@ -4637,7 +4637,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.73';
+const VERSION='13.74';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5151,10 +5151,10 @@ const LIMARCA=[
   [/^Motorola/i,'Motorola',q=>`https://www.motorola.cl/${q}?_q=${q}&map=ft`],
   [/^(Xiaomi|Redmi|POCO)/i,'Xiaomi',q=>'https://www.mi.com/cl/search/'+q]];
 function buscaEn(p,todas){
-  const n=p.name.replace(/[()]/g,'').replace(/^(Samsung.*\d)\+/,'$1 Plus').trim(), s=shortName(n), ya=!todas&&disponible(p)?(p.offers||[]).map(o=>normTxt(o.store)):[];
+  const j=t=>normTxt(t).replace(/\s/g,''), n=p.name.replace(/[()]/g,'').replace(/^(Samsung.*\d)\+/,'$1 Plus').trim(), s=shortName(n), ya=!todas&&disponible(p)?(p.offers||[]).map(o=>j(o.store)):[]; // 13.74: sin espacios, porque la oferta dice "MercadoLibre" y el link "Mercado Libre"
   const m=LIMARCA.find(x=>x[0].test(p.name)), l=LIBUS.map(([t,f])=>[t,f(encodeURIComponent(n),n)]);
   if(m)l.unshift([m[1],m[2](encodeURIComponent(s),s)]);
-  return l.filter(([t])=>!ya.some(y=>y.includes(normTxt(t))));
+  return l.filter(([t])=>!ya.some(y=>y.includes(j(t))));
 }
 function buscaHtml(p){
   const l=buscaEn(p);
