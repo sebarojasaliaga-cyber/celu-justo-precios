@@ -1,8 +1,8 @@
 name: Publicar celujusto.cl
 
 on:
-  workflow_run:             # cada vez que termina la revision de precios
-    workflows: ["Actualizar precios"]
+  workflow_run:             # cada vez que termina la lectura propia de precios (rama base-propia)
+    workflows: ["Base propia (sin publicar)", "Precios propios de la web"]
     types: [completed]
   push:
     branches: [main]
@@ -26,6 +26,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Traer los precios propios
+        run: |
+          git fetch -q --depth 1 origin base-propia
+          mkdir -p web-datos
+          for f in prices historial historial_tiendas historial_tarjeta; do git show FETCH_HEAD:base/$f.json > web-datos/$f.json; done
       - name: Armar el sitio
         run: python3 paginas/armar.py
       - name: Subir a Cloudflare

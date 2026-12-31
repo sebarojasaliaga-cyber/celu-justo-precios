@@ -1,6 +1,7 @@
 """Arma el sitio completo de celujusto.cl en la carpeta dist/: la app web, los precios, las fotos y una página por celular.
 No cambia nada del repositorio. Uso: python3 paginas/armar.py"""
 import glob, os, re, shutil, subprocess, sys
+import propios
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D, BASE = R + '/dist', 'https://celujusto.cl'
 VIEJA = 'https://sebarojasaliaga-cyber.github.io/celu-justo-precios/'
@@ -16,6 +17,7 @@ for f in glob.glob(D + '/*.html'):  # direcciones cortas: celujusto.cl/galaxy-s2
 for f in ('index.html', 'privacidad.html'):
     t = open(f'{R}/{f}', encoding='utf-8').read().replace(VIEJA, BASE + '/')
     if f == 'index.html':
+        t = propios.web(t)
         t, n = re.subn(r'<script>/\*MUDANZA.*?FIN MUDANZA\*/</script>', '', t, flags=re.S)  # solo sirve en la página antigua
         assert n == 1
         t, n = re.subn(r'/\*L1\*/.*?/\*L1\*/', lambda m: open(D + '/listas.json').read(), t)  # fotos de "Los mejores celulares"
@@ -46,8 +48,9 @@ for f in ('index.html', 'privacidad.html'):
     open(f'{D}/{f}', 'w', encoding='utf-8').write(t)
 for f in ('icono.png', 'favicon.ico'):
     shutil.copy(f'{R}/paginas/{f}', D)
-for f in ('prices.json', 'historial.json', 'historial_tiendas.json', 'historial_tarjeta.json', 'og.jpg'):
-    shutil.copy(f'{R}/{f}', D)
+for f in ('prices.json', 'historial.json', 'historial_tiendas.json', 'historial_tarjeta.json'):
+    shutil.copy(f'{propios.DATOS}/{f}', D)
+shutil.copy(R + '/og.jpg', D)
 shutil.copytree(R + '/img', D + '/img')
 open(D + '/_headers', 'w').write('/*\n  Strict-Transport-Security: max-age=31536000\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: frame-ancestors \'none\'; object-src \'none\'; base-uri \'self\'\n/*.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-cache\n/img/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=86400\n/paginas/inter.woff2\n  Cache-Control: public, max-age=2592000\n')
 n = sum(len(x) for _, _, x in os.walk(D))
