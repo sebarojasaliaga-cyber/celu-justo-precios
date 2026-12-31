@@ -2556,7 +2556,8 @@ html.web body[data-view=intro] .home .hgrid .htile.tres::after{top:50%;transform
 .msjok{text-align:center;padding:18px 0 4px}.msjok span{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:50%;background:color-mix(in srgb,#1FA34A 16%,transparent);color:#1FA34A}.msjok h2{margin:14px 0 6px!important;outline:0}.msjok p{margin:0 0 20px;color:var(--muted);overflow-wrap:anywhere}.msjok .btn{min-width:160px}
 .msjn{margin-left:auto;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#E11D48;color:#fff;font-size:13px;font-weight:700;font-style:normal;line-height:22px;text-align:center}
 .msj{padding:14px 0;border-top:1px solid var(--line)}.msj:first-child{border-top:0;padding-top:0}.msj.nv .msjh b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#E11D48;vertical-align:1px}.msjh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0}.msjh small{color:var(--muted)}.msjt{margin:6px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.msja{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0;font-size:14px;color:var(--muted)}.msja a,.msja button{border:0;background:none;padding:6px 0;min-height:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;overflow-wrap:anywhere}.msja .peligro{color:#D92D20}.opuq{display:flex;align-items:center;gap:8px;margin:4px 0 0;font-size:14px;color:var(--muted)}.opul .msjt{margin-top:4px}
-.poi .ptj{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;max-width:100%;white-space:nowrap;margin:2px 0 1px;padding:2px 8px 2px 6px;border-radius:99px;background:color-mix(in srgb,#6D28D9 13%,transparent);color:#5B21B6;font-size:12px;font-weight:700;line-height:1.3}.poi .ptj svg{flex:none;width:13px;height:13px}
+.poi .ptj{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;max-width:100%;white-space:nowrap;margin:2px 0 1px;padding:2px 8px 2px 6px;border-radius:99px;background:color-mix(in srgb,#6D28D9 13%,transparent);color:#5B21B6;font-size:12px;font-weight:700;line-height:1.3}.poi .ptj svg{flex:none;width:13px;height:13px}.poi .tjw{margin-right:-5px}
+@media (min-width:1024px) and (max-width:1399px){.poi .tjw{display:none}}
 :root:root:root body .ocard .otx small{letter-spacing:-.015em}
 /* 13.53 · En oscuro las ofertas del inicio también van en tarjetas blancas: resaltan sobre el rojo y calzan con las fotos */
 :root:root:root[data-theme="dark"] body .poi{background:#fff!important;color:#14151C!important}:root:root:root[data-theme="dark"] body .poi :is(b,strong){color:#14151C!important}:root:root:root[data-theme="dark"] body .poi :is(small,s){color:#5B5D68!important}:root:root:root[data-theme="dark"] body .poi em{color:#BE123C!important}:root:root:root[data-theme="dark"] body .poi .pfo{background:none!important;box-shadow:none!important}
@@ -4636,7 +4637,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.72';
+const VERSION='13.73';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5641,7 +5642,7 @@ function portadaPC(){
   PHONES.filter(p=>(S.imp||!p.imp)&&disponible(p)).forEach(p=>{const m=marca(p.name);c[m]=(c[m]||0)+1});
   const tot=Object.values(c).reduce((a,b)=>a+b,0), ms=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5);
   return `<section class="pof${n?'':' cero'}"><div class="ph2"><div><h2>Ofertas de hoy</h2><p>${n?ofTxt(l):'Hoy no hay ofertas. Se revisa cada día.'}</p></div>${n>3?`<button class="pver" data-act="ofertas">Ver las ${n} <i aria-hidden="true">→</i></button>`:n?'<button class="pver" data-act="ofertas">Ver detalle <i aria-hidden="true">→</i></button>':''}</div>
-    ${n?`<div class="pol">${top.map(({p,o})=>`<button class="poi" data-act="detail" data-v="${p.id}"><span class="pfo">${thumbIn(p)}</span><span class="pot"><small>${marca(p.name)}</small><b>${esc(sinMarca(p))}</b><strong>${fmt(o.hoy)}</strong>${o.tarj?`<span class="ptj">${ICO_CARD}${esc(o.tarj==='CMR Falabella'?'Tarjeta CMR':o.tarj.replace(/^./,x=>x.toUpperCase()))}</span>`:''}<span class="pop"><s>${fmt(o.antes)}</s><em>−${Math.round(o.pct*100)}%</em></span></span></button>`).join('')}</div>`:''}</section>
+    ${n?`<div class="pol">${top.map(({p,o})=>`<button class="poi" data-act="detail" data-v="${p.id}"><span class="pfo">${thumbIn(p)}</span><span class="pot"><small>${marca(p.name)}</small><b>${esc(sinMarca(p))}</b><strong>${fmt(o.hoy)}</strong>${o.tarj?`<span class="ptj">${ICO_CARD}${esc(o.tarj==='CMR Falabella'?'Tarjeta CMR':o.tarj.replace(/^./,x=>x.toUpperCase())).replace(/^Tarjeta /,'<span class="tjw">Tarjeta&nbsp;</span>')}</span>`:''}<span class="pop"><s>${fmt(o.antes)}</s><em>−${Math.round(o.pct*100)}%</em></span></span></button>`).join('')}</div>`:''}</section>
   <section class="pma"><div class="ph2"><div><h2>Busca por marca</h2><p>${tot} modelos a la venta en Chile</p></div></div>
     <div class="pml">${ms.map(([m,k])=>`<button data-act="pmarca" data-v="${m==='Apple'?'iPhone':m}"><b>${m==='Apple'?'iPhone':m}</b><small>${k}</small></button>`).join('')}<button class="ptod" data-act="catalog"><b>Ver todos</b><i aria-hidden="true">→</i></button></div></section>`;
 }
