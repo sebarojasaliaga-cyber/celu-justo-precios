@@ -1708,7 +1708,8 @@ html.web body[data-view=intro] .vspi b{font-size:16px}
 .vshn{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;font-weight:700;line-height:1.2}
 .vshn .mk{width:10px;height:10px;flex:none}
 .vshn span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-@media (max-width:420px){.vshd{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px}.vshn{font-size:12px;justify-content:center}.vshi{width:26px;height:34px}}
+@media (max-width:480px){.vshn span{-webkit-line-clamp:3;overflow-wrap:anywhere}}
+@media (max-width:480px){.vshd{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px}.vshn{font-size:12px;justify-content:center}.vshi{width:26px;height:34px}}
 @media (min-width:1024px){html.web body[data-view=compare] .vsspec .vshead{top:78px;margin:0 -26px 8px;padding:12px 26px}html.web body[data-view=compare] .vshn{font-size:16px}}
 
 /* 12: ajustes por grupos */
@@ -2096,8 +2097,8 @@ html.web .top .tthm+.tlog,.top .tthm+.gearbtn{margin-left:8px!important}
 .kr .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kx{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .kx small{font-size:12px;color:var(--muted);font-weight:600}
-.kx b{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kx em{font-style:normal;font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kx b{font-size:16px;font-weight:700;overflow-wrap:anywhere;text-wrap:pretty}
+.kx em{font-style:normal;font-size:12px;color:var(--muted);text-wrap:pretty}
 .kt{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .kt.a{background:color-mix(in srgb,#1FA34A 15%,transparent);color:#178a3e}
 .kt.b{background:color-mix(in srgb,#0A84FF 14%,transparent);color:#0a6fd6}
@@ -2116,7 +2117,7 @@ html body .cmpx .gr .lab:has(.imp) .ic,html body .cmpx .gr .lab:has(.imp) .chev{
 html body .cmpx .gr .lab .imp{grid-column:2;grid-row:2;justify-self:start;margin:0}
 @media (min-width:900px){html.web body[data-view=compare] .cmpx .gr{grid-template-columns:320px minmax(0,1fr)}}
 @media (min-width:1024px) and (max-width:1279px){html.web .top{gap:10px}html.web .top .tsrch kbd{display:none}html.web .top .tsrch{width:44px;padding:0;justify-content:center}html.web .top .tmenu,html.web .top .tthm{margin-left:0}html.web .top .tlog:not(.tav){padding:0 14px}}
-@media (max-width:480px){.phst small{letter-spacing:0;text-transform:none}}@media (max-width:374px){.phdot.mn em span{display:none}.phst{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}.phst div{padding:9px 8px}.phst small{letter-spacing:-.01em}}
+@media (max-width:480px){.phst small{letter-spacing:-.015em;text-transform:none}.phst div{padding-inline:8px}}@media (max-width:374px){.phdot.mn em span{display:none}.phst{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}.phst div{padding:9px 8px}.phst small{letter-spacing:-.01em}}
 @media (min-width:1024px) and (max-width:1099px){html.web .top .tlog .tlt{display:none}html.web .top .tlog:not(.tav){width:44px;padding:0;justify-content:center}}
 /* v13.1: la barra cabe completa en celulares angostos */
 @media (max-width:430px){html.web .top{gap:6px}html.web .top .tsrch,html.web .top .tlog,html.web .top .tmenu,html.web .top .tthm{width:38px;height:38px}html.web .top .tsrch+.tlog,html.web .top .tmenu,html.web .top .tthm{margin-left:0!important}}
@@ -4315,7 +4316,7 @@ function specBoard(p){
   const bm=/[\d.]+\s*mAh/.exec(f.bat||g.bat||'');
   add('#30D158','bat','Batería',bm?bm[0]:(f.bat||g.bat),(f.carga||g.carga)?'Carga de '+(f.carga||g.carga):'',nivel(sc.bat,['Excelente',sc.bat>=8?'Muy buena':'Buena','Normal','Justa']));
   const cm=/^(\d+)/.exec(g.cam||'');
-  add('#FF2D78','cam','Foto y video',n1c(sc.cam)+' de 10',(fvTxt(p)?fvTxt(p)+' · DXOMARK':DXO[p.id]?'DXOMARK: '+DXO[p.id][0]+' puntos':p.camEst?'Nota estimada':'Probada en reseñas')+(g.cam?' · lentes '+g.cam:'')+(g.sel?' · selfie '+g.sel:''),nivel(sc.cam));
+  add('#FF2D78','cam','Foto y video',n1c(sc.cam)+' de 10',[fvTxt(p)?fvTxt(p)+' · DXOMARK':DXO[p.id]?'DXOMARK: '+DXO[p.id][0]+' puntos':p.camEst?'Nota estimada':'',g.cam?'lentes '+g.cam:'',g.sel?'selfie '+g.sel:''].filter(Boolean).join(' · ').replace(/^./,x=>x.toUpperCase()),nivel(sc.cam));
   add('#14B8A6','ip','Resistencia',p.ip||'Sin dato oficial',p.ip?ipTxt(p.ip):'Cuídalo del agua',!p.ip?['Sin confirmar','c']:p.ip==='IP48'?['Cuida del polvo','c']:sc.res>=8?['Muy resistente','a']:sc.res>=4?['Salpicaduras','c']:['Frágil al agua','d']);
   const hasta=p.year+p.upd, quedan=hasta-AHORA;
   add('#5E5CE6','sw','Actualizaciones','Hasta '+hasta,(g.os||'')+(marca(p.name)==='Apple'?(g.os?' · ':'')+'estimado':''),quedan>=6?['Largo plazo','a']:quedan>=4?['Bien','b']:quedan>=2?['Corto','c']:['Muy corto','d']);
