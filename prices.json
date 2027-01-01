@@ -499,7 +499,7 @@
     {
      "store": "Falabella",
      "price": 1399990,
-     "url": "https://www.falabella.com/falabella-cl/product/153055832/xiaomi-17-ultra-negro-16gb-ram-512gb-memoria/153055833",
+     "url": "https://www.falabella.com/falabella-cl/product/153055824/xiaomi-17-ultra-verde-estelar-16gb-ram-512gb-memoria/153055825",
      "date": "2027-01-01",
      "gb": 512
     },
@@ -591,6 +591,14 @@
      "price": 1827387,
      "url": "https://www.mercadolibre.cl/up/MLCU5820434236?pdp_filters=official_store%3Aall",
      "date": "2027-01-01"
+    },
+    {
+     "store": "Falabella",
+     "price": 2049990,
+     "url": "https://www.falabella.com/falabella-cl/product/17805756/celular-samsung-galaxy-z-fold8-256gb/17805757",
+     "date": "2027-01-01",
+     "card": 1949990,
+     "cardName": "CMR Falabella"
     }
    ],
    "desde": true
@@ -1115,15 +1123,6 @@
      "gb": 128
     },
     {
-     "store": "Paris",
-     "price": 799990,
-     "url": "https://www.paris.cl/iphone-15-128gb-negro-549926999.html",
-     "date": "2027-01-01",
-     "gb": 128,
-     "card": 779990,
-     "cardName": "Tarjeta Cencosud"
-    },
-    {
      "store": "Ripley",
      "price": 799990,
      "url": "https://simple.ripley.cl/iphone-15-128-gb-12mp-61-2000398327893p",
@@ -1131,6 +1130,15 @@
      "gb": 128,
      "card": 779990,
      "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Paris",
+     "price": 799990,
+     "url": "https://www.paris.cl/iphone-15-128gb-negro-549926999.html",
+     "date": "2027-01-01",
+     "gb": 128,
+     "card": 779990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "ABC",
@@ -1176,21 +1184,21 @@
    "revisado": "2027-01-01",
    "offers": [
     {
-     "store": "MercadoLibre",
-     "price": 729592,
-     "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3Aall",
-     "date": "2027-01-01"
-    },
-    {
      "store": "Samsung (Mercado Libre)",
      "price": 729592,
      "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3A462",
      "date": "2027-01-01"
     },
     {
+     "store": "MercadoLibre",
+     "price": 729592,
+     "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3Aall",
+     "date": "2027-01-01"
+    },
+    {
      "store": "Paris",
      "price": 729990,
-     "url": "https://www.paris.cl/smartphone-galaxy-s26-5g-256gb-63-black-393981999.html",
+     "url": "https://www.paris.cl/smartphone-galaxy-s26-5g-256gb-63-sky-blue-393980999.html",
      "date": "2027-01-01",
      "card": 699990,
      "cardName": "Tarjeta Cencosud"
@@ -2266,6 +2274,12 @@
      "date": "2027-01-01"
     },
     {
+     "store": "Falabella",
+     "price": 239990,
+     "url": "https://www.falabella.com/falabella-cl/product/152967083/samsung-galaxy-a07-5g-128gb-negro/152967084",
+     "date": "2027-01-01"
+    },
+    {
      "store": "Samsung",
      "price": 269990,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076mzkbltl/",
@@ -2406,9 +2420,7 @@
      "store": "Falabella",
      "price": 1369990,
      "url": "https://www.falabella.com/falabella-cl/product/151944971/galaxy-s26-256gb-black/151944972",
-     "date": "2027-01-01",
-     "card": 1299990,
-     "cardName": "CMR Falabella"
+     "date": "2027-01-01"
     },
     {
      "store": "Samsung",
@@ -2861,6 +2873,8 @@
    "colores": [
     "Grafito",
     "Graphite",
+    "Gris",
+    "Morado",
     "Negro",
     "Verde",
     "Violeta"
@@ -2878,18 +2892,18 @@
    "revisado": "2027-01-01",
    "offers": [
     {
+     "store": "Falabella",
+     "price": 339990,
+     "url": "https://www.falabella.com/falabella-cl/product/151480205/poco-m8-pro-5g-negro-8gb-256gb/151480206",
+     "date": "2027-01-01",
+     "gb": 256
+    },
+    {
      "store": "Xiaomi",
      "price": 409990,
      "url": "https://www.mi.com/cl/product/poco-m8-pro-5g/",
      "date": "2027-01-01",
      "gb": 512
-    },
-    {
-     "store": "Falabella",
-     "price": 449990,
-     "url": "https://www.falabella.com/falabella-cl/product/151480205/poco-m8-pro-5g-negro-8gb-256gb/151480206",
-     "date": "2027-01-01",
-     "gb": 256
     }
    ],
    "colores": [
@@ -4905,16 +4919,16 @@
    "revisado": "2027-01-01",
    "offers": [
     {
-     "store": "Xiaomi",
+     "store": "Falabella",
      "price": 699990,
-     "url": "https://www.mi.com/cl/product/poco-f8-pro/",
+     "url": "https://www.falabella.com/falabella-cl/product/151334450/poco-f8-pro-plata-titanio-12gb-512gb/151334451",
      "date": "2027-01-01",
      "gb": 512
     },
     {
-     "store": "Falabella",
-     "price": 899990,
-     "url": "https://www.falabella.com/falabella-cl/product/151334450/poco-f8-pro-plata-titanio-12gb-512gb/151334451",
+     "store": "Xiaomi",
+     "price": 699990,
+     "url": "https://www.mi.com/cl/product/poco-f8-pro/",
      "date": "2027-01-01",
      "gb": 512
     }
@@ -5007,7 +5021,7 @@
     },
     {
      "store": "Falabella",
-     "price": 1299990,
+     "price": 1249990,
      "url": "https://www.falabella.com/falabella-cl/product/157173004/poco-f9-ultra-16gb-ram-512gb-rom/157173006",
      "date": "2027-01-01",
      "gb": 512
@@ -7900,5 +7914,5 @@
   "a07": 1
  },
  "serpapi_dia": "2027-01-01",
- "hora": "2027-01-01T04:25"
+ "hora": "2027-01-01T04:38"
 }
