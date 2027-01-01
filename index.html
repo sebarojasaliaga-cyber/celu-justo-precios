@@ -4520,7 +4520,7 @@ const pasaFiltro=p=>!(S.f&&S.f.si.length&&!S.f.si.includes(marca(p.name)))&&!(S.
 const WKEY='celujusto.guardados';
 function getW(){try{const o=JSON.parse(localStorage.getItem(WKEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
 function putW(o,sinNube){try{localStorage.setItem(WKEY,JSON.stringify(o))}catch(e){}if(!sinNube&&typeof nubeLuego==='function')nubeLuego()}
-function toggleW(id){const o=getW();const p=PHONES.find(x=>x.id===id);if(!p)return;const nuevo=!o[id];if(o[id])delete o[id];else o[id]={price:p.price,date:hoyLocal()};putW(o);syncRunner(nuevo)}
+function toggleW(id){const o=getW();const p=PHONES.find(x=>x.id===id);if(!p)return;const nuevo=!o[id];if(o[id])delete o[id];else{const t=mejorTarjeta(p);o[id]={price:p.price,date:hoyLocal(),card:t?t.card:0}}putW(o);syncRunner(nuevo)}
 /* En la app de Android, la lista se le pasa a la revisión en segundo plano (runners/precios.js), que manda una
    notificación si baja el precio. La primera vez que sigues un celular, la app pide permiso para notificar. */
 const RUNNER='cl.celujusto.app.precios';
@@ -4528,14 +4528,14 @@ const RUNNER='cl.celujusto.app.precios';
 function runnerApp(){const P=IS_APP&&window.Capacitor&&Capacitor.Plugins;return P&&(P.CapacitorBackgroundRunner||P.BackgroundRunner)||null}
 function syncRunner(pedir){
   const b=runnerApp();if(!b)return;
-  const w=getW(),g={};Object.keys(w).forEach(id=>{const p=PHONES.find(x=>x.id===id);g[id]={price:w[id].price,name:p?nomVS(p):id}});
+  const w=getW(),g={};Object.keys(w).forEach(id=>{const p=PHONES.find(x=>x.id===id);g[id]={price:w[id].price,name:p?nomVS(p):id};if(w[id].card!==undefined)g[id].card=w[id].card});
   const det={guardados:g,ofertas:ofAv(),nombres:{}};
   /* Con los avisos de ofertas encendidos se manda también el nombre de cada celular (sin importados ni agotados) */
   if(det.ofertas)PHONES.forEach(p=>{if(!p.imp&&!(AGOTADOS.includes(p.id)&&cuantasT(p)<2))det.nombres[p.id]=nomVS(p)});
   try{Promise.resolve(b.dispatchEvent({label:RUNNER,event:'guardar',details:det})).catch(()=>{})}catch(e){}
   if(pedir){try{Promise.resolve(b.checkPermissions()).then(st=>{if(!st||st.notifications!=='granted')return b.requestPermissions({apis:['notifications']})}).catch(()=>{})}catch(e){}}
 }
-/* 13.46 · Avisos de ofertas: apagados de entrada, uno al día como máximo y solo con bajas de 10% o más */
+/* 13.46 · Avisos de ofertas: apagados de entrada. 13.77: cada oferta nueva de la pantalla Ofertas, con o sin tarjeta */
 const OFAV='celujusto.ofav';
 function ofAv(){try{return localStorage.getItem(OFAV)==='1'}catch(e){return false}}
 async function ofAvCambia(){
@@ -4637,7 +4637,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.76';
+const VERSION='13.77';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5614,7 +5614,7 @@ function menuHtml(){
     <div class="shh"><b>Ajustes</b><button class="btn link" data-act="menuclose">Listo</button></div>
     ${cuenta}
     <div class="stg"><div class="stgt">Preferencias</div><div class="stbox">
-      ${runnerApp()?inter('ofav',ofAv(),BELL,'Avisos de ofertas',S.ofMsg||'Uno al día como máximo'):''}
+      ${runnerApp()?inter('ofav',ofAv(),BELL,'Avisos de ofertas',S.ofMsg||'Todas, con o sin tarjeta'):''}
       ${inter('vibtoggle',!window.__novib,I.vib,'Vibración al tocar')}
       ${S.adm&&runnerApp()?fila('avprueba',I.env,'Probar aviso',' '):''}
     </div></div>
