@@ -32,7 +32,7 @@ JS2 = """l=>l.map(x=>{const [a,b]=x.split('-').map(i=>PHONES.find(p=>p.id===i));
  return {a:a.id,b:b.id,va:f(a,b),vb:f(b,a),datos:n,dif:n-i,ficha:d.innerHTML}})"""
 # Lo que la ficha de la app muestra de cada celular y no depende del precio
 JS4 = """()=>Object.fromEntries(PHONES.map(p=>{S.det=p.id;const d=document.createElement('div');d.innerHTML=detail();const h=s=>{const x=d.querySelector(s);return x?x.outerHTML:''};
- return [p.id,{datos:h('.kl'),pc:h('.pc'),cortos:Object.fromEntries(CATS.map(c=>[c.k,text(c.k,p,ansV())+(c.k==='cam'&&fvTxt(p)?'. '+fvTxt(p):'')])),fv:fotoVideo(p),bus:buscaEn(p,1),ficha:sxHtml([p])}]}))"""
+ return [p.id,{datos:h('.kl'),pc:h('.pc'),cortos:Object.fromEntries(CATS.map(c=>[c.k,text(c.k,p,ansV())+(c.k==='cam'&&fvTxt(p)?'. '+fvTxt(p):'')])),fv:fotoVideo(p),ficha:sxHtml([p])}]}))"""
 JS5 = """l=>Object.fromEntries(l.map(c=>[c,[colorES(c),colHex(c)]]))"""
 # Íconos y logos de tiendas de la app, para que las páginas se vean igual
 JS3 = """l=>({aco:ACOL,ic:Object.fromEntries(['price','cam','bat','rend','pan','act','res','peso'].map(k=>[k,icn(k)])),mk:[mk(0),mk(1)],

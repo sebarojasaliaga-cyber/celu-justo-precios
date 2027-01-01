@@ -27,12 +27,6 @@ if(location.hostname==='sebarojasaliaga-cyber.github.io'&&!window.Capacitor){var
 @keyframes l3fade{0%{opacity:0;transform:translateY(8px) scale(.97)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.l3ph.uno span{animation:none}.l3ph.uno span:first-child{opacity:1}}
 .btn.link.peligro{color:#FF3B30!important}
-.busen h3{margin-bottom:4px!important}.busen>.sub{margin:0 0 14px}
-.bug{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.bug a{grid-column:span 2;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:var(--glass);color:var(--fg);font-size:15px;font-weight:600;text-decoration:none;min-width:0;transition:border-color .15s}
-.bug a span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bug a:focus-visible{border-color:var(--accent)}@media (hover:hover){.bug a:hover{border-color:var(--accent)}}
-.bug.n1 a{grid-column:span 6}.bug.n2 a,.bug.n4 a,.bug.n5 a:nth-child(n+4){grid-column:span 3}
-@media (max-width:640px){.bug{grid-template-columns:1fr 1fr}.bug a,.bug.n2 a,.bug.n4 a,.bug.n5 a:nth-child(n+4){grid-column:auto}.bug a:last-child:nth-child(odd){grid-column:span 2!important}.bug a{padding:0 10px;gap:8px;font-size:14px}.bug a span:last-child{white-space:normal;line-height:1.2}}
-@media (max-width:374px){.bug{gap:8px}.bug a{padding:0 8px;gap:7px;font-size:14px;letter-spacing:-.02em}}
 </style></head><body>
 <style>
 /* Inter (licencia OFL) incluida en la app: funciona sin internet y se ve igual en todos los celulares. */
@@ -4637,7 +4631,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.77';
+const VERSION='13.78';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5128,43 +5122,23 @@ function mejorTarjeta(p){let b=null;(p.offers||[]).forEach(o=>{if(cardOk(o)&&o.c
 function tarjetaLine(p){const o=mejorTarjeta(p);if(!o)return '';const pc=Math.round((1-o.card/p.price)*100);return `<div class="tcard"><div class="tcr"><span class="tcp">${ICO_CARD}<b>${fmt(o.card)}</b></span>${pc>=1?`<em>−${pc}%</em>`:''}</div><div class="tct">${conTarjeta(o.cardName)} en ${esc(ss(o.store))}</div></div>`}
 
 /* Distintivo de cada tienda: su color y su inicial (no usamos logos de terceros). */
-const TIENDA_C={falabella:['#3A9D23','F'],paris:['#0070D2','P'],ripley:['#5B2D8E','R'],lider:['#0071CE','L'],hites:['#E30613','H'],abc:['#E4002B','abc'],'la polar':['#D6001C','LP'],tottus:['#5BA829','T'],sodimac:['#F47C20','S'],'pc factory':['#E30613','PC'],'sp digital':['#111','SP'],entel:['#002EFF','E'],movistar:['#019DF4','M'],claro:['#DA291C','C'],wom:['#7A1FA2','W'],'mercado libre':['#FFE600','ML','#2D3277'],mercadolibre:['#FFE600','ML','#2D3277'],samsung:['#1428A0','S'],motorola:['#0A4D9C','M'],apple:['#111','A'],xiaomi:['#FF6900','mi'],honor:['#111','H'],huawei:['#CF0A2C','H'],oppo:['#046A38','O'],vivo:['#415FFF','v'],msf:['#333','MSF'],solotodo:['#0D47A1','ST'],'tienda xiaomi':['#FF6900','mi']};
+const TIENDA_C={falabella:['#3A9D23','F'],paris:['#0070D2','P'],ripley:['#5B2D8E','R'],lider:['#0071CE','L'],hites:['#E30613','H'],abc:['#E4002B','abc'],'la polar':['#D6001C','LP'],tottus:['#5BA829','T'],sodimac:['#F47C20','S'],'pc factory':['#E30613','PC'],'sp digital':['#111','SP'],entel:['#002EFF','E'],movistar:['#019DF4','M'],claro:['#DA291C','C'],wom:['#7A1FA2','W'],'mercado libre':['#FFE600','ML','#2D3277'],mercadolibre:['#FFE600','ML','#2D3277'],samsung:['#1428A0','S'],motorola:['#0A4D9C','M'],apple:['#111','A'],xiaomi:['#FF6900','mi'],honor:['#111','H'],huawei:['#CF0A2C','H'],oppo:['#046A38','O'],vivo:['#415FFF','v'],msf:['#333','MSF'],solotodo:['#0D47A1','ST'],'tienda xiaomi':['#FF6900','mi'],maconline:['#1D1D1F','MO']};
 /* logo de tienda: si no carga, vuelve a la letra */
 function logoMal(im){const s=im.parentNode;if(s)s.classList.remove('tlg');im.remove()}
-const TIENDA_D={falabella:'falabella.com',paris:'paris.cl',ripley:'ripley.cl',lider:'lider.cl',hites:'hites.com',abc:'abc.cl',tottus:'tottus.cl',sodimac:'sodimac.cl','pc factory':'pcfactory.cl',entel:'entel.cl',movistar:'www.movistar.cl',claro:'clarochile.cl',wom:'wom.cl','mercado libre':'mercadolibre.cl',mercadolibre:'mercadolibre.cl',samsung:'samsung.com',motorola:'motorola.com',apple:'apple.com',xiaomi:'mi.com','tienda xiaomi':'mi.com',honor:'honor.com',huawei:'huawei.com',oppo:'oppo.com',vivo:'vivo.com',solotodo:'solotodo.cl'};
+const TIENDA_D={falabella:'falabella.com',paris:'paris.cl',ripley:'ripley.cl',lider:'lider.cl',hites:'hites.com',abc:'abc.cl',tottus:'tottus.cl',sodimac:'sodimac.cl','pc factory':'pcfactory.cl',entel:'entel.cl',movistar:'www.movistar.cl',claro:'clarochile.cl',wom:'wom.cl','mercado libre':'mercadolibre.cl',mercadolibre:'mercadolibre.cl',samsung:'samsung.com',motorola:'motorola.com',apple:'apple.com',xiaomi:'mi.com','tienda xiaomi':'mi.com',honor:'honor.com',huawei:'huawei.com',oppo:'oppo.com',vivo:'vivo.com',solotodo:'solotodo.cl',maconline:'maconline.com'};
 function tiendaBadge(n){const t=normTxt(String(n||'').replace(/\s*\(.*\)/,'')).trim();let k=Object.keys(TIENDA_C).find(x=>t.startsWith(x))||Object.keys(TIENDA_C).find(x=>t.includes(x));
   let c,l,fg='#fff';if(k){[c,l,fg]=TIENDA_C[k];fg=fg||'#fff'}else{let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))%360;c=`hsl(${h} 55% 42%)`;l=(t[0]||'?').toUpperCase()}
   const d=k&&TIENDA_D[k];
   if(d)return `<span class="tbad tlg" style="--tb:${c};--tf:${fg}" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=${d}&sz=64" alt="" loading="lazy" decoding="async" onerror="logoMal(this)"><b>${esc(l)}</b></span>`;
   return `<span class="tbad" style="--tb:${c};--tf:${fg}" aria-hidden="true"><b>${esc(l)}</b></span>`}
-/* 13.70 · "Búscalo también en": links normales a la búsqueda de cada tienda, sin leer sus precios. No repite las tiendas que ya salen con precio. */
-const LIBUS=[
-  ['Falabella',q=>'https://www.falabella.com/falabella-cl/search?Ntt='+q],
-  ['Paris',q=>'https://www.paris.cl/search/?q='+q],
-  ['Ripley',q=>'https://simple.ripley.cl/search/'+q],
-  ['Lider',q=>'https://www.lider.cl/search?q='+q],
-  ['Mercado Libre',(q,n)=>'https://listado.mercadolibre.cl/'+slugBus(n)]];
-const slugBus=n=>normTxt(n).replace(/\+/g,' plus').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const LIMARCA=[
-  [/^Samsung/i,'Samsung',q=>'https://www.samsung.com/cl/search/?searchvalue='+q],
-  [/^iPhone/i,'Apple',(q,n)=>'https://www.apple.com/cl/search/'+slugBus(n)],
-  [/^Motorola/i,'Motorola',q=>`https://www.motorola.cl/${q}?_q=${q}&map=ft`],
-  [/^(Xiaomi|Redmi|POCO)/i,'Xiaomi',q=>'https://www.mi.com/cl/search/'+q]];
-function buscaEn(p,todas){
-  const j=t=>normTxt(t).replace(/\s/g,''), n=p.name.replace(/[()]/g,'').replace(/^(Samsung.*\d)\+/,'$1 Plus').trim(), s=shortName(n), ya=!todas&&disponible(p)?(p.offers||[]).map(o=>j(o.store)):[]; // 13.74: sin espacios, porque la oferta dice "MercadoLibre" y el link "Mercado Libre"
-  const m=LIMARCA.find(x=>x[0].test(p.name)), l=LIBUS.map(([t,f])=>[t,f(encodeURIComponent(n),n)]);
-  if(m)l.unshift([m[1],m[2](encodeURIComponent(s),s)]);
-  return l.filter(([t])=>!ya.some(y=>y.includes(j(t))));
-}
-function buscaHtml(p){
-  const l=buscaEn(p);
-  return l.length?`<section class="dc busen"><h3>${disponible(p)?'Búscalo también en':'Búscalo en'}</h3><p class="sub">Se abre la tienda con este celular ya buscado. El precio y el stock los ves ahí.</p><div class="bug n${l.length}">${l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tiendaBadge(t)}<span>${t}</span></a>`).join('')}</div></section>`:'';
-}
+/* 13.78 · Almacenamiento de cada oferta. Si una tienda solo tiene una versión más grande que las demás, se dice: "Versión de 512 GB" */
+function gbDe(n){const m=/\((\d+) ?(GB|TB)\b/i.exec(n||'');return m?m[1]*(/t/i.test(m[2])?1024:1):0}
+function gbMas(o,p){const v=(p.offers||[]).map(x=>x.gb||0).filter(Boolean);return o.gb&&v.length>1&&o.gb>Math.min(...v)?'Versión de '+(o.gb>=1024?o.gb/1024+' TB':o.gb+' GB'):''}
 function offersHtml(p){
   const n=p.offers.length;
   const rows=p.offers.map((o,i)=>{
     const old=daysAgo(o.date)>3;
-    return `<li><span class="tst">${tiendaBadge(o.store)}${linkOf(o,p)?`<a href="${linkOf(o,p)}" target="_blank" rel="noopener">${ss(o.store)}</a>`:ss(o.store)}${i===0&&n>1?' <span class="chip ok">Más barato</span>':''}</span><span class="price">${fmt(o.price)}${cardOk(o)?`<small class="ocard2">${fmt(o.card)} ${conTarjeta(o.cardName)}</small>`:''}</span><span class="sub">${dm(o.date)}${old&&!p.imp?' · hace '+daysAgo(o.date)+' días: confirma en la tienda':''}${ofImp(o)&&!p.imp?' · Vendido por MSF Sale, importado, garantía 6 meses':''}</span></li>`;
+    return `<li><span class="tst">${tiendaBadge(o.store)}${linkOf(o,p)?`<a href="${linkOf(o,p)}" target="_blank" rel="noopener">${ss(o.store)}</a>`:ss(o.store)}${i===0&&n>1?' <span class="chip ok">Más barato</span>':''}</span><span class="price">${fmt(o.price)}${cardOk(o)?`<small class="ocard2">${fmt(o.card)} ${conTarjeta(o.cardName)}</small>`:''}</span><span class="sub">${dm(o.date)}${gbMas(o,p)?' · '+gbMas(o,p):''}${old&&!p.imp?' · hace '+daysAgo(o.date)+' días: confirma en la tienda':''}${ofImp(o)&&!p.imp?' · Vendido por MSF Sale, importado, garantía 6 meses':''}</span></li>`;
   }).join('');
   return `<details class="offers pr"><summary>${n>1?'Dónde comprar · '+n+' tiendas':'Dónde comprar'}</summary><ul>${rows}</ul><button type="button" class="rpb" data-rp="abrir" data-id="${p.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4.5c5-3 9 3 14 0v9.5c-5 3-9-3-14 0"/></svg><span>¿Ves un error? <b>Avísanos</b></span></button></details>`;
 }
@@ -5451,7 +5425,7 @@ function applyPrices(data){
     if(Array.isArray(d.colores)&&d.colores.length)p.colores=d.colores.map(String);
     if(Array.isArray(d.offers)&&d.offers.length)p.desde=!!d.desde;
     if(Array.isArray(d.offers)){
-      const ok=d.offers.filter(o=>o&&o.store&&+o.price>0&&!MALAS.test(o.url||'')).map(o=>{const x={store:String(o.store),price:+o.price,url:o.url||'',date:o.date||data.actualizado||p.date};if(+o.card>0&&+o.card<+o.price){x.card=+o.card;x.cardName=String(o.cardName||'tarjeta de la tienda')}return x});
+      const ok=d.offers.filter(o=>o&&o.store&&+o.price>0&&!MALAS.test(o.url||'')).map(o=>{const x={store:String(o.store),price:+o.price,url:o.url||'',date:o.date||data.actualizado||p.date};if(+o.gb>0)x.gb=+o.gb;if(+o.card>0&&+o.card<+o.price){x.card=+o.card;x.cardName=String(o.cardName||'tarjeta de la tienda')}return x});
       if(ok.length)p.offers=ok;
     }
     if(d.img&&(!IMG_SKIP.has(p.id)||/^img\//.test(d.img))){
@@ -5468,7 +5442,7 @@ const hoyLocal=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 /* 13.76 · Vendedores externos en Falabella, Paris y Ripley: solo si vende la propia marca del celular. Igual que tienda_de() en actualizar_precios.py */
 const VITRINAS={8147:'Falabella',8148:'Paris',8510:'Ripley'}, MARCA_VIT={SAMSUNG:/^(samsung|galaxy)\b/i,XIAOMI:/^(xiaomi|redmi|poco)\b/i,MOTOROLA:/^moto(rola)?\b/i,HONOR:/^honor\b/i,HUAWEI:/^huawei\b/i,OPPO:/^oppo\b/i,VIVO:/^vivo\b/i,APPLE:/^(iphone|apple)\b/i};
 const tiendaST=(e,p)=>{const v=VITRINAS[e.store_id];if(!v)return ST_TIENDAS[e.store_id];const m=MARCA_VIT[String(e.seller||'').trim().toUpperCase().replace(/\s+(CHILE|OFICIAL|STORE)$/,'')];return m&&m.test(p.name)?v:undefined};
-const ST_TIENDAS={9:'Falabella',11:'Paris',18:'Ripley',43:'Lider',87:'Hites',30:'ABC',5:'La Polar',170:'Tottus',67:'Sodimac',38:'Entel',181:'Entel',37:'Movistar',167:'Movistar',61:'Claro',176:'Claro',85:'WOM',260:'MercadoLibre',12:'PC Factory',86:'SP Digital',8015:'ABC',223:'Samsung',225:'Samsung (Mercado Libre)',6365:'Apple',8411:'Xiaomi',281:'Huawei',3362:'Motorola'};
+const ST_TIENDAS={9:'Falabella',11:'Paris',18:'Ripley',43:'Lider',87:'Hites',30:'ABC',5:'La Polar',170:'Tottus',67:'Sodimac',38:'Entel',181:'Entel',37:'Movistar',167:'Movistar',61:'Claro',176:'Claro',85:'WOM',260:'MercadoLibre',12:'PC Factory',86:'SP Digital',8015:'ABC',223:'Samsung',225:'Samsung (Mercado Libre)',6365:'Apple',8411:'Xiaomi',281:'Huawei',3362:'Motorola',23:'MacOnline'};
 const LIVE={};
 function stJSON(url){
   const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.CapacitorHttp;
@@ -5490,7 +5464,7 @@ function livePrice(p){
       if(!t||e.condition!=='https://schema.org/NewCondition'||e.is_visible===false||MALAS.test(e.external_url||''))return;
       if(e.cell_plan_name||r.cell_monthly_payment||!r.is_available)return;
       const pr=Math.round(+r.normal_price);if(!(pr>0)||pr<rmin||pr>rmax)return;
-      if(!best[t]||pr<best[t].price){best[t]={store:t,price:pr,url:e.external_url||'',date:hoy};
+      if(!best[t]||pr<best[t].price){best[t]={store:t,price:pr,url:e.external_url||'',date:hoy};const g=gbDe((res.product||{}).name);if(g)best[t].gb=g;
         const of=Math.round(+r.offer_price);if(of>0&&of<=pr*.99&&of>=pr*.5){best[t].card=of;best[t].cardName=TARJETA[t]||'transferencia'}}
     }));
     const keep=(p.ofTodas?p.ofTodas.l:p.offers||[]).filter(ofImp); /* el importado de MSF Sale no está en SoloTodo: se conserva */
@@ -6400,7 +6374,6 @@ function detail(){
     </div>
   </section></div>
   ${!disponible(p)?'':offersHtml(p).replace('<details class="offers pr">','<details class="offers pr" open>')}
-  ${buscaHtml(p)}
   ${histHtml(p)}
   <section class="dc"><h3>Datos clave</h3>${specBoard(p)}</section>
   ${coloresHtml(p)}
