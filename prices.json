@@ -570,7 +570,9 @@
    "stock": true,
    "revisado": "2027-01-01",
    "colores": [
-    "Grafito"
+    "Crema",
+    "Grafito",
+    "Lavanda"
    ],
    "st_ids": [
     426424,
@@ -855,6 +857,13 @@
      "cardName": "Tarjeta ABC"
     },
     {
+     "store": "Falabella",
+     "price": 1049990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564056/apple-iphone-17/17564056",
+     "date": "2027-01-01",
+     "gb": 256
+    },
+    {
      "store": "Movistar",
      "price": 1069990,
      "url": "https://catalogo.movistar.cl/tienda/apple-iphone-17-256gb-negro",
@@ -938,6 +947,13 @@
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-air",
      "date": "2027-01-01",
      "gb": 256
+    },
+    {
+     "store": "Falabella",
+     "price": 1406990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564087/apple-iphone-air/17564094",
+     "date": "2027-01-01",
+     "gb": 512
     }
    ],
    "desde": true,
@@ -1693,6 +1709,13 @@
      "cardName": "Tarjeta Cencosud"
     },
     {
+     "store": "Falabella",
+     "price": 1479990,
+     "url": "https://www.falabella.com/falabella-cl/product/17776863/iphone-18-pro-256gb-black/17776863",
+     "date": "2027-01-01",
+     "gb": 256
+    },
+    {
      "store": "MercadoLibre",
      "price": 1479990,
      "url": "https://www.mercadolibre.cl/p/MLC1077872085?pdp_filters=official_store%3Aall",
@@ -1735,13 +1758,6 @@
      "url": "https://miportal.entel.cl/personas/producto/prod2780062",
      "date": "2027-01-01",
      "gb": 256
-    },
-    {
-     "store": "Falabella",
-     "price": 2249990,
-     "url": "https://www.falabella.com/falabella-cl/product/17776863/iphone-18-pro-256gb-black/17776871",
-     "date": "2027-01-01",
-     "gb": 1024
     }
    ],
    "st_ids": [
@@ -1788,6 +1804,13 @@
      "store": "Apple",
      "price": 2499990,
      "url": "https://www.apple.com/cl/shop/buy-iphone/iphone-duo",
+     "date": "2027-01-01",
+     "gb": 256
+    },
+    {
+     "store": "Falabella",
+     "price": 2499990,
+     "url": "https://www.falabella.com/falabella-cl/product/17776888/iphone-duo-256gb-night-sky/17776887",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -5425,6 +5448,13 @@
      "url": "https://www.motorola.cl/motorola-razr-70-ultra/p?skuId=434",
      "date": "2027-01-01",
      "gb": 1024
+    },
+    {
+     "store": "Falabella",
+     "price": 1999990,
+     "url": "https://www.falabella.com/falabella-cl/product/153777340/motorola-razr-70-ultra-16gb1tb/157541586",
+     "date": "2027-01-01",
+     "gb": 1024
     }
    ],
    "desde": true,
@@ -7914,5 +7944,5 @@
   "a07": 1
  },
  "serpapi_dia": "2027-01-01",
- "hora": "2027-01-01T04:38"
+ "hora": "2027-01-01T07:21"
 }
