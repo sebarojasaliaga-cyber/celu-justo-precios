@@ -788,6 +788,8 @@ def ofertas_solotodo(m, hoy):
                     gb = re.search(r"\((\d+) ?(GB|TB)\b", prod.get("name") or "")
                     if gb:  # almacenamiento: la ficha avisa si una tienda solo tiene una versión más grande
                         o["gb"] = int(gb[1]) * (1024 if gb[2] == "TB" else 1)
+                        if o["gb"] > 4096:  # a veces la fuente anota "512 TB": son GB
+                            o["gb"] //= 1024
                     # Precio con la tarjeta de la tienda (o pagando por transferencia), si es más bajo que el normal
                     try:
                         oferta = int(round(float(reg.get("offer_price") or 0)))

@@ -576,7 +576,9 @@ def main():
     vs = [(a, b) for _, a, b in pares if a.get('p') and b.get('p')]
     for q, a, b in pares:
         open(f'{S}/{dir_vs(a, b)}.html', 'w', encoding='utf-8').write(comparacion(q, a, b, vs, hoy))
-    open(S + '/_redirects', 'w').write(''.join(f'/{dir_vs(b, a)} /{dir_vs(a, b)} 301\n' for _, a, b in pares))
+    # Nombres que cambiaron: la dirección antigua lleva a la nueva
+    viejas = {'tecno-spark-50': 'tecno-spark-50-5g'}
+    open(S + '/_redirects', 'w').write(''.join(f'/{dir_vs(b, a)} /{dir_vs(a, b)} 301\n' for _, a, b in pares) + ''.join(f'/{v} /{n} 301\n' for v, n in viejas.items()))
     tar = lambda l: ''.join(f'<a class="cv" href="{dir_vs(a, b)}.html"><span><img src="img/{a["id"]}.webp" alt="" loading="lazy"><img src="img/{b["id"]}.webp" alt="" loading="lazy"></span><b>{e(corto(a))} vs {e(corto(b))}</b></a>' for a, b in l)
     gr = [('Hasta $300.000', 0, 300000), ('De $300.000 a $600.000', 300000, 600000), ('Más de $600.000', 600000, 1 << 40)]
     li = ''.join(f'<section class="cvg"><h2>{n}</h2><div class="cvs">{tar(l)}</div></section>' for n, x, y in gr if (l := [q for q in vs if x < (q[0]["p"] + q[1]["p"]) / 2 <= y]))
