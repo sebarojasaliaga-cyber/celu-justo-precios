@@ -41,7 +41,8 @@
 "Ripley": "<span class=\"tbad tlg\" style=\"--tb:#5B2D8E;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=ripley.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>R</b></span>",
 "Samsung": "<span class=\"tbad tlg\" style=\"--tb:#1428A0;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=samsung.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>S</b></span>",
 "Samsung (Mercado Libre)": "<span class=\"tbad tlg\" style=\"--tb:#1428A0;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=samsung.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>S</b></span>",
-"Xiaomi": "<span class=\"tbad tlg\" style=\"--tb:#FF6900;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=mi.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>mi</b></span>"
+"Xiaomi": "<span class=\"tbad tlg\" style=\"--tb:#FF6900;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=mi.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>mi</b></span>",
+"MacOnline": "<span class=\"tbad tlg\" style=\"--tb:#1D1D1F;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=maconline.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>MO</b></span>"
 },
 "colores": {
 "Aurora Green": [

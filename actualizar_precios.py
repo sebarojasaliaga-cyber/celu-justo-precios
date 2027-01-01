@@ -635,6 +635,7 @@ TIENDAS_SOLOTODO = {
     # Tiendas oficiales de las marcas (agregadas el 14 de diciembre de 2026)
     223: "Samsung", 225: "Samsung (Mercado Libre)", 6365: "Apple", 8411: "Xiaomi",
     281: "Huawei", 3362: "Motorola",
+    23: "MacOnline",  # iPhone; agregada el 1 de enero de 2027 (13.78)
 }
 # Vendedores externos dentro de Falabella, Paris y Ripley: solo cuentan si quien vende es la propia marca del celular
 # (ej.: MOTOROLA vendiendo un Motorola en Falabella). Los demás vendedores siguen fuera. (13.76)
@@ -784,6 +785,9 @@ def ofertas_solotodo(m, hoy):
                     colores.setdefault(c.lower(), c)
                 if tienda not in por_tienda or precio < por_tienda[tienda]["price"]:
                     o = {"store": tienda, "price": precio, "url": e.get("external_url") or "", "date": hoy}
+                    gb = re.search(r"\((\d+) ?(GB|TB)\b", prod.get("name") or "")
+                    if gb:  # almacenamiento: la ficha avisa si una tienda solo tiene una versión más grande
+                        o["gb"] = int(gb[1]) * (1024 if gb[2] == "TB" else 1)
                     # Precio con la tarjeta de la tienda (o pagando por transferencia), si es más bajo que el normal
                     try:
                         oferta = int(round(float(reg.get("offer_price") or 0)))

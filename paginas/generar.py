@@ -1,7 +1,7 @@
 """Crea una página por celular con los precios del momento, la lista completa, sitemap.xml y robots.txt.
 Uso: python3 paginas/generar.py SALIDA [--base https://celujusto.cl]
 Lee paginas/fichas.json (datos fijos) y los precios de la fuente elegida en propios.py."""
-import json, os, re, shutil, sys, unicodedata
+import json, os, re, shutil, sys
 from html import escape as e
 from datetime import date, timedelta
 from urllib.parse import quote
@@ -21,7 +21,6 @@ def cargar(n):
 
 ICO = cargar('paginas/iconos.json')
 VIS = cargar('paginas/vistas.json')
-WOM = cargar('paginas/wom.json')
 COLOR = {'WOM': '#7A1FA2', 'MacOnline': '#1D1D1F'}
 
 
@@ -410,7 +409,7 @@ def pagina(c, of, h, T, todos, hoy, vs=(), C=None):
         u, s = url_ok(o.get('url')), e(tienda(o['store']))
         nom = f'<a href="{e(u)}" target="_blank" rel="noopener nofollow">{s}</a>' if u else f'<b>{s}</b>'
         tar = f'<small>{pesos(o["card"])} {con_tarjeta(o.get("cardName"))}</small>' if tarjeta_ok(o) else ''
-        filas += f'<li><span class="tst">{logo(o["store"])}<span>{nom}{"<i>Más barato</i>" if i == 0 and ts > 1 else ""}</span></span><b class="price">{pesos(o["price"])}{tar}</b><small class="fe">{dm(o.get("date") or hoy)}{" · Vendido por MSF Sale, importado, garantía 6 meses" if es_imp(o) else ""}</small></li>'
+        filas += f'<li><span class="tst">{logo(o["store"])}<span>{nom}{"<i>Más barato</i>" if i == 0 and ts > 1 else ""}</span></span><b class="price">{pesos(o["price"])}{tar}</b><small class="fe">{dm(o.get("date") or hoy)}{gb_mas(o, of)}{" · Vendido por MSF Sale, importado, garantía 6 meses" if es_imp(o) else ""}</small></li>'
     # mejor precio con tarjeta, solo si baja del precio normal
     mt = min((o for o in of if tarjeta_ok(o) and o['card'] < p), key=lambda o: o['card'], default=None)
     dc = ''
@@ -441,7 +440,7 @@ def pagina(c, of, h, T, todos, hoy, vs=(), C=None):
     cuerpo = f'''<div class="sub"><a class="vol" href="celulares.html#{c["marca"].lower()}">‹ Celulares</a></div>
 <div class="ficha">{cab}<div class="dxder">
 <details class="dc pr" id="tiendas" open><summary><h2>Dónde comprar{f" · {ts} tiendas" if ts > 1 else ""}</h2>{FLECHA}</summary><ul>{filas}</ul><a class="rpb" href="./#error/{c["id"]}">{BAND}<span>¿Ves un error? <b>Avísanos</b></span></a></details>
-{buscalo(c, of)}{historial(h, min((o["price"] for o in of if not es_imp(o)), default=p), T, any(es_imp(o) for o in of), C)}{cuerpo_fijo(c, c.get("colores"))}
+{historial(h, min((o["price"] for o in of if not es_imp(o)), default=p), T, any(es_imp(o) for o in of), C)}{cuerpo_fijo(c, c.get("colores"))}
 {f'<section class="dc"><h2>Otros por un precio parecido</h2><div class="riv">{rv}</div></section>' if rv else ''}
 {f'<section class="dc"><h2>El {e(k)} frente a otros</h2><p class="ind">{mias}</p></section>' if mias else ''}
 </div></div><div class="dock"><span>Compáralo con otros</span><a class="btn vsnew" href="./#agregar/{c["id"]}">Agregar a comparar</a></div>'''
@@ -450,18 +449,11 @@ def pagina(c, of, h, T, todos, hoy, vs=(), C=None):
     return marco(tit, des, c['slug'], cuerpo, f'img/{c["id"]}.png', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>')
 
 
-def llano(s):
-    return ''.join(x for x in unicodedata.normalize('NFD', s.lower()) if x.isalnum() and x.isascii())
-
-
-def buscalo(c, of=()):
-    """Links a la búsqueda de cada tienda, sin repetir las que ya salen con precio."""
-    ya = [llano(o['store']) for o in of]
-    l = [(t, u) for t, u in (VIS[c['id']].get('bus') or []) + ([['WOM', WOM[c['id']]]] if c['id'] in WOM else []) if not any(llano(t) in y for y in ya)]
-    if not l:
-        return ''
-    return ('<section class="dc busen"><h2>' + ('Búscalo también en' if of else 'Búscalo en') + '</h2><p>Se abre la tienda con este celular ya buscado. El precio y el stock los ves ahí.</p>'
-            f'<div class="bug n{len(l)}">' + ''.join(f'<a href="{e(u)}" target="_blank" rel="noopener nofollow">{logo(t)}<span>{e(t)}</span></a>' for t, u in l) + '</div></section>')
+def gb_mas(o, of):
+    """Si la tienda solo tiene una versión con más almacenamiento que las demás, se dice (igual que gbMas en la app)."""
+    v = [x['gb'] for x in of if x.get('gb')]
+    g = o.get('gb') or 0
+    return f' · Versión de {f"{g // 1024} TB" if g >= 1024 else f"{g} GB"}' if g and len(v) > 1 and g > min(v) else ''
 
 
 def agotado(c, h, T, hoy, C=None):
@@ -474,8 +466,8 @@ def agotado(c, h, T, hoy, C=None):
            + f' En Celu Justo tiene un {num(c["nota"])} de 10. Lo mejor es {llana(ns[0])} ({num(ns[0]["v"])}) y lo más débil, {llana(ns[-1])} ({num(ns[-1]["v"])}).')
     cab = cabeza(c, f'<p class="dxno"><b>{TX["sin"]}</b>Los precios se revisan {TX["cada"]}.</p>',
                  f'<a class="btn vsnew" href="celulares.html">Ver los que sí hay</a><a class="btn avi" href="./#ficha/{c["id"]}">Ver en la app</a>', f'<p class="dxres">{e(res)}</p>')
-    cu = f'<div class="sub"><a class="vol" href="celulares.html">‹ Celulares</a></div><div class="ficha">{cab}<div class="dxder">{buscalo(c)}{historial(h, None, T, C=C)}{cuerpo_fijo(c, None)}</div></div>'
-    return marco(f'{c["nombre"]}: notas, ficha y dónde buscarlo | Celu Justo', f'{k}: su nota ({num(c["nota"])} de 10), lo bueno, lo malo y su ficha. {TX["des"]}', c['slug'], cu, f'img/{c["id"]}.png', '<meta name="robots" content="noindex">' if c['imp'] else '')
+    cu = f'<div class="sub"><a class="vol" href="celulares.html">‹ Celulares</a></div><div class="ficha">{cab}<div class="dxder">{historial(h, None, T, C=C)}{cuerpo_fijo(c, None)}</div></div>'
+    return marco(f'{c["nombre"]}: notas y ficha | Celu Justo', f'{k}: su nota ({num(c["nota"])} de 10), lo bueno, lo malo y su ficha. {TX["des"]}', c['slug'], cu, f'img/{c["id"]}.png', '<meta name="robots" content="noindex">' if c['imp'] else '')
 
 
 # Listas para lo que la gente busca en Google. (dirección, título, tope de precio, categoría, '5g' (solo con 5G) o None = nota general, texto propio)

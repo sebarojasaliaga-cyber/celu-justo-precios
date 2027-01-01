@@ -47,15 +47,7 @@ def precios_dentro(t, ph):
 
 
 def comun(t):
-    """Cambios de la web con cualquier fuente."""
-    def r(a, b, n=1):
-        nonlocal t
-        assert t.count(a) == n, (t.count(a), a)
-        t = t.replace(a, b)
-    # link directo a WOM (sin precio: no deja leer si hay stock); direcciones de paginas/wom.json
-    r("  return l.filter(([t])=>!ya.some(y=>y.includes(j(t))));", "  if(WOM_L[p.id])l.push(['WOM',WOM_L[p.id]]);\n  return l.filter(([t])=>!ya.some(y=>y.includes(j(t))));")
-    r("function buscaEn(p,todas){", "const WOM_L=" + json.dumps(json.load(open(R + '/paginas/wom.json')), separators=(',', ':')) + ";\nfunction buscaEn(p,todas){")
-    t = t.replace('.bug.n5 a:nth-child(n+4)', '.bug.n5 a:nth-child(n+4),.bug.n7 a:nth-child(n+4)')
+    """Cambios de la web con cualquier fuente. Por ahora ninguno (el link de WOM salió con la 13.78)."""
     return t
 
 
@@ -110,7 +102,6 @@ def web(t):
     r("    let l=PHONES.filter(p=>disponible(p)&&(S.imp||!p.imp));\n    if(!w.length)", "    let l=PHONES.filter(p=>(w.length||disponible(p))&&(S.imp||!p.imp));\n    if(!w.length)")
     r("return l.sort((a,b)=>(nrm(shortName(b.name))", "return l.sort((a,b)=>sinPr(a)-sinPr(b)||(nrm(shortName(b.name))")
     r("<b>${p.desde?'<small>desde </small>':''}${fmt(p.price)}</b><em style=", "<b${sinPr(p)?' class=\"sinp\"':''}>${sinPr(p)?'Sin precio':(p.desde?'<small>desde </small>':'')+fmt(p.price)}</b><em style=")
-    r("new Set(PHONES.flatMap(p=>(p.offers||[]).map(", "new Set(PHONES.filter(disponible).flatMap(p=>(p.offers||[]).map(")
     r("return {g,t:n===2?`${fmt(mx-mn)} de diferencia`", "return mx>5e7?{g:[],t:'Falta un precio'}:{g,t:n===2?`${fmt(mx-mn)} de diferencia`")
     r("diff=r.p.price-best.p.price;", "diff=sinPr(r.p)||sinPr(best.p)?0:r.p.price-best.p.price;")
     r("barBlock('Precio (menos es mejor)',picks.map(r=>r.p.price),fmt,'min'),", "picks.some(r=>sinPr(r.p))?'':barBlock('Precio (menos es mejor)',picks.map(r=>r.p.price),fmt,'min'),")
