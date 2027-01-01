@@ -5694,15 +5694,6 @@
      "cardName": "Tarjeta Cencosud"
     },
     {
-     "store": "Ripley",
-     "price": 299990,
-     "url": "https://simple.ripley.cl/smartphone-honor-x7e-256gb-6gb-ram-50mp-66-2000412633184",
-     "date": "2027-01-01",
-     "gb": 256,
-     "card": 289990,
-     "cardName": "Tarjeta Ripley"
-    },
-    {
      "store": "Hites",
      "price": 299990,
      "url": "https://www.hites.com/smartphone-honor-x7e-256-gb-negro-liberado-980542001.html",
@@ -5710,6 +5701,15 @@
      "gb": 256,
      "card": 289990,
      "cardName": "Tarjeta Hites"
+    },
+    {
+     "store": "Ripley",
+     "price": 299990,
+     "url": "https://simple.ripley.cl/smartphone-honor-x7e-256gb-6gb-ram-50mp-66-2000412633184",
+     "date": "2027-01-01",
+     "gb": 256,
+     "card": 289990,
+     "cardName": "Tarjeta Ripley"
     },
     {
      "store": "Falabella",
@@ -5924,15 +5924,6 @@
      "cardName": "Tarjeta Cencosud"
     },
     {
-     "store": "Ripley",
-     "price": 449990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600-elite-256gb-8gb-ram-108mp-68-2000412709797",
-     "date": "2027-01-01",
-     "gb": 256,
-     "card": 429990,
-     "cardName": "Tarjeta Ripley"
-    },
-    {
      "store": "Falabella",
      "price": 449990,
      "url": "https://www.falabella.com/falabella-cl/product/17767585/celular-honor-600-elite-8256gb-clip-2-pro/17767585",
@@ -5940,6 +5931,15 @@
      "gb": 256,
      "card": 429990,
      "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Ripley",
+     "price": 449990,
+     "url": "https://simple.ripley.cl/smartphone-honor-600-elite-256gb-8gb-ram-108mp-68-2000412709797",
+     "date": "2027-01-01",
+     "gb": 256,
+     "card": 429990,
+     "cardName": "Tarjeta Ripley"
     }
    ],
    "desde": true,
@@ -6103,7 +6103,7 @@
     {
      "store": "Ripley",
      "price": 549990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-cargador-45w-2000411774260",
+     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-2000411774185",
      "date": "2027-01-01",
      "gb": 512,
      "card": 529990,
@@ -6112,7 +6112,7 @@
     {
      "store": "Hites",
      "price": 549990,
-     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-977872001.html",
+     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-supercharge-45w-977870001.html",
      "date": "2027-01-01",
      "gb": 512
     },
@@ -7243,16 +7243,16 @@
      "gb": 256
     },
     {
-     "store": "Hites",
+     "store": "ABC",
      "price": 229990,
-     "url": "https://www.hites.com/smartphone-motorola-moto-g67-5g-256-gb-gris-liberado-978938001.html",
+     "url": "https://www.abc.cl/smartphone-moto-g67-5g-256-gb-678-gris/29478414.html",
      "date": "2027-01-01",
      "gb": 256
     },
     {
-     "store": "ABC",
+     "store": "Hites",
      "price": 229990,
-     "url": "https://www.abc.cl/smartphone-moto-g67-5g-256-gb-678-gris/29478414.html",
+     "url": "https://www.hites.com/smartphone-motorola-moto-g67-5g-256-gb-gris-liberado-978938001.html",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -7681,16 +7681,16 @@
      "cardName": "CMR Falabella"
     },
     {
-     "store": "ABC",
+     "store": "Hites",
      "price": 369990,
-     "url": "https://www.abc.cl/smartphone-vivo-y31-5g-256gb-668-negro-libre/29174318.html",
+     "url": "https://www.hites.com/smartphone-vivo-y31-5g-256-gb-negro-liberado-974240001.html",
      "date": "2027-01-01",
      "gb": 256
     },
     {
-     "store": "Hites",
+     "store": "ABC",
      "price": 369990,
-     "url": "https://www.hites.com/smartphone-vivo-y31-5g-256-gb-negro-liberado-974240001.html",
+     "url": "https://www.abc.cl/smartphone-vivo-y31-5g-256gb-668-negro-libre/29174318.html",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -7944,5 +7944,5 @@
   "a07": 1
  },
  "serpapi_dia": "2027-01-01",
- "hora": "2027-01-01T07:21"
+ "hora": "2027-01-01T08:23"
 }
