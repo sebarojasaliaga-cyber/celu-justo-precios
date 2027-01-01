@@ -1,6 +1,7 @@
 /* Celu Justo: revisión de precios en segundo plano (Background Runner).
    Corre cada ~3 horas aunque la app esté cerrada. Compara el precio de hoy de los celulares que marcaste con
-   "Avísame si baja" y, si alguno bajó, manda una notificación. Si encendiste "Avisos de ofertas", manda además uno al día como máximo. No guarda nada fuera del teléfono. */
+   "Avísame si baja" y, si alguno bajó, manda una notificación. También cuenta el precio con tarjeta.
+   Si encendiste "Avisos de ofertas", manda además uno por cada oferta nueva, con o sin tarjeta (13.77). No guarda nada fuera del teléfono. */
 const PRICES_URL = 'https://sebarojasaliaga-cyber.github.io/celu-justo-precios/prices.json';
 
 function leer(clave) {
@@ -20,7 +21,8 @@ addEventListener('guardar', (resolve, reject, args) => {
     CapacitorKV.set('guardados', JSON.stringify(g));
     CapacitorKV.set('ofertas', JSON.stringify({ on: !!(args && args.ofertas), nombres: (args && args.nombres) || {} }));
     const av = leer('avisados');
-    Object.keys(av).forEach((id) => { if (!g[id]) delete av[id]; });
+    Object.keys(av).forEach((id) => { if (!g[id.replace(/^[bc]:/, '')]) delete av[id]; });
+    if (!(args && args.ofertas)) CapacitorKV.set('ofertasVistas', '{}'); // apagados: al encender de nuevo parte con el resumen
     CapacitorKV.set('avisados', JSON.stringify(av));
     resolve();
   } catch (e) {
@@ -28,46 +30,85 @@ addEventListener('guardar', (resolve, reject, args) => {
   }
 });
 
-/* La mejor oferta del día con la misma cuenta que la pantalla Ofertas: precio de hoy contra la mediana de hasta 30 días.
-   Solo bajas de 10% o más, entre las 9 y las 21 h, una vez al día y sin repetir la misma oferta. */
-async function avisoOferta(data, nombres, seguidos) {
+const tienda = (t) => String(t).replace('MercadoLibre', 'Mercado Libre');
+const conTarjeta = (n) => (n === 'transferencia' ? 'pagando con transferencia' : 'con ' + n);
+/* El precio con tarjeta más bajo, si es menor que el precio normal más barato. Igual que mejorTarjeta() en la app. */
+const SIN_TARJETA = ['Entel', 'Movistar', 'Claro', 'WOM'];
+function mejorTarjeta(ofertas, normal) {
+  return ofertas.filter((o) => o.card > 0 && o.card < normal && o.card >= o.price * 0.5 && SIN_TARJETA.indexOf(o.store) < 0)
+    .reduce((a, b) => (!a || b.card < a.card ? b : a), null);
+}
+/* Número fijo para cada celular: un aviso nuevo del mismo celular reemplaza al anterior */
+const numero = (id) => { let n = 0; for (let i = 0; i < id.length; i++) n = (n * 31 + id.charCodeAt(i)) % 900; return 8000 + n; };
+
+/* Cada oferta nueva, con o sin tarjeta, con la misma cuenta que la pantalla Ofertas:
+   - baja de precio: hoy contra la mediana de hasta 30 días, 4% o más;
+   - solo con tarjeta: 5% o más bajo el precio normal más barato de hoy.
+   Entre las 9 y las 21 h. La primera vez va un solo resumen; después, un aviso por oferta nueva (más de 3 juntas: las 3 mejores y un resumen).
+   Una oferta ya avisada se repite solo si baja otro 2% o si vuelve después de 5 días. */
+async function avisosOfertas(data, nombres, guardados, avisados) {
   const ahora = new Date();
   const hora = ahora.getHours();
-  if (hora < 9 || hora >= 21) return null;
-  const dia = ahora.getFullYear() + '-' + (ahora.getMonth() + 1) + '-' + ahora.getDate();
-  const hecho = leer('ofertaAvisada'); // { dia, vistas: { id: precio } }
-  if (hecho.dia === dia) return null;
+  if (hora < 9 || hora >= 21) return [];
   const hist = await (await fetch(PRICES_URL.replace('prices.json', 'historial.json') + '?t=' + Date.now())).json();
   const ref = data.actualizado;
   const dias = (f) => Math.round((Date.parse(ref + 'T12:00:00Z') - Date.parse(f + 'T12:00:00Z')) / 864e5);
-  const vistas = hecho.vistas || {};
+  const mem = leer('ofertasVistas'); // { ini, v: { 'n:id' o 't:id': { p: precio, d: último día vista } } }
+  const v = mem.v || {};
   const l = [];
+  const mira = (clave, precio) => {
+    const a = v[clave];
+    const nueva = !a || precio < a.p * 0.98;
+    v[clave] = { p: a ? Math.min(a.p, precio) : precio, d: ref };
+    return nueva;
+  };
   Object.keys(nombres).forEach((id) => {
     const d = data.phones[id];
-    if (!d || d.stock === false || !hist[id] || !Array.isArray(d.offers) || (d.revisado && dias(d.revisado) > 2)) return;
-    const of = d.offers.filter((x) => x && x.price > 0 && !/MSF/.test(x.store));
+    if (!d || d.stock === false || !Array.isArray(d.offers) || (d.revisado && dias(d.revisado) > 2)) return;
+    if (d.offers.some((x) => x && /MSF/.test(x.store))) return;
+    const of = d.offers.filter((x) => x && x.price > 0);
     if (!of.length) return;
     const mejor = of.reduce((a, b) => (b.price < a.price ? b : a));
-    const v = Object.keys(hist[id]).filter((f) => f < ref && dias(f) <= 30 && hist[id][f] > 0).map((f) => hist[id][f]).sort((a, b) => a - b);
-    if (v.length < 2) return;
-    const med = v[Math.floor((v.length - 1) / 2)];
-    const pct = (med - mejor.price) / med;
-    if (pct < 0.0995) { delete vistas[id]; return; }
-    l.push({ id, pct, med, mejor, nueva: !(vistas[id] <= mejor.price) && !seguidos[id] });
+    const h = hist[id] || {};
+    // "Stock por confirmar" (porConfirmar() en la app): una sola tienda y una semana sin mover el precio
+    if (of.every((x) => x.store === of[0].store) && !/^(Xiaomi|Huawei|Samsung|Motorola|Honor|Apple|Oppo|Vivo)\b/i.test(of[0].store)) {
+      const u = Object.keys(h).sort().slice(-7).map((k) => +h[k]);
+      if (u.length === 7 && u.every((x) => x > 0 && x === u[0])) return;
+    }
+    const ant = Object.keys(h).filter((f) => f < ref && dias(f) <= 30 && h[f] > 0).map((f) => h[f]).sort((a, b) => a - b);
+    const med = ant.length < 2 ? 0 : ant[Math.floor((ant.length - 1) / 2)];
+    const baja = med - mejor.price;
+    const t = mejorTarjeta(of, mejor.price);
+    const bajaT = t ? mejor.price - t.card : 0;
+    const hayN = med > 0 && baja >= 5000 && baja / med >= 0.04;
+    const hayT = bajaT >= 5000 && bajaT / mejor.price >= 0.05;
+    const nN = hayN && mira('n:' + id, mejor.price);
+    const nT = hayT && mira('t:' + id, t.card);
+    if (!hayN && !hayT) return;
+    // Si ya lo sigues y partiste de ese precio (o ya te avisamos de él), no se repite
+    const g = guardados[id];
+    const sabe = (precio) => !!g && (g.price <= precio || (avisados[id] > 0 && avisados[id] <= precio) || (avisados['c:' + id] > 0 && avisados['c:' + id] <= precio));
+    const esN = hayN && (nN || !nT);
+    const pct = esN ? baja / med : bajaT / mejor.price;
+    const precio = esN ? mejor.price : t.card;
+    l.push({
+      id, pct, precio, tarjeta: esN ? '' : t.cardName, nueva: (nN && !sabe(mejor.price)) || (nT && !sabe(t.card)),
+      body: esN
+        ? 'Bajó ' + Math.round(pct * 100) + '% en ' + tienda(mejor.store) + ' (antes ' + pesos(med) + ').' + (t ? ' ' + pesos(t.card) + ' ' + conTarjeta(t.cardName) + (t.store === mejor.store ? '' : ' en ' + tienda(t.store)) + '.' : '')
+        : Math.round(pct * 100) + '% menos ' + conTarjeta(t.cardName) + ' en ' + tienda(t.store) + '. Sin la tarjeta: ' + pesos(mejor.price) + '.',
+    });
   });
+  Object.keys(v).forEach((k) => { if (dias(v[k].d) > 5) delete v[k]; });
+  CapacitorKV.set('ofertasVistas', JSON.stringify({ ini: true, v }));
   l.sort((a, b) => b.pct - a.pct);
-  const x = l.filter((o) => o.nueva)[0];
-  if (!x) return null;
-  l.forEach((o) => { vistas[o.id] = o.mejor.price; });
-  CapacitorKV.set('ofertaAvisada', JSON.stringify({ dia, vistas }));
-  const otras = l.length - 1;
-  return {
-    id: 6998,
-    title: nombres[x.id] + ' a ' + pesos(x.mejor.price),
-    body: 'Bajó ' + Math.round(x.pct * 100) + '% en ' + String(x.mejor.store).replace('MercadoLibre', 'Mercado Libre') + ' (antes ' + pesos(x.med) + ').' + (otras ? ' Hay ' + otras + (otras > 1 ? ' ofertas más.' : ' oferta más.') : ''),
-    autoCancel: true,
-    actionTypeId: 'ofertas',
-  };
+  const nom = (x) => nombres[x.id] + ' a ' + pesos(x.precio) + (x.tarjeta ? (x.tarjeta === 'transferencia' ? ' con transferencia' : ' con tarjeta') : '');
+  const resumen = (title, body) => ({ id: 6998, title, body, autoCancel: true, actionTypeId: 'ofertas' });
+  if (!mem.ini) return l.length ? [resumen(l.length > 1 ? 'Hay ' + l.length + ' ofertas hoy' : 'Hay una oferta hoy', 'La mejor: ' + nom(l[0]) + '. Te avisaremos de cada oferta nueva.')] : [];
+  const n = l.filter((x) => x.nueva);
+  const otras = n.slice(3);
+  const av = n.slice(0, 3).map((x) => ({ id: numero(x.id), title: nom(x), body: x.body, autoCancel: true, actionTypeId: 'cel:' + x.id }));
+  if (otras.length) av.push(resumen(otras.length > 1 ? otras.length + ' ofertas nuevas más' : 'Otra oferta nueva', otras.slice(0, 3).map(nom).join(', ') + (otras.length > 3 ? ' y más' : '') + '.'));
+  return av;
 }
 
 addEventListener('revisarPrecios', async (resolve, reject, args) => {
@@ -87,21 +128,31 @@ addEventListener('revisarPrecios', async (resolve, reject, args) => {
       const base = g[id].price;
       if (mejor.price >= base) delete av[id]; // volvió a subir: si baja otra vez, se avisa de nuevo
       const ultimo = av[id] || base;
-      if (mejor.price < base && mejor.price < ultimo) {
+      const bajo = mejor.price < base && mejor.price < ultimo;
+      // Con tarjeta: contra el precio con tarjeta que tenía cuando lo guardaste (o el normal, si no tenía).
+      // Los guardados antes de la 13.77 no traen ese dato: la primera pasada solo lo anota.
+      const t = mejorTarjeta(d.offers, mejor.price);
+      let baseT = g[id].card === undefined ? av['b:' + id] : Math.min(g[id].card || base, base);
+      if (baseT === undefined) { baseT = t ? Math.min(t.card, base) : base; av['b:' + id] = baseT; }
+      if (!t || t.card >= baseT) delete av['c:' + id];
+      const bajoT = !!t && t.card < baseT && t.card < (av['c:' + id] || baseT);
+      if (bajoT) av['c:' + id] = t.card;
+      if (bajo) av[id] = mejor.price;
+      if (bajo || bajoT) {
         avisos.push({
           id: 7000 + i,
           title: 'Bajó el ' + (g[id].name || 'celular que sigues'),
-          body: 'Ahora ' + pesos(mejor.price) + ' en ' + String(mejor.store).replace('MercadoLibre', 'Mercado Libre') + ' (' + pesos(base - mejor.price) + ' menos que cuando lo guardaste).',
+          body: bajo
+            ? 'Ahora ' + pesos(mejor.price) + ' en ' + tienda(mejor.store) + ' (' + pesos(base - mejor.price) + ' menos que cuando lo guardaste).' + (t ? ' ' + pesos(t.card) + ' ' + conTarjeta(t.cardName) + '.' : '')
+            : 'Ahora ' + pesos(t.card) + ' ' + conTarjeta(t.cardName) + ' en ' + tienda(t.store) + '. Sin la tarjeta: ' + pesos(mejor.price) + '.',
           autoCancel: true,
           actionTypeId: 'cel:' + id,
         });
-        av[id] = mejor.price;
       }
     });
     if (of.on) {
       try {
-        const o = await avisoOferta(data, of.nombres || {}, g);
-        if (o) avisos.push(o);
+        (await avisosOfertas(data, of.nombres || {}, g, av)).forEach((o) => avisos.push(o));
       } catch (e) {}
     }
     // Sin fecha: sale al momento. Con scheduleAt, Android lee la hora UTC como hora local y en Chile el aviso se atrasa 3 o 4 horas.
