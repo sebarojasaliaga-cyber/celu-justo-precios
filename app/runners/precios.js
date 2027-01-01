@@ -1,5 +1,5 @@
 /* Celu Justo: revisión de precios en segundo plano (Background Runner).
-   Corre cada ~3 horas aunque la app esté cerrada. Compara el precio de hoy de los celulares que marcaste con
+   Corre cada ~1 hora (13.82; antes cada 3) aunque la app esté cerrada. Compara el precio de hoy de los celulares que marcaste con
    "Avísame si baja" y, si alguno bajó, manda una notificación. También cuenta el precio con tarjeta.
    Si encendiste "Avisos de ofertas", manda además uno por cada oferta nueva, con o sin tarjeta (13.77). No guarda nada fuera del teléfono. */
 const PRICES_URL = 'https://sebarojasaliaga-cyber.github.io/celu-justo-precios/prices.json';
@@ -43,9 +43,20 @@ const numero = (id) => { let n = 0; for (let i = 0; i < id.length; i++) n = (n *
 
 /* Cada oferta nueva, con o sin tarjeta, con la misma cuenta que la pantalla Ofertas:
    - baja de precio: hoy contra la mediana de hasta 30 días, 4% o más;
-   - solo con tarjeta: 5% o más bajo el precio normal más barato de hoy.
+   - solo con tarjeta: 5% o más bajo el precio normal más barato de hoy, y $5.000 o más bajo el precio habitual.
    Entre las 9 y las 21 h. La primera vez va un solo resumen; después, un aviso por oferta nueva (más de 3 juntas: las 3 mejores y un resumen).
    Una oferta ya avisada se repite solo si baja otro 2% o si vuelve después de 5 días. */
+/* Desde qué día está la oferta a ese precio o menos. Igual que ofDesde() en la app. Devuelve '' si ya estaba así el primer día revisado. */
+function desde(h, precio, ref, t, ini) {
+  const val = t ? (d) => (t[d] || [])[1] : (d) => h[d];
+  const D = Object.keys(h || {}).filter((d) => d <= ref && d >= (ini || '')).sort().reverse();
+  let d0 = ref, u = -1;
+  for (let i = 0; i < D.length; i++) {
+    const v = +val(D[i]);
+    if (v > 0) { if (v > precio * 1.01) break; d0 = D[i]; u = i; } else if (!t || (Date.parse(d0) - Date.parse(D[i])) / 864e5 > 5) break;
+  }
+  return u === D.length - 1 && u > 0 ? '' : d0;
+}
 async function avisosOfertas(data, nombres, guardados, avisados) {
   const ahora = new Date();
   const hora = ahora.getHours();
@@ -81,7 +92,7 @@ async function avisosOfertas(data, nombres, guardados, avisados) {
     const t = mejorTarjeta(of, mejor.price);
     const bajaT = t ? mejor.price - t.card : 0;
     const hayN = med > 0 && baja >= 5000 && baja / med >= 0.04;
-    const hayT = bajaT >= 5000 && bajaT / mejor.price >= 0.05;
+    const hayT = bajaT >= 5000 && bajaT / mejor.price >= 0.05 && (!med || med - t.card >= 5000); // 13.82: también bajo el precio habitual
     const nN = hayN && mira('n:' + id, mejor.price);
     const nT = hayT && mira('t:' + id, t.card);
     if (!hayN && !hayT) return;
@@ -103,7 +114,20 @@ async function avisosOfertas(data, nombres, guardados, avisados) {
   l.sort((a, b) => b.pct - a.pct);
   const nom = (x) => nombres[x.id] + ' a ' + pesos(x.precio) + (x.tarjeta ? (x.tarjeta === 'transferencia' ? ' con transferencia' : ' con tarjeta') : '');
   const resumen = (title, body) => ({ id: 6998, title, body, autoCancel: true, actionTypeId: 'ofertas' });
-  if (!mem.ini) return l.length ? [resumen(l.length > 1 ? 'Hay ' + l.length + ' ofertas hoy' : 'Hay una oferta hoy', 'La mejor: ' + nom(l[0]) + '. Te avisaremos de cada oferta nueva.')] : [];
+  if (!mem.ini) {
+    // Primera vez: un solo resumen de las que ya hay, nombrando primero las que empezaron hoy (13.82)
+    if (!l.length) return [];
+    let hc = {};
+    try { hc = await (await fetch(PRICES_URL.replace('prices.json', 'historial_tarjeta.json') + '?t=' + Date.now())).json(); } catch (e) {}
+    let ini = '9';
+    Object.keys(hc).forEach((k) => Object.keys(hc[k]).forEach((d) => { if (d < ini) ini = d; }));
+    const local = ahora.getFullYear() + '-' + String(ahora.getMonth() + 1).padStart(2, '0') + '-' + String(ahora.getDate()).padStart(2, '0');
+    const nh = l.filter((x) => desde(hist[x.id], x.precio, ref, x.tarjeta ? hc[x.id] || {} : null, x.tarjeta ? ini : '') === local);
+    const hay = l.length > 1 ? 'Hay ' + l.length + ' ofertas' : 'Hay una oferta';
+    return [nh.length
+      ? resumen(l.length > 1 ? hay + (nh.length > 1 ? ', ' + nh.length + ' empezaron hoy' : ', una empezó hoy') : 'Hay una oferta nueva hoy', nh.slice(0, 3).map(nom).join(', ') + (nh.length > 3 ? ' y más' : '') + (l.length > 1 ? '. Toca para ver todas.' : '.'))
+      : resumen(hay, 'La mejor: ' + nom(l[0]) + '. Toca para verlas. Te avisaremos de cada oferta nueva.')];
+  }
   const n = l.filter((x) => x.nueva);
   const otras = n.slice(3);
   const av = n.slice(0, 3).map((x) => ({ id: numero(x.id), title: nom(x), body: x.body, autoCancel: true, actionTypeId: 'cel:' + x.id }));
