@@ -31,7 +31,7 @@ addEventListener('guardar', (resolve, reject, args) => {
 });
 
 const tienda = (t) => String(t).replace('MercadoLibre', 'Mercado Libre');
-const conTarjeta = (n) => (n === 'transferencia' ? 'pagando con transferencia' : 'con ' + n);
+const conTarjeta = (n) => (n === 'transferencia' ? 'con transferencia' : 'con ' + n);
 /* El precio con tarjeta más bajo, si es menor que el precio normal más barato. Igual que mejorTarjeta() en la app. */
 const SIN_TARJETA = ['Entel', 'Movistar', 'Claro', 'WOM'];
 function mejorTarjeta(ofertas, normal) {
@@ -59,7 +59,7 @@ async function avisosOfertas(data, nombres, guardados, avisados) {
   const mira = (clave, precio) => {
     const a = v[clave];
     const nueva = !a || precio < a.p * 0.98;
-    v[clave] = { p: a ? Math.min(a.p, precio) : precio, d: ref };
+    v[clave] = { p: nueva ? precio : a.p, d: ref }; // p: el último precio avisado, para que sumen las bajas de a poco (13.79)
     return nueva;
   };
   Object.keys(nombres).forEach((id) => {
