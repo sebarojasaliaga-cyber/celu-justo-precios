@@ -32,6 +32,7 @@
 "Hites": "<span class=\"tbad tlg\" style=\"--tb:#E30613;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=hites.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>H</b></span>",
 "Huawei": "<span class=\"tbad tlg\" style=\"--tb:#CF0A2C;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=huawei.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>H</b></span>",
 "Lider": "<span class=\"tbad tlg\" style=\"--tb:#0071CE;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=lider.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>L</b></span>",
+"MacOnline": "<span class=\"tbad tlg\" style=\"--tb:#1D1D1F;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=maconline.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>MO</b></span>",
 "Mercado Libre": "<span class=\"tbad tlg\" style=\"--tb:#FFE600;--tf:#2D3277\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=mercadolibre.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>ML</b></span>",
 "MercadoLibre": "<span class=\"tbad tlg\" style=\"--tb:#FFE600;--tf:#2D3277\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=mercadolibre.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>ML</b></span>",
 "Motorola": "<span class=\"tbad tlg\" style=\"--tb:#0A4D9C;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=motorola.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>M</b></span>",
@@ -41,8 +42,7 @@
 "Ripley": "<span class=\"tbad tlg\" style=\"--tb:#5B2D8E;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=ripley.cl&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>R</b></span>",
 "Samsung": "<span class=\"tbad tlg\" style=\"--tb:#1428A0;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=samsung.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>S</b></span>",
 "Samsung (Mercado Libre)": "<span class=\"tbad tlg\" style=\"--tb:#1428A0;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=samsung.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>S</b></span>",
-"Xiaomi": "<span class=\"tbad tlg\" style=\"--tb:#FF6900;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=mi.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>mi</b></span>",
-"MacOnline": "<span class=\"tbad tlg\" style=\"--tb:#1D1D1F;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=maconline.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>MO</b></span>"
+"Xiaomi": "<span class=\"tbad tlg\" style=\"--tb:#FF6900;--tf:#fff\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=mi.com&sz=64\" alt=\"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.classList.remove('tlg');this.remove()\"><b>mi</b></span>"
 },
 "colores": {
 "Aurora Green": [
@@ -100,6 +100,10 @@
 "Champagne Gold": [
 "Champagne Gold",
 "#d6bf8e"
+],
+"Chrysanthemum": [
+"Chrysanthemum",
+"#c7c7cc"
 ],
 "Cloud Blush": [
 "Rosado nube",
@@ -193,10 +197,6 @@
 "Dorado",
 "#d6bf8e"
 ],
-"Frosted White": [
-"Blanco",
-"#f4f4f6"
-],
 "Glazed Black": [
 "Negro brillante",
 "#1d1d1f"
@@ -204,6 +204,10 @@
 "Glazed Red": [
 "Rojo brillante",
 "#9e2b35"
+],
+"Glazed White": [
+"Blanco brillante",
+"#f4f4f6"
 ],
 "Gold": [
 "Dorado",
@@ -441,6 +445,10 @@
 "Rojo",
 "#9e2b35"
 ],
+"Rosa": [
+"Rosa",
+"#f0b3c4"
+],
 "Rosado": [
 "Rosado",
 "#f0b3c4"
@@ -533,10 +541,6 @@
 "Azul ultramar",
 "#22396b"
 ],
-"Velvet Black": [
-"Velvet Black",
-"#1d1d1f"
-],
 "Velvet Grey": [
 "Velvet Grey",
 "#8e8e93"
@@ -564,6 +568,10 @@
 "White": [
 "Blanco",
 "#f4f4f6"
+],
+"clone": [
+"Clone",
+"#c7c7cc"
 ]
 }
 }

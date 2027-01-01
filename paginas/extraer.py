@@ -46,7 +46,7 @@ def main():
         g.goto('file://' + R + '/index.html'); g.wait_for_timeout(1200)
         d = g.evaluate(JS)
         c = g.evaluate(JS2, PAREJAS)
-        ti = {o['store'] for x in json.load(open(R + '/prices.json'))['phones'].values() for o in x.get('offers', [])} | set(g.evaluate("[...LIBUS.map(x=>x[0]),...LIMARCA.map(x=>x[1])]"))
+        ti = {o['store'] for x in json.load(open(R + '/prices.json'))['phones'].values() for o in x.get('offers', [])} | {'Falabella', 'Paris', 'Ripley', 'Lider', 'Mercado Libre', 'MacOnline', 'Samsung', 'Apple', 'Motorola', 'Xiaomi'}
         ico = g.evaluate(JS3, sorted(ti))
         ico['colores'] = g.evaluate(JS5, sorted({c for x in json.load(open(R + '/prices.json'))['phones'].values() for c in x.get('colores') or []}))
         vis = g.evaluate(JS4)
