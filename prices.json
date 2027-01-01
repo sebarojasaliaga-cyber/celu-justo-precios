@@ -722,7 +722,7 @@
     {
      "store": "Lider",
      "price": 1399990,
-     "url": "https://www.lider.cl/ip/iPhone-17-Pro-Max-5G-256GB-Naranja/00019595063892",
+     "url": "https://www.lider.cl/ip/iPhone-17-Pro-Max-5G-256GB-Plata/00019595063872",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -3685,14 +3685,14 @@
     {
      "store": "ABC",
      "price": 649990,
-     "url": "https://www.abc.cl/celular-honor-h600-5g-512-gb-657-black/29438749.html",
+     "url": "https://www.abc.cl/celular-honor-h600-512-gb-657-naranjo/29626880.html",
      "date": "2027-01-01",
      "gb": 512
     },
     {
      "store": "Movistar",
      "price": 679990,
-     "url": "https://catalogo.movistar.cl/tienda/honor-600-5g-512gb-negromas-earbuds-clip-2-pro",
+     "url": "https://catalogo.movistar.cl/tienda/honor-600-5g-512gb-naranjo-mas-earbuds-clip-2-pro",
      "date": "2027-01-01",
      "gb": 512
     },
@@ -3708,7 +3708,7 @@
     {
      "store": "Paris",
      "price": 699990,
-     "url": "https://www.paris.cl/smartphone-honor-600-5g-512gb-66-negro-liberado-498564999.html",
+     "url": "https://www.paris.cl/smartphone-honor-600-5g-512gb-66-naranjo-liberado-498563999.html",
      "date": "2027-01-01",
      "gb": 512,
      "card": 649990,
@@ -3724,23 +3724,23 @@
      "cardName": "Tarjeta Ripley"
     },
     {
-     "store": "MercadoLibre",
+     "store": "Falabella",
      "price": 699990,
-     "url": "https://www.mercadolibre.cl/p/MLC81083112?pdp_filters=official_store%3Aall",
+     "url": "https://www.falabella.com/falabella-cl/product/17719872/celular-honor-600-8-512gb/17719870",
      "date": "2027-01-01",
      "gb": 512
     },
     {
      "store": "Hites",
      "price": 699990,
-     "url": "https://www.hites.com/smartphone-honor-600-5g-512-gb-negro-liberado-977876001.html",
+     "url": "https://www.hites.com/smartphone-honor-600-5g-512-gb-naranjo-liberado-977875001.html",
      "date": "2027-01-01",
      "gb": 512
     },
     {
-     "store": "Falabella",
+     "store": "MercadoLibre",
      "price": 699990,
-     "url": "https://www.falabella.com/falabella-cl/product/17719872/celular-honor-600-8-512gb/17719870",
+     "url": "https://www.mercadolibre.cl/p/MLC81083112?pdp_filters=official_store%3Aall",
      "date": "2027-01-01",
      "gb": 512
     },
@@ -4802,7 +4802,7 @@
     {
      "store": "Lider",
      "price": 479990,
-     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-Pro-Max-256GB-Blanco/00693909302554",
+     "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-Pro-Max-256GB-Headphones-Neo/00040005293854",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -4823,7 +4823,7 @@
     {
      "store": "Paris",
      "price": 529990,
-     "url": "https://www.paris.cl/smartphone-redmi-note-17-pro-max-5g-256gb-683-blanco-liberado-audifonos-bluetooth-563470999.html",
+     "url": "https://www.paris.cl/smartphone-redmi-note-17-pro-max-5g-256gb-683-negro-liberado-audifonos-bluetooth-562607999.html",
      "date": "2027-01-01",
      "gb": 256,
      "card": 499990,
@@ -4832,7 +4832,7 @@
     {
      "store": "Falabella",
      "price": 529990,
-     "url": "https://www.falabella.com/falabella-cl/product/17767414/celular-redmi-note-17-pro-max-5g-256gb-blanco/17767414",
+     "url": "https://www.falabella.com/falabella-cl/product/17767412/celular-redmi-note-17-pro-max-5g-256gb-negro/17767412",
      "date": "2027-01-01",
      "gb": 256,
      "card": 509990,
@@ -4841,7 +4841,7 @@
     {
      "store": "Hites",
      "price": 529990,
-     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-pro-max-5g-256-gb-blanco-liberado-983722001.html",
+     "url": "https://www.hites.com/smartphone-xiaomi-redmi-note-17-pro-max-5g-256-gb-negro-liberado-983800001.html",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -7860,5 +7860,5 @@
   "a07": 1
  },
  "serpapi_dia": "2027-01-01",
- "hora": "2027-01-01T17:21"
+ "hora": "2027-01-01T18:20"
 }
