@@ -9648,7 +9648,7 @@
 ],
 [
 "Memoria",
-"4, 6 u 8 GB RAM"
+"4 GB RAM · 128 GB"
 ]
 ]
 ],
@@ -10187,13 +10187,13 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
 "estChip": "Algunas notas estimadas",
 "ref": 2499990,
-"nota": 8.7,
+"nota": 8.6,
 "notas": [
 {
 "k": "bat",
 "n": "Batería",
-"v": 7.6,
-"t": "Estimado: Apple no informa los mAh. Promete hasta 24 h de uso típico y hasta 31 h de video con la pantalla interior (44 h con la exterior). Sin prueba independiente todavía."
+"v": 7.1,
+"t": "Estimado: 4.883 mAh entre sus dos baterías (etiqueta de energía europea). Apple promete hasta 24 h de uso típico y hasta 31 h de video con la pantalla interior (44 h con la exterior). Sin prueba independiente todavía."
 },
 {
 "k": "rend",
@@ -10280,7 +10280,7 @@
 [
 [
 "Batería",
-"Doble batería (capacidad no informada)"
+"4.883 mAh"
 ],
 [
 "Carga rápida",
@@ -13097,12 +13097,12 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 119990,
-"nota": 4.4,
+"nota": 4.3,
 "notas": [
 {
 "k": "bat",
 "n": "Batería",
-"v": 7.8,
+"v": 7.3,
 "t": "Estimado: 5.200 mAh. Xiaomi indica 1,78 días de uso liviano en sus pruebas internas."
 },
 {
@@ -13115,7 +13115,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 3,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
 {
 "k": "pan",
@@ -13192,6 +13192,10 @@
 [
 "Batería",
 "5.200 mAh"
+],
+[
+"Carga rápida",
+"15 W"
 ]
 ]
 ],
@@ -20327,7 +20331,7 @@
 "k": "pan",
 "n": "Pantalla",
 "v": 9.2,
-"t": "Estimado: Plegable de 8,1\"."
+"t": "Estimado: Plegable de 8,1\" a 120 Hz, hasta 6.200 nits."
 },
 {
 "k": "res",
@@ -20356,7 +20360,7 @@
 [
 [
 "Pantalla",
-"Plegable de 8,1\""
+"8,1\" pOLED plegable + 6,6\" externa"
 ],
 [
 "Peso",
@@ -20364,7 +20368,7 @@
 ],
 [
 "Grosor",
-"4,7 mm abierto"
+"4,6 mm abierto"
 ]
 ]
 ],
@@ -20377,7 +20381,7 @@
 ],
 [
 "Memoria",
-"12 o 16 GB RAM · 256 GB a 1 TB"
+"16 GB RAM · 512 GB o 1 TB"
 ]
 ]
 ],
@@ -20522,7 +20526,7 @@
 ],
 [
 "Memoria",
-"12 o 16 GB RAM · 512 GB"
+"16 GB RAM · 512 GB o 1 TB"
 ]
 ]
 ],
@@ -21838,13 +21842,13 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 169990,
-"nota": 5.4,
+"nota": 5.5,
 "notas": [
 {
 "k": "bat",
 "n": "Batería",
-"v": 8.4,
-"t": "Estimado: capacidad no confirmada. Sin prueba de autonomía propia todavía."
+"v": 8.9,
+"t": "Estimado: 8.100 mAh, carga de 45 W. Sin prueba de autonomía propia todavía."
 },
 {
 "k": "rend",
@@ -21856,18 +21860,18 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 4,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
 {
 "k": "pan",
 "n": "Pantalla",
 "v": 5.4,
-"t": "Estimado: LCD 120 Hz."
+"t": "Estimado: 6,87\" LCD HD+ 120 Hz."
 },
 {
 "k": "res",
 "n": "Resistencia",
-"v": 9,
+"v": 9.5,
 "t": ""
 },
 {
@@ -21878,7 +21882,8 @@
 }
 ],
 "mas": [
-"Muy buena batería"
+"Batería enorme (8.100 mAh)",
+"Resiste agua y polvo (IP69)"
 ],
 "menos": [
 "Rendimiento básico",
@@ -21891,7 +21896,7 @@
 [
 [
 "Pantalla",
-"LCD 120 Hz"
+"6,87\" LCD HD+ 120 Hz"
 ],
 [
 "Peso",
@@ -21930,7 +21935,11 @@
 [
 [
 "Batería",
-"capacidad no confirmada"
+"8.100 mAh"
+],
+[
+"Carga rápida",
+"45 W"
 ]
 ]
 ],
@@ -21943,12 +21952,16 @@
 ],
 [
 "Resistencia",
-"IP68"
+"IP69"
 ]
 ]
 ]
 ],
 "fuentes": [
+{
+"n": "Honor (ficha oficial)",
+"u": "https://www.honor.com/latam/phones/honor-x7e-plus-5g/spec/"
+},
 {
 "n": "Kimovil",
 "u": "https://www.kimovil.com/en/where-to-buy-honor-x7e-plus"
@@ -21977,7 +21990,7 @@
 "k": "bat",
 "n": "Batería",
 "v": 7.4,
-"t": "Estimado: 5.260 mAh. Sin prueba de autonomía propia todavía."
+"t": "Estimado: 5.260 mAh, carga de 15 W. Sin prueba de autonomía propia todavía."
 },
 {
 "k": "rend",
@@ -21989,13 +22002,13 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 3.8,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
 {
 "k": "pan",
 "n": "Pantalla",
 "v": 5,
-"t": "Estimado: 6,74\" LCD 90 Hz."
+"t": "Estimado: 6,75\" LCD HD+ 90 Hz, 450 nits: se ve justa al sol."
 },
 {
 "k": "res",
@@ -22022,7 +22035,7 @@
 [
 [
 "Pantalla",
-"6,74\" LCD 90 Hz"
+"6,75\" LCD HD+ 90 Hz"
 ],
 [
 "Peso",
@@ -22062,6 +22075,10 @@
 [
 "Batería",
 "5.260 mAh"
+],
+[
+"Carga rápida",
+"15 W"
 ]
 ]
 ],
@@ -22076,6 +22093,10 @@
 ]
 ],
 "fuentes": [
+{
+"n": "Honor (ficha oficial)",
+"u": "https://www.honor.com/cl/phones/honor-x6d-5g/spec/"
+},
 {
 "n": "Kimovil",
 "u": "https://www.kimovil.com/en/where-to-buy-honor-x6d-5g"
@@ -22104,7 +22125,7 @@
 "k": "bat",
 "n": "Batería",
 "v": 7.4,
-"t": "Estimado: 5.260 mAh. Sin prueba de autonomía propia todavía."
+"t": "Estimado: 5.260 mAh, carga de 15 W. Sin prueba de autonomía propia todavía."
 },
 {
 "k": "rend",
@@ -22116,13 +22137,13 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 3.2,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
 {
 "k": "pan",
 "n": "Pantalla",
 "v": 4.6,
-"t": "Estimado: 6,61\" LCD 90 Hz."
+"t": "Estimado: 6,74\" LCD HD+ 90 Hz."
 },
 {
 "k": "res",
@@ -22149,7 +22170,11 @@
 [
 [
 "Pantalla",
-"6,61\" LCD 90 Hz"
+"6,74\" LCD HD+ 90 Hz"
+],
+[
+"Peso",
+"186 g"
 ]
 ]
 ],
@@ -22168,6 +22193,10 @@
 [
 "Batería",
 "5.260 mAh"
+],
+[
+"Carga rápida",
+"15 W"
 ]
 ]
 ],
@@ -22181,7 +22210,12 @@
 ]
 ]
 ],
-"fuentes": []
+"fuentes": [
+{
+"n": "Honor (ficha oficial)",
+"u": "https://www.honor.com/global/phones/honor-x5c/spec/"
+}
+]
 },
 {
 "id": "hx5cp",
@@ -22612,13 +22646,13 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 199990,
-"nota": 5.4,
+"nota": 5.7,
 "notas": [
 {
 "k": "bat",
 "n": "Batería",
-"v": 9.6,
-"t": "Estimado: 7.700 mAh, carga de 45 W. Sin prueba de autonomía propia todavía."
+"v": 8.9,
+"t": "Estimado: 8.100 mAh, carga de 45 W. Sin prueba de autonomía propia todavía."
 },
 {
 "k": "rend",
@@ -22630,7 +22664,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 4.2,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
 {
 "k": "pan",
@@ -22641,7 +22675,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 5.5,
+"v": 9.5,
 "t": ""
 },
 {
@@ -22652,7 +22686,8 @@
 }
 ],
 "mas": [
-"Batería enorme (7.700 mAh)"
+"Batería enorme (8.100 mAh)",
+"Resiste agua y polvo (IP69)"
 ],
 "menos": [
 "Rendimiento básico",
@@ -22666,6 +22701,10 @@
 [
 "Pantalla",
 "6,87\" LCD HD+ 120 Hz"
+],
+[
+"Peso",
+"218 g"
 ]
 ]
 ],
@@ -22683,7 +22722,7 @@
 [
 [
 "Batería",
-"7.700 mAh"
+"8.100 mAh"
 ],
 [
 "Carga rápida",
@@ -22700,12 +22739,17 @@
 ],
 [
 "Resistencia",
-"IP64"
+"IP69"
 ]
 ]
 ]
 ],
-"fuentes": []
+"fuentes": [
+{
+"n": "Honor (ficha oficial)",
+"u": "https://www.honor.com/cl/phones/honor-600-elite-5g/spec/"
+}
+]
 },
 {
 "id": "h600s",
@@ -22723,13 +22767,13 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 179990,
-"nota": 5.1,
+"nota": 5.5,
 "notas": [
 {
 "k": "bat",
 "n": "Batería",
-"v": 8.8,
-"t": "Estimado: 7.700 mAh, carga de 45 W. Sin prueba de autonomía propia todavía."
+"v": 8.9,
+"t": "Estimado: 8.100 mAh, carga de 45 W. Sin prueba de autonomía propia todavía."
 },
 {
 "k": "rend",
@@ -22752,7 +22796,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 5.5,
+"v": 9.5,
 "t": ""
 },
 {
@@ -22763,7 +22807,8 @@
 }
 ],
 "mas": [
-"Batería enorme (7.700 mAh)"
+"Batería enorme (8.100 mAh)",
+"Resiste agua y polvo (IP69)"
 ],
 "menos": [
 "Rendimiento básico",
@@ -22780,7 +22825,7 @@
 ],
 [
 "Peso",
-"209 g"
+"216 g"
 ],
 [
 "Grosor",
@@ -22811,7 +22856,7 @@
 [
 [
 "Batería",
-"7.700 mAh"
+"8.100 mAh"
 ],
 [
 "Carga rápida",
@@ -22828,12 +22873,16 @@
 ],
 [
 "Resistencia",
-"IP64"
+"IP69"
 ]
 ]
 ]
 ],
 "fuentes": [
+{
+"n": "Honor (ficha oficial)",
+"u": "https://www.honor.com/cl/phones/honor-600-smart/spec/"
+},
 {
 "n": "NanoReview",
 "u": "https://nanoreview.net/en/phone/honor-600-smart"
@@ -22856,13 +22905,13 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 599990,
-"nota": 6.6,
+"nota": 6.2,
 "notas": [
 {
 "k": "bat",
 "n": "Batería",
-"v": 8.8,
-"t": "Estimado: 6.520 mAh, carga de Con carga inalámbrica. Sin prueba de autonomía propia todavía."
+"v": 8.2,
+"t": "Estimado: 6.520 mAh, carga de 45 W. Sin prueba de autonomía propia todavía."
 },
 {
 "k": "rend",
@@ -22874,7 +22923,7 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 4.3,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico pero con gran angular."
 },
 {
 "k": "pan",
@@ -22885,7 +22934,7 @@
 {
 "k": "res",
 "n": "Resistencia",
-"v": 9,
+"v": 7,
 "t": ""
 },
 {
@@ -22898,7 +22947,7 @@
 "mas": [
 "Muy buena batería (6.520 mAh)",
 "Pantalla AMOLED",
-"Resiste agua y polvo (IP68)"
+"Resiste agua y polvo (IP66)"
 ],
 "menos": [],
 "specs": [
@@ -22950,7 +22999,7 @@
 ],
 [
 "Carga rápida",
-"Con carga inalámbrica"
+"45 W"
 ]
 ]
 ],
@@ -22963,12 +23012,16 @@
 ],
 [
 "Resistencia",
-"IP68"
+"IP66"
 ]
 ]
 ]
 ],
 "fuentes": [
+{
+"n": "Honor (ficha oficial)",
+"u": "https://www.honor.com/cl/phones/honor-600e/spec/"
+},
 {
 "n": "NanoReview",
 "u": "https://nanoreview.net/en/phone/honor-600e"
@@ -23417,8 +23470,8 @@
 {
 "k": "bat",
 "n": "Batería",
-"v": 9.4,
-"t": "Las reseñas italianas (Techzilla, Igizmo) destacan su autonomía de campeón y su resistencia."
+"v": 8.2,
+"t": "En Chile trae 6.500 mAh (en otros países, 7.000), con carga de 80 W. Las reseñas destacan su duración."
 },
 {
 "k": "rend",
@@ -23435,8 +23488,8 @@
 {
 "k": "pan",
 "n": "Pantalla",
-"v": 6.4,
-"t": "Estimado: 6,57\" 120 Hz."
+"v": 7.6,
+"t": "Estimado: 6,57\" AMOLED 120 Hz, hasta 1.400 nits."
 },
 {
 "k": "res",
@@ -23452,7 +23505,8 @@
 }
 ],
 "mas": [
-"Batería enorme (7.000 mAh)",
+"Muy buena batería (6.500 mAh)",
+"Carga rápida de 80 W",
 "Resiste agua y polvo (IP69)"
 ],
 "menos": [
@@ -23465,7 +23519,7 @@
 [
 [
 "Pantalla",
-"6,57\" 120 Hz"
+"6,57\" AMOLED 120 Hz"
 ],
 [
 "Peso",
@@ -23504,11 +23558,11 @@
 [
 [
 "Batería",
-"7.000 mAh"
+"6.500 mAh"
 ],
 [
 "Carga rápida",
-"45 W o más"
+"80 W"
 ]
 ]
 ],
@@ -23532,6 +23586,10 @@
 ],
 "fuentes": [
 {
+"n": "Oppo (ficha oficial)",
+"u": "https://www.oppo.com/cl/smartphones/series-a/a6-pro-5g/specs/"
+},
+{
 "n": "Notebookcheck",
 "u": "https://www.notebookcheck.net/Oppo-A6-Pro-5G.1178160.0.html"
 }
@@ -23553,13 +23611,13 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 179990,
-"nota": 4.9,
+"nota": 4.7,
 "notas": [
 {
 "k": "bat",
 "n": "Batería",
-"v": 9,
-"t": "Estimado: 6.500 mAh, carga de 45 W. Sin prueba de autonomía propia todavía."
+"v": 8,
+"t": "Estimado: 6.100 mAh en la versión que se vende en Chile. Sin prueba de autonomía propia todavía."
 },
 {
 "k": "rend",
@@ -23571,13 +23629,13 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 3.6,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
 {
 "k": "pan",
 "n": "Pantalla",
 "v": 5.2,
-"t": "Estimado: 6,75\" LCD 120 Hz."
+"t": "Estimado: 6,75\" LCD HD+ 120 Hz."
 },
 {
 "k": "res",
@@ -23593,7 +23651,7 @@
 }
 ],
 "mas": [
-"Batería enorme (6.500 mAh)"
+"Muy buena batería (6.100 mAh)"
 ],
 "menos": [
 "Rendimiento básico",
@@ -23606,7 +23664,7 @@
 [
 [
 "Pantalla",
-"6,75\" LCD 120 Hz"
+"6,75\" LCD HD+ 120 Hz"
 ],
 [
 "Peso",
@@ -23645,7 +23703,7 @@
 [
 [
 "Batería",
-"6.500 mAh"
+"6.100 mAh"
 ],
 [
 "Carga rápida",
@@ -23668,6 +23726,10 @@
 ]
 ],
 "fuentes": [
+{
+"n": "Oppo (ficha oficial)",
+"u": "https://www.oppo.com/cl/smartphones/series-a/a6x-5g/specs/"
+},
 {
 "n": "Kimovil",
 "u": "https://www.kimovil.com/en/where-to-buy-oppo-a6x-5g"
@@ -25053,16 +25115,16 @@
 },
 {
 "id": "ts50",
-"slug": "tecno-spark-50",
-"nombre": "Tecno Spark 50",
-"corto": "Tecno Spark 50",
+"slug": "tecno-spark-50-5g",
+"nombre": "Tecno Spark 50 5G",
+"corto": "Tecno Spark 50 5G",
 "marca": "Tecno",
 "anio": 2026,
 "imp": false,
 "est": true,
 "nogms": false,
-"s4g": true,
-"c5g": false,
+"s4g": false,
+"c5g": true,
 "prev": null,
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
@@ -25072,26 +25134,26 @@
 {
 "k": "bat",
 "n": "Batería",
-"v": 9,
-"t": "Estimado: 7.000 mAh, carga de 18 W. Sin prueba de autonomía propia todavía."
+"v": 8.2,
+"t": "Estimado: 6.500 mAh, carga de 45 W. Sin prueba de autonomía propia todavía."
 },
 {
 "k": "rend",
 "n": "Rendimiento",
-"v": 3,
-"t": "Estimado: MediaTek Helio G81."
+"v": 3.9,
+"t": "Estimado: MediaTek Dimensity 6400."
 },
 {
 "k": "cam",
 "n": "Foto y video",
 "v": 3.6,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
 {
 "k": "pan",
 "n": "Pantalla",
 "v": 5,
-"t": "Estimado: 6,78\" LCD HD+."
+"t": "Estimado: 6,78\" LCD HD+ 120 Hz."
 },
 {
 "k": "res",
@@ -25107,7 +25169,7 @@
 }
 ],
 "mas": [
-"Batería enorme (7.000 mAh)"
+"Muy buena batería (6.500 mAh)"
 ],
 "menos": [
 "Rendimiento básico",
@@ -25120,7 +25182,7 @@
 [
 [
 "Pantalla",
-"6,78\" LCD HD+"
+"6,78\" LCD HD+ 120 Hz"
 ],
 [
 "Peso",
@@ -25137,7 +25199,7 @@
 [
 [
 "Procesador",
-"MediaTek Helio G81"
+"MediaTek Dimensity 6400"
 ]
 ]
 ],
@@ -25159,11 +25221,11 @@
 [
 [
 "Batería",
-"7.000 mAh"
+"6.500 mAh"
 ],
 [
 "Carga rápida",
-"18 W"
+"45 W"
 ]
 ]
 ],
@@ -25182,6 +25244,10 @@
 ]
 ],
 "fuentes": [
+{
+"n": "Tecno (ficha oficial)",
+"u": "https://www.tecno.com/co/phones/tech-specs/techspecs/spark-50-5g/"
+},
 {
 "n": "Kimovil",
 "u": "https://www.kimovil.com/en/where-to-buy-tecno-spark-50-4g"
@@ -25330,13 +25396,13 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, pantalla y actualizaciones.",
 "estChip": "Algunas notas estimadas",
 "ref": 299990,
-"nota": 6,
+"nota": 5.9,
 "notas": [
 {
 "k": "bat",
 "n": "Batería",
-"v": 9.6,
-"t": "Estimado: 8.000 mAh. Sin prueba de autonomía propia todavía."
+"v": 8.9,
+"t": "Estimado: 8.000 mAh, carga de 45 W. Sin prueba de autonomía propia todavía."
 },
 {
 "k": "rend",
@@ -25422,6 +25488,10 @@
 [
 "Batería",
 "8.000 mAh"
+],
+[
+"Carga rápida",
+"45 W"
 ]
 ]
 ],
@@ -25440,6 +25510,10 @@
 ]
 ],
 "fuentes": [
+{
+"n": "Tecno (ficha oficial)",
+"u": "https://www.tecno.com/co/phones/tech-specs/techspecs/pova-curve-2-5g/"
+},
 {
 "n": "Kimovil",
 "u": "https://www.kimovil.com/en/where-to-buy-tecno-pova-curve-2"
@@ -25872,12 +25946,12 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 129990,
-"nota": 4.7,
+"nota": 4.6,
 "notas": [
 {
 "k": "bat",
 "n": "Batería",
-"v": 8.2,
+"v": 7.9,
 "t": "Estimado: 6.000 mAh, carga de 22,5 W. Sin prueba de autonomía propia todavía."
 },
 {
@@ -25890,13 +25964,13 @@
 "k": "cam",
 "n": "Foto y video",
 "v": 3.4,
-"t": "Nota estimada: todavía no hay una prueba de cámara. Sin zoom óptico."
+"t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
 {
 "k": "pan",
 "n": "Pantalla",
 "v": 5,
-"t": "Estimado: 6,9\" LCD HD+ 120 Hz."
+"t": "Estimado: 6,9\" LCD HD+ 120 Hz, hasta 780 nits."
 },
 {
 "k": "res",
@@ -25987,6 +26061,10 @@
 ]
 ],
 "fuentes": [
+{
+"n": "ZTE (ficha oficial)",
+"u": "https://www.ztedevices.com/es/products/smartphones/zte/zte-v80-max.html"
+},
 {
 "n": "Kimovil",
 "u": "https://www.kimovil.com/en/where-to-buy-zte-blade-v80-max"
