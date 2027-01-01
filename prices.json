@@ -722,7 +722,7 @@
     {
      "store": "Lider",
      "price": 1399990,
-     "url": "https://www.lider.cl/ip/iPhone-17-Pro-Max-5G-256GB-Plata/00019595063872",
+     "url": "https://www.lider.cl/ip/iPhone-17-Pro-Max-5G-256GB-Azul/00019595063912",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -738,7 +738,7 @@
     {
      "store": "Falabella",
      "price": 1499990,
-     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
+     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564077",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -7860,5 +7860,5 @@
   "a07": 1
  },
  "serpapi_dia": "2027-01-01",
- "hora": "2027-01-01T18:20"
+ "hora": "2027-01-01T19:21"
 }
