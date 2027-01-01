@@ -148,7 +148,7 @@
    "st_ids": [
     273258
    ],
-   "stock": false,
+   "stock": true,
    "revisado": "2027-01-01",
    "colores": [
     "Verde"
@@ -300,15 +300,15 @@
      "cardName": "CMR Falabella"
     },
     {
-     "store": "MercadoLibre",
-     "price": 1025997,
-     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
-     "date": "2027-01-01"
-    },
-    {
      "store": "Samsung (Mercado Libre)",
      "price": 1025997,
      "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3A462",
+     "date": "2027-01-01"
+    },
+    {
+     "store": "MercadoLibre",
+     "price": 1025997,
+     "url": "https://www.mercadolibre.cl/p/MLC45517552?pdp_filters=official_store%3Aall",
      "date": "2027-01-01"
     },
     {
@@ -743,6 +743,13 @@
      "gb": 256
     },
     {
+     "store": "Falabella",
+     "price": 1499990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
+     "date": "2027-01-01",
+     "gb": 256
+    },
+    {
      "store": "Entel",
      "price": 1579990,
      "url": "https://miportal.entel.cl/personas/producto/prod2630051",
@@ -839,6 +846,13 @@
      "gb": 256,
      "card": 1029990,
      "cardName": "Tarjeta ABC"
+    },
+    {
+     "store": "Falabella",
+     "price": 1049990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564056/apple-iphone-17/17564056",
+     "date": "2027-01-01",
+     "gb": 256
     },
     {
      "store": "Movistar",
@@ -1290,6 +1304,12 @@
      "cardName": "Tarjeta Cencosud"
     },
     {
+     "store": "Lider",
+     "price": 619990,
+     "url": "https://www.lider.cl/ip/Smartphone-Galaxy-S25-5G-256GB-Icyblue/00880609586826",
+     "date": "2027-01-01"
+    },
+    {
      "store": "MercadoLibre",
      "price": 679953,
      "url": "https://www.mercadolibre.cl/p/MLC45502223?pdp_filters=official_store%3Aall",
@@ -1308,12 +1328,6 @@
      "date": "2027-01-01",
      "card": 649990,
      "cardName": "Tarjeta Ripley"
-    },
-    {
-     "store": "Lider",
-     "price": 699990,
-     "url": "https://www.lider.cl/ip/Smartphone-Galaxy-S25-5G-256GB-Azul/00880609586900",
-     "date": "2027-01-01"
     },
     {
      "store": "Movistar",
@@ -1917,6 +1931,12 @@
      "date": "2027-01-01"
     },
     {
+     "store": "Falabella",
+     "price": 269990,
+     "url": "https://www.falabella.com/falabella-cl/product/147733902/Samsung-Galaxy-A17-5G-128GB-Azul/147733903",
+     "date": "2027-01-01"
+    },
+    {
      "store": "MercadoLibre",
      "price": 269990,
      "url": "https://www.mercadolibre.cl/p/MLC56720931?pdp_filters=official_store%3Aall",
@@ -1926,12 +1946,6 @@
      "store": "Samsung",
      "price": 299989,
      "url": "https://www.samsung.com/cl/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaoltl/",
-     "date": "2027-01-01"
-    },
-    {
-     "store": "Falabella",
-     "price": 429990,
-     "url": "https://www.falabella.com/falabella-cl/product/154633176/samsung-a17-5g-256gb-azul/154633177",
      "date": "2027-01-01"
     },
     {
@@ -2119,6 +2133,13 @@
      "store": "Lider",
      "price": 1200000,
      "url": "https://www.lider.cl/ip/iPhone-17-Pro-5G-256GB-Naranja/00019595062727",
+     "date": "2027-01-01",
+     "gb": 256
+    },
+    {
+     "store": "Falabella",
+     "price": 1399990,
+     "url": "https://www.falabella.com/falabella-cl/product/17564066/apple-iphone-17-pro/17564067",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -3599,7 +3620,7 @@
    "st_ids": [
     391240
    ],
-   "stock": false,
+   "stock": true,
    "revisado": "2027-01-01",
    "offers": [
     {
@@ -5058,6 +5079,13 @@
      "url": "https://www.mi.com/cl/product/xiaomi-15/",
      "date": "2027-01-01",
      "gb": 512
+    },
+    {
+     "store": "Falabella",
+     "price": 849990,
+     "url": "https://www.falabella.com/falabella-cl/product/153645542/xiaomi-15-verde-12gb-512gb/153645543",
+     "date": "2027-01-01",
+     "gb": 512
     }
    ],
    "desde": true,
@@ -6029,7 +6057,7 @@
     {
      "store": "Ripley",
      "price": 549990,
-     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-cargador-45w-2000411774260",
+     "url": "https://simple.ripley.cl/smartphone-honor-600e-512gb-8gb-ram-108mp-66-2000411774185",
      "date": "2027-01-01",
      "gb": 512,
      "card": 529990,
@@ -7380,6 +7408,13 @@
    "revisado": "2027-01-01",
    "offers": [
     {
+     "store": "Lider",
+     "price": 159990,
+     "url": "https://www.lider.cl/ip/Smartphone-Play-20A-Negro-Medianoche-4-128GB/00694278510944",
+     "date": "2027-01-01",
+     "gb": 128
+    },
+    {
      "store": "ABC",
      "price": 179990,
      "url": "https://www.abc.cl/celular-honor-play-20a-4g-128-gb-69-azul/29592730.html",
@@ -7403,16 +7438,16 @@
      "cardName": "transferencia"
     },
     {
-     "store": "Falabella",
+     "store": "Ripley",
      "price": 199990,
-     "url": "https://www.falabella.com/falabella-cl/product/17794106/honor-play-20a-negro-128gb-earbuds-x10-play/17794106",
+     "url": "https://simple.ripley.cl/smartphone-honor-play-20a-4128gb-2000412949278",
      "date": "2027-01-01",
      "gb": 128
     },
     {
-     "store": "Ripley",
+     "store": "Falabella",
      "price": 199990,
-     "url": "https://simple.ripley.cl/smartphone-honor-play-20a-4128gb-2000412949278",
+     "url": "https://www.falabella.com/falabella-cl/product/17794106/honor-play-20a-negro-128gb-earbuds-x10-play/17794106",
      "date": "2027-01-01",
      "gb": 128
     },
@@ -7653,9 +7688,11 @@
   "hp80": {
    "colores": [
     "Frosted Black",
-    "Frosted Gold"
+    "Frosted Gold",
+    "Frosted White"
    ],
    "st_ids": [
+    354623,
     354624,
     354625
    ],
@@ -7668,6 +7705,15 @@
      "url": "https://www.lider.cl/ip/Smartphone-Pura-80-256-GB-4G-Negro/00694210316913",
      "date": "2027-01-01",
      "gb": 256
+    },
+    {
+     "store": "Falabella",
+     "price": 599990,
+     "url": "https://www.falabella.com/falabella-cl/product/17548859/Celular-Huawei-Pura-80-256GB/17548859",
+     "date": "2027-01-01",
+     "gb": 256,
+     "card": 569990,
+     "cardName": "CMR Falabella"
     },
     {
      "store": "Huawei",
@@ -7714,14 +7760,23 @@
   },
   "oa5p": {
    "colores": [
+    "Flower Pink",
     "Mocha Brown"
    ],
    "st_ids": [
-    277963
+    277963,
+    361454
    ],
    "stock": true,
    "revisado": "2027-01-01",
    "offers": [
+    {
+     "store": "Lider",
+     "price": 239990,
+     "url": "https://www.lider.cl/ip/Smartphone-A5-Pro-5G-Rosado/00693216936386",
+     "date": "2027-01-01",
+     "gb": 256
+    },
     {
      "store": "ABC",
      "price": 299990,
@@ -7816,5 +7871,5 @@
   "a07": 1
  },
  "serpapi_dia": "2027-01-01",
- "hora": "2027-01-01T12:24"
+ "hora": "2027-01-01T13:11"
 }
