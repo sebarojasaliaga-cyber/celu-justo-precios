@@ -497,13 +497,6 @@
      "gb": 512
     },
     {
-     "store": "Falabella",
-     "price": 1399990,
-     "url": "https://www.falabella.com/falabella-cl/product/153055824/xiaomi-17-ultra-verde-estelar-16gb-ram-512gb-memoria/153055825",
-     "date": "2027-01-01",
-     "gb": 512
-    },
-    {
      "store": "Paris",
      "price": 1399990,
      "url": "https://www.paris.cl/smartphone-17-ultra-5g-512gb-69-negro-liberado-photography-kit-431009999.html",
@@ -520,6 +513,13 @@
      "gb": 512,
      "card": 1379990,
      "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Falabella",
+     "price": 1399990,
+     "url": "https://www.falabella.com/falabella-cl/product/153055832/xiaomi-17-ultra-negro-16gb-ram-512gb-memoria/153055833",
+     "date": "2027-01-01",
+     "gb": 512
     },
     {
      "store": "Entel",
@@ -613,16 +613,16 @@
      "gb": 512
     },
     {
-     "store": "Falabella",
+     "store": "Xiaomi",
      "price": 999990,
-     "url": "https://www.falabella.com/falabella-cl/product/153055796/xiaomi-17-negro-12gb-ram-512gb-memoria/153055797",
+     "url": "https://www.mi.com/cl/product/xiaomi-17/",
      "date": "2027-01-01",
      "gb": 512
     },
     {
-     "store": "Xiaomi",
+     "store": "Falabella",
      "price": 999990,
-     "url": "https://www.mi.com/cl/product/xiaomi-17/",
+     "url": "https://www.falabella.com/falabella-cl/product/153055796/xiaomi-17-negro-12gb-ram-512gb-memoria/153055797",
      "date": "2027-01-01",
      "gb": 512
     },
@@ -736,16 +736,16 @@
      "cardName": "Tarjeta Ripley"
     },
     {
-     "store": "MacOnline",
+     "store": "Falabella",
      "price": 1499990,
-     "url": "https://www.maconline.com/products/iphone-17-pro-max?default_sku=MFYN4BE/A",
+     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
      "date": "2027-01-01",
      "gb": 256
     },
     {
-     "store": "Falabella",
+     "store": "MacOnline",
      "price": 1499990,
-     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
+     "url": "https://www.maconline.com/products/iphone-17-pro-max?default_sku=MFYN4BE/A",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -914,21 +914,21 @@
     {
      "store": "Movistar",
      "price": 1069990,
-     "url": "https://catalogo.movistar.cl/tienda/apple-iphone-air-256gb-negro-espacial",
+     "url": "https://catalogo.movistar.cl/tienda/apple-iphone-air-256gb-azul-cielo",
      "date": "2027-01-01",
      "gb": 256
     },
     {
      "store": "Hites",
      "price": 1079990,
-     "url": "https://www.hites.com/iphone-air-apple-5g-256-gb-negro-liberado-964828001.html",
+     "url": "https://www.hites.com/iphone-air-apple-5g-256-gb-blanco-liberado-964829001.html",
      "date": "2027-01-01",
      "gb": 256
     },
     {
      "store": "MacOnline",
      "price": 1099990,
-     "url": "https://www.maconline.com/products/iphone-air?default_sku=MG2L4BE/A",
+     "url": "https://www.maconline.com/products/iphone-air?default_sku=MG2P4BE/A",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -942,7 +942,7 @@
     {
      "store": "Falabella",
      "price": 1406990,
-     "url": "https://www.falabella.com/falabella-cl/product/17564087/apple-iphone-air/17564094",
+     "url": "https://www.falabella.com/falabella-cl/product/17564087/apple-iphone-air/17564091",
      "date": "2027-01-01",
      "gb": 512
     }
@@ -1191,21 +1191,21 @@
    "revisado": "2027-01-01",
    "offers": [
     {
-     "store": "Samsung (Mercado Libre)",
-     "price": 729592,
-     "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3A462",
-     "date": "2027-01-01"
-    },
-    {
      "store": "MercadoLibre",
      "price": 729592,
      "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3Aall",
      "date": "2027-01-01"
     },
     {
+     "store": "Samsung (Mercado Libre)",
+     "price": 729592,
+     "url": "https://www.mercadolibre.cl/p/MLC65560109?pdp_filters=official_store%3A462",
+     "date": "2027-01-01"
+    },
+    {
      "store": "Paris",
      "price": 729990,
-     "url": "https://www.paris.cl/smartphone-galaxy-s26-5g-256gb-63-sky-blue-393980999.html",
+     "url": "https://www.paris.cl/smartphone-galaxy-s26-5g-256gb-63-black-393981999.html",
      "date": "2027-01-01",
      "card": 699990,
      "cardName": "Tarjeta Cencosud"
@@ -1295,14 +1295,6 @@
    "stock": true,
    "revisado": "2027-01-01",
    "offers": [
-    {
-     "store": "Paris",
-     "price": 599990,
-     "url": "https://www.paris.cl/smartphone-galaxy-s25-256gb-62-navy-liberado-924050999.html",
-     "date": "2027-01-01",
-     "card": 589990,
-     "cardName": "Tarjeta Cencosud"
-    },
     {
      "store": "Lider",
      "price": 619990,
@@ -2497,11 +2489,11 @@
     },
     {
      "store": "Falabella",
-     "price": 379990,
-     "url": "https://www.falabella.com/falabella-cl/product/17792855/celular-neo-5-pro-256gb-blackgamepadwatch-live-3/17792855",
+     "price": 279990,
+     "url": "https://www.falabella.com/falabella-cl/product/17719772/celular-zte-nubia-neo-5-5g-8-256gb/17719772",
      "date": "2027-01-01",
      "gb": 256,
-     "card": 359990,
+     "card": 269990,
      "cardName": "CMR Falabella"
     }
    ],
@@ -3157,16 +3149,16 @@
      "cardName": "Tarjeta Cencosud"
     },
     {
-     "store": "Xiaomi",
+     "store": "Falabella",
      "price": 899990,
-     "url": "https://www.mi.com/cl/product/xiaomi-17t-pro/",
+     "url": "https://www.falabella.com/falabella-cl/product/154485229/xiaomi-17t-pro-negro-12gb-ram-512gb-rom/154485230",
      "date": "2027-01-01",
      "gb": 512
     },
     {
-     "store": "Falabella",
+     "store": "Xiaomi",
      "price": 899990,
-     "url": "https://www.falabella.com/falabella-cl/product/154485229/xiaomi-17t-pro-negro-12gb-ram-512gb-rom/154485230",
+     "url": "https://www.mi.com/cl/product/xiaomi-17t-pro/",
      "date": "2027-01-01",
      "gb": 512
     },
@@ -3321,15 +3313,15 @@
      "date": "2027-01-01"
     },
     {
-     "store": "ABC",
-     "price": 169990,
-     "url": "https://www.abc.cl/celular-samsung-galaxy-a07-lte-4g-128-gb-67-negro/28805187.html",
-     "date": "2027-01-01"
-    },
-    {
      "store": "Movistar",
      "price": 169990,
      "url": "https://catalogo.movistar.cl/tienda/samsung-galaxy-a07-4g-128gb-negro",
+     "date": "2027-01-01"
+    },
+    {
+     "store": "ABC",
+     "price": 169990,
+     "url": "https://www.abc.cl/celular-samsung-galaxy-a07-lte-4g-128-gb-67-negro/28805187.html",
      "date": "2027-01-01"
     },
     {
@@ -4011,14 +4003,6 @@
      "date": "2027-01-01"
     },
     {
-     "store": "Paris",
-     "price": 209990,
-     "url": "https://www.paris.cl/smartphone-galaxy-a08-lte-128gb-67-dark-blue-liberado-660585999.html",
-     "date": "2027-01-01",
-     "card": 199990,
-     "cardName": "Tarjeta Cencosud"
-    },
-    {
      "store": "MercadoLibre",
      "price": 209990,
      "url": "https://www.mercadolibre.cl/p/MLC81577439?pdp_filters=official_store:all",
@@ -4043,6 +4027,12 @@
      "date": "2027-01-01",
      "card": 219990,
      "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Paris",
+     "price": 229990,
+     "url": "https://www.paris.cl/galaxy-a08-lte-128-gb-dark-blue-MKACS5FI33.html",
+     "date": "2027-01-01"
     },
     {
      "store": "ABC",
@@ -4567,7 +4557,6 @@
   "ra7p": {
    "colores": [
     "Azul",
-    "Black",
     "Negro"
    ],
    "st_ids": [
@@ -4587,13 +4576,6 @@
      "gb": 64
     },
     {
-     "store": "ABC",
-     "price": 139990,
-     "url": "https://www.abc.cl/celular-xiaomi-redmi-a7-pro-4g-64-gb-69-negro/29295697.html",
-     "date": "2027-01-01",
-     "gb": 64
-    },
-    {
      "store": "Lider",
      "price": 139990,
      "url": "https://www.lider.cl/ip/Smartphone-Redmi-A7-Pro-128-GB-Negro/00693255442519",
@@ -4606,6 +4588,13 @@
      "url": "https://catalogo.movistar.cl/tienda/xiaomi-redmi-a7-pro-4g-128gb-negro",
      "date": "2027-01-01",
      "gb": 128
+    },
+    {
+     "store": "ABC",
+     "price": 139990,
+     "url": "https://www.abc.cl/celular-xiaomi-redmi-a7-pro-4g-64-gb-69-negro/29295697.html",
+     "date": "2027-01-01",
+     "gb": 64
     },
     {
      "store": "PC Factory",
@@ -4624,20 +4613,20 @@
      "gb": 64
     },
     {
-     "store": "Paris",
-     "price": 159990,
-     "url": "https://www.paris.cl/smartphone-redmi-a7-pro-4g-64gb-69-black-liberado-461479999.html",
-     "date": "2027-01-01",
-     "gb": 64,
-     "card": 149990,
-     "cardName": "Tarjeta Cencosud"
-    },
-    {
      "store": "Hites",
      "price": 159990,
      "url": "https://www.hites.com/smartphone-xiaomi-redmi-a7-pro-64-gb-negro-liberado-977722001.html",
      "date": "2027-01-01",
      "gb": 128
+    },
+    {
+     "store": "Paris",
+     "price": 159990,
+     "url": "https://www.paris.cl/smartphone-redmi-a7-pro-64gb-69-azul-liberado-665690999.html",
+     "date": "2027-01-01",
+     "gb": 64,
+     "card": 149990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Entel",
@@ -5196,7 +5185,7 @@
     },
     {
      "store": "Falabella",
-     "price": 599990,
+     "price": 349990,
      "url": "https://www.falabella.com/falabella-cl/product/153719943/moto-g-max-8256-gb/153719945",
      "date": "2027-01-01",
      "gb": 256
@@ -5310,6 +5299,13 @@
      "gb": 1024
     },
     {
+     "store": "Falabella",
+     "price": 999990,
+     "url": "https://www.falabella.com/falabella-cl/product/153814441/motorola-signature-16gb1tb-swarovski/153814442",
+     "date": "2027-01-01",
+     "gb": 512
+    },
+    {
      "store": "Paris",
      "price": 1099990,
      "url": "https://www.paris.cl/smartphone-signature-swarovski-5g-512gb-678-morado-liberado-516529999.html",
@@ -5317,13 +5313,6 @@
      "gb": 512,
      "card": 999990,
      "cardName": "Tarjeta Cencosud"
-    },
-    {
-     "store": "Falabella",
-     "price": 1499990,
-     "url": "https://www.falabella.com/falabella-cl/product/153814441/motorola-signature-16gb1tb-swarovski/153814442",
-     "date": "2027-01-01",
-     "gb": 512
     }
    ],
    "desde": true,
@@ -5395,16 +5384,16 @@
      "gb": 512
     },
     {
-     "store": "Motorola",
+     "store": "Falabella",
      "price": 1299990,
-     "url": "https://www.motorola.cl/motorola-razr-70-ultra/p?skuId=434",
+     "url": "https://www.falabella.com/falabella-cl/product/153777340/motorola-razr-70-ultra-16gb1tb/157541586",
      "date": "2027-01-01",
      "gb": 1024
     },
     {
-     "store": "Falabella",
-     "price": 1999990,
-     "url": "https://www.falabella.com/falabella-cl/product/153777340/motorola-razr-70-ultra-16gb1tb/157541586",
+     "store": "Motorola",
+     "price": 1299990,
+     "url": "https://www.motorola.cl/motorola-razr-70-ultra/p?skuId=434",
      "date": "2027-01-01",
      "gb": 1024
     }
@@ -5637,15 +5626,6 @@
      "gb": 256
     },
     {
-     "store": "Paris",
-     "price": 299990,
-     "url": "https://www.paris.cl/smartphone-honor-x7e-256gb-66-naranjo-liberado-564355999.html",
-     "date": "2027-01-01",
-     "gb": 256,
-     "card": 279990,
-     "cardName": "Tarjeta Cencosud"
-    },
-    {
      "store": "Hites",
      "price": 299990,
      "url": "https://www.hites.com/smartphone-honor-x7e-256-gb-naranja-liberado-980543001.html",
@@ -5662,6 +5642,15 @@
      "gb": 256,
      "card": 289990,
      "cardName": "Tarjeta Ripley"
+    },
+    {
+     "store": "Paris",
+     "price": 299990,
+     "url": "https://www.paris.cl/smartphone-honor-x7e-256gb-66-negro-liberado-564354999.html",
+     "date": "2027-01-01",
+     "gb": 256,
+     "card": 279990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Falabella",
@@ -6037,15 +6026,6 @@
      "cardName": "transferencia"
     },
     {
-     "store": "Paris",
-     "price": 549990,
-     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-cargador-supercharge-45w-498567999.html",
-     "date": "2027-01-01",
-     "gb": 512,
-     "card": 519990,
-     "cardName": "Tarjeta Cencosud"
-    },
-    {
      "store": "Falabella",
      "price": 549990,
      "url": "https://www.falabella.com/falabella-cl/product/17719868/celular-honor-600e-8-512gb/17719868",
@@ -6053,6 +6033,15 @@
      "gb": 512,
      "card": 519990,
      "cardName": "CMR Falabella"
+    },
+    {
+     "store": "Paris",
+     "price": 549990,
+     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-498559999.html",
+     "date": "2027-01-01",
+     "gb": 512,
+     "card": 519990,
+     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Ripley",
@@ -6066,7 +6055,7 @@
     {
      "store": "Hites",
      "price": 549990,
-     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-977872001.html",
+     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-supercharge-45w-977870001.html",
      "date": "2027-01-01",
      "gb": 512
     },
@@ -6376,6 +6365,15 @@
      "gb": 512,
      "card": 699990,
      "cardName": "Tarjeta Cencosud"
+    },
+    {
+     "store": "Falabella",
+     "price": 749990,
+     "url": "https://www.falabella.com/falabella-cl/product/17691613/celular-vivo-v70-512gb/17691613",
+     "date": "2027-01-01",
+     "gb": 512,
+     "card": 719990,
+     "cardName": "CMR Falabella"
     }
    ],
    "desde": true,
@@ -6417,15 +6415,6 @@
      "gb": 256,
      "card": 549990,
      "cardName": "Tarjeta Hites"
-    },
-    {
-     "store": "Paris",
-     "price": 589990,
-     "url": "https://www.paris.cl/smartphone-vivo-v70-fe-5g-256gb-683-muse-purple-liberado-443860999.html",
-     "date": "2027-01-01",
-     "gb": 256,
-     "card": 549990,
-     "cardName": "Tarjeta Cencosud"
     }
    ],
    "desde": true,
@@ -6590,7 +6579,7 @@
     {
      "store": "Lider",
      "price": 209990,
-     "url": "https://www.lider.cl/ip/Smartphone-Tecno-Spark-50-5G-256Gb-In-Black/00489494711867",
+     "url": "https://www.lider.cl/ip/Smartphone-Spark-50-256GB-5G-Negro-Buds-4-air-Negro/00040005270349",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -7300,6 +7289,13 @@
      "cardName": "Tarjeta Ripley"
     },
     {
+     "store": "Falabella",
+     "price": 279990,
+     "url": "https://www.falabella.com/falabella-cl/product/161424653/moto-g47-4256gb/161424655",
+     "date": "2027-01-01",
+     "gb": 256
+    },
+    {
      "store": "Entel",
      "price": 299990,
      "url": "https://miportal.entel.cl/personas/producto/prod2760054",
@@ -7310,13 +7306,6 @@
      "store": "MercadoLibre",
      "price": 399990,
      "url": "https://www.mercadolibre.cl/p/MLC68697601?pdp_filters=official_store%3Aall",
-     "date": "2027-01-01",
-     "gb": 256
-    },
-    {
-     "store": "Falabella",
-     "price": 419990,
-     "url": "https://www.falabella.com/falabella-cl/product/161424653/moto-g47-4256gb/161424655",
      "date": "2027-01-01",
      "gb": 256
     }
@@ -7578,7 +7567,7 @@
     {
      "store": "Paris",
      "price": 349990,
-     "url": "https://www.paris.cl/smartphone-vivo-y11d-256gb-675-silver-liberado-443883999.html",
+     "url": "https://www.paris.cl/smartphone-vivo-y11d-256gb-675-negro-liberado-443876999.html",
      "date": "2027-01-01",
      "gb": 256
     }
@@ -7871,5 +7860,5 @@
   "a07": 1
  },
  "serpapi_dia": "2027-01-01",
- "hora": "2027-01-01T16:19"
+ "hora": "2027-01-01T17:21"
 }
