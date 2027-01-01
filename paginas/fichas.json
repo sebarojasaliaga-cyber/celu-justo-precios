@@ -5495,7 +5495,7 @@
 ],
 [
 "Memoria",
-"8 o 12 GB RAM"
+"12 GB RAM · 256 GB"
 ]
 ]
 ],
@@ -20381,7 +20381,7 @@
 ],
 [
 "Memoria",
-"16 GB RAM · 512 GB o 1 TB"
+"16 GB RAM · 1 TB"
 ]
 ]
 ],
@@ -22119,7 +22119,7 @@
 "estTxt": "Son estimadas por la ficha técnica: batería, rendimiento, foto y video, pantalla y actualizaciones.",
 "estChip": "Notas estimadas",
 "ref": 89990,
-"nota": 3.9,
+"nota": 4,
 "notas": [
 {
 "k": "bat",
@@ -22136,7 +22136,7 @@
 {
 "k": "cam",
 "n": "Foto y video",
-"v": 3.2,
+"v": 3.6,
 "t": "Nota estimada: todavía no hay una prueba de cámara. No tiene estabilizador óptico, así que sufre de noche. Sin zoom óptico."
 },
 {
@@ -22213,7 +22213,7 @@
 "fuentes": [
 {
 "n": "Honor (ficha oficial)",
-"u": "https://www.honor.com/global/phones/honor-x5c/spec/"
+"u": "https://www.honor.com/latam/phones/honor-x5c/spec/"
 }
 ]
 },
@@ -22257,7 +22257,7 @@
 "k": "pan",
 "n": "Pantalla",
 "v": 4.6,
-"t": "Estimado: 6,61\" LCD 90 Hz."
+"t": "Estimado: 6,74\" LCD HD+ 90 Hz."
 },
 {
 "k": "res",
@@ -22284,7 +22284,7 @@
 [
 [
 "Pantalla",
-"6,61\" LCD 90 Hz"
+"6,74\" LCD HD+ 90 Hz"
 ],
 [
 "Peso",
@@ -25677,8 +25677,8 @@
 {
 "k": "bat",
 "n": "Batería",
-"v": 7.4,
-"t": "91mobiles: 7,4/10 en batería; buen rendimiento y diseño delgado."
+"v": 7.3,
+"t": "En Chile trae 5.200 mAh (en otros países, 5.500), con carga de 45 W. 91mobiles le da 7,4/10 en batería."
 },
 {
 "k": "rend",
@@ -25762,7 +25762,7 @@
 [
 [
 "Batería",
-"5.500 mAh"
+"5.200 mAh"
 ],
 [
 "Carga rápida",
