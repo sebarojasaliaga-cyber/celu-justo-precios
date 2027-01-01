@@ -1640,6 +1640,7 @@ body.lgopen .upbtn{display:none}
 .vspo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:13px;background:color-mix(in srgb,var(--fg) 4%,var(--surface));color:var(--fg);text-decoration:none;font-size:14px;min-width:0}
 .vspo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vspo b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vspo .tst{white-space:normal;line-height:1.2}
 .vspo.vsbar{background:color-mix(in srgb,#1FA34A 10%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#1FA34A 45%,transparent)}
 a.vspo:hover{filter:brightness(.97)}
 /* 13.10 · Con 3 celulares en el teléfono el precio cabe entero */
@@ -2097,7 +2098,7 @@ html.web .top .tthm+.tlog,.top .tthm+.gearbtn{margin-left:8px!important}
 .kr .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kx{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .kx small{font-size:12px;color:var(--muted);font-weight:600}
-.kx b{font-size:16px;font-weight:700;overflow-wrap:anywhere;text-wrap:pretty}
+.kx b{font-size:16px;font-weight:700;overflow-wrap:break-word;text-wrap:pretty}
 .kx em{font-style:normal;font-size:12px;color:var(--muted);text-wrap:pretty}
 .kt{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .kt.a{background:color-mix(in srgb,#1FA34A 15%,transparent);color:#178a3e}
@@ -2108,6 +2109,7 @@ html.web .top .tthm+.tlog,.top .tthm+.gearbtn{margin-left:8px!important}
 html.web .kl{display:grid;grid-template-columns:1fr 1fr}
 html.web .kr:nth-child(2){border-top:0}
 html.web .kr:nth-child(even){border-left:1px solid var(--line)}
+@media (min-width:1024px) and (max-width:1279px){html.web .kl{display:flex}html.web .kr:nth-child(2){border-top:1px solid var(--line)}html.web .kr:nth-child(even){border-left:0}}
 @media (max-width:700px){html.web .kl{display:flex}html.web .kr:nth-child(2){border-top:1px solid var(--line)}html.web .kr:nth-child(even){border-left:0}}
 /* v13.1: "Prioridad" va bajo el nombre y "Ver detalle" tiene su propio espacio */
 html body .cmpx .gr .lab{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;row-gap:3px;align-items:center}
@@ -2117,7 +2119,7 @@ html body .cmpx .gr .lab:has(.imp) .ic,html body .cmpx .gr .lab:has(.imp) .chev{
 html body .cmpx .gr .lab .imp{grid-column:2;grid-row:2;justify-self:start;margin:0}
 @media (min-width:900px){html.web body[data-view=compare] .cmpx .gr{grid-template-columns:320px minmax(0,1fr)}}
 @media (min-width:1024px) and (max-width:1279px){html.web .top{gap:10px}html.web .top .tsrch kbd{display:none}html.web .top .tsrch{width:44px;padding:0;justify-content:center}html.web .top .tmenu,html.web .top .tthm{margin-left:0}html.web .top .tlog:not(.tav){padding:0 14px}}
-@media (max-width:480px){.phst small{letter-spacing:-.015em;text-transform:none}.phst div{padding-inline:8px}}@media (max-width:374px){.phdot.mn em span{display:none}.phst{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}.phst div{padding:9px 8px}.phst small{letter-spacing:-.01em}}
+@media (max-width:480px){.phst small{letter-spacing:-.015em;text-transform:none;white-space:normal}.phst div{padding-inline:8px}}@media (max-width:374px){.phdot.mn em span{display:none}.phst{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}.phst div{padding:9px 8px}.phst small{letter-spacing:-.01em}}
 @media (min-width:1024px) and (max-width:1099px){html.web .top .tlog .tlt{display:none}html.web .top .tlog:not(.tav){width:44px;padding:0;justify-content:center}}
 /* v13.1: la barra cabe completa en celulares angostos */
 @media (max-width:430px){html.web .top{gap:6px}html.web .top .tsrch,html.web .top .tlog,html.web .top .tmenu,html.web .top .tthm{width:38px;height:38px}html.web .top .tsrch+.tlog,html.web .top .tmenu,html.web .top .tthm{margin-left:0!important}}
@@ -2601,6 +2603,13 @@ html.web:root:root body[data-view=quiz] .subnav{width:100%;max-width:760px!impor
 .phba em{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);white-space:nowrap;padding:5px 11px;border-radius:99px;background:#6D28D9;color:#fff;font-style:normal;font-size:13px;font-weight:600;box-shadow:0 4px 12px -4px rgba(76,29,149,.6)}.phba em b{font-weight:800;font-size:14px;margin-left:3px}.phba.der em{left:auto;right:-10px;transform:translateY(-50%)}.phba.izq em{left:-10px;transform:translateY(-50%)}
 .phv.tj{background:color-mix(in srgb,#7C3AED 12%,var(--surface))}.phv.tj b{color:#5B21B6}
 :root[data-theme="dark"] :is(.phl.t){stroke:#A78BFA}:root[data-theme="dark"] :is(.phle .t i,.phdot.tj i){background:#A78BFA}:root[data-theme="dark"] .phv.tj b{color:#C4B5FD}:root[data-theme="dark"] .phfr{fill:#A78BFA;opacity:.2}:root[data-theme="dark"] .phba i{background:#A78BFA}:root[data-theme="dark"] .phba i::after{border-top-color:#A78BFA}
+/* 13.81 · Con la letra grande del teléfono, lo que no cabe baja de línea en vez de cortarse */
+@media (max-width:480px){:root:root:root body .rcact{flex-wrap:wrap}.rcact>.rcgo{flex-grow:1}.offers.pr li{grid-template-columns:minmax(0,1fr) fit-content(62%)}:root:root .offers.pr .price small.ocard2{white-space:normal;text-wrap:balance}.sxl{overflow-wrap:break-word;hyphens:auto}.dxcard{flex-wrap:wrap}
+/* .letra-g: el teléfono tiene la letra agrandada (se mide abajo, en mideLetra) */
+.letra-g .ptx:not(.n3) :is(.pth,.ptr){grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}.letra-g .ptx:not(.n3) .pth>span:first-child{grid-column:1/-1}.letra-g .ptx:not(.n3) .pth>span:last-child{display:none}.letra-g .ptx:not(.n3) .ptr{position:relative}.letra-g .ptx:not(.n3) .ptc{grid-column:1/-1;padding-right:28px}.letra-g .ptx:not(.n3) .ptv{position:absolute;right:0;top:14px}.letra-g .ptx.n3 .ptn.pr{font-size:12px;letter-spacing:-.03em}
+.letra-g .vsp .vspo .tst{flex-wrap:wrap}.letra-g .dxcard>span{white-space:normal;overflow:visible;flex:1 1 100%}.letra-g .cfoot{flex-wrap:wrap}.letra-g .phst{grid-template-columns:1fr}.letra-g .phst small{letter-spacing:0}
+:root.letra-g:root:root body .offers.pr li{grid-template-columns:minmax(0,1fr)}.letra-g .offers.pr li .price{text-align:left}.letra-g .offers.pr .price small.ocard2{max-width:none;margin:0}
+:root.letra-g:root body .rcact .rcgo{flex:1 1 100%;order:-1}.letra-g .kr{grid-template-columns:38px minmax(0,1fr)}.letra-g .kt{grid-column:2;justify-self:start}.letra-g .dock .sub{white-space:normal;line-height:1.25}.letra-g .ofr .onota{margin-right:54px}.letra-g .sxr:not(.vsspec *){grid-template-columns:1fr;gap:3px}:root.letra-g:root:root body .rch{grid-template-columns:76px minmax(0,1fr) 50px}}
 /* 13.80 · Buscar, tema y ajustes: los tres redondos y del mismo tamaño */
 @media (min-width:346px){html:not(.web) body .top :is(.tsrch,.tthm,.gearbtn.gearbtn){width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important}}
 @media (min-width:1024px){html.web .top .tsrch{min-width:44px;justify-content:center}html.web .top .tthm{width:44px;height:44px}}
@@ -4645,7 +4654,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.80';
+const VERSION='13.81';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -4683,6 +4692,9 @@ try{const u=JSON.parse(localStorage.getItem(UKEY)||'null');if(u&&u.type)S.user=u
 /* En la web (fuera de la app de Android) no hay inicio de sesión: se entra directo. */
 const IS_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 if(!IS_APP)document.documentElement.classList.add('web');
+/* 13.81 · Android agranda la letra de la app con el ajuste del teléfono. Si pasa de 20%, se ordenan en columna las partes que no caben */
+function mideLetra(){try{const e=document.createElement('div');e.style.cssText='position:absolute;visibility:hidden;font-size:100px;line-height:1;padding:0;border:0';e.textContent='A';document.body.appendChild(e);const k=e.offsetHeight/100;e.remove();document.documentElement.classList.toggle('letra-g',k>=1.2)}catch(x){}}
+if(document.body)mideLetra();else document.addEventListener('DOMContentLoaded',mideLetra);
 /* Inicio de sesión con Google (cuentas reales con Firebase). La pantalla sale solo la primera vez;
    después se entra directo, como invitado o con la cuenta guardada. */
 const SHOW_LOGIN=true;
