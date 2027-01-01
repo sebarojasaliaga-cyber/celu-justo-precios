@@ -636,6 +636,22 @@ TIENDAS_SOLOTODO = {
     223: "Samsung", 225: "Samsung (Mercado Libre)", 6365: "Apple", 8411: "Xiaomi",
     281: "Huawei", 3362: "Motorola",
 }
+# Vendedores externos dentro de Falabella, Paris y Ripley: solo cuentan si quien vende es la propia marca del celular
+# (ej.: MOTOROLA vendiendo un Motorola en Falabella). Los demás vendedores siguen fuera. (13.76)
+VITRINAS = {8147: "Falabella", 8148: "Paris", 8510: "Ripley"}
+MARCAS_VITRINA = {"SAMSUNG": ("samsung", "galaxy"), "XIAOMI": ("xiaomi", "redmi", "poco"), "MOTOROLA": ("motorola", "moto"),
+                  "HONOR": ("honor",), "HUAWEI": ("huawei",), "OPPO": ("oppo",), "VIVO": ("vivo",), "APPLE": ("iphone", "apple")}
+
+
+def tienda_de(e, modelo):
+    """Nombre de la tienda de una oferta de SoloTodo, o None si no se usa."""
+    sid = e.get("store_id")
+    if sid not in VITRINAS:
+        return TIENDAS_SOLOTODO.get(sid)
+    vende = re.sub(r"\s+(CHILE|OFICIAL|STORE)$", "", (e.get("seller") or "").strip().upper())
+    return VITRINAS[sid] if (modelo or "").lower().split(" ")[0] in MARCAS_VITRINA.get(vende, ()) else None
+
+
 # Nombre del precio "oferta" de cada tienda en SoloTodo: casi siempre es pagando con la tarjeta de la tienda.
 TARJETA = {"Falabella": "CMR Falabella", "Lider": "Tarjeta Lider BCI", "Tottus": "CMR Falabella", "Sodimac": "CMR Falabella",
            "Paris": "Tarjeta Cencosud", "Ripley": "Tarjeta Ripley", "Hites": "Tarjeta Hites", "La Polar": "Tarjeta La Polar",
@@ -742,7 +758,7 @@ def ofertas_solotodo(m, hoy):
             if (res.get("product") or {}).get("id") != prod["id"]:
                 continue
             for e in res.get("entities", []):
-                tienda = TIENDAS_SOLOTODO.get(e.get("store_id"))
+                tienda = tienda_de(e, m.get("q"))
                 reg = e.get("active_registry") or {}
                 if not tienda:  # tienda fuera de la lista: se anota para revisarla (ver tiendas_desconocidas)
                     if e.get("condition") == NUEVO and reg.get("is_available") and not e.get("cell_plan_name") \

@@ -4637,7 +4637,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.75';
+const VERSION='13.76';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5465,6 +5465,9 @@ function applyPrices(data){
    dejó el script). Mismas reglas que el script: equipo nuevo, disponible, sin plan, en tiendas conocidas.
    Si falla (sin internet, o el navegador lo bloquea en la web), se queda el precio del archivo. */
 const hoyLocal=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* 13.76 · Vendedores externos en Falabella, Paris y Ripley: solo si vende la propia marca del celular. Igual que tienda_de() en actualizar_precios.py */
+const VITRINAS={8147:'Falabella',8148:'Paris',8510:'Ripley'}, MARCA_VIT={SAMSUNG:/^(samsung|galaxy)\b/i,XIAOMI:/^(xiaomi|redmi|poco)\b/i,MOTOROLA:/^moto(rola)?\b/i,HONOR:/^honor\b/i,HUAWEI:/^huawei\b/i,OPPO:/^oppo\b/i,VIVO:/^vivo\b/i,APPLE:/^(iphone|apple)\b/i};
+const tiendaST=(e,p)=>{const v=VITRINAS[e.store_id];if(!v)return ST_TIENDAS[e.store_id];const m=MARCA_VIT[String(e.seller||'').trim().toUpperCase().replace(/\s+(CHILE|OFICIAL|STORE)$/,'')];return m&&m.test(p.name)?v:undefined};
 const ST_TIENDAS={9:'Falabella',11:'Paris',18:'Ripley',43:'Lider',87:'Hites',30:'ABC',5:'La Polar',170:'Tottus',67:'Sodimac',38:'Entel',181:'Entel',37:'Movistar',167:'Movistar',61:'Claro',176:'Claro',85:'WOM',260:'MercadoLibre',12:'PC Factory',86:'SP Digital',8015:'ABC',223:'Samsung',225:'Samsung (Mercado Libre)',6365:'Apple',8411:'Xiaomi',281:'Huawei',3362:'Motorola'};
 const LIVE={};
 function stJSON(url){
@@ -5483,7 +5486,7 @@ function livePrice(p){
   stJSON(url).then(data=>{
     const best={};
     (data&&data.results||[]).forEach(res=>(res.entities||[]).forEach(e=>{
-      const t=ST_TIENDAS[e.store_id], r=e.active_registry||{};
+      const t=tiendaST(e,p), r=e.active_registry||{};
       if(!t||e.condition!=='https://schema.org/NewCondition'||e.is_visible===false||MALAS.test(e.external_url||''))return;
       if(e.cell_plan_name||r.cell_monthly_payment||!r.is_available)return;
       const pr=Math.round(+r.normal_price);if(!(pr>0)||pr<rmin||pr>rmax)return;
