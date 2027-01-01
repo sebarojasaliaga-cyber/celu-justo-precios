@@ -649,6 +649,7 @@ body.onlogin::before{display:none}
 /* v4.8 */
 .top{flex-wrap:nowrap!important}
 .gearbtn{margin-left:auto; flex:none}
+.sinred{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,#F59E0B 14%,var(--surface));border:1px solid color-mix(in srgb,#F59E0B 38%,transparent);font-size:13.5px;line-height:1.35;color:var(--fg)}:root:root body .sinred .btn.link{flex:none;padding:8px 13px!important;min-height:0;font-weight:700;font-size:13.5px}html.web .wrap>.sinred{grid-column:1/-1;margin-top:10px}
 .subnav{margin:-14px 0 14px}
 .subnav .btn.link{padding-left:0}
 .bigs .hc{justify-content:flex-start}
@@ -1192,6 +1193,7 @@ html body.onlogin.azul{background:#05081A!important;background-image:radial-grad
 .l3pts{list-style:none;margin:16px 0 0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
 .l3pts li{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:600;color:rgba(235,240,255,.88);white-space:nowrap}
 .l3pts svg{color:#5BE07F;flex:none}
+@media (max-width:374px){.l3pts{gap:4px}.l3pts li{padding:5px 6px;font-size:11px;gap:2px}}
 .l3b{min-height:54px;border-radius:999px;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .l3b.blanco{background:#fff;color:#0B1230;box-shadow:0 12px 30px -10px rgba(47,107,255,.55)}
 .l3b.vidrio{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -1551,7 +1553,7 @@ body[data-view=detail] details.offers.pr>summary::after{color:var(--muted)!impor
 body[data-view=detail] details.offers.pr ul{margin:0 10px 10px!important;gap:6px}
 body[data-view=detail] details.offers.pr li{border:0!important;background:color-mix(in srgb,var(--fg) 4%,var(--surface));border-radius:16px;padding:12px 14px;align-items:center}
 body[data-view=detail] details.offers.pr li a{color:var(--fg);font-weight:700;text-decoration:none}
-body[data-view=detail] details.offers.pr li a::after{content:" ›";color:var(--accent)}
+body[data-view=detail] details.offers.pr li a::after{content:"\00a0›";color:var(--accent)}
 body[data-view=detail] details.offers.pr li .price{font-family:var(--font-display);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 body[data-view=detail] details.offers.pr li:first-child{background:color-mix(in srgb,#1FA34A 10%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#1FA34A 45%,transparent)}
 @media (min-width:1024px){
@@ -1643,6 +1645,12 @@ a.vspo:hover{filter:brightness(.97)}
 /* 13.10 · Con 3 celulares en el teléfono el precio cabe entero */
 @media (max-width:480px){.vspc:nth-last-child(3):first-child .vspo,.vspc:nth-last-child(3):first-child~.vspc .vspo{padding:8px 6px;gap:4px;font-size:12px;flex-wrap:wrap;justify-content:center;text-align:center}}
 .vsmore{align-self:flex-start;padding:4px 0!important;font-weight:700}
+/* 13.80 · En el teléfono el nombre de la tienda va entero, sobre el precio, y las columnas quedan parejas */
+@media (max-width:820px){.vsp .vspo{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:10px 12px}.vsp .vspo .tst{display:flex;align-items:center;gap:7px;max-width:100%;overflow:visible;white-space:normal;line-height:1.2}.vsp .vspo b{font-size:15px}
+.vspc h4{align-items:flex-start;line-height:1.25}.vspc h4 .mk{margin-top:4px}
+:root:root body .vsp .vsmore{align-self:stretch;justify-content:center;text-align:center;padding:9px 6px!important;font-size:13px!important;line-height:1.2;white-space:normal}
+.vspc:nth-last-child(3):first-child .vspo,.vspc:nth-last-child(3):first-child~.vspc .vspo{align-items:center;text-align:center;flex-wrap:nowrap}.vspc:nth-last-child(3):first-child .vspo .tst,.vspc:nth-last-child(3):first-child~.vspc .vspo .tst{flex-direction:column;gap:5px}.vspc:nth-last-child(3):first-child .vspo b,.vspc:nth-last-child(3):first-child~.vspc .vspo b{font-size:13px}
+@supports (grid-template-rows:subgrid){.vsp{row-gap:6px}.vspc{display:grid;grid-row:span 6;grid-template-rows:subgrid}}}
 .vsspec .cmpv>div.w{font-weight:700;color:var(--fg)}
 .vsspec .wck{display:inline-grid;place-items:center;width:17px;height:17px;margin-left:5px;border-radius:50%;background:#1FA34A;color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
 /* Comparaciones populares (inicio) */
@@ -1700,7 +1708,8 @@ html.web body[data-view=intro] .vspi b{font-size:16px}
 .vshn{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;font-weight:700;line-height:1.2}
 .vshn .mk{width:10px;height:10px;flex:none}
 .vshn span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-@media (max-width:420px){.vshd{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px}.vshn{font-size:12px;justify-content:center}.vshi{width:26px;height:34px}}
+@media (max-width:480px){.vshn span{-webkit-line-clamp:3;overflow-wrap:anywhere}}
+@media (max-width:480px){.vshd{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px}.vshn{font-size:12px;justify-content:center}.vshi{width:26px;height:34px}}
 @media (min-width:1024px){html.web body[data-view=compare] .vsspec .vshead{top:78px;margin:0 -26px 8px;padding:12px 26px}html.web body[data-view=compare] .vshn{font-size:16px}}
 
 /* 12: ajustes por grupos */
@@ -1783,7 +1792,7 @@ html.web .sheetbg.ddbg{position:fixed!important;inset:0!important;z-index:70!imp
 .rcp{font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--fg);margin-top:2px}
 .rcp small{font-size:12px;font-weight:600;color:var(--muted);margin-right:5px;letter-spacing:0}
 .rcin .tcard{margin-top:3px}
-.rcin .pj{margin-top:3px;font-size:12px}
+.rcin .pj{margin-top:3px;font-size:12px;text-wrap:pretty}
 .rcring{display:flex;flex-direction:column;align-items:center;gap:0}
 .rcring .ring{width:56px;height:56px}
 .rcring small{font-size:12px;font-weight:700;color:var(--muted);margin-top:-2px}
@@ -1893,6 +1902,7 @@ html.web .top .tsrch+.tlog{margin-left:10px!important}}
 .skin{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);color:var(--muted)}
 .skin input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--fg);font:inherit;font-size:18px;padding:4px 0}
 .skin input::-webkit-search-cancel-button{display:none}
+@media (pointer:coarse){html body .skin .skx{width:34px;height:34px;padding:0;border-radius:50%;font-size:14px;flex:none}}
 .skx{border:1px solid var(--line);background:none;color:var(--muted);font-family:inherit;font-weight:600;font-size:12px;line-height:1;padding:5px 8px;border-radius:7px;cursor:pointer;min-height:0}
 .skres{overflow:auto;padding:8px}
 .sktit{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 10px 6px}
@@ -2087,8 +2097,8 @@ html.web .top .tthm+.tlog,.top .tthm+.gearbtn{margin-left:8px!important}
 .kr .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kx{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .kx small{font-size:12px;color:var(--muted);font-weight:600}
-.kx b{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kx em{font-style:normal;font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kx b{font-size:16px;font-weight:700;overflow-wrap:anywhere;text-wrap:pretty}
+.kx em{font-style:normal;font-size:12px;color:var(--muted);text-wrap:pretty}
 .kt{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .kt.a{background:color-mix(in srgb,#1FA34A 15%,transparent);color:#178a3e}
 .kt.b{background:color-mix(in srgb,#0A84FF 14%,transparent);color:#0a6fd6}
@@ -2107,7 +2117,7 @@ html body .cmpx .gr .lab:has(.imp) .ic,html body .cmpx .gr .lab:has(.imp) .chev{
 html body .cmpx .gr .lab .imp{grid-column:2;grid-row:2;justify-self:start;margin:0}
 @media (min-width:900px){html.web body[data-view=compare] .cmpx .gr{grid-template-columns:320px minmax(0,1fr)}}
 @media (min-width:1024px) and (max-width:1279px){html.web .top{gap:10px}html.web .top .tsrch kbd{display:none}html.web .top .tsrch{width:44px;padding:0;justify-content:center}html.web .top .tmenu,html.web .top .tthm{margin-left:0}html.web .top .tlog:not(.tav){padding:0 14px}}
-@media (max-width:480px){.phst small{letter-spacing:0;text-transform:none}}@media (max-width:374px){.phdot.mn em span{display:none}.phst{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}.phst div{padding:9px 8px}.phst small{letter-spacing:-.01em}}
+@media (max-width:480px){.phst small{letter-spacing:-.015em;text-transform:none}.phst div{padding-inline:8px}}@media (max-width:374px){.phdot.mn em span{display:none}.phst{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}.phst div{padding:9px 8px}.phst small{letter-spacing:-.01em}}
 @media (min-width:1024px) and (max-width:1099px){html.web .top .tlog .tlt{display:none}html.web .top .tlog:not(.tav){width:44px;padding:0;justify-content:center}}
 /* v13.1: la barra cabe completa en celulares angostos */
 @media (max-width:430px){html.web .top{gap:6px}html.web .top .tsrch,html.web .top .tlog,html.web .top .tmenu,html.web .top .tthm{width:38px;height:38px}html.web .top .tsrch+.tlog,html.web .top .tmenu,html.web .top .tthm{margin-left:0!important}}
@@ -2591,9 +2601,12 @@ html.web:root:root body[data-view=quiz] .subnav{width:100%;max-width:760px!impor
 .phba em{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);white-space:nowrap;padding:5px 11px;border-radius:99px;background:#6D28D9;color:#fff;font-style:normal;font-size:13px;font-weight:600;box-shadow:0 4px 12px -4px rgba(76,29,149,.6)}.phba em b{font-weight:800;font-size:14px;margin-left:3px}.phba.der em{left:auto;right:-10px;transform:translateY(-50%)}.phba.izq em{left:-10px;transform:translateY(-50%)}
 .phv.tj{background:color-mix(in srgb,#7C3AED 12%,var(--surface))}.phv.tj b{color:#5B21B6}
 :root[data-theme="dark"] :is(.phl.t){stroke:#A78BFA}:root[data-theme="dark"] :is(.phle .t i,.phdot.tj i){background:#A78BFA}:root[data-theme="dark"] .phv.tj b{color:#C4B5FD}:root[data-theme="dark"] .phfr{fill:#A78BFA;opacity:.2}:root[data-theme="dark"] .phba i{background:#A78BFA}:root[data-theme="dark"] .phba i::after{border-top-color:#A78BFA}
+/* 13.80 · Buscar, tema y ajustes: los tres redondos y del mismo tamaño */
+@media (min-width:346px){html:not(.web) body .top :is(.tsrch,.tthm,.gearbtn.gearbtn){width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important}}
+@media (min-width:1024px){html.web .top .tsrch{min-width:44px;justify-content:center}html.web .top .tthm{width:44px;height:44px}}
 /* 13.45 · Todos los botones de acción con la misma forma (cápsula) y el mismo azul */
 :root:root:root body :is(.btn.primary,.dxact .btn,.dxact .wbtn,.vsshare .btn,.ddlog,.rccmp,.rcact .wbtn.rcw,.rcgo){border-radius:99px!important}
-@media (max-width:430px){:root:root:root body .rch{grid-template-columns:88px minmax(0,1fr) 50px;gap:10px}:root:root:root body .rcring .ring{width:50px;height:50px}:root:root:root body .rcin .tcr{flex-wrap:wrap}:root:root:root body .rcp{white-space:nowrap}}@media (max-width:400px){:root:root:root body .rcp small{display:block;line-height:1;margin:0 0 1px}}@media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
+@media (max-width:430px){:root:root:root body .rch{grid-template-columns:88px minmax(0,1fr) 50px;gap:10px}:root:root:root body .rcring .ring{width:50px;height:50px}:root:root:root body .rcin .tcr{flex-wrap:wrap}:root:root:root body .rcp{white-space:nowrap}}:root:root:root body .rcp{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px}:root:root:root body .rcp small{margin:0}@media (max-width:430px){:root:root:root body .rcact{gap:6px}:root:root:root body .rcact :is(.rcgo,.rccmp,.wbtn.rcw){padding-inline:10px!important}:root:root:root body .rcp{font-size:21px}}
 @media (prefers-reduced-motion:reduce){:root:root:root body :is(.btn.primary,button.skvs.skit,.dgo,.ogo,.dnav button[data-act=start],.wbtn.wbtn.on){transition:none}:root:root:root body :is(.btn.primary,button.skvs.skit,.dgo,.ogo,.dnav button[data-act=start],.wbtn.wbtn.on):active{transform:none!important}}
 :root:root:root body .rcbest{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 50%),linear-gradient(120deg,#0957BE,#0C66D3)!important;box-shadow:0 1px 0 rgba(255,255,255,.26) inset,0 8px 16px -10px rgba(0,80,200,.6)!important}
 .skres{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 26%,transparent) transparent}
@@ -4303,7 +4316,7 @@ function specBoard(p){
   const bm=/[\d.]+\s*mAh/.exec(f.bat||g.bat||'');
   add('#30D158','bat','Batería',bm?bm[0]:(f.bat||g.bat),(f.carga||g.carga)?'Carga de '+(f.carga||g.carga):'',nivel(sc.bat,['Excelente',sc.bat>=8?'Muy buena':'Buena','Normal','Justa']));
   const cm=/^(\d+)/.exec(g.cam||'');
-  add('#FF2D78','cam','Foto y video',n1c(sc.cam)+' de 10',(fvTxt(p)?fvTxt(p)+' · DXOMARK':DXO[p.id]?'DXOMARK: '+DXO[p.id][0]+' puntos':p.camEst?'Nota estimada':'Probada en reseñas')+(g.cam?' · lentes '+g.cam:'')+(g.sel?' · selfie '+g.sel:''),nivel(sc.cam));
+  add('#FF2D78','cam','Foto y video',n1c(sc.cam)+' de 10',[fvTxt(p)?fvTxt(p)+' · DXOMARK':DXO[p.id]?'DXOMARK: '+DXO[p.id][0]+' puntos':p.camEst?'Nota estimada':'',g.cam?'lentes '+g.cam:'',g.sel?'selfie '+g.sel:''].filter(Boolean).join(' · ').replace(/^./,x=>x.toUpperCase()),nivel(sc.cam));
   add('#14B8A6','ip','Resistencia',p.ip||'Sin dato oficial',p.ip?ipTxt(p.ip):'Cuídalo del agua',!p.ip?['Sin confirmar','c']:p.ip==='IP48'?['Cuida del polvo','c']:sc.res>=8?['Muy resistente','a']:sc.res>=4?['Salpicaduras','c']:['Frágil al agua','d']);
   const hasta=p.year+p.upd, quedan=hasta-AHORA;
   add('#5E5CE6','sw','Actualizaciones','Hasta '+hasta,(g.os||'')+(marca(p.name)==='Apple'?(g.os?' · ':'')+'estimado':''),quedan>=6?['Largo plazo','a']:quedan>=4?['Bien','b']:quedan>=2?['Corto','c']:['Muy corto','d']);
@@ -4632,7 +4645,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.79';
+const VERSION='13.80';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5528,8 +5541,8 @@ function loadPrices(){
   const to=setTimeout(()=>ctl&&ctl.abort(),8000);
   fetch(PRICES_URL+(PRICES_URL.includes('?')?'&':'?')+'t='+Date.now(),ctl?{signal:ctl.signal,cache:'no-store'}:{cache:'no-store'})
     .then(r=>r.ok?r.json():Promise.reject(r.status))
-    .then(j=>{if(applyPrices(j)){S.pstat='ok';try{localStorage.setItem(PCACHE,JSON.stringify(j))}catch(e){}if(['intro','results','ofertas','login','detail','compare'].includes(S.view)){renderQuieto();if(S.view==='detail'){const q=PHONES.find(x=>x.id===S.det);if(q)livePrice(q)}}else if(S.view==='catalog'){const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}}}else S.pstat='datos vacíos'})
-    .catch(e=>{S.pstat='sin conexión ('+(e&&e.message||e)+')'}).finally(()=>clearTimeout(to));
+    .then(j=>{if(applyPrices(j)){S.pstat='ok';S.sinRed=false;try{localStorage.setItem(PCACHE,JSON.stringify(j))}catch(e){}if(['intro','results','ofertas','login','detail','compare'].includes(S.view)){renderQuieto();if(S.view==='detail'){const q=PHONES.find(x=>x.id===S.det);if(q)livePrice(q)}}else if(S.view==='catalog'){const l=document.getElementById('clist');if(l){l.innerHTML=catRows();try{cutAll()}catch(x){}}}}else S.pstat='datos vacíos'})
+    .catch(e=>{S.pstat='sin conexión ('+(e&&e.message||e)+')';S.sinRed=true;if(['intro','results','ofertas','detail','compare'].includes(S.view)&&!S.menu)renderQuieto()}).finally(()=>clearTimeout(to));
 }
 
 /* "Para ti" solo vale si se viene de responder las preguntas (resultados). Desde el buscador, el catálogo,
@@ -5542,7 +5555,10 @@ try{const sb=document.createElement('div');sb.className='statusbg';document.body
   if(window.CJBars)addEventListener('scroll',()=>document.documentElement.classList.toggle('bajo',scrollY>6),{passive:true})}catch(e){}
 const GEAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const LOGO='<span class="lg" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A84FF"/><stop offset="1" stop-color="#6B3BFF"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgG)"/><rect x="10" y="6" width="12" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="m12.6 16.2 2.3 2.3 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-const topbar=(extra)=>`<div class="top"><button class="brand" data-act="home" aria-label="Ir al inicio">${LOGO}<span class="bw">Celu<em>Justo</em></span></button><nav class="dnav">${S.view==='intro'?'':'<button data-act="start">Encontrar mi celular</button>'}<button data-act="vsnew"${S.view==='compare'?' class="on"':''}>Comparar</button><button data-act="ofertas"${S.view==='ofertas'?' class="on"':''}>Ofertas</button><button data-act="catalog"${S.view==='catalog'?' class="on"':''}>Celulares</button></nav>${S.view==="login"?"":`<button class="tsrch" data-act="srch" aria-label="Buscar celular"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar celular</span></button>`}${S.view==="login"?"":`<button class="tthm" data-act="themeq" aria-label="${isDark()?"Cambiar a modo claro":"Cambiar a modo oscuro"}" title="${isDark()?"Modo claro":"Modo oscuro"}">${isDark()?'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'}</button>`}${S.view==="login"?"":esCuenta(S.user)?`<button class="tlog tav" data-act="menu" aria-label="Mi cuenta">${esc(String(S.user.name||S.user.email||"?").trim().charAt(0).toUpperCase())}</button>`:`<button class="tlog" data-act="gologin"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="tlt">Iniciar sesión</span></button><button class="tmenu" data-act="menu" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`}<button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${extra?`<div class="subnav">${extra}</div>`:''}`;
+/* 13.80 · Si no se pudieron cargar los precios, se dice de cuándo son (antes se mostraban como si fueran de hoy) */
+addEventListener('online',()=>{if(S.sinRed)loadPrices()});
+const sinRed=()=>!S.sinRed||S.pricesDate===hoyLocal()||['login','quiz'].includes(S.view)?'':`<div class="sinred" role="status"><span><b>Sin conexión.</b> ${S.pricesDate?'Estos precios son del '+dm(S.pricesDate)+'.':'Los precios pueden estar atrasados.'}</span><button type="button" class="btn link" data-act="red">Reintentar</button></div>`;
+const topbar=(extra)=>`<div class="top"><button class="brand" data-act="home" aria-label="Ir al inicio">${LOGO}<span class="bw">Celu<em>Justo</em></span></button><nav class="dnav">${S.view==='intro'?'':'<button data-act="start">Encontrar mi celular</button>'}<button data-act="vsnew"${S.view==='compare'?' class="on"':''}>Comparar</button><button data-act="ofertas"${S.view==='ofertas'?' class="on"':''}>Ofertas</button><button data-act="catalog"${S.view==='catalog'?' class="on"':''}>Celulares</button></nav>${S.view==="login"?"":`<button class="tsrch" data-act="srch" aria-label="Buscar celular"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar celular</span></button>`}${S.view==="login"?"":`<button class="tthm" data-act="themeq" aria-label="${isDark()?"Cambiar a modo claro":"Cambiar a modo oscuro"}" title="${isDark()?"Modo claro":"Modo oscuro"}">${isDark()?'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'}</button>`}${S.view==="login"?"":esCuenta(S.user)?`<button class="tlog tav" data-act="menu" aria-label="Mi cuenta">${esc(String(S.user.name||S.user.email||"?").trim().charAt(0).toUpperCase())}</button>`:`<button class="tlog" data-act="gologin"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="tlt">Iniciar sesión</span></button><button class="tmenu" data-act="menu" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`}<button class="btn ghost gearbtn" data-act="menu" aria-label="Ajustes">${GEAR}</button></div>${sinRed()}${extra?`<div class="subnav">${extra}</div>`:''}`;
 /* 13.42.1 · Eliminar la cuenta va en su propia vista, lejos de "Cerrar sesión", para que nadie lo toque por error */
 const ctaHtml=()=>`<div class="cta"><button class="ctab" data-act="ctano">‹ Volver</button><h3>Administrar cuenta</h3><p class="ctam">${esc(S.user.email||S.user.name||'')}</p>
   <div class="ctax"><b>Eliminar mi cuenta</b><p>Borra tu cuenta de Celu Justo, los celulares que sigues y tus opiniones. No se puede deshacer. Tu cuenta de Google o tu correo no se tocan.</p>
@@ -5610,7 +5626,7 @@ function ofertaCard(){
   const max=n?Math.round(l[0].o.pct*100):0;
   return `<button class="ocard${n?'':' cero'}" data-act="ofertas">
     <span class="oic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg></span>
-    <span class="otx"><b>Ofertas de hoy</b><small>${n?`${n} ${n>1?'ofertas':'oferta'}${max?` · hasta −${max}%`:''}`:'Hoy no hay ofertas · se revisa cada día'}</small></span>
+    <span class="otx"><b>Ofertas de hoy</b><small>${n?`${n} ${n>1?'ofertas':'oferta'}${max?` · hasta −${max}%`:''}`:S.sinRed&&!S.pricesDate?'Conéctate para ver las de hoy':'Hoy no hay ofertas · se revisa cada día'}</small></span>
     ${top?`<span class="oths">${top}</span>`:''}<span class="ochev" aria-hidden="true">›</span>
   </button>`;
 }
@@ -5672,7 +5688,7 @@ function intro(){
     <section class="hcta">
       <div class="hctx">
         <b>${QUESTIONS.length} preguntas, menos de un minuto</b>
-        <span>Comparamos ${nDisp} modelos con reseñas reales y precios de hoy en ${nTiendas()} tiendas.</span>
+        <span>Comparamos ${nDisp} modelos con reseñas reales y precios ${S.sinRed&&S.pricesDate!==hoyLocal()?'':'de hoy '}en ${nTiendas()} tiendas.</span>
         <button class="hgo" data-act="start">Empezar <i aria-hidden="true">→</i></button>
       </div>
       <div class="hph" aria-hidden="true">${fotos.map(p=>`<span>${thumbIn(p)}</span>`).join('')}</div>
@@ -5851,7 +5867,7 @@ function results(){
     ${others()}
     ${(()=>{const n=sinStock().length;return n?`<p class="note">${n} ${n>1?'modelos ocultos porque hoy no están a la venta nuevos':'modelo oculto porque hoy no está a la venta nuevo'} en tiendas chilenas.</p>`:''})()}
     <p class="note">Precios y stock: <a href="https://www.solotodo.cl" target="_blank" rel="noopener">SoloTodo.cl</a>. Confirma precio y garantía en la tienda.</p>
-    <p class="note" style="opacity:.6">Datos: ${S.pstat||"cargando…"} · ${S.pricesDate?dm(S.pricesDate):"sin fecha"} · fotos de la nube: ${PHONES.filter(p=>p.img&&/^https?:/.test(p.img)&&p.img!==p.img0).length}</p>
+    ${S.pricesDate?`<p class="note">Precios revisados ${cuandoAct()}.</p>`:''}
     ${dockHtml()}`;
 }
 function extra(k,p){
@@ -6097,7 +6113,7 @@ function nosrc(t){
   const ids=picks.map(r=>r.p.id), vsUrl=WEB_URL.replace(/#.*$/,'')+'#vs/'+ids.join('-');
   const vsTxt=picks.map(r=>nomVS(r.p)).join(' vs ')+': mira la comparación en Celu Justo ';
   const compartir=`<div class="vsshare"><button class="btn primary vsnew" data-act="vsnew">Nueva comparación</button><a class="btn share" href="https://wa.me/?text=${encodeURIComponent(vsTxt+vsUrl)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Compartir</a><button class="btn ghost vscopy" data-act="vscopy" data-v="${vsUrl}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copiar link</span></button></div>`;
-  const precios=`<div class="vsp" ${cols}>${picks.map((r,i)=>{const of=(r.p.offers||[]).slice(0,4);return `<div class="vspc"><h4>${mk(i)}<span>${sn(r)}</span></h4>${of.map((o,j)=>{const u=linkOf(o,r.p);return `<${u?`a href="${u}" target="_blank" rel="noopener"`:'div'} class="vspo${j===0?' vsbar':''}"><span class="tst">${tiendaBadge(o.store)}${esc(ss(o.store))}</span><b>${fmt(o.price)}</b></${u?'a':'div'}>`}).join('')||'<p class="sub">Sin precios hoy</p>'}${(r.p.offers||[]).length>4?`<button class="btn link vsmore" data-act="detail" data-v="${r.p.id}">Ver las ${r.p.offers.length} tiendas ›</button>`:''}</div>`}).join('')}</div>`;
+  const precios=`<div class="vsp" ${cols}>${picks.map((r,i)=>{const of=(r.p.offers||[]).slice(0,4);return `<div class="vspc"><h4>${mk(i)}<span>${sn(r)}</span></h4>${of.map((o,j)=>{const u=linkOf(o,r.p);return `<${u?`a href="${u}" target="_blank" rel="noopener"`:'div'} class="vspo${j===0?' vsbar':''}"><span class="tst">${tiendaBadge(o.store)}${esc(ss(o.store))}</span><b>${fmt(o.price)}</b></${u?'a':'div'}>`}).join('')||'<p class="sub">Sin precios hoy</p>'}${(r.p.offers||[]).length>4?`<button class="btn link vsmore" data-act="detail" data-v="${r.p.id}">${n>2?'':'Ver '}${r.p.offers.length} tiendas&nbsp;›</button>`:''}</div>`}).join('')}</div>`;
   return `${topbar('<button class="btn link" data-act="backresults">‹ Volver</button>')}
     ${hero}
     ${compartir}
@@ -6201,7 +6217,7 @@ function loginView(){
       <div class="l3ph art" aria-hidden="true">${L3ART}</div>
       <h1>El celular <em>justo</em><br>para ti</h1>
       <p>${QUESTIONS.length} preguntas y te decimos cuál comprar.</p>
-      <ul class="l3pts"><li>${L3CHK}Todo el retail</li><li>${L3CHK}Reseñas reales</li><li>${L3CHK}Gratis</li></ul>
+      <ul class="l3pts"><li>${L3CHK}Tiendas chilenas</li><li>${L3CHK}Reseñas reales</li><li>${L3CHK}Gratis</li></ul>
     </div>
     <div class="l3bot">
       ${S.lmail?`<div class="l3mail">
@@ -6487,6 +6503,7 @@ app.addEventListener('click',e=>{
   const act=el.dataset.act, v=el.dataset.v;
   if(act==='cmp')return;
   if(act==='qclear'){S.q='';S.cpag=1;render();return}
+  if(act==='red'){if(el)el.textContent='Revisando…';loadPrices();return}
   if(act==='srch'){if(!IS_APP&&S.menu)ddClose();abrirBuscador();return}
   if(act==='vs'){S.picks=String(v).split(',');S.from=['catalog','ofertas','results'].includes(S.view)?S.view:'intro';S.view='compare';render();return}
   if(act==='vscopy'){const done=()=>{const sp=el.querySelector('span');if(sp){sp.textContent='¡Link copiado!';setTimeout(()=>{sp.textContent='Copiar link'},2200)}};try{navigator.clipboard.writeText(v).then(done,()=>{prompt('Copia este link:',v)})}catch(x){prompt('Copia este link:',v)}return}
@@ -6790,7 +6807,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()
   window.abrirBuscador=function(varios,puestos){
     if(box&&box.isConnected)return;modo=varios===true;
     box=document.createElement('div');box.className='skbg';
-    box.innerHTML=`<div class="skbox" role="dialog" aria-label="Buscar celular"><div class="skin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Busca un celular: S25, iPhone 17, Redmi…" autocomplete="off" spellcheck="false"><button class="skx" aria-label="Cerrar">Esc</button></div><div class="skres"></div></div>`;
+    box.innerHTML=`<div class="skbox" role="dialog" aria-label="Buscar celular"><div class="skin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="${matchMedia('(pointer:coarse)').matches?'Busca un celular':'Busca un celular: S25, iPhone 17, Redmi…'}" autocomplete="off" spellcheck="false"><button class="skx" aria-label="Cerrar">${matchMedia('(pointer:coarse)').matches?'✕':'Esc'}</button></div><div class="skres"></div></div>`;
     document.body.appendChild(box);document.body.classList.add('lgopen');if(window.__cjArm)try{window.__cjArm()}catch(x){}
     const inp=box.querySelector('input');sel=0;pintar();setTimeout(()=>inp.focus(),30);
     if(modo)inp.placeholder='Escribe el primero: S26 Ultra…';
