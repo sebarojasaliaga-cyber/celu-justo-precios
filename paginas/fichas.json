@@ -23617,7 +23617,7 @@
 "k": "bat",
 "n": "Batería",
 "v": 8,
-"t": "Estimado: 6.100 mAh en la versión que se vende en Chile. Sin prueba de autonomía propia todavía."
+"t": "Estimado: 6.100 mAh en la versión que se vende en Chile, con carga de 15 W. Sin prueba de autonomía propia todavía."
 },
 {
 "k": "rend",
@@ -23707,7 +23707,7 @@
 ],
 [
 "Carga rápida",
-"45 W"
+"15 W"
 ]
 ]
 ],
@@ -25134,8 +25134,8 @@
 {
 "k": "bat",
 "n": "Batería",
-"v": 8.2,
-"t": "Estimado: 6.500 mAh, carga de 45 W. Sin prueba de autonomía propia todavía."
+"v": 8,
+"t": "Estimado: 6.150 mAh en la versión que se vende en Chile, con carga de 45 W. Sin prueba de autonomía propia todavía."
 },
 {
 "k": "rend",
@@ -25169,7 +25169,7 @@
 }
 ],
 "mas": [
-"Muy buena batería (6.500 mAh)"
+"Muy buena batería (6.150 mAh)"
 ],
 "menos": [
 "Rendimiento básico",
@@ -25221,7 +25221,7 @@
 [
 [
 "Batería",
-"6.500 mAh"
+"6.150 mAh"
 ],
 [
 "Carga rápida",
