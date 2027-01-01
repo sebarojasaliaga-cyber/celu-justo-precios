@@ -497,6 +497,13 @@
      "gb": 512
     },
     {
+     "store": "Falabella",
+     "price": 1399990,
+     "url": "https://www.falabella.com/falabella-cl/product/153055824/xiaomi-17-ultra-verde-estelar-16gb-ram-512gb-memoria/153055825",
+     "date": "2027-01-01",
+     "gb": 512
+    },
+    {
      "store": "Paris",
      "price": 1399990,
      "url": "https://www.paris.cl/smartphone-17-ultra-5g-512gb-69-negro-liberado-photography-kit-431009999.html",
@@ -513,13 +520,6 @@
      "gb": 512,
      "card": 1379990,
      "cardName": "Tarjeta Ripley"
-    },
-    {
-     "store": "Falabella",
-     "price": 1399990,
-     "url": "https://www.falabella.com/falabella-cl/product/153055832/xiaomi-17-ultra-negro-16gb-ram-512gb-memoria/153055833",
-     "date": "2027-01-01",
-     "gb": 512
     },
     {
      "store": "Entel",
@@ -685,7 +685,7 @@
     {
      "store": "Paris",
      "price": 1799990,
-     "url": "https://www.paris.cl/smartphone-vivo-x500-pro-max-5g-512gb-684-negro-lunar-bundle-audifonos-liberado-652729999.html",
+     "url": "https://www.paris.cl/smartphone-vivo-x500-pro-max-5g-512gb-684-gris-cosmico-bundle-audifonos-liberado-652701999.html",
      "date": "2027-01-01",
      "gb": 512,
      "card": 1699990,
@@ -694,7 +694,7 @@
     {
      "store": "Falabella",
      "price": 1899990,
-     "url": "https://www.falabella.com/falabella-cl/product/17801603/celular-vivo-x500-pro-max-512g-buds-air-3/17801604",
+     "url": "https://www.falabella.com/falabella-cl/product/17801603/celular-vivo-x500-pro-max-512g-buds-air-3/17801603",
      "date": "2027-01-01",
      "gb": 512,
      "card": 1799990,
@@ -1472,12 +1472,6 @@
      "date": "2027-01-01"
     },
     {
-     "store": "Falabella",
-     "price": 279990,
-     "url": "https://www.falabella.com/falabella-cl/product/17743539/celular-samsung-galaxy-a27-5g-128-gb-awesome-black/17743539",
-     "date": "2027-01-01"
-    },
-    {
      "store": "MercadoLibre",
      "price": 279990,
      "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3Aall",
@@ -1487,6 +1481,12 @@
      "store": "Samsung (Mercado Libre)",
      "price": 279990,
      "url": "https://www.mercadolibre.cl/p/MLC74781487?pdp_filters=official_store%3A462",
+     "date": "2027-01-01"
+    },
+    {
+     "store": "Falabella",
+     "price": 279990,
+     "url": "https://www.falabella.com/falabella-cl/product/17743539/celular-samsung-galaxy-a27-5g-128-gb-awesome-black/17743539",
      "date": "2027-01-01"
     },
     {
@@ -4971,7 +4971,7 @@
     {
      "store": "Falabella",
      "price": 999990,
-     "url": "https://www.falabella.com/falabella-cl/product/157278517/poco-f9-pro-blanco-12gb-ram-512gb-rom/157278518",
+     "url": "https://www.falabella.com/falabella-cl/product/157278519/poco-f9-pro-verde-12gb-ram-512gb-rom/157278520",
      "date": "2027-01-01",
      "gb": 512
     }
@@ -5392,7 +5392,7 @@
      "price": 1291635,
      "url": "https://www.mercadolibre.cl/p/MLC69322609?pdp_filters=official_store%3Aall",
      "date": "2027-01-01",
-     "gb": 524288
+     "gb": 512
     },
     {
      "store": "Motorola",
@@ -5919,7 +5919,7 @@
     {
      "store": "ABC",
      "price": 349990,
-     "url": "https://www.abc.cl/celular-honor-600-smart-5g-256-gb-68-morado/29592659.html",
+     "url": "https://www.abc.cl/celular-honor-600-smart-5g-256-gb-68-gris/29592667.html",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -6009,7 +6009,7 @@
     {
      "store": "Lider",
      "price": 449990,
-     "url": "https://www.lider.cl/ip/Smartphone-Honor-600e-Gris-Terciopelo-8-512GB/00694278510041",
+     "url": "https://www.lider.cl/ip/Smartphone-600e-Gris-Terciopelo-8-512GB-Cargador-45W/00040005146919",
      "date": "2027-01-01",
      "gb": 512
     },
@@ -6037,6 +6037,15 @@
      "cardName": "transferencia"
     },
     {
+     "store": "Paris",
+     "price": 549990,
+     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-cargador-supercharge-45w-498567999.html",
+     "date": "2027-01-01",
+     "gb": 512,
+     "card": 519990,
+     "cardName": "Tarjeta Cencosud"
+    },
+    {
      "store": "Falabella",
      "price": 549990,
      "url": "https://www.falabella.com/falabella-cl/product/17719868/celular-honor-600e-8-512gb/17719868",
@@ -6044,15 +6053,6 @@
      "gb": 512,
      "card": 519990,
      "cardName": "CMR Falabella"
-    },
-    {
-     "store": "Paris",
-     "price": 549990,
-     "url": "https://www.paris.cl/smartphone-honor-600e-5g-512gb-66-gris-liberado-498559999.html",
-     "date": "2027-01-01",
-     "gb": 512,
-     "card": 519990,
-     "cardName": "Tarjeta Cencosud"
     },
     {
      "store": "Ripley",
@@ -6066,14 +6066,14 @@
     {
      "store": "Hites",
      "price": 549990,
-     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-supercharge-45w-977870001.html",
+     "url": "https://www.hites.com/smartphone-honor-600e-5g-512-gb-gris-liberado-977872001.html",
      "date": "2027-01-01",
      "gb": 512
     },
     {
      "store": "Entel",
      "price": 729990,
-     "url": "https://miportal.entel.cl/personas/producto/prod2750060",
+     "url": "https://miportal.entel.cl/personas/producto/prod2750061",
      "date": "2027-01-01",
      "gb": 512
     }
@@ -7871,5 +7871,5 @@
   "a07": 1
  },
  "serpapi_dia": "2027-01-01",
- "hora": "2027-01-01T14:19"
+ "hora": "2027-01-01T15:20"
 }
