@@ -1,0 +1,21 @@
+{
+  "appId": "cl.celujusto.app",
+  "appName": "Celu Justo",
+  "webDir": "www",
+  "plugins": {
+    "BackgroundRunner": {
+      "label": "cl.celujusto.app.precios",
+      "src": "runners/precios.js",
+      "event": "revisarPrecios",
+      "repeat": true,
+      "interval": 60,
+      "autoStart": true
+    },
+    "FirebaseAuthentication": {
+      "skipNativeAuth": false,
+      "providers": [
+        "google.com"
+      ]
+    }
+  }
+}

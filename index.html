@@ -2318,6 +2318,7 @@ html.web body[data-view=intro] .dnav button[data-act=start]:hover{background:col
 .otags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.otags .oahorro{margin:0}
 .omin{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--act) 12%,transparent);color:color-mix(in srgb,var(--act) 85%,#000)}
 :root[data-theme="dark"] .omin{color:#7DBBFF}
+.onew{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,#F59E0B 18%,transparent);color:#9A5B00}:root[data-theme="dark"] .onew{color:#FBBF24}.odes{margin-top:3px}
 .orow .cfoot{margin-top:10px;gap:8px}.orow .cfoot .btn.link{white-space:nowrap;padding:4px 0;min-width:0}
 .ohero p i{font-style:normal}
 @media (max-width:600px){.obar>.fc{padding:6px 11px}.obar>.fc small{display:none}.ohero p span{display:block;font-size:14px}.ohero p i{display:none}}
@@ -4654,7 +4655,7 @@ function reasons(r,w,a){
 }
 
 /* ---------- Estado ---------- */
-const VERSION='13.81';
+const VERSION='13.82';
 const KEY='celujusto.v1';
 const blank=()=>({precio:null,budget:500000,usos:[],horas:null,cuidado:null,anios:null,camara:null,juegos:null,tamano:null,molestias:[]});
 if(window.CJBars){document.documentElement.classList.add('app');}
@@ -5216,7 +5217,7 @@ function loadHistC(){
   try{const c=localStorage.getItem(HCCACHE);if(c)S.histC=JSON.parse(c)}catch(e){}
   if(!HC_URL)return;
   fetch(HC_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status))
-    .then(j=>{if(j&&typeof j==='object'){S.histC=j;try{localStorage.setItem(HCCACHE,JSON.stringify(j))}catch(e){}if(S.view==='detail')renderQuieto()}}).catch(()=>{});
+    .then(j=>{if(j&&typeof j==='object'){S.histC=j;try{localStorage.setItem(HCCACHE,JSON.stringify(j))}catch(e){}if(['detail','ofertas'].includes(S.view))renderQuieto()}}).catch(()=>{});
 }
 /* Compara el precio de hoy con los 30 días anteriores. Necesita al menos 7 días con precio; si no, no dice nada. */
 function precioJusto(p){
@@ -5249,8 +5250,11 @@ function ofertasHoy(){
 }
 /* 13.47 · Rebajas que solo valen pagando con la tarjeta de la tienda: al menos 5% bajo el precio normal más barato de hoy.
    Van en la misma lista, de mayor a menor descuento, con su propia etiqueta (13.48). El que ya está en Ofertas muestra ahí mismo su precio con tarjeta. */
-function ofertaTarj(p){const t=mejorTarjeta(p);if(!t)return null;const baja=p.price-t.card,pct=baja/p.price;
-  return pct<0.05||baja<5000?null:{antes:p.price,hoy:t.card,baja,pct,tarj:t.cardName,store:t.store,url:t.url}}
+/* 13.82 · Precio habitual: la mediana de los últimos 30 días, sin contar hoy. 0 si aún no hay historial */
+function habitual(p){const h=S.hist&&S.hist[p.id],ref=S.pricesDate;if(!h||!ref)return 0;const v=Object.entries(h).filter(([d,x])=>d<ref&&daysAgo(d)<=30&&+x>0).map(x=>+x[1]).sort((a,b)=>a-b);return v.length<2?0:v[Math.floor((v.length-1)/2)]}
+/* 13.82 · Con tarjeta solo es oferta si además queda $5.000 o más bajo el precio habitual: si la tienda subió el precio normal, el de la tarjeta no es una rebaja */
+function ofertaTarj(p){const t=mejorTarjeta(p);if(!t)return null;const baja=p.price-t.card,pct=baja/p.price,hab=habitual(p);
+  return pct<0.05||baja<5000||(hab&&hab-t.card<5000)?null:{antes:p.price,hoy:t.card,baja,pct,tarj:t.cardName,store:t.store,url:t.url}}
 function ofertasTarj(ya){const s=new Set(ya.map(x=>x.p.id));
   return PHONES.filter(p=>!s.has(p.id)&&disponible(p)&&!porConfirmar(p)&&(S.imp||!p.imp)&&pasaFiltro(p)).map(p=>({p,o:ofertaTarj(p)})).filter(x=>x.o).sort((a,b)=>b.o.pct-a.o.pct)}
 /* La lista completa, igual en Ofertas y en el inicio (13.50) */
@@ -5262,6 +5266,22 @@ function diasHist(){let n=0;if(S.hist)Object.values(S.hist).forEach(h=>{n=Math.m
 /* 13.16 · Tramos de precio de Ofertas, nombre sin repetir la marca y tienda en el botón */
 const OF_TR=[['','Todas',0,1/0],['a','Hasta $300 mil',0,300000],['b','$300 a $800 mil',300001,800000],['c','Más de $800 mil',800001,1/0]];
 const sinMarca=p=>{const t=shortName(p.name),m=marca(p.name)+' ';return t.toLowerCase().startsWith(m.toLowerCase())?t.slice(m.length):t};
+/* 13.82 · Desde qué día está cada oferta a este precio (o menos), según los historiales. Igual que desde() en runners/precios.js.
+   "o antes": el precio ya estaba así el primer día que lo revisamos. */
+/* Primer día en que se guardaron precios con tarjeta */
+let _iniT=null;const iniTarj=()=>{if(!_iniT||_iniT[0]!==S.histC){let m='9';Object.values(S.histC).forEach(x=>{for(const d in x)if(d<m)m=d});_iniT=[S.histC,m]}return _iniT[1]};
+function ofDesde(p,o){
+  const h=S.hist&&S.hist[p.id],ref=S.pricesDate;if(!h||!ref||(o.tarj&&!S.histC))return null;
+  const t=o.tarj?S.histC[p.id]||{}:null,ini=t?iniTarj():'';
+  const D=Object.keys(h).filter(d=>d<=ref&&d>=ini).sort().reverse();let d0=ref,u=-1;
+  /* Un día sin precio con tarjeta (porque otro normal fue más barato) no corta la cuenta si vuelve igual antes de 5 días */
+  for(let i=0;i<D.length;i++){const v=t?+(t[D[i]]||[])[1]:+h[D[i]];
+    if(v>0){if(v>o.hoy*1.01)break;d0=D[i];u=i}else if(!t||(Date.parse(d0)-Date.parse(D[i]))/864e5>5)break}
+  return {d:d0,antes:u===D.length-1&&u>0}
+}
+const ofHoy=(p,o)=>{const x=ofDesde(p,o);return !!x&&!x.antes&&x.d===hoyLocal()};
+function ofDesdeTxt(p,o){const x=ofDesde(p,o);if(!x)return '';const k=daysAgo(x.d);
+  return x.antes?'Desde el '+dm(x.d).replace(/ \d{4}$/,'')+' o antes':k<=0?'Desde hoy':k===1?'Desde ayer':'Desde el '+dm(x.d).replace(/ \d{4}$/,'')}
 function ofertas(){
   const reales=ofertasHoy(), tarj=ofertasTarj(reales), todas=reales.concat(tarj).sort((a,b)=>b.o.pct-a.o.pct), n=diasHist(), en=(x,t)=>x.o.hoy>=t[2]&&x.o.hoy<=t[3];
   let tr=OF_TR.find(t=>t[0]===(S.ofp||''))||OF_TR[0];if(!todas.some(x=>en(x,tr)))tr=OF_TR[0];
@@ -5272,14 +5292,15 @@ function ofertas(){
     <button class="cimg" data-act="detail" data-v="${p.id}" aria-label="Ver ficha de ${esc(p.name)}">${thumb(p)}</button>
     <div class="cinfo"><span class="ombr"><span class="cbrand">${marca(p.name)}</span><span class="onota" style="--c:${notaCol(v)}" title="Nota general, de 0 a 10"><b>${n1c(v)}</b>/10</span></span><b class="onom">${esc(sinMarca(p))}</b>
       ${o.tarj?`<span class="otjc">${ICO_CARD}Solo ${conTarjeta(o.tarj)}</span>`:''}<span class="oprice"><b>${fmt(o.hoy)}</b> ${o.tarj?`<small class="onor">Sin la tarjeta: ${fmt(o.antes)}</small>`:`<s>${fmt(o.antes)}</s>`}</span>
-      ${ct&&ct.card<o.hoy?`<span class="otjl">${ICO_CARD}<b>${fmt(ct.card)}</b> ${conTarjeta(ct.cardName)}</span>`:''}<span class="otags"><span class="oahorro">Ahorras ${fmt(o.baja)}</span>${o.minimo?`<span class="omin">↓ ${o.dias>=14?'El más bajo del mes':'El más bajo registrado'}</span>`:''}</span>
+      ${ct&&ct.card<o.hoy?`<span class="otjl">${ICO_CARD}<b>${fmt(ct.card)}</b> ${conTarjeta(ct.cardName)}</span>`:''}<span class="otags"><span class="oahorro">Ahorras ${fmt(o.baja)}</span>${o.minimo?`<span class="omin">↓ ${o.dias>=14?'El más bajo del mes':'El más bajo registrado'}</span>`:''}${ofHoy(p,o)?'<span class="onew">Desde hoy</span>':''}</span>
+      ${!ofHoy(p,o)&&ofDesdeTxt(p,o)?`<small class="osub odes">${ofDesdeTxt(p,o)}</small>`:''}
       ${ml?`<small class="osub">Vendido por ${esc(ml[1])}</small>`:''}
       <div class="cfoot">${o.url?`<a class="ogo" href="${o.url}" target="_blank" rel="noopener">Ver en ${esc(ti)}</a>`:`<small class="osub">En ${esc(ti)}</small>`}<button class="btn link" data-act="detail" data-v="${p.id}">Ver ficha</button></div>
     </div></div>`};
   const rows=l.map(fila).join('');
   return `${topbar('<button class="btn link" data-act="home">‹ Inicio</button>')}
-  <div class="ohero"><h1 class="ctitle">Ofertas de hoy</h1><p>${todas.length?ofTxt(todas):hayF()?'Ninguna oferta con este filtro':'Sin ofertas hoy'}${S.pricesDate?`<span><i> · </i>Revisado ${cuandoAct()}</span>`:''}</p></div>
-  <p class="note">Las bajas se comparan con lo que cada celular costó de verdad en los últimos ${Math.min(30,Math.max(n-1,1))} días.${tarj.length?' Las que dicen <b>Solo con tarjeta</b>, con el precio más barato de hoy sin tarjeta.':''}</p>
+  <div class="ohero"><h1 class="ctitle">Ofertas de hoy</h1><p>${todas.length?ofTxt(todas):hayF()?'Ninguna oferta con este filtro':'Sin ofertas hoy'}${S.pricesDate?`<span><i> · </i>${(k=>k?k+(k>1?' empezaron':' empezó')+' hoy · ':'')(todas.filter(x=>ofHoy(x.p,x.o)).length)}Revisado ${cuandoAct()}</span>`:''}</p></div>
+  <p class="note">Las bajas se comparan con lo que cada celular costó de verdad en los últimos ${Math.min(30,Math.max(n-1,1))} días.${tarj.length?' Las que dicen <b>Solo con tarjeta</b>, con el precio más barato de hoy sin tarjeta, y además quedan bajo su precio habitual.':''}</p>
   <div class="obar">${todas.length>3?OF_TR.filter(t=>todas.some(x=>en(x,t))).map(t=>`<button class="fc${t===tr?' on':''}" data-act="ofp" data-v="${t[0]}" aria-pressed="${t===tr}">${t[1]} <small>${todas.filter(x=>en(x,t)).length}</small></button>`).join(''):''}${filtHtml()}</div>
   <div class="clist">${rows||`<p class="note">${hayF()?'Quita el filtro para ver todas las ofertas de hoy.':`Hoy no hay ofertas${n<8?' (el historial de precios recién empieza y se llena solo cada día)':''}. Vuelve mañana o activa “${IS_APP?'Avísame si baja':'Seguir precio'}” en el celular que te interese.`}</p>`}</div>`;
 }
@@ -6435,7 +6456,7 @@ function infoModal(){
     <div class="ifsec"><b>Nota general</b><p>Junta las seis notas, pero no pesan igual: cámara 25%, rendimiento 20%, batería 20%, pantalla 15%, resistencia 10% y actualizaciones 10%.</p></div>
     <div class="ifsec"><b>% compatible</b><p>Tus respuestas definen cuánto pesa cada categoría. Si la cámara te importa mucho, la nota de cámara cuenta más. El % es qué tan bien calza el celular con lo que buscas, no si es "mejor" en general.</p></div>
     <div class="ifsec"><b>Precios</b><p>Se revisan varias veces al día en tiendas chilenas (vía SoloTodo)${S.pricesDate?`; la última vez, ${cuandoAct().replace(/^el /,'el ')}`:''}. Solo equipos nuevos, sin plan de operador. El precio principal es el normal; el precio con tarjeta de la tienda se muestra aparte.</p></div>
-    <div class="ifsec"><b>Ofertas y "Buen precio"</b><p>Comparamos el precio de hoy con el de los últimos 30 días. Una oferta es una baja real de al menos 4%, no un precio "antes" inflado por la tienda.</p></div>
+    <div class="ifsec"><b>Ofertas y "Buen precio"</b><p>Comparamos el precio de hoy con el de los últimos 30 días. Una oferta es una baja real de al menos 4%, no un precio "antes" inflado por la tienda. Con tarjeta, el precio tiene que ser 5% menor que el normal de hoy y también menor que su precio habitual.</p></div>
     <p class="ifnote">Celu Justo no vende celulares ni cobra a las tiendas: la recomendación no depende de quién lo vende.</p>
   </div></div>`;
 }
