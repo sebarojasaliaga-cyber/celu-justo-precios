@@ -12,7 +12,7 @@
 "120 Hz vs 60 Hz"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 9,3 vs 7,9"
 ],
 [
@@ -42,7 +42,7 @@
 "b": "i17e",
 "va": [
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 9,3 vs 6,0"
 ],
 [
@@ -54,7 +54,7 @@
 "120 Hz vs 60 Hz"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 8,6 vs 6,3"
 ],
 [
@@ -308,11 +308,11 @@
 "15 h 42 min vs 11 h 53 min de uso activo (GSMArena)"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 8,3 vs 6,6"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 7,9 vs 5,9"
 ],
 [
@@ -383,11 +383,11 @@
 ],
 "vb": [
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 8,3 vs 6,3"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 7,9 vs 6,0"
 ],
 [
@@ -444,7 +444,7 @@
 "va": [
 [
 "Mejores videos",
-"Video 9,5 vs 8,3, según DXOMARK"
+"Video 9,5 vs 8,3"
 ],
 [
 "La batería dura más",
@@ -564,7 +564,7 @@
 "15 h 42 min vs 13 h 9 min de uso activo (GSMArena)"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 8,3 vs 7,6"
 ]
 ],
@@ -578,7 +578,7 @@
 "Geekbench 6 multinúcleo: 10.050 vs 7.929"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,8 vs 7,9"
 ],
 [
@@ -625,7 +625,7 @@
 "120 Hz vs 60 Hz"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,2 vs 5,9"
 ],
 [
@@ -685,7 +685,7 @@
 ],
 [
 "Mejores fotos",
-"Foto 8,8 vs 8,3, según DXOMARK"
+"Foto 8,8 vs 8,3"
 ],
 [
 "1 año más de actualizaciones",
@@ -744,7 +744,7 @@
 "vb": [
 [
 "Mejores fotos",
-"Foto 8,8 vs 7,8, según DXOMARK"
+"Foto 8,8 vs 7,8"
 ],
 [
 "Carga más rápida",
@@ -764,7 +764,7 @@
 "b": "s25fe",
 "va": [
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 7,5 vs 6,2"
 ],
 [
@@ -774,7 +774,7 @@
 ],
 "vb": [
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,2 vs 7,5"
 ]
 ],
@@ -791,12 +791,12 @@
 "Geekbench 6 multinúcleo: 10.824 vs 7.699"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,8 vs 7,5"
 ],
 [
 "Dura más en pruebas reales",
-"Batería 7,8 vs 6,6 según reseñas"
+"Batería 7,8 vs 6,6"
 ],
 [
 "26 g más liviano",
@@ -906,7 +906,7 @@
 "Geekbench 6 multinúcleo: 3.457 vs 2.917"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,1 vs 5,6"
 ],
 [
@@ -959,7 +959,7 @@
 "IP64 vs IP54"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 7,6 vs 6,2"
 ],
 [
@@ -981,7 +981,7 @@
 "b": "a16",
 "va": [
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 4,9 vs 4,4"
 ],
 [
@@ -999,7 +999,7 @@
 ],
 "vb": [
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 7,2 vs 6,2"
 ]
 ],
@@ -1062,7 +1062,7 @@
 ],
 [
 "Mejores fotos",
-"Foto 9,4 vs 8,8, según DXOMARK"
+"Foto 9,4 vs 8,8"
 ],
 [
 "Más brillo máximo en la ficha",
@@ -1144,10 +1144,10 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 8,4 vs 6,8 según reseñas"
+"Batería 8,4 vs 6,8"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 7,3 vs 6,2"
 ],
 [
@@ -1276,7 +1276,7 @@
 "15 h 27 min vs 12 h 40 min de uso activo (GSMArena)"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,5 vs 5,2"
 ],
 [
@@ -1362,7 +1362,7 @@
 "b": "x15t",
 "va": [
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 8,0 vs 7,3"
 ],
 [
@@ -1376,7 +1376,7 @@
 ],
 "vb": [
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,6 vs 7,5"
 ],
 [
@@ -1402,7 +1402,7 @@
 ],
 [
 "Mejores videos",
-"Video 8,6 vs 7,7, según DXOMARK"
+"Video 8,6 vs 7,7"
 ],
 [
 "Más delgado",
@@ -1487,7 +1487,7 @@
 ],
 "vb": [
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 9,7 vs 9,0"
 ],
 [
@@ -1510,7 +1510,7 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 8,8 vs 7,6 según reseñas"
+"Batería 8,8 vs 7,6"
 ],
 [
 "Más brillo máximo en la ficha",
@@ -1595,7 +1595,7 @@
 "Hasta 2030 vs 2026"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,5 vs 5,7"
 ],
 [
@@ -1684,7 +1684,7 @@
 "144 Hz vs 120 Hz"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,7 vs 5,8"
 ],
 [
@@ -1692,7 +1692,7 @@
 "Hasta 2030 vs 2028"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,6 vs 7,5"
 ],
 [
@@ -1718,7 +1718,7 @@
 "68 W vs 45 W"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 7,0 vs 6,2"
 ],
 [
@@ -1774,7 +1774,7 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 9,4 vs 8,1 según reseñas"
+"Batería 9,4 vs 8,1"
 ],
 [
 "Más brillo máximo en la ficha",
@@ -1817,7 +1817,7 @@
 ],
 [
 "Mejores fotos",
-"Foto 9,4 vs 7,8, según DXOMARK"
+"Foto 9,4 vs 7,8"
 ],
 [
 "Más brillo máximo en la ficha",
@@ -1856,7 +1856,7 @@
 "va": [
 [
 "Dura más en pruebas reales",
-"Batería 9,6 vs 8,8 según reseñas"
+"Batería 9,6 vs 8,8"
 ],
 [
 "Batería 29% más grande",
@@ -1887,7 +1887,7 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 8,7 vs 6,8 según reseñas"
+"Batería 8,7 vs 6,8"
 ],
 [
 "Más resistente al agua y polvo",
@@ -1944,7 +1944,7 @@
 "b": "np3a",
 "va": [
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 7,0 vs 6,4"
 ]
 ],
@@ -1963,7 +1963,7 @@
 "b": "r17",
 "va": [
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 4,9 vs 3,5"
 ],
 [
@@ -2044,7 +2044,7 @@
 "810 vs 450 nits, cifra máxima anunciada"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 5,4 vs 4,8"
 ],
 [
@@ -2061,7 +2061,7 @@
 "b": "r17",
 "va": [
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 4,9 vs 3,5"
 ],
 [
@@ -2073,7 +2073,7 @@
 "192 vs 232 g"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 6,2 vs 5,4"
 ],
 [
@@ -2092,7 +2092,7 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 8,7 vs 6,7 según reseñas"
+"Batería 8,7 vs 6,7"
 ],
 [
 "Más resistente al agua y polvo",
@@ -2123,7 +2123,7 @@
 "vb": [
 [
 "Dura más en pruebas reales",
-"Batería 8,4 vs 6,7 según reseñas"
+"Batería 8,4 vs 6,7"
 ]
 ],
 "datos": 37,
@@ -2144,7 +2144,7 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 8,7 vs 7,9 según reseñas"
+"Batería 8,7 vs 7,9"
 ],
 [
 "Batería 25% más grande",
@@ -2192,7 +2192,7 @@
 "191 vs 232 g"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 4,0 vs 3,5"
 ],
 [
@@ -2207,7 +2207,7 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 8,7 vs 7,8 según reseñas"
+"Batería 8,7 vs 7,8"
 ],
 [
 "Batería 44% más grande",
@@ -2267,7 +2267,7 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 7,8 vs 6,7 según reseñas"
+"Batería 7,8 vs 6,7"
 ]
 ],
 "vb": [
@@ -2280,7 +2280,7 @@
 "Hasta 2031 vs 2028"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 4,9 vs 4,0"
 ],
 [
@@ -2288,7 +2288,7 @@
 "25 W vs 20 W"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 6,2 vs 5,4"
 ]
 ],
@@ -2346,10 +2346,10 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 8,2 vs 6,7 según reseñas"
+"Batería 8,2 vs 6,7"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 7,4 vs 6,2"
 ],
 [
@@ -2378,7 +2378,7 @@
 "AnTuTu 11: 849.080 vs 593.849"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 5,2 vs 4,6"
 ],
 [
@@ -2405,7 +2405,7 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 8,2 vs 7,0 según reseñas"
+"Batería 8,2 vs 7,0"
 ],
 [
 "Batería 54% más grande",
@@ -2438,7 +2438,7 @@
 "IP68 vs IP64"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,1 vs 5,2"
 ],
 [
@@ -2464,7 +2464,7 @@
 "67 W vs 45 W"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,1 vs 4,6"
 ],
 [
@@ -2472,7 +2472,7 @@
 "IP68 vs IP65"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,2 vs 7,4"
 ],
 [
@@ -2507,7 +2507,7 @@
 "45 W vs 30 W"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 7,4 vs 5,6"
 ],
 [
@@ -2541,7 +2541,7 @@
 "va": [
 [
 "Dura más en pruebas reales",
-"Batería 8,5 vs 7,0 según reseñas"
+"Batería 8,5 vs 7,0"
 ],
 [
 "Batería 40% más grande",
@@ -2558,7 +2558,7 @@
 "Hasta 2032 vs 2028"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 7,6 vs 5,6"
 ],
 [
@@ -2611,7 +2611,7 @@
 "va": [
 [
 "Dura más en pruebas reales",
-"Batería 8,8 vs 8,2 según reseñas"
+"Batería 8,8 vs 8,2"
 ],
 [
 "16 g más liviano",
@@ -2620,7 +2620,7 @@
 ],
 "vb": [
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 7,4 vs 5,2"
 ],
 [
@@ -2628,7 +2628,7 @@
 "IP65 vs IP64"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 4,6 vs 3,8"
 ],
 [
@@ -2661,7 +2661,7 @@
 "144 Hz vs 120 Hz"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,7 vs 5,2"
 ],
 [
@@ -2669,7 +2669,7 @@
 "IP68 vs IP64"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,6 vs 7,6"
 ],
 [
@@ -2704,7 +2704,7 @@
 "144 Hz vs 120 Hz"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,7 vs 4,6"
 ],
 [
@@ -2720,7 +2720,7 @@
 "IP68 vs IP65"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,6 vs 7,4"
 ],
 [
@@ -2739,7 +2739,7 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 8,2 vs 7,3 según reseñas"
+"Batería 8,2 vs 7,3"
 ],
 [
 "Pantalla más grande",
@@ -2756,10 +2756,10 @@
 "va": [
 [
 "Dura más en pruebas reales",
-"Batería 9,6 vs 7,3 según reseñas"
+"Batería 9,6 vs 7,3"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,3 vs 7,5"
 ],
 [
@@ -2798,11 +2798,11 @@
 "68 W vs 45 W"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,7 vs 6,1"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,6 vs 7,8"
 ],
 [
@@ -2841,7 +2841,7 @@
 "177 vs 223 g"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,7 vs 6,1"
 ],
 [
@@ -2860,7 +2860,7 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 8,4 vs 7,3 según reseñas"
+"Batería 8,4 vs 7,3"
 ]
 ],
 "datos": 43,
@@ -2893,7 +2893,7 @@
 "Hasta 2030 vs 2028"
 ],
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,6 vs 7,8"
 ],
 [
@@ -2915,7 +2915,7 @@
 "va": [
 [
 "Dura más en pruebas reales",
-"Batería 8,8 vs 7,4 según reseñas"
+"Batería 8,8 vs 7,4"
 ],
 [
 "Batería 30% más grande",
@@ -2928,7 +2928,7 @@
 "One UI: pulido y estable"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,2 vs 4,3"
 ],
 [
@@ -2955,7 +2955,7 @@
 ],
 "vb": [
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 6,1 vs 4,3"
 ],
 [
@@ -2977,7 +2977,7 @@
 "va": [
 [
 "Dura más en pruebas reales",
-"Batería 9,6 vs 8,8 según reseñas"
+"Batería 9,6 vs 8,8"
 ],
 [
 "Pantalla más grande",
@@ -2990,7 +2990,7 @@
 ],
 "vb": [
 [
-"Mejor pantalla según reseñas",
+"Mejor pantalla",
 "Pantalla 8,2 vs 5,2"
 ],
 [
@@ -3013,7 +3013,7 @@
 "vb": [
 [
 "Dura más en pruebas reales",
-"Batería 9,6 vs 8,8 según reseñas"
+"Batería 9,6 vs 8,8"
 ]
 ],
 "datos": 35,
@@ -3029,7 +3029,7 @@
 "144 Hz vs 120 Hz"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 7,9 vs 6,1"
 ],
 [
@@ -3038,7 +3038,7 @@
 ],
 [
 "Dura más en pruebas reales",
-"Batería 7,9 vs 7,3 según reseñas"
+"Batería 7,9 vs 7,3"
 ],
 [
 "18 g más liviano",
@@ -3068,7 +3068,7 @@
 "144 Hz vs 120 Hz"
 ],
 [
-"Mejor cámara según reseñas",
+"Mejor cámara",
 "Foto y video 7,9 vs 6,1"
 ],
 [

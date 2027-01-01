@@ -306,7 +306,7 @@ def comparacion(q, a, b, vs, hoy):
         x, y = na[k], nb[k]
         df = round(x['v'] - y['v'], 1)
         w = -1 if abs(df) < .3 else int(df < 0)
-        cat.append((w < 0, fila(k, x['n'], num(x['v']), num(y['v']), w, 'Parejos' if w < 0 else f'Gana el {(ka, kb)[w]}', 0, [corta(z['t'], 260) or 'Nota según su ficha técnica.' for z in (x, y)])))
+        cat.append((w < 0, fila(k, x['n'], num(x['v']), num(y['v']), w, 'Parejos' if w < 0 else f'Gana el {(ka, kb)[w]}', 0, [corta(z['t'], 260) or 'Nota estimada con su ficha técnica.' for z in (x, y)])))
     fl += ''.join(z for _, z in sorted(cat, key=lambda z: z[0]))
 
     def tiendas(c, i):
@@ -327,7 +327,7 @@ def comparacion(q, a, b, vs, hoy):
     cu = f'''<div class="sub"><a class="vol" href="comparaciones.html">‹ Comparaciones</a><h1>{e(ka)} vs {e(kb)}</h1></div>
 <section class="vm"><div class="vmg">{lado(a)}<span class="vmx" aria-hidden="true">VS</span>{lado(b)}</div><div class="vmw">{rz}<p class="vsq">¿Y para ti? <a href="./#preguntas">Responde 6 preguntas y te decimos&nbsp;›</a></p></div></section>
 <div class="vsshare"><a class="btn vsnew" href="./#nueva">Nueva comparación</a><a class="btn" href="https://wa.me/?text={quote(f"{ka} vs {kb}: mira la comparación en Celu Justo {link}")}" target="_blank" rel="noopener">{WSP}Compartir</a><button class="btn" type="button" data-copiar="{link}">{CADENA}<span>Copiar link</span></button></div>
-<section class="ptx"><div class="pth"><h2>Puntajes por categoría</h2>{mini(a)}{mini(b)}<span></span></div>{fl}<p class="ptz">Puntajes de 0 a 10 según reseñas y pruebas. En azul, el que gana. Con menos de 0,3 de diferencia los damos por parejos. Toca una fila para ver el detalle.</p></section>
+<section class="ptx"><div class="pth"><h2>Puntajes por categoría</h2>{mini(a)}{mini(b)}<span></span></div>{fl}<p class="ptz">Puntajes de 0 a 10, hechos con reseñas y pruebas. En azul, el que gana. Con menos de 0,3 de diferencia los damos por parejos. Toca una fila para ver el detalle.</p></section>
 <section class="vsps"><h2>Precios de hoy</h2><div class="vsp">{tiendas(a, 0)}{tiendas(b, 1)}</div></section>
 <section class="vsspec"><div class="sxbar" role="group" aria-label="Qué datos mostrar" hidden><button type="button" class="on" aria-pressed="true">Todo <small>{q["datos"]}</small></button><button type="button" aria-pressed="false">Solo diferencias <small>{q["dif"]}</small></button></div><div class="vshead"><h2>Especificaciones</h2><div class="vshg">{cab(a, 0)}{cab(b, 1)}</div></div>{q["ficha"].replace("<h4>", "<h3>").replace("</h4>", "</h3>")}</section>
 <p class="tres"><a href="./#vs/{a["id"]}-{b["id"]}">Agregar un tercer celular ›</a></p>
@@ -342,7 +342,7 @@ TARJ = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="curr
 
 
 def con_tarjeta(n):
-    return 'pagando con transferencia' if n == 'transferencia' else 'con ' + e(n or 'tarjeta')
+    return 'con transferencia' if n == 'transferencia' else 'con ' + e(n or 'tarjeta')
 
 
 def tarjeta_ok(o):
@@ -392,7 +392,7 @@ def cuerpo_fijo(c, col):
     return (f'<section class="dc"><h2>Datos clave</h2>{vi["datos"]}</section>'
             + (f'<section class="dc"><h2>Colores disponibles</h2><div class="cols">{"".join(cs.values())}</div></section>' if cs else '')
             + (f'<section class="dc"><h2>Lo bueno y lo malo</h2>{h(vi["pc"])}</section>' if '<li>' in vi['pc'] else '')
-            + f'<section class="dc"><h2>Puntajes</h2>{filas}<p class="cap">Puntajes de 0 a 10 según reseñas de expertos y pruebas.{" " + c["estTxt"] if c["estTxt"] else ""}</p>{det}</section>'
+            + f'<section class="dc"><h2>Puntajes</h2>{filas}<p class="cap">Puntajes de 0 a 10, hechos con reseñas de expertos y pruebas.{" " + c["estTxt"] if c["estTxt"] else ""}</p>{det}</section>'
             + f'<details class="dc sxd" open><summary><h2>Especificaciones completas</h2>{FLECHA}</summary>{h(vi["ficha"])}</details>')
 
 
@@ -540,7 +540,7 @@ def lista(x, L, listas, hoy):
     link = f'{BASE}/{ruta}'
     ot = ''.join(f'<a href="{y[0]}.html">{y[1]}</a>' for y in listas if y[0] != ruta)
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': tit, 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': c['nombre'], 'url': f'{BASE}/{c["slug"]}'} for i, c in enumerate(L)]}
-    como = ('Entran los que tienen una prueba o reseña de ' + {'cam': 'cámara', 'bat': 'batería'}[cat] + '; los estimados quedan fuera.' if cat else 'La nota junta batería, rendimiento, cámara, pantalla, resistencia y actualizaciones, según reseñas y pruebas. Si a un modelo todavía le faltan pruebas, parte de su nota es estimada y lo decimos en su ficha.')
+    como = ('Entran los que tienen una prueba o reseña de ' + {'cam': 'cámara', 'bat': 'batería'}[cat] + '; los estimados quedan fuera.' if cat else 'La nota junta batería, rendimiento, cámara, pantalla, resistencia y actualizaciones, con datos de reseñas y pruebas. Si a un modelo todavía le faltan pruebas, parte de su nota es estimada y lo decimos en su ficha.')
     cu = f'''<p class="mig"><a href="./">Inicio</a> › <a href="mejores-celulares.html">Mejores celulares</a></p><h1>{tit}</h1>
 <p class="res">{e(res)} {intro}</p>
 <ol class="ls">{li}</ol>
