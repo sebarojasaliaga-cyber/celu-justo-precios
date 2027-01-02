@@ -736,16 +736,16 @@
      "cardName": "Tarjeta Ripley"
     },
     {
-     "store": "MacOnline",
+     "store": "Falabella",
      "price": 1499990,
-     "url": "https://www.maconline.com/products/iphone-17-pro-max?default_sku=MFYN4BE/A",
+     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564077",
      "date": "2027-01-01",
      "gb": 256
     },
     {
-     "store": "Falabella",
+     "store": "MacOnline",
      "price": 1499990,
-     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
+     "url": "https://www.maconline.com/products/iphone-17-pro-max?default_sku=MFYN4BE/A",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -7853,5 +7853,5 @@
   "a07": 1
  },
  "serpapi_dia": "2027-01-01",
- "hora": "2027-01-01T21:24"
+ "hora": "2027-01-01T22:20"
 }
