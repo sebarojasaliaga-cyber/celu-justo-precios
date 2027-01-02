@@ -722,7 +722,7 @@
     {
      "store": "Lider",
      "price": 1399990,
-     "url": "https://www.lider.cl/ip/iPhone-17-Pro-Max-5G-256GB-Azul/00019595063912",
+     "url": "https://www.lider.cl/ip/iPhone-17-Pro-Max-5G-256GB-Plata/00019595063872",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -736,16 +736,16 @@
      "cardName": "Tarjeta Ripley"
     },
     {
-     "store": "Falabella",
+     "store": "MacOnline",
      "price": 1499990,
-     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564077",
+     "url": "https://www.maconline.com/products/iphone-17-pro-max?default_sku=MFYN4BE/A",
      "date": "2027-01-01",
      "gb": 256
     },
     {
-     "store": "MacOnline",
+     "store": "Falabella",
      "price": 1499990,
-     "url": "https://www.maconline.com/products/iphone-17-pro-max?default_sku=MFYN4BE/A",
+     "url": "https://www.falabella.com/falabella-cl/product/17564075/Apple-iPhone-17-Pro-Max/17564076",
      "date": "2027-01-01",
      "gb": 256
     },
@@ -1892,6 +1892,12 @@
      "date": "2027-01-01"
     },
     {
+     "store": "Falabella",
+     "price": 239990,
+     "url": "https://www.falabella.com/falabella-cl/product/147733902/Samsung-Galaxy-A17-5G-128GB-Azul/147733903",
+     "date": "2027-01-01"
+    },
+    {
      "store": "Lider",
      "price": 249990,
      "url": "https://www.lider.cl/ip/Smartphone-Galaxy-A17-5G-128GB-Negro-Samsung/00880609769620",
@@ -1907,12 +1913,6 @@
      "store": "Entel",
      "price": 269990,
      "url": "https://miportal.entel.cl/personas/producto/prod2640057",
-     "date": "2027-01-01"
-    },
-    {
-     "store": "Falabella",
-     "price": 269990,
-     "url": "https://www.falabella.com/falabella-cl/product/147733902/Samsung-Galaxy-A17-5G-128GB-Azul/147733903",
      "date": "2027-01-01"
     },
     {
@@ -2269,15 +2269,15 @@
      "date": "2027-01-01"
     },
     {
-     "store": "Hites",
-     "price": 229990,
-     "url": "https://www.hites.com/smartphone-samsung-galaxy-a07-5g-128-gb-negro-liberado-979424001.html",
+     "store": "Falabella",
+     "price": 209990,
+     "url": "https://www.falabella.com/falabella-cl/product/152967083/samsung-galaxy-a07-5g-128gb-negro/152967084",
      "date": "2027-01-01"
     },
     {
-     "store": "Falabella",
-     "price": 239990,
-     "url": "https://www.falabella.com/falabella-cl/product/152967083/samsung-galaxy-a07-5g-128gb-negro/152967084",
+     "store": "Hites",
+     "price": 229990,
+     "url": "https://www.hites.com/smartphone-samsung-galaxy-a07-5g-128-gb-negro-liberado-979424001.html",
      "date": "2027-01-01"
     },
     {
@@ -2874,6 +2874,7 @@
    "colores": [
     "Grafito",
     "Graphite",
+    "Gris",
     "Morado",
     "Negro",
     "Verde",
@@ -5378,6 +5379,13 @@
      "gb": 512
     },
     {
+     "store": "Falabella",
+     "price": 1299990,
+     "url": "https://www.falabella.com/falabella-cl/product/153777340/motorola-razr-70-ultra-16gb1tb/157541586",
+     "date": "2027-01-01",
+     "gb": 1024
+    },
+    {
      "store": "Motorola",
      "price": 1299990,
      "url": "https://www.motorola.cl/motorola-razr-70-ultra/p?skuId=434",
@@ -7662,9 +7670,11 @@
   "hp80": {
    "colores": [
     "Frosted Black",
-    "Frosted Gold"
+    "Frosted Gold",
+    "Frosted White"
    ],
    "st_ids": [
+    354623,
     354624,
     354625
    ],
@@ -7677,6 +7687,15 @@
      "url": "https://www.lider.cl/ip/Smartphone-Pura-80-256-GB-4G-Negro/00694210316913",
      "date": "2027-01-01",
      "gb": 256
+    },
+    {
+     "store": "Falabella",
+     "price": 599990,
+     "url": "https://www.falabella.com/falabella-cl/product/17548859/Celular-Huawei-Pura-80-256GB/17548859",
+     "date": "2027-01-01",
+     "gb": 256,
+     "card": 569990,
+     "cardName": "CMR Falabella"
     },
     {
      "store": "Huawei",
@@ -7834,5 +7853,5 @@
   "a07": 1
  },
  "serpapi_dia": "2027-01-01",
- "hora": "2027-01-01T20:22"
+ "hora": "2027-01-01T21:03"
 }
